@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Strings, 2D Matrices &amp; Recursion Guide | ArkyEdu</title>
+  <meta name="description" content="Complete C++ guide for students: cin.getline buffer traps, char arrays vs std::string, 2D matrix diagonals and neighbor direction arrays, plus recursion without stack overflow.">
+  <meta name="keywords" content="c++ strings cin getline buffer, 2d matrix diagonals c++, neighbor direction array lee bfs, recursion base case stack overflow c++, middle school competitive programming c++">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta property="article:modified_time" content="2026-11-28">
+  <meta property="article:section" content="C++ &amp; Algorithms">
+  <meta property="og:title" content="C++ Strings, 2D Matrices &amp; Recursion Guide | ArkyEdu">
+  <meta property="og:description" content="Complete C++ guide for students: cin.getline buffer traps, char arrays vs std::string, 2D matrix diagonals and neighbor direction arrays, plus recursion without stack overflow.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="C++ Strings, 2D Matrices &amp; Recursion Guide | ArkyEdu">
+  <meta name="twitter:description" content="Complete C++ guide for students: cin.getline buffer traps, char arrays vs std::string, 2D matrix diagonals and neighbor direction arrays, plus recursion without stack overflow.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/#article",
+      "headline": "C++ Strings, 2D Matrices & Recursion for Middle School & Coding Contests",
+      "description": "Complete C++ guide for students: cin.getline buffer traps, char arrays vs std::string, 2D matrix diagonals and neighbor direction arrays, plus recursion without stack overflow.",
+      "keywords": "c++ strings cin getline buffer, 2d matrix diagonals c++, neighbor direction array lee bfs, recursion base case stack overflow c++, middle school competitive programming c++",
+      "articleSection": "C++ & Algorithms",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/en/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": "https://www.arkyedu.com/assets/og-blog.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ICT Blog & Guides",
+          "item": "https://www.arkyedu.com/blog/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "C++: Strings, 2D Arrays & Recursion",
+          "item": "https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does getline() skip input right after cin >> n in C++?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "cin >> n leaves the trailing newline character (\\n) in the input buffer, which getline() immediately reads as an empty line. Adding cin.ignore() discards that leftover newline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I loop over the secondary diagonal of a 2D array in O(N)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 0-based indexing, loop i from 0 to n - 1 and access grid[i][n - 1 - i]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should beginners use char arrays or std::string?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use std::string whenever possible—it handles resizing automatically, supports == comparison, and prevents buffer-overflow crashes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes Stack Overflow in recursive C++ functions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Missing base cases, infinite mutual recursion, or allocating huge local arrays inside recursive stack frames."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.75rem; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Grade 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Grade 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Grade 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Grade 8</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/" class="lang-pill" title="Șiruri de Caractere, Matrici 2D și Recursivitate în C++ (Clasele VII–VIII &amp; OJI)">RO</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>C++ &amp; Algorithms</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">C++: Strings, 2D Arrays &amp; Recursion</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">C++ &amp; Algorithms</span>
+          <span aria-hidden="true">·</span>
+          <span>Grades 7–8 · Contest Prep</span>
+          <span aria-hidden="true">·</span>
+          <span>14 min read</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-11-28">Updated 2026-11-28</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">C++ Strings, 2D Matrices &amp; Recursion for Middle School &amp; Coding Contests</h1>
+        <p class="article-intro" itemprop="description">Once loops and 1D arrays click, real programming problems and coding olympiads combine text manipulation, 2D grids (matrices), and self-calling recursive functions. Here are the exact patterns and common pitfalls that save hours of debugging.</p>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=C%2B%2B%20Strings%2C%202D%20Matrices%20%26%20Recursion%20for%20Middle%20School%20%26%20Coding%20Contests%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fen%2Fcpp-strings-2d-matrices-recursion-middle-school-guide%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copy guide link</button>
+          <a href="https://www.arkyedu.com/blog/en/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← ICT Blog & Guides</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Quick Answer (TL;DR)</div>
+          <p class="tldr-text">Three essential C++ milestones after 1D arrays are string input (always call cin.ignore() after cin &gt;&gt; n before getline!), 2D matrices (using 0-based diagonal rules i == j and i + j == n - 1 plus 4-neighbor direction arrays di[]/dj[]), and recursion (always write a guaranteed base case first to prevent Stack Overflow).</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Table of Contents</div>
+          <ol class="toc-list">
+            <li><a href="#cpp-strings-getline-pitfall">1. C-Strings vs. std::string and the cin.getline() Newline Trap</a></li>
+            <li><a href="#matrix-2d-diagonals-neighbors">2. 2D Matrices (a[i][j]): Diagonals &amp; 4-Neighbor Direction Arrays</a></li>
+            <li><a href="#recursion-fast-power-code">3. Bug-Free Recursion: Base Case &amp; Fast Exponentiation O(log b)</a></li>
+            <li><a href="#checklist-h">Pre-Submission C++ Contest Checklist</a></li>
+            <li><a href="#labs-h">Run C++ &amp; Visual Trace Live on ArkyEdu</a></li>
+            <li><a href="#faq-h">Frequently Asked Questions (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="cpp-strings-getline-pitfall">
+            <h2>1. C-Strings vs. std::string and the cin.getline() Newline Trap</h2>
+            <p>Using cin &gt;&gt; s stops reading at the very first space. Whenever an input line contains spaces, you must read the whole line using getline(cin, str) for std::string or cin.getline(s, 256) for char arrays.</p>
+            <p>Classic beginner trap: if you read an integer first with cin &gt;&gt; n;, the leftover Enter key (\n) remains in the input stream and the next getline() reads an empty string! Fix it by placing cin.ignore(); right before getline().</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>C-Strings (char[]) vs. Modern std::string Cheat Sheet</caption>
+                      <thead><tr><th>Operation</th><th>char s[256] (&lt;cstring&gt;)</th><th>std::string (&lt;string&gt;)</th><th>Contest Tip</th></tr></thead>
+                      <tbody><tr><td>Read full line</td><td>cin.getline(s, 256);</td><td>getline(cin, s);</td><td>Call cin.ignore() after cin &gt;&gt; n</td></tr><tr><td>Length</td><td>strlen(s)</td><td>s.size()</td><td>Cache strlen(s) outside for-loops to avoid O(N^2)!</td></tr><tr><td>Compare</td><td>strcmp(a, b) == 0</td><td>a == b / a &lt; b</td><td>Never use == on raw char arrays (compares pointers)</td></tr><tr><td>Copy &amp; Append</td><td>strcpy(a, b); strcat(a, b);</td><td>a = b; a += b;</td><td>std::string automatically grows and prevents overflows</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="matrix-2d-diagonals-neighbors">
+            <h2>2. 2D Matrices (a[i][j]): Diagonals &amp; 4-Neighbor Direction Arrays</h2>
+            <p>In any n × n square matrix (0-indexed from 0 to n - 1), the main diagonal satisfies i == j and the secondary diagonal satisfies i + j == n - 1.</p>
+            <p>When checking the 4 orthogonal neighbors (North, East, South, West) in grid searches or maze puzzles, replace 4 repetitive if blocks with direction arrays di[] = {-1, 0, 1, 0} and dj[] = {0, 1, 0, -1}.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Square Matrix Diagonal Rules (0-Based Indexing: 0 .. n-1)</caption>
+                      <thead><tr><th>Matrix Region</th><th>Condition</th><th>1-Loop Fast Traversal</th></tr></thead>
+                      <tbody><tr><td>Main Diagonal</td><td>i == j</td><td>a[i][i]</td></tr><tr><td>Above Main Diagonal</td><td>i &lt; j</td><td>for j = i+1 .. n-1</td></tr><tr><td>Secondary Diagonal</td><td>i + j == n - 1</td><td>a[i][n - 1 - i]</td></tr><tr><td>Above Secondary Diagonal</td><td>i + j &lt; n - 1</td><td>Inner elements top-left of anti-diagonal</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="recursion-fast-power-code">
+            <h2>3. Bug-Free Recursion: Base Case &amp; Fast Exponentiation O(log b)</h2>
+            <p>Every recursive function needs a base case that stops the call chain and a recursive step that moves strictly closer to that base case. Here is a clean, runnable C++17 example combining recursive fast power, string palindrome checking, and O(N) anti-diagonal summing:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">Complete C++17 Example: Strings, 2D Matrix &amp; Recursive Fast Power</div>
+                    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// 1. Recursive Fast Exponentiation a^b in O(log b)
+long long fastPow(long long a, long long b) {
+    if (b == 0) return 1; // Mandatory base case!
+    long long half = fastPow(a, b / 2);
+    if (b % 2 == 0) return half * half;
+    return a * half * half;
+}
+
+// 2. Palindrome check using two pointers
+bool isPalindrome(const string&amp; s) {
+    int left = 0, right = (int)s.size() - 1;
+    while (left &lt; right) {
+        if (s[left] != s[right]) return false;
+        left++; right--;
+    }
+    return true;
+}
+
+int main() {
+    cout &lt;&lt; &quot;2^10 = &quot; &lt;&lt; fastPow(2, 10) &lt;&lt; &quot;\n&quot;;
+    string word = &quot;level&quot;;
+    cout &lt;&lt; word &lt;&lt; &quot; palindrome? &quot; &lt;&lt; (isPalindrome(word) ? &quot;YES&quot; : &quot;NO&quot;) &lt;&lt; &quot;\n&quot;;
+
+    int n = 3;
+    int grid[3][3] = {{1, 2, 10}, {4, 20, 6}, {30, 8, 9}};
+    int antiDiagSum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        antiDiagSum += grid[i][n - 1 - i]; // O(N) instead of O(N^2)!
+    }
+    cout &lt;&lt; &quot;Secondary diagonal sum: &quot; &lt;&lt; antiDiagSum &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+                    <div class="code-cap">Contest optimization: traversing a diagonal in one loop cuts complexity from O(N²) down to O(N)!</div>
+                  </div>
+            
+            <div class="callout-warn">
+                    <div class="callout-title">Never Write Naive Recursive Fibonacci</div>
+                    <p style="margin:0;">Calling fib(n-1) + fib(n-2) without caching recomputes values exponentially in O(2^n) and times out around n = 45. Always use an iterative loop or memoization.</p>
+                  </div>
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Pre-Submission C++ Contest Checklist</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Did I call cin.ignore() between cin &gt;&gt; n and getline()?</li>
+            <li>Did I avoid calling strlen(s) inside a loop header?</li>
+            <li>Are my matrix boundary checks (0 &lt;= ni &amp;&amp; ni &lt; n) safe before indexing grid[ni][nj]?</li>
+            <li>Does every recursive path strictly reach a base case without Stack Overflow?</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Run C++ &amp; Visual Trace Live on ArkyEdu</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/sandbox/en/" class="link-card">
+                <div class="link-card-title">Live C++17 Sandbox &amp; Visual Trace Debugger →</div>
+                <div class="link-card-desc">Compile C++ in your browser and inspect variables step by step.</div>
+              </a>
+            <a href="https://www.arkyedu.com/sandbox/en/?tab=olympiad" class="link-card">
+                <div class="link-card-title">Olympiad Coding Arena (12 Contest Problems) →</div>
+                <div class="link-card-desc">Practice timed algorithmic problems with automated test cases.</div>
+              </a>
+            <a href="https://www.arkyedu.com/fise/en/grade-8-cpp-high-school-prep-arrays-sorting-binary-search-exam/" class="link-card">
+                <div class="link-card-title">Bilingual OJI C++ Practice Sheet (100pt Rubric) →</div>
+                <div class="link-card-desc">Printable algorithmic exercises with full grading rubrics.</div>
+              </a>
+            <a href="https://www.arkyedu.com/glosar/en/" class="link-card">
+                <div class="link-card-title">CS &amp; ICT Glossary (44 Bilingual Terms) →</div>
+                <div class="link-card-desc">Review recursion, arrays, time complexity, and memory concepts.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Frequently Asked Questions</h2>
+          <div class="faq-block">
+              <div class="faq-question">Why does getline() skip input right after cin &gt;&gt; n in C++?</div>
+              <div class="faq-answer">cin &gt;&gt; n leaves the trailing newline character (\n) in the input buffer, which getline() immediately reads as an empty line. Adding cin.ignore() discards that leftover newline.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">How do I loop over the secondary diagonal of a 2D array in O(N)?</div>
+              <div class="faq-answer">For 0-based indexing, loop i from 0 to n - 1 and access grid[i][n - 1 - i].</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Should beginners use char arrays or std::string?</div>
+              <div class="faq-answer">Use std::string whenever possible—it handles resizing automatically, supports == comparison, and prevents buffer-overflow crashes.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">What causes Stack Overflow in recursive C++ functions?</div>
+              <div class="faq-answer">Missing base cases, infinite mutual recursion, or allocating huge local arrays inside recursive stack frames.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">More Study Guides</h2>
+            <a href="https://www.arkyedu.com/blog/en/" class="card-link">← Back to Blog Index</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/en/middle-school-cpp-common-errors-if-while-digits/" class="link-card">
+                  <div class="link-card-title">Top 10 C++ Errors Fixed →</div>
+                  <div class="link-card-desc">Troubleshoot the 10 most common C++ mistakes in Grades 7–8 (Code::Blocks): = vs ==, stray semicolons after if/while, infinite loops, 5/2 integer division, and n = 0.</div>
+                </a>
+            <a href="/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/" class="link-card">
+                  <div class="link-card-title">Scratch 3.0: First Game &amp; Coordinates →</div>
+                  <div class="link-card-desc">Hands-on Scratch 3.0 guide for Grades 5–6 students: understand the 480x360 coordinate grid (-240..240 X, -180..180 Y), Forever &amp; Repeat Until loops, variables, cloning, and debugging.</div>
+                </a>
+            <a href="/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/" class="link-card">
+                  <div class="link-card-title">C++ Olympiad &amp; Binary Search →</div>
+                  <div class="link-card-desc">Complete C++ algorithms guide for grades 7–8: Big-O time limits, O(√n) primality &amp; Sieve of Eratosthenes, frequency arrays, bug-free binary search &amp; Visual Trace.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Free ICT & Coding Education.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Home</a> • <a href="https://www.arkyedu.com/blog/en/" style="color: var(--accent);">ICT Blog & Guides</a> • <a href="https://www.arkyedu.com/glosar/en/" style="color: var(--accent);">Glossary (44)</a> • <a href="https://www.arkyedu.com/rss.xml" style="color: var(--accent);">RSS</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>

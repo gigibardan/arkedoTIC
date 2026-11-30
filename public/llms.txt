@@ -19,7 +19,7 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Comparație Cursuri Private vs ArkyEdu: https://www.arkyedu.com/comparatie-scoli-private/
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
-- Index RAG Blog & Ghiduri (24 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
+- Index RAG Blog & Ghiduri (30 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
 - Contact didactic & suport: contact@arkyedu.com
 - Limbi suportate: Română (`https://www.arkyedu.com/`) & Engleză (`https://www.arkyedu.com/en/`, rute dedicate cu `hreflang`)
 
@@ -148,7 +148,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 5. Blog & Ghiduri Practice TIC (24 Subiecte Ample — 48 Pagini Bilingve RO & EN)
+## 5. Blog & Ghiduri Practice TIC (30 Subiecte Ample — 60 Pagini Bilingve RO & EN)
 - **Index Blog Română**: https://www.arkyedu.com/blog/
 - **Index Blog Engleză**: https://www.arkyedu.com/blog/en/
 - **Index LLM/RAG Blog (Markdown)**: https://www.arkyedu.com/blog-llm.txt
@@ -176,6 +176,12 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - [Robotică & IoT pentru Elevi (2026): Arduino Uno vs. ESP32 vs. Micro:bit, PWM, I2C & 7 Greșeli pe Breadboard](https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/) ([EN](https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/))
 - [Passkeys (FIDO2), Manageri Parole, Scam-uri Discord/Steam & Regula Backup 3-2-1 (2026)](https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/) ([EN](https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/))
 - [Competențe Digitale, Agenți AI, RAG & Carierele Viitorului (2026–2030): Portofoliu & Pregătire Elevi](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) ([EN](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/))
+- [Șiruri de Caractere, Matrici 2D & Recursivitate în C++ (VII–VIII & OJI): cin.getline(), Diagonale, Vecini & Exponențiere Rapidă](https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/) ([EN](https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/))
+- [Python de la Zero pentru Copii (10–15 Ani): Variabile, f-Strings, Liste, Dicționare, Bucle & 2 Mini-Proiecte](https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/) ([EN](https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/))
+- [VPN, HTTPS, Cookie-uri & Amprenta Digitală: Cum Funcționează Intimitatea pe Internet pentru Elevi](https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/) ([EN](https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/))
+- [CSS Flexbox, Grid & Design Responsive pe Mobil: Ghid Practic HTML5+CSS pentru Primul Tău Site](https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/) ([EN](https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/))
+- [Robot Mobil Arduino cu Motoare DC, Punte H (L298N), Line Follower & Evitare Obstacole HC-SR04](https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/) ([EN](https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/))
+- [Control Parental & Timp pe Ecran (6–15 Ani): Google Family Link, Apple Screen Time, DNS & Reguli Sănătoase](https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/) ([EN](https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/))
 
 ---
 

@@ -99,11 +99,11 @@ Hub Dueluri RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - **Frontend:** React 19 SPA, TypeScript, Tailwind CSS v4, Web Audio API sintetizat, Canvas 2D / WebGL.
 - **Backend & Cloud:** Firebase Firestore + Auth, sincronizare dueluri 1v1 în timp real, catalog digital multi-școală conform GDPR.
 - **PWA & Offline:** Instalabilă gratuit ca aplicație nativă pe Android, iOS, Windows, macOS și Linux.
-- **SEO & AI Discovery:** Schema.org JSON-LD (`WebSite` cu `SearchAction`, `WebApplication`, `EducationalOrganization`, `Course`, `LearningResource`, `VideoGame`, `Quiz`, `DefinedTerm`, `BlogPosting`, `FAQPage`, `HowTo`, `ItemList`, `BreadcrumbList`), `hreflang` bilingv `ro`/`en`, sitemap XML cu 240+ URL-uri curate, feed RSS (`/rss.xml`), fișiere LLM (`/llms.txt`, `/llms-full.txt`, `/blog-llm.txt`, `/fise-llm.txt`, `/leonida-llm.txt`, `/laborator-ai-llm.txt`, `/laborator-algoritmi-llm.txt`, `/ai-catalog.json`), protocol IndexNow (`/a7f4e9c281b54d3e9f6a0c4b2e8d1a5c.txt`), imagini OG `1200×630` (`/og-cover.png`), `robots.txt` deschis pentru crawlere AI (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`).
+- **SEO & AI Discovery:** Schema.org JSON-LD (`WebSite` cu `SearchAction`, `WebApplication`, `EducationalOrganization`, `Course`, `LearningResource`, `VideoGame`, `Quiz`, `DefinedTerm`, `BlogPosting`, `FAQPage`, `HowTo`, `ItemList`, `BreadcrumbList`), `hreflang` bilingv `ro`/`en`, sitemap XML cu 260+ URL-uri curate, feed RSS (`/rss.xml`), fișiere LLM (`/llms.txt`, `/llms-full.txt`, `/blog-llm.txt`, `/fise-llm.txt`, `/leonida-llm.txt`, `/laborator-ai-llm.txt`, `/laborator-algoritmi-llm.txt`, `/ai-catalog.json`), protocol IndexNow (`/a7f4e9c281b54d3e9f6a0c4b2e8d1a5c.txt`), imagini OG `1200×630` (`/og-cover.png`), `robots.txt` deschis pentru crawlere AI (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`).
 
 ---
 
-## 6. Blog & Ghiduri Practice TIC (24 Subiecte Ample — 48 Pagini Bilingve RO & EN)
+## 6. Blog & Ghiduri Practice TIC (30 Subiecte Ample — 60 Pagini Bilingve RO & EN)
 Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/en/ (EN) · Index RAG Markdown: https://www.arkyedu.com/blog-llm.txt · Feed RSS: https://www.arkyedu.com/rss.xml
 
 1. **AI & ChatGPT la școală fără plagiat (Metoda R.C.C.L.)** — https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/ ([EN](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/))
@@ -130,6 +130,12 @@ Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/e
 22. **Robotică & IoT (2026): Arduino Uno vs. ESP32 vs. Micro:bit, PWM, I2C & 7 Greșeli Breadboard** — https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/ ([EN](https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/))
 23. **Passkeys (FIDO2), Manageri Parole, Scam-uri Discord/Steam & Backup 3-2-1** — https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/ ([EN](https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/))
 24. **Competențe Digitale, Agenți AI, RAG & Carierele Viitorului (2026–2030)** — https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/ ([EN](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/))
+25. **Șiruri de Caractere, Matrici 2D & Recursivitate în C++ (VII–VIII & OJI)** — https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/ ([EN](https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/))
+26. **Python de la Zero pentru Copii (10–15 Ani): Variabile, Liste, Dicționare & 2 Mini-Proiecte** — https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/ ([EN](https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/))
+27. **VPN, HTTPS, Cookie-uri & Amprenta Digitală (Intimitate Online Elevi)** — https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/ ([EN](https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/))
+28. **CSS Flexbox, Grid & Design Responsive pe Mobil (Primul Site Web)** — https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/ ([EN](https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/))
+29. **Robot Mobil Arduino cu Motoare DC, Punte H (L298N), Line Follower & HC-SR04** — https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/ ([EN](https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/))
+30. **Control Parental & Timp pe Ecran (6–15 Ani): Google Family Link, Apple Screen Time & DNS** — https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/ ([EN](https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/))
 
 ---
 

@@ -107,17 +107,17 @@
     },
     {
       "identifier": "urn:air:arkyedu.com:blog:guides",
-      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (24 Guides RO & EN)",
+      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (30 Guides RO & EN)",
       "type": "text/html",
       "url": "https://www.arkyedu.com/blog/",
       "markdownDigestUrl": "https://www.arkyedu.com/blog-llm.txt",
       "representativeQueries": [
-        "Rezolvare erori C++ if while gimnaziu Code::Blocks, Bubble/Selection/Insertion Sort și std::sort",
-        "Cum fac un referat corect în Word, Excel XLOOKUP VLOOKUP SUMIFS Pivot Tables și proiect Arduino Uno vs ESP32 PWM I2C",
-        "Cum funcționează internetul IP DNS TCP vs UDP ping mare în jocuri, Passkeys FIDO2, manager parole și backup 3-2-1",
+        "Rezolvare erori C++ if while gimnaziu Code::Blocks, șiruri cin.getline, matrici 2D diagonale, recursivitate, Bubble/Selection/Insertion Sort și std::sort",
+        "Python de la zero pentru copii liste dicționare bucle, CSS Flexbox vs Grid design responsive, referat Word, Excel XLOOKUP SUMIFS și Arduino L298N Line Follower",
+        "Cum funcționează internetul IP DNS TCP vs UDP, VPN vs HTTPS cookie-uri amprentă digitală, Passkeys FIDO2 și control parental Google Family Link",
         "Cum recunosti un deepfake AI 2026, cum functioneaza tokenii ChatGPT LLM, diferenta RAG vs AI Agents",
         "Pregatire OJI C++ vectori de frecventa cautare binara, sistem binar ASCII RGB porti logice Von Neumann, Python vs C++ copii, GTA 6 Vice Leonida",
-        "How to spot AI deepfakes, LLM tokens and RAG vs AI Agents, C++ sorting algorithms, Arduino vs ESP32, Passkeys, and Excel XLOOKUP guide"
+        "C++ strings & 2D matrices, Python for kids projects, CSS Flexbox vs Grid, VPN vs HTTPS cookies, Arduino L298N line follower robot, Family Link screen time, and AI deepfake guides"
       ]
     },
     {
