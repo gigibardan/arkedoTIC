@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Tue, 24 Nov 2026 21:27:29 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 20:21:44 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -390,6 +390,198 @@
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>AI &amp; Literacy</category>
     <description>By 2026, boilerplate code and generic summaries are commoditized. Students who thrive over the next decade understand how modern AI systems differ—Chatbots vs. RAG (answers grounded in verified docs) vs. AI Agents (planning + tool execution)—and build three irreplaceable human pillars: algorithmic debugging, source verification, and a real Grade 8 portfolio of working projects.</description>
+  </item>
+  <item>
+    <title>Șiruri de Caractere, Matrici 2D și Recursivitate în C++ (Clasele VII–VIII &amp; OJI)</title>
+    <link>https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>C++ &amp; Algoritmi</category>
+    <description>În C++ de gimnaziu și OJI, cele 3 praguri majore după vectori sunt șirurile de caractere (atenție la bufferul rămas după cin &gt;&gt; n înainte de cin.getline!), matricile 2D (indexate de la 0 cu diagonala principală i == j și secundară i + j == n - 1, sau de la 1 cu i + j == n + 1) și recursivitatea (unde lipsa cazului de bază produce Stack Overflow instantaneu).</description>
+  </item>
+  <item>
+    <title>C++ Strings, 2D Matrices &amp; Recursion for Middle School &amp; Coding Contests</title>
+    <link>https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>C++ &amp; Algorithms</category>
+    <description>Three essential C++ milestones after 1D arrays are string input (always call cin.ignore() after cin &gt;&gt; n before getline!), 2D matrices (using 0-based diagonal rules i == j and i + j == n - 1 plus 4-neighbor direction arrays di[]/dj[]), and recursion (always write a guaranteed base case first to prevent Stack Overflow).</description>
+  </item>
+  <item>
+    <title>Python de la Zero pentru Copii (10–15 Ani): Variabile, Liste, Bucle &amp; 2 Mini-Proiecte</title>
+    <link>https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Programare &amp; AI</category>
+    <description>Python 3 este cel mai prietenos limbaj text pentru copiii de 10–15 ani care trec de la Scratch spre programarea reală și Inteligența Artificială: nu are acolade {} sau punct-și-virgulă ;, folosește indentare curată cu 4 spații și îți permite să construiești liste, dicționare și mini-jocuri în doar 15–20 de linii de cod — testabile direct în Sandbox-ul ArkyEdu.</description>
+  </item>
+  <item>
+    <title>Python for Kids from Scratch: Variables, Lists, Loops &amp; 2 Mini-Projects</title>
+    <link>https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Coding &amp; AI</category>
+    <description>Python 3 is the most readable text programming language for students aged 10–15 moving past Scratch: zero curly braces or semicolons, clean 4-space indentation, and built-in lists and dictionaries that let kids build quizzes and ciphers in 15 lines—runnable right inside ArkyEdu’s browser Sandbox.</description>
+  </item>
+  <item>
+    <title>VPN, HTTPS, Cookie-uri și Amprenta Digitală: Cum Funcționează Intimitatea pe Internet</title>
+    <link>https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Siguranță Online</category>
+    <description>Lacătul HTTPS criptează conținutul paginilor și parolele tale între dispozitiv și server, dar administratorul rețelei Wi-Fi tot poate vedea ce domenii vizitezi (DNS/SNI). Un VPN creează un tunel criptat până la un server intermediar (util pe Wi-Fi public gratuit, dar evită VPN-urile „gratuite” dubioase care vând date!). Între timp, cookie-urile de sesiune te țin logat, iar trackerele third-party construiesc profiluri de reclame.</description>
+  </item>
+  <item>
+    <title>VPN, HTTPS, Cookies &amp; Digital Footprint: Student Online Privacy Explained</title>
+    <link>https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Cyber Safety</category>
+    <description>The HTTPS padlock encrypts passwords and page contents between your device and the server, yet the Wi-Fi router or ISP can still see which domains you visit. A trusted VPN wraps all traffic inside an encrypted tunnel (great on public Wi-Fi, whereas sketchy &quot;free&quot; VPNs often sell user data). Meanwhile, first-party cookies keep you logged in, while third-party trackers build ad profiles.</description>
+  </item>
+  <item>
+    <title>CSS Flexbox, Grid &amp; Design Responsive pe Mobil: Ghid Practic pentru Primul Tău Site</title>
+    <link>https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Web Design &amp; Tehnologii Web</category>
+    <description>HTML construiește scheletul unui site, iar CSS controlează aspectul și adaptarea pe telefon (Responsive Web Design). Regula simplă: folosește Flexbox pentru aliniere pe o singură direcție (meniuri, bare de butoane) și CSS Grid pentru grile bidimensionale de carduri (grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))). Nu uita niciodată &lt;meta name=&quot;viewport&quot;&gt; și box-sizing: border-box!</description>
+  </item>
+  <item>
+    <title>CSS Flexbox, Grid &amp; Mobile-First Responsive Design: Student Web Guide</title>
+    <link>https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Web Design &amp; Office Tech</category>
+    <description>HTML provides structure while CSS handles visual layout and mobile responsiveness. Use Flexbox for 1D alignment (navigation bars, button rows) and CSS Grid for 2D card galleries (grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))). Always include &lt;meta name=&quot;viewport&quot;&gt; and * { box-sizing: border-box; }!</description>
+  </item>
+  <item>
+    <title>Robot Mobil Arduino cu Motoare DC, Punte H (L298N), Line Follower &amp; Evitare Obstacole</title>
+    <link>https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Robotică &amp; IoT</category>
+    <description>Pinii unui Arduino Uno livrează maximum ~20–40 mA la 5V — dacă legi direct un motor DC (care cere 300–1.000 mA), riști să arzi microcontrollerul! Ai nevoie obligatoriu de un driver Punte H (L298N sau DRV8833), alimentat de la baterii externe cu GND comun la Arduino: pinii IN1/IN2 controlează sensul de rotație, iar pinul PWM ENA reglează viteza (0..255).</description>
+  </item>
+  <item>
+    <title>Arduino Mobile Robot: DC Motors, L298N H-Bridge, Line Follower &amp; Obstacle Avoidance</title>
+    <link>https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Robotics &amp; IoT</category>
+    <description>Arduino pins deliver only ~20–40 mA—hooking a DC motor directly can fry the board. You need an H-Bridge driver (L298N or DRV8833) powered by an external battery sharing a common GND with Arduino: IN1/IN2 control direction while PWM on ENA controls speed (0..255).</description>
+  </item>
+  <item>
+    <title>Control Parental &amp; Timp pe Ecran (6–15 Ani): Google Family Link, Apple Screen Time și Reguli Sănătoase</title>
+    <link>https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Ghid Părinți &amp; Profesori</category>
+    <description>Un control parental eficient combină două piese: 1) limite tehnice clare (Google Family Link pe Android / Screen Time pe iOS + blocare automată la ora de somn și aprobare aplicații noi) și 2) diferența clară între consumul pasiv (TikTok/Shorts/Reels — max 20–30 min) și timpul activ creativ (coding, Scratch, C++, robotică, șah — încurajat). Interdicția totală fără explicație îi împinge pe copii să ocolească filtrele.</description>
+  </item>
+  <item>
+    <title>Parental Controls &amp; Healthy Screen Time (Ages 6–15): Family Link, Screen Time &amp; Realistic Rules</title>
+    <link>https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+    <category>Parents &amp; Teachers</category>
+    <description>Effective digital parenting pairs two pillars: 1) OS-level guardrails (Google Family Link / Apple Screen Time with bedtime downtime and app-install approval) and 2) distinguishing passive scrolling (Shorts/TikTok—keep brief) from active creation (coding, Python, C++, robotics—encourage!). Total bans without explanation usually drive kids to work around filters.</description>
+  </item>
+  <item>
+    <title>JavaScript de la Zero pentru Elevi: DOM, Evenimente &amp; Primul Mini-Joc Interactiv în Browser</title>
+    <link>https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Programare &amp; Web JS</category>
+    <description>Dacă HTML este scheletul unei pagini și CSS este designul, JavaScript (JS) este creierul care reacționează la clicuri, calculează scoruri și modifică pagina în timp real fără reîncărcare. Folosește const pentru valori fixe (let când se schimbă), document.querySelector() pentru a prinde un element HTML și element.addEventListener(&quot;click&quot;, ...) pentru a declanșa acțiuni — totul rulabil direct în Sandbox-ul HTML5 ArkyEdu.</description>
+  </item>
+  <item>
+    <title>JavaScript for Beginners: DOM Manipulation, Events &amp; Your First Browser Mini-Game</title>
+    <link>https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Coding &amp; Web JS</category>
+    <description>HTML builds page structure, CSS styles it, and JavaScript (JS) adds real interactivity—reacting to clicks, updating scores, and saving records without reloading. Use const by default (let only when values change), document.querySelector() to grab elements, and addEventListener(&quot;click&quot;, ...) to respond to user actions.</description>
+  </item>
+  <item>
+    <title>Editare Audio, Video &amp; Grafică Vectorială la Școală: WavePad, VideoPad &amp; Licențe Creative Commons</title>
+    <link>https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Multimedia &amp; Birotică</category>
+    <description>În proiectele multimedia de gimnaziu (manual clasa a VII-a), regulile esențiale sunt: 1) înregistrează sunetul necomprimat (WAV 44.1 kHz) și exportă MP3 doar la final (normalize + fade-in/fade-out), 2) montează pe piste separate (Video, Audio Voiceover, Muzică de fundal -18 dB) exportând MP4 (H.264, 1080p, 30 fps), 3) folosește SVG pentru logo-uri scalabile fără pixelare și verifică mereu licențele Creative Commons (CC0 / CC BY) ca să nu încalci drepturile de autor.</description>
+  </item>
+  <item>
+    <title>Audio, Video &amp; Vector Graphics for School Projects: WavePad, VideoPad &amp; Creative Commons</title>
+    <link>https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Multimedia &amp; Office</category>
+    <description>For top school multimedia projects: 1) record and edit lossless audio (WAV 44.1 kHz), normalize to -1 dB, add Fade In/Out, and export MP3 only at the end; 2) edit video on separate tracks (video, B-roll/titles, voice, and background music lowered to -20 dB) and export MP4 (H.264, 1080p, 30 fps); 3) use SVG for crisp scalable logos and always credit CC BY / CC0 sources.</description>
+  </item>
+  <item>
+    <title>Extensii de Fișiere, Arhive ZIP, Ransomware &amp; Verificare Sigură cu VirusTotal (Ghid PC &amp; Telefon)</title>
+    <link>https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Siguranță Online</category>
+    <description>Windows ascunde implicit extensiile fișierelor cunoscute — permițând atacatorilor să deghizeze un virus executabil în tema_mate.pdf.exe! Primul pas pe orice calculator: activează „File name extensions” în File Explorer. Nu rula niciodată fișiere .exe, .bat, .vbs, .scr, .lnk sau .apk descărcate din linkuri de Discord/YouTube înainte să le verifici pe VirusTotal.com și să ai activat Windows Defender + backup offline.</description>
+  </item>
+  <item>
+    <title>File Extensions, ZIP Traps, Ransomware &amp; VirusTotal Checks: Student Malware Defense Guide</title>
+    <link>https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cyber Safety</category>
+    <description>Windows hides known file extensions by default—letting attackers disguise an executable virus as homework.pdf.exe! Always turn on &quot;File name extensions&quot; in File Explorer, never run .exe, .bat, .vbs, .scr, or .apk files from random Discord/YouTube links, check suspicious downloads on VirusTotal.com first, and keep offline 3-2-1 backups against ransomware.</description>
+  </item>
+  <item>
+    <title>Git &amp; GitHub de la Zero pentru Elevi: Repository, Commit-uri &amp; Site Gratuit cu GitHub Pages</title>
+    <link>https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Competențe &amp; Portofoliu</category>
+    <description>Git este o „mașină a timpului” gratuită care salvează istoricul exact al codului tău (C++, Python, HTML/CSS), iar GitHub este cloud-ul unde păstrezi proiectele în siguranță și le publici gratuit cu HTTPS prin GitHub Pages (numele-tau.github.io). Cele 4 comenzi esențiale: git status, git add ., git commit -m &quot;mesaj clar&quot; și git push. Nu urca niciodată parole sau chei API pe GitHub!</description>
+  </item>
+  <item>
+    <title>Git &amp; GitHub for Students from Scratch: Commits, Branches &amp; Free GitHub Pages Hosting</title>
+    <link>https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Future Skills &amp; Portfolio</category>
+    <description>Git is a free local time machine tracking every line change in your code (C++, Python, HTML/CSS), while GitHub hosts your repositories online and publishes static sites free with HTTPS via GitHub Pages (username.github.io). Master 4 commands—git status, git add ., git commit -m &quot;message&quot;, and git push—and never commit passwords or .env keys.</description>
+  </item>
+  <item>
+    <title>ESP32 Wi-Fi, MQTT &amp; Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C &amp; Server Web Local</title>
+    <link>https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Robotică &amp; IoT</category>
+    <description>ESP32 aduce Wi-Fi și Bluetooth integrate la preț de Arduino, transformând un circuit local într-un dispozitiv IoT adevărat. Regula critică: pinii GPIO ai ESP32 funcționează strict la 3.3V (NU aplica 5V pe intrări!), comunicația I2C pentru ecrane OLED SSD1306 folosește doar 2 fire (SDA = GPIO 21, SCL = GPIO 22, adresa 0x3C), iar pentru date live către telefon folosești fie un mini-server HTTP JSON pe ESP32, fie protocolul ușor MQTT (Publish/Subscribe).</description>
+  </item>
+  <item>
+    <title>ESP32 Wi-Fi, MQTT &amp; IoT Weather Station: DHT22 Sensor, I2C OLED &amp; Local JSON Server</title>
+    <link>https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Robotics &amp; IoT</category>
+    <description>ESP32 adds built-in Wi-Fi and Bluetooth onto an Arduino-compatible microcontroller. Follow three rules: keep GPIO inputs strictly at 3.3V (never feed 5V!), wire I2C OLED displays to SDA = GPIO 21 / SCL = GPIO 22 (address 0x3C), and put analog sensors on ADC1 pins (GPIO 32–39) because ADC2 fails whenever Wi-Fi is active. Serve data via non-blocking millis() HTTP JSON or lightweight MQTT pub/sub.</description>
+  </item>
+  <item>
+    <title>Ghid Admitere Liceu Mate-Info, Olimpiada OJI &amp; Olimpiada TIC (Clasele V–VIII): Plan de Pregătire pe Luni</title>
+    <link>https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Ghid Părinți &amp; Profesori</category>
+    <description>Admiterea la liceele de top de Matematică-Informatică se face pe baza Evaluării Naționale (Română + Matematică), iar performanța la Informatică îți oferă un avantaj uriaș pentru clasele intensive/Olimpiadă și bacalaureat: 1) Olimpiada de Informatică (OJI) testează strict algoritmică în C++ (cifre, vectori, matrici, căutare binară), în timp ce 2) Olimpiada de TIC testează practic Microsoft Word, Excel, PowerPoint și HTML/CSS. Cu 3 ore/săptămână structurate corect pe ArkyEdu + Sandbox C++, orice elev motivat din V–VIII progresează fără meditații scumpe.</description>
+  </item>
+  <item>
+    <title>Middle School CS Olympiad (OJI / OTIC) &amp; High School Math-CS Prep: Month-by-Month Roadmap</title>
+    <link>https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Parents &amp; Teachers</category>
+    <description>Don’t confuse the two main middle-school competitions: Algorithmic Olympiads (OJI) test strict C++ problem solving (loops, arrays, 2D grids, binary search), while Practical ICT Olympiads (OTIC) test Word, Excel, PowerPoint, and HTML/CSS. A focused 3 hours/week routine on ArkyEdu’s Sandbox, Visual Trace, and 100-pt worksheets builds steady mastery without burning out before national Grade 8 exams.</description>
   </item>
 </channel>
 </rss>

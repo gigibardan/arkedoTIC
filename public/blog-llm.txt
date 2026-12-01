@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (30 Articole Bilingve — 60 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (36 Articole Bilingve — 72 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 30 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 36 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -12,13 +12,14 @@
 
 ## 1. Index Tematic pe Categorii
 
-### AI & Competențe / AI & Literacy (4)
+### AI & Competențe / AI & Literacy (5)
 - [AI & ChatGPT la școală](https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/) · [EN: AI & ChatGPT at School](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/) (Clasele V–VIII)
 - [LLM: Tokeni & Halucinații AI](https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/) · [EN: LLMs: Tokens & Hallucinations](https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/) (Clasele VI–VIII · Profesori)
 - [Agenți AI, RAG & Cariere 2026–2030](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) · [EN: AI Agents, RAG & Future Careers](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/) (Clasele VII–VIII · Viitor)
 - [Python de la Zero: Liste, Bucle & Proiecte](https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/) · [EN: Python for Kids: Lists & Projects](https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/) (Clasele V–VIII · Python 3)
+- [Git & GitHub + GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) · [EN: Git & GitHub + Pages Hosting](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/) (Clasele VII–VIII · Git & GitHub)
 
-### C++ & Algoritmi / C++ & Algorithms (7)
+### C++ & Algoritmi / C++ & Algorithms (8)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
 - [Scratch 3.0: Primul joc & Coordonate](https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/) · [EN: Scratch 3.0: First Game & Coordinates](https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/) (Clasele V–VI)
 - [OJI & Admitere Mate-Info C++](https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/) · [EN: C++ Olympiad & Binary Search](https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/) (Clasele VII–VIII · OJI)
@@ -26,37 +27,42 @@
 - [Python vs. C++ pentru Copii](https://www.arkyedu.com/blog/python-vs-cpp-pentru-copii-gimnaziu-comparatie-primul-program/) · [EN: Python vs. C++ for Kids](https://www.arkyedu.com/blog/en/python-vs-cpp-for-kids-middle-school-comparison-first-language/) (Clasele V–VIII · Părinți)
 - [Sortări C++: Bubble, Selection, std::sort](https://www.arkyedu.com/blog/algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort/) · [EN: C++ Sorting: Bubble, Selection, std::sort](https://www.arkyedu.com/blog/en/cpp-sorting-algorithms-bubble-selection-insertion-std-sort/) (Clasele VII–VIII · OJI)
 - [C++: Șiruri, Matrici 2D & Recursivitate](https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/) · [EN: C++: Strings, 2D Arrays & Recursion](https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/) (Clasele VII–VIII · OJI)
+- [JavaScript: DOM, Evenimente & Mini-Joc](https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/) · [EN: JavaScript: DOM & Browser Game](https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/) (Clasele VII–VIII · Web JS)
 
-### Excel & Birotică / Excel & Office (5)
+### Excel & Birotică / Excel & Office (6)
 - [Formule Excel & Rezolvare Erori](https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/) · [EN: Excel Formulas & Error Fixes](https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/) (Clasa a VIII-a)
 - [Referate corecte în Word & Docs](https://www.arkyedu.com/blog/word-google-docs-referate-scolare-diacritice-margini-cuprins/) · [EN: Formatting Papers in Word & Docs](https://www.arkyedu.com/blog/en/word-google-docs-school-reports-margins-headers-pdf/) (Clasele V–VII)
 - [Prezentări PowerPoint & Regula 6×6](https://www.arkyedu.com/blog/prezentari-powerpoint-regula-6x6-modelare-3d-scoala/) · [EN: PowerPoint & The 6×6 Rule](https://www.arkyedu.com/blog/en/powerpoint-6x6-rule-school-presentations-paint-3d-guide/) (Clasele V–VII)
 - [Excel Avansat: XLOOKUP, SUMIFS & Pivot](https://www.arkyedu.com/blog/excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte/) · [EN: Advanced Excel: XLOOKUP, SUMIFS, Pivot](https://www.arkyedu.com/blog/en/advanced-excel-vlookup-xlookup-sumifs-pivot-tables-charts-guide/) (Clasa a VIII-a · Proiecte)
 - [CSS Flexbox, Grid & Site Responsive](https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/) · [EN: CSS Flexbox, Grid & Responsive Web](https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/) (Clasa a VIII-a · Web)
+- [Audio, Video, Vectori & Copyright](https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/) · [EN: Audio, Video, Vector & Copyright](https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/) (Clasele VI–VII · Multimedia)
 
-### Siguranță Online / Cyber Safety (5)
+### Siguranță Online / Cyber Safety (6)
 - [Siguranța pe TikTok, Roblox & Discord](https://www.arkyedu.com/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/) · [EN: Online Safety: TikTok, Roblox & Discord](https://www.arkyedu.com/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/) (Clasele V–VIII & Părinți)
 - [Deepfake & Voice Cloning (2026)](https://www.arkyedu.com/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/) · [EN: Deepfakes & Voice Cloning (2026)](https://www.arkyedu.com/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/) (Clasele V–VIII · Părinți)
 - [Internet: IP, DNS, TCP/UDP & Wi-Fi](https://www.arkyedu.com/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/) · [EN: Internet: IP, DNS, TCP/UDP & Wi-Fi](https://www.arkyedu.com/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/) (Clasele V–VIII · Rețele)
 - [Passkeys, Scam Discord/Steam & 3-2-1](https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/) · [EN: Passkeys, Scams & 3-2-1 Backups](https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/) (Clasele VI–VIII · Părinți)
 - [VPN, HTTPS, Cookie-uri & Intimitate](https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/) · [EN: VPN, HTTPS, Cookies & Privacy](https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/) (Clasele V–VIII · Intimitate)
+- [Extensii Fișiere, Malware & VirusTotal](https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/) · [EN: File Extensions & VirusTotal](https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/) (Clasele V–VIII · Securitate PC)
 
-### Robotică & IoT / Robotics & IoT (4)
+### Robotică & IoT / Robotics & IoT (5)
 - [HTML5, HTTPS & Google Sites (VIII)](https://www.arkyedu.com/blog/primul-site-web-clasa-8-html5-https-google-sites/) · [EN: HTML5, HTTPS & Google Sites](https://www.arkyedu.com/blog/en/first-school-website-grade-8-html5-https-google-sites/) (Clasa a VIII-a)
 - [Proiect Arduino Smart Home & millis()](https://www.arkyedu.com/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/) · [EN: Arduino Smart Home & millis()](https://www.arkyedu.com/blog/en/arduino-smart-home-school-project-sensors-millis/) (Clasele VII–VIII)
 - [Robotică IoT: Arduino vs ESP32 & PWM](https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/) · [EN: IoT Robotics: Arduino vs ESP32 & PWM](https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/) (Clasele VII–VIII · IoT)
 - [Robot Mobil Arduino: Punte H & Line Follower](https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/) · [EN: Arduino Robot: H-Bridge & Line Follower](https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/) (Clasele VII–VIII · Robotică)
+- [ESP32 Wi-Fi, MQTT & Stație IoT](https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/) · [EN: ESP32 Wi-Fi, MQTT & Weather IoT](https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/) (Clasa a VIII-a · IoT Wi-Fi)
 
-### Părinți & Profesori / Parents & Teachers (5)
+### Părinți & Profesori / Parents & Teachers (6)
 - [Alegere Laptop / PC Școală](https://www.arkyedu.com/blog/alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente/) · [EN: Student Laptop & PC Specs](https://www.arkyedu.com/blog/en/choosing-student-laptop-pc-middle-school-cpu-ram-ssd-guide/) (Clasele V–VIII · Părinți)
 - [Coding Gratuit vs. Școli Private](https://www.arkyedu.com/blog/cursuri-programare-copii-gratuit-vs-academii-private-logiscool/) · [EN: Free Coding vs. Paid Academies](https://www.arkyedu.com/blog/en/free-kids-coding-platforms-vs-paid-academies-parents-guide/) (Părinți · 10–15 ani)
 - [Playbook Profesor TIC & Olimpiadă](https://www.arkyedu.com/blog/ghid-profesor-tic-catalog-digital-olimpiada-gimnaziu/) · [EN: ICT Teacher Playbook & Contests](https://www.arkyedu.com/blog/en/ict-teacher-playbook-digital-gradebook-olympiad-prep-guide/) (Profesori TIC · V–VIII)
 - [Gaming Educativ & Vice Leonida](https://www.arkyedu.com/blog/gta-6-gaming-educativ-vice-leonida-tehnologie-tic-programare/) · [EN: Educational Gaming & Leonida](https://www.arkyedu.com/blog/en/gta-6-educational-gaming-vice-leonida-cs-coding-guide/) (Clasele V–VIII · Părinți)
 - [Control Parental & Screen Time (6–15 Ani)](https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/) · [EN: Parental Controls & Screen Time](https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/) (Părinți · 6–15 Ani)
+- [Plan Admitere Mate-Info & OJI / TIC](https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/) · [EN: CS Olympiad & HS Prep Roadmap](https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/) (Clasele V–VIII · OJI & Admitere)
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (30 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (36 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -477,3 +483,87 @@
   - *La ce vârstă nu mai poate opri copilul singur Google Family Link?* → Sub vârsta de consimțământ digital (13–16 ani în funcție de țară; în România 16 ani pentru GDPR, 14–16 ani practic în setările Google), copilul nu poate dezactiva supravegherea fără notificarea și acordul părintelui — deși după 13 ani Google îi notifică opțiunea de emancipare dacă nu rămâne acordul comun.
   - *Cum blochez reclamele sau cumpărăturile accidentale din jocuri?* → Activează „Require authentication for all purchases” în Google Play / App Store și nu lăsa niciodată cardul salvat fără confirmare biometrică sau PIN de părinte.
   - *Este în regulă ca un copil de 12 ani să stea 2 ore pe laptop dacă programează?* → Da, cu pauze de 5–10 minute la fiecare 45 de minute (regula 20-20-20 pentru ochi) și fără a sacrifica somnul, sportul sau temele școlare. Programarea și proiectele creative sunt timp activ, nu doomscrolling.
+
+### 31. JavaScript de la Zero pentru Elevi: DOM, Evenimente & Primul Mini-Joc Interactiv în Browser
+- **EN Title**: JavaScript for Beginners: DOM Manipulation, Events & Your First Browser Mini-Game
+- **URL RO**: https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/
+- **URL EN**: https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/
+- **Categorie & Nivel**: Programare & Web JS | Clasele VII–VIII · Web JS | 14 min citire
+- **Răspuns Rapid (TL;DR RO)**: Dacă HTML este scheletul unei pagini și CSS este designul, JavaScript (JS) este creierul care reacționează la clicuri, calculează scoruri și modifică pagina în timp real fără reîncărcare. Folosește const pentru valori fixe (let când se schimbă), document.querySelector() pentru a prinde un element HTML și element.addEventListener("click", ...) pentru a declanșa acțiuni — totul rulabil direct în Sandbox-ul HTML5 ArkyEdu.
+- **Quick Answer (TL;DR EN)**: HTML builds page structure, CSS styles it, and JavaScript (JS) adds real interactivity—reacting to clicks, updating scores, and saving records without reloading. Use const by default (let only when values change), document.querySelector() to grab elements, and addEventListener("click", ...) to respond to user actions.
+- **Cuprins Capitole RO**: 1. Ce face JavaScript în browser și diferența let vs. const · 2. Evenimente (click, keydown), Timere & Salvare Record în localStorage · 3. Mini-Proiect Complet: Joc „Reflex Neon” (HTML + CSS + JS într-un singur fișier)
+- **Checklist**: Am folosit const pentru referințe DOM fixe și let pentru variabile care se modifică (zero var). | Am verificat egalitatea cu === în loc de ==. | Am folosit .textContent în locul .innerHTML când afișez texte sau scoruri. | Am pus tag-ul <script> la finalul <body> (sau cu atributul defer) ca DOM-ul să fie deja încărcat.
+- **Întrebări Cheie (FAQ)**:
+  - *JavaScript și Java sunt același limbaj de programare?* → Nu! În ciuda numelui similar ales în 1995 din motive de marketing, JavaScript este limbajul nativ al browserelor web, cu sintaxă flexibilă și tipare dinamică, în timp ce Java este un limbaj compilat strict tipat folosit în aplicații enterprise și Android.
+  - *De ce primește document.querySelector() valoarea null?* → Fie selectorul (#id sau .clasa) are o greșeală de scriere, fie scriptul a rulat în <head> înainte ca elementul HTML să existe în pagină. Mută <script> înainte de </body> sau folosește defer.
+  - *Cum salvez un obiect sau o listă întreagă în localStorage?* → localStorage stochează doar șiruri de text. Convertești lista cu JSON.stringify(lista) la salvare și o citești înapoi cu JSON.parse(localStorage.getItem("cheie")).
+
+### 32. Editare Audio, Video & Grafică Vectorială la Școală: WavePad, VideoPad & Licențe Creative Commons
+- **EN Title**: Audio, Video & Vector Graphics for School Projects: WavePad, VideoPad & Creative Commons
+- **URL RO**: https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/
+- **URL EN**: https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/
+- **Categorie & Nivel**: Multimedia & Birotică | Clasele VI–VII · Multimedia | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: În proiectele multimedia de gimnaziu (manual clasa a VII-a), regulile esențiale sunt: 1) înregistrează sunetul necomprimat (WAV 44.1 kHz) și exportă MP3 doar la final (normalize + fade-in/fade-out), 2) montează pe piste separate (Video, Audio Voiceover, Muzică de fundal -18 dB) exportând MP4 (H.264, 1080p, 30 fps), 3) folosește SVG pentru logo-uri scalabile fără pixelare și verifică mereu licențele Creative Commons (CC0 / CC BY) ca să nu încalci drepturile de autor.
+- **Quick Answer (TL;DR EN)**: For top school multimedia projects: 1) record and edit lossless audio (WAV 44.1 kHz), normalize to -1 dB, add Fade In/Out, and export MP3 only at the end; 2) edit video on separate tracks (video, B-roll/titles, voice, and background music lowered to -20 dB) and export MP4 (H.264, 1080p, 30 fps); 3) use SVG for crisp scalable logos and always credit CC BY / CC0 sources.
+- **Cuprins Capitole RO**: 1. Editare Audio (WavePad / Audacity): De ce edităm în WAV și exportăm MP3 · 2. Montaj Video Multitrack (VideoPad / CapCut Desktop): Timeline, B-Roll & Keyframe · 3. Drepturi de Autor & Licențe Creative Commons: Cum citezi corect sursele
+- **Checklist**: Vocea este clară, fără zgomot de fond și cu muzica de fundal redusă la -20 dB. | Am eliminat pauzele lungi de la început/final și am aplicat Fade In / Fade Out audio. | Video-ul este exportat în format .mp4 (H.264, 1920×1080, 30 fps) și are dimensiune rezonabilă. | Toate imaginile și melodiile folosite au licență liberă (CC0 / CC BY) și sunt citate la final.
+- **Întrebări Cheie (FAQ)**:
+  - *Care este diferența dintre grafică raster (PNG/JPG) și grafică vectorială (SVG)?* → Grafica raster este formată dintr-o grilă fixă de pixeli (dacă mărești mult un JPG mic, devine pixelat/în ceață). Grafica vectorială (SVG) salvează formule matematice pentru linii și curbe, deci un logo SVG rămâne perfect clar și pe un ecran de telefon, și pe un banner de 10 metri.
+  - *De ce fișierul meu video exportat are 2 GB pentru doar 3 minute?* → Probabil ai exportat în format .avi necomprimat sau la un bitrate imens (50+ Mbps). Alege MP4 (codec H.264) la 1080p 30 fps și bitrate 8–12 Mbps: 3 minute vor ocupa doar ~180–250 MB la calitate excelentă.
+  - *Când folosesc PNG și când folosesc JPG pentru un proiect școlar?* → Folosește PNG pentru diagrame, capturi de ecran cu text și elemente decupate cu fundal transparent. Folosește JPG (sau WebP) pentru fotografii reale de peisaj/natură.
+
+### 33. Extensii de Fișiere, Arhive ZIP, Ransomware & Verificare Sigură cu VirusTotal (Ghid PC & Telefon)
+- **EN Title**: File Extensions, ZIP Traps, Ransomware & VirusTotal Checks: Student Malware Defense Guide
+- **URL RO**: https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/
+- **URL EN**: https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/
+- **Categorie & Nivel**: Siguranță Online | Clasele V–VIII · Securitate PC | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: Windows ascunde implicit extensiile fișierelor cunoscute — permițând atacatorilor să deghizeze un virus executabil în tema_mate.pdf.exe! Primul pas pe orice calculator: activează „File name extensions” în File Explorer. Nu rula niciodată fișiere .exe, .bat, .vbs, .scr, .lnk sau .apk descărcate din linkuri de Discord/YouTube înainte să le verifici pe VirusTotal.com și să ai activat Windows Defender + backup offline.
+- **Quick Answer (TL;DR EN)**: Windows hides known file extensions by default—letting attackers disguise an executable virus as homework.pdf.exe! Always turn on "File name extensions" in File Explorer, never run .exe, .bat, .vbs, .scr, or .apk files from random Discord/YouTube links, check suspicious downloads on VirusTotal.com first, and keep offline 3-2-1 backups against ransomware.
+- **Cuprins Capitole RO**: 1. Extensii pasive (sigure) vs. Extensii executabile (periculoase) & Capcana Dublei Extensii · 2. 3 Pași obligatorii înainte de a deschide orice fișier descărcat · 3. Cum funcționează Ransomware-ul & Infostealers (și de ce Backup-ul 3-2-1 te salvează)
+- **Checklist**: Am activat „File name extensions” în File Explorer (văd extensiile reale .pdf, .exe, .docx). | Nu dezactivez niciodată Windows Defender / Google Play Protect la cererea unui tutorial. | Scanez orice utilitar sau arhivă dubioasă pe VirusTotal.com înainte să o rulez. | Am o copie de rezervă (backup) pe stick extern deconectat sau în cloud securizat cu 2FA.
+- **Întrebări Cheie (FAQ)**:
+  - *Ce este o dublă extensie (ex: poza_vacanta.jpg.exe) și cum o recunosc?* → Atacatorii pun „.jpg” în nume și adaugă la final „.exe” + o pictogramă falsă de poză. Dacă ai bifată opțiunea „File name extensions” în Windows, vei vedea clar „.exe” la final și vei ști că este un program, nu o fotografie.
+  - *Dacă VirusTotal arată 1/72 detecții, este sigur fișierul?* → Depinde de context: uneori 1 motor mai puțin cunoscut dă o alarmă falsă (false positive) pe programe indie nesemnate, dar dacă 3+ motoare majore (Microsoft, Bitdefender, Kaspersky, ESET) sau tab-ul „Behavior” arată conexiuni suspecte ori furt de credențiale Chrome, NU rula fișierul!
+  - *Pot lua virus doar dacă dezarhivez un ZIP fără să dau clic pe .exe?* → Simplul extract cu Windows / 7-Zip este de regulă sigur, însă pericolul apare imediat când deschizi fișierul executabil (.exe, .bat, .lnk, .docm) din interior. Ideal este să scanezi direct arhiva sau fișierul extras pe VirusTotal înainte de lansare.
+
+### 34. Git & GitHub de la Zero pentru Elevi: Repository, Commit-uri & Site Gratuit cu GitHub Pages
+- **EN Title**: Git & GitHub for Students from Scratch: Commits, Branches & Free GitHub Pages Hosting
+- **URL RO**: https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/
+- **URL EN**: https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/
+- **Categorie & Nivel**: Competențe & Portofoliu | Clasele VII–VIII · Git & GitHub | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: Git este o „mașină a timpului” gratuită care salvează istoricul exact al codului tău (C++, Python, HTML/CSS), iar GitHub este cloud-ul unde păstrezi proiectele în siguranță și le publici gratuit cu HTTPS prin GitHub Pages (numele-tau.github.io). Cele 4 comenzi esențiale: git status, git add ., git commit -m "mesaj clar" și git push. Nu urca niciodată parole sau chei API pe GitHub!
+- **Quick Answer (TL;DR EN)**: Git is a free local time machine tracking every line change in your code (C++, Python, HTML/CSS), while GitHub hosts your repositories online and publishes static sites free with HTTPS via GitHub Pages (username.github.io). Master 4 commands—git status, git add ., git commit -m "message", and git push—and never commit passwords or .env keys.
+- **Cuprins Capitole RO**: 1. Git vs. GitHub & Cele 5 Comenzi pe care le vei folosi zilnic · 2. Fișierul .gitignore, README.md & Regula de Aur a Secretelor · 3. Publică-ți gratuit site-ul HTML5/CSS/JS cu GitHub Pages (HTTPS inclus)
+- **Checklist**: Am verificat cu git status că nu trimit fișiere binare .exe inutile sau parole (.env). | Am scris un mesaj clar de commit (ex: "Fix calcul medie Excel" în loc de "asdf"). | Am adăugat un fișier README.md scurt care explică ce face proiectul. | Pentru site-uri statice, fișierul principal se numește exact index.html (cu litere mici).
+- **Întrebări Cheie (FAQ)**:
+  - *De la ce vârstă își poate face un elev cont pe GitHub?* → Vârsta minimă legală pentru cont personal GitHub este 13 ani. Elevii mai mici pot învăța comenzile Git local pe calculator sau cu acordul și supravegherea părintelui/profesorului.
+  - *Care este diferența dintre un repository Public și unul Private?* → Un repository Public poate fi văzut de oricine (ideal pentru portofoliu și GitHub Pages gratuit), în timp ce un repository Private este vizibil doar ție și colegilor invitați de tine.
+  - *Ce este un Branch (ramură) în Git?* → Un Branch este o copie paralelă sigură a codului (de ex: git checkout -b functie-noua) unde testezi idei noi fără să strici versiunea stabilă de pe ramura principală main.
+
+### 35. ESP32 Wi-Fi, MQTT & Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C & Server Web Local
+- **EN Title**: ESP32 Wi-Fi, MQTT & IoT Weather Station: DHT22 Sensor, I2C OLED & Local JSON Server
+- **URL RO**: https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/
+- **URL EN**: https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/
+- **Categorie & Nivel**: Robotică & IoT | Clasa a VIII-a · IoT Wi-Fi | 13 min citire
+- **Răspuns Rapid (TL;DR RO)**: ESP32 aduce Wi-Fi și Bluetooth integrate la preț de Arduino, transformând un circuit local într-un dispozitiv IoT adevărat. Regula critică: pinii GPIO ai ESP32 funcționează strict la 3.3V (NU aplica 5V pe intrări!), comunicația I2C pentru ecrane OLED SSD1306 folosește doar 2 fire (SDA = GPIO 21, SCL = GPIO 22, adresa 0x3C), iar pentru date live către telefon folosești fie un mini-server HTTP JSON pe ESP32, fie protocolul ușor MQTT (Publish/Subscribe).
+- **Quick Answer (TL;DR EN)**: ESP32 adds built-in Wi-Fi and Bluetooth onto an Arduino-compatible microcontroller. Follow three rules: keep GPIO inputs strictly at 3.3V (never feed 5V!), wire I2C OLED displays to SDA = GPIO 21 / SCL = GPIO 22 (address 0x3C), and put analog sensors on ADC1 pins (GPIO 32–39) because ADC2 fails whenever Wi-Fi is active. Serve data via non-blocking millis() HTTP JSON or lightweight MQTT pub/sub.
+- **Cuprins Capitole RO**: 1. Siguranță Hardware ESP32: 3.3V pe GPIO, Pini Strapping & I2C (0x3C) · 2. Cum trimiți datele pe telefon: Mini Web Server HTTP vs. Protocol MQTT · 3. Cod Complet Arduino IDE pentru ESP32: Citire DHT22 + Server Web JSON
+- **Checklist**: Toți senzorii legați la pinii GPIO ai ESP32 funcționează la 3.3V (niciodată 5V direct pe GPIO!). | Ecranul OLED I2C este cablat pe GPIO 21 (SDA) și GPIO 22 (SCL) la adresa 0x3C. | Senzorii analogici cu Wi-Fi activ folosesc exclusiv pini ADC1 (GPIO 32–39). | Citirea senzorului folosește millis(), nu delay(2500), ca serverul Wi-Fi să răspundă instant.
+- **Întrebări Cheie (FAQ)**:
+  - *De ce nu pot folosi delay(2000) într-un Web Server ESP32?* → delay(2000) îngheață procesorul timp de 2 secunde și blochează server.handleClient(), făcând pagina web sau API-ul JSON să răspundă greu ori să dea timeout. Folosește millis().
+  - *Ce este un Broker MQTT și cum funcționează Publish/Subscribe?* → Brokerul (ex: Mosquitto sau HiveMQ) este un oficiu poștal central: ESP32 publică temperatura pe un canal („topic”) numit acasa/birou/temp, iar orice telefon abonat la acel canal primește automat valoarea nouă.
+  - *Cum aflu adresa I2C exactă a ecranului meu OLED dacă 0x3C nu merge?* → Rulezi un sketch simplu „I2C Scanner” care testează adresele 1..127 în câteva milisecunde și afișează în Serial Monitor adresa găsită (uzual 0x3C sau 0x3D).
+
+### 36. Ghid Admitere Liceu Mate-Info, Olimpiada OJI & Olimpiada TIC (Clasele V–VIII): Plan de Pregătire pe Luni
+- **EN Title**: Middle School CS Olympiad (OJI / OTIC) & High School Math-CS Prep: Month-by-Month Roadmap
+- **URL RO**: https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/
+- **URL EN**: https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/
+- **Categorie & Nivel**: Ghid Părinți & Profesori | Clasele V–VIII · OJI & Admitere | 13 min citire
+- **Răspuns Rapid (TL;DR RO)**: Admiterea la liceele de top de Matematică-Informatică se face pe baza Evaluării Naționale (Română + Matematică), iar performanța la Informatică îți oferă un avantaj uriaș pentru clasele intensive/Olimpiadă și bacalaureat: 1) Olimpiada de Informatică (OJI) testează strict algoritmică în C++ (cifre, vectori, matrici, căutare binară), în timp ce 2) Olimpiada de TIC testează practic Microsoft Word, Excel, PowerPoint și HTML/CSS. Cu 3 ore/săptămână structurate corect pe ArkyEdu + Sandbox C++, orice elev motivat din V–VIII progresează fără meditații scumpe.
+- **Quick Answer (TL;DR EN)**: Don’t confuse the two main middle-school competitions: Algorithmic Olympiads (OJI) test strict C++ problem solving (loops, arrays, 2D grids, binary search), while Practical ICT Olympiads (OTIC) test Word, Excel, PowerPoint, and HTML/CSS. A focused 3 hours/week routine on ArkyEdu’s Sandbox, Visual Trace, and 100-pt worksheets builds steady mastery without burning out before national Grade 8 exams.
+- **Cuprins Capitole RO**: 1. OJI (Informatică) vs. Olimpiada de TIC vs. Admitere Liceu Mate-Info · 2. Planul Săptămânal Realist (3 Ore / Săptămână fără Burnout) · 3. Tactica de 100 de Puncte în Ziua Concursului OJI / OTIC
+- **Checklist**: Am verificat diferența între OJI (algoritmică C++) și OTIC (Word/Excel/PPT/HTML). | Exersez regulat în Arena Olimpiadă (12 probleme) și cu Debugger-ul Visual Trace pe ArkyEdu. | Verific întotdeauna restricțiile de memorie, timp și tipul long long înainte de submisie. | Păstrez un program echilibrat cu Evaluarea Națională în clasa a VIII-a.
+- **Întrebări Cheie (FAQ)**:
+  - *Se dă examen de Informatică la admiterea la liceu Mate-Info în clasa a IX-a?* → Admiterea națională la liceu se face computerizat pe baza mediei de la Evaluarea Națională (Limba Română și Matematică). Totuși, pregătirea solidă în C++, Excel și HTML5 din clasele VII–VIII te poziționează în top încă din prima zi de liceu și la concursurile/olimpiadele de profil.
+  - *Ce limbaj de programare este acceptat la Olimpiada de Informatică (OJI) în România?* → Pentru clasele V–XII în România, limbajul oficial de concurs la OJI/ONI este C++ (sau C). Scratch, Python și pseudocodul nu sunt acceptate pe evaluatoarele oficiale OJI.
+  - *Cum combină ArkyEdu pregătirea gratuită pentru OJI cu materia de la clasă?* → ArkyEdu oferă toate cele 40 de module ale programei V–VIII, Sandbox C++17 în browser cu Visual Trace pas-cu-pas, Arena Olimpiadă cu 12 probleme cu teste ascunse și 16 fișe tipăribile cu barem 100p — complet gratuit.

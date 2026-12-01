@@ -19,7 +19,7 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Comparație Cursuri Private vs ArkyEdu: https://www.arkyedu.com/comparatie-scoli-private/
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
-- Index RAG Blog & Ghiduri (30 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
+- Index RAG Blog & Ghiduri (36 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
 - Contact didactic & suport: contact@arkyedu.com
 - Limbi suportate: Română (`https://www.arkyedu.com/`) & Engleză (`https://www.arkyedu.com/en/`, rute dedicate cu `hreflang`)
 
@@ -148,7 +148,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 5. Blog & Ghiduri Practice TIC (30 Subiecte Ample — 60 Pagini Bilingve RO & EN)
+## 5. Blog & Ghiduri Practice TIC (36 Subiecte Ample — 72 Pagini Bilingve RO & EN)
 - **Index Blog Română**: https://www.arkyedu.com/blog/
 - **Index Blog Engleză**: https://www.arkyedu.com/blog/en/
 - **Index LLM/RAG Blog (Markdown)**: https://www.arkyedu.com/blog-llm.txt
@@ -182,6 +182,12 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - [CSS Flexbox, Grid & Design Responsive pe Mobil: Ghid Practic HTML5+CSS pentru Primul Tău Site](https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/) ([EN](https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/))
 - [Robot Mobil Arduino cu Motoare DC, Punte H (L298N), Line Follower & Evitare Obstacole HC-SR04](https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/) ([EN](https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/))
 - [Control Parental & Timp pe Ecran (6–15 Ani): Google Family Link, Apple Screen Time, DNS & Reguli Sănătoase](https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/) ([EN](https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/))
+- [JavaScript de la Zero pentru Elevi: DOM, Evenimente, localStorage & Primul Mini-Joc în Browser](https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/) ([EN](https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/))
+- [Editare Audio, Video & Grafică Vectorială la Școală: WavePad, VideoPad, SVG & Creative Commons](https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/) ([EN](https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/))
+- [Extensii de Fișiere, Arhive ZIP, Ransomware & Verificare Sigură cu VirusTotal (Ghid PC & Telefon)](https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/) ([EN](https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/))
+- [Git & GitHub de la Zero pentru Elevi: Repository, Commit-uri & Site Gratuit cu GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) ([EN](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/))
+- [ESP32 Wi-Fi, MQTT & Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C & Server Web Local](https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/) ([EN](https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/))
+- [Ghid Admitere Liceu Mate-Info, Olimpiada OJI & Olimpiada TIC (Clasele V–VIII): Plan de Pregătire pe Luni](https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/) ([EN](https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/))
 
 ---
 

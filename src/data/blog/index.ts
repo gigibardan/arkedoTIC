@@ -8,6 +8,8 @@ import { BLOG_BATCH_6 } from './batch6';
 import { BLOG_BATCH_7 } from './batch7';
 import { BLOG_BATCH_8 } from './batch8';
 import { BLOG_BATCH_9 } from './batch9';
+import { BLOG_BATCH_10 } from './batch10';
+import { BLOG_BATCH_11 } from './batch11';
 
 export type {
   BlogArticle,
@@ -31,6 +33,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ...BLOG_BATCH_7,
   ...BLOG_BATCH_8,
   ...BLOG_BATCH_9,
+  ...BLOG_BATCH_10,
+  ...BLOG_BATCH_11,
 ];
 
 export const BLOG_CATEGORIES: { id: BlogCategoryId | 'all'; labelRo: string; labelEn: string }[] = [

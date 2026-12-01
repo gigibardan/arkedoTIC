@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 24,
+  blog: 36,
   glossary: 44,
   worksheets: 16,
 };
@@ -74,105 +74,105 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
   {
-    "id": "competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026",
-    "gradeTagRo": "Clasele VII–VIII · Viitor",
-    "gradeTagEn": "Grades 7–8 · Future",
+    "id": "ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu",
+    "gradeTagRo": "Clasele V–VIII · OJI & Admitere",
+    "gradeTagEn": "Grades 5–8 · Olympiad Roadmap",
     "ro": {
-      "slug": "competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026",
-      "categoryLabel": "Inteligență Artificială",
-      "breadcrumbLabel": "Agenți AI, RAG & Cariere 2026–2030",
-      "metaDescription": "Ghid strategic pentru elevi, părinți și profesori: diferența Chatbot vs RAG vs Agent AI, cadrul european DigComp, ce abilități NU poate automatiza AI-ul și portofoliul de gimnaziu."
+      "slug": "ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu",
+      "categoryLabel": "Ghid Părinți & Profesori",
+      "breadcrumbLabel": "Plan Admitere Mate-Info & OJI / TIC",
+      "metaDescription": "Cum pregătești eficient Olimpiada de Informatică (OJI), Olimpiada TIC și admiterea la liceu Matematică-Informatică din clasa a V-a până în a VIII-a: diferența OJI vs OTIC, rutină săptămânală și resurse 0 lei."
     },
     "en": {
-      "slug": "digital-skills-ai-agents-rag-future-tech-careers-students-2026",
-      "categoryLabel": "AI & Literacy",
-      "breadcrumbLabel": "AI Agents, RAG & Future Careers",
-      "metaDescription": "Strategic roadmap for students, parents, and teachers: Chatbot vs RAG vs AI Agents, DigComp framework, human skills AI cannot replace, and a Grade 8 digital portfolio."
+      "slug": "middle-school-cs-olympiad-high-school-admissions-study-roadmap",
+      "categoryLabel": "Parents & Teachers",
+      "breadcrumbLabel": "CS Olympiad & HS Prep Roadmap",
+      "metaDescription": "Structured study plan for Grades 5–8 coding olympiads and top CS high school tracks: competitive C++ vs practical ICT olympiad, 3-hour weekly routine, contest strategy, and free browser labs."
     }
   },
   {
-    "id": "passkeys-fido2-manager-parole-scam-discord-steam-backup-321",
-    "gradeTagRo": "Clasele VI–VIII · Părinți",
-    "gradeTagEn": "Grades 6–8 · Parents",
+    "id": "git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages",
+    "gradeTagRo": "Clasele VII–VIII · Git & GitHub",
+    "gradeTagEn": "Grades 7–8 · Git & GitHub",
     "ro": {
-      "slug": "passkeys-fido2-manager-parole-scam-discord-steam-backup-321",
-      "categoryLabel": "Securitate Online",
-      "breadcrumbLabel": "Passkeys, Scam Discord/Steam & 3-2-1",
-      "metaDescription": "Cum îți securizezi conturile în 2026: cum funcționează Passkeys anti-phishing, manageri de parole (Bitwarden), anatomia capcanelor Discord/Steam QR și regula de backup 3-2-1."
+      "slug": "git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages",
+      "categoryLabel": "Competențe & Portofoliu",
+      "breadcrumbLabel": "Git & GitHub + GitHub Pages",
+      "metaDescription": "Scapă de fișierele proiect_final_v4.zip! Ghid practic Git & GitHub pentru gimnaziu și liceu: init, add, commit, push, .gitignore, README.md și găzduire gratuită HTTPS cu GitHub Pages."
     },
     "en": {
-      "slug": "passkeys-fido2-password-managers-discord-steam-scams-backup-321",
+      "slug": "git-github-for-students-commits-branches-github-pages-guide",
+      "categoryLabel": "Future Skills & Portfolio",
+      "breadcrumbLabel": "Git & GitHub + Pages Hosting",
+      "metaDescription": "Stop naming folders project_final_v4.zip! Student guide to Git & GitHub: init, add, commit, push, .gitignore, README.md, and publishing static sites free with HTTPS on GitHub Pages."
+    }
+  },
+  {
+    "id": "extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid",
+    "gradeTagRo": "Clasele V–VIII · Securitate PC",
+    "gradeTagEn": "Grades 5–8 · Malware Defense",
+    "ro": {
+      "slug": "extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid",
+      "categoryLabel": "Siguranță Online",
+      "breadcrumbLabel": "Extensii Fișiere, Malware & VirusTotal",
+      "metaDescription": "Cum identifici fișierele periculoase (.exe, .bat, .apk, .docm, dublă extensie tema.pdf.exe) înainte să dai dublu clic: setare extensii vizibile în Windows 11, arhive ZIP și scanare VirusTotal."
+    },
+    "en": {
+      "slug": "file-extensions-zip-archives-ransomware-virustotal-safety-guide",
       "categoryLabel": "Cyber Safety",
-      "breadcrumbLabel": "Passkeys, Scams & 3-2-1 Backups",
-      "metaDescription": "How to lock down student and family accounts in 2026: phishing-proof Passkeys (FIDO2), free password managers, Discord/Steam QR scams, and the 3-2-1 backup rule."
+      "breadcrumbLabel": "File Extensions & VirusTotal",
+      "metaDescription": "Spot disguised malware (.exe, .bat, .apk, .docm, double extension homework.pdf.exe) before double-clicking: enable Windows file extensions, inspect ZIP archives, and scan with VirusTotal."
     }
   },
   {
-    "id": "robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte",
-    "gradeTagRo": "Clasele VII–VIII · IoT",
-    "gradeTagEn": "Grades 7–8 · IoT",
+    "id": "javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser",
+    "gradeTagRo": "Clasele VII–VIII · Web JS",
+    "gradeTagEn": "Grades 7–8 · Web JS",
     "ro": {
-      "slug": "robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte",
-      "categoryLabel": "Robotică & IoT",
-      "breadcrumbLabel": "Robotică IoT: Arduino vs ESP32 & PWM",
-      "metaDescription": "Ghid complet de robotică școlară și IoT: comparație Arduino Uno R3/R4 vs ESP32 vs BBC Micro:bit, tensiuni 5V vs 3.3V, control PWM și protocol I2C cu cod C++ non-blocant."
+      "slug": "javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser",
+      "categoryLabel": "Programare & Web JS",
+      "breadcrumbLabel": "JavaScript: DOM, Evenimente & Mini-Joc",
+      "metaDescription": "Învață JavaScript pas cu pas direct în browser: let/const, funcții arrow, selectare DOM cu querySelector, addEventListener, localStorage și cod complet pentru un joc de reacție."
     },
     "en": {
-      "slug": "robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects",
-      "categoryLabel": "Robotics & IoT",
-      "breadcrumbLabel": "IoT Robotics: Arduino vs ESP32 & PWM",
-      "metaDescription": "Complete student robotics guide: Arduino Uno vs ESP32 vs BBC Micro:bit comparison, 5V vs 3.3V safety, PWM duty cycle, I2C wiring, and 7 breadboard mistakes to avoid."
+      "slug": "javascript-for-kids-dom-events-first-browser-game-guide",
+      "categoryLabel": "Coding & Web JS",
+      "breadcrumbLabel": "JavaScript: DOM & Browser Game",
+      "metaDescription": "Learn modern JavaScript step by step in your browser: let vs const, querySelector, addEventListener, localStorage high scores, and a runnable HTML+CSS+JS reaction game."
     }
   },
   {
-    "id": "excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte",
-    "gradeTagRo": "Clasa a VIII-a · Proiecte",
-    "gradeTagEn": "Grade 8 · Projects",
+    "id": "control-parental-family-link-timp-ecran-sanatos-copii-ghid",
+    "gradeTagRo": "Părinți · 6–15 Ani",
+    "gradeTagEn": "Parents · Ages 6–15",
     "ro": {
-      "slug": "excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte",
-      "categoryLabel": "Excel & Birotică",
-      "breadcrumbLabel": "Excel Avansat: XLOOKUP, SUMIFS & Pivot",
-      "metaDescription": "Ghid practic de calcul tabelar avansat: diferența VLOOKUP vs XLOOKUP, sume multicriteriu SUMIFS/COUNTIFS, Tabele Pivot în 4 pași, alegerea graficului corect și formatare condiționată."
+      "slug": "control-parental-family-link-timp-ecran-sanatos-copii-ghid",
+      "categoryLabel": "Ghid Părinți & Profesori",
+      "breadcrumbLabel": "Control Parental & Screen Time (6–15 Ani)",
+      "metaDescription": "Ghid practic pentru părinți fără certuri zilnice: configurare pas cu pas Google Family Link și Apple Screen Time, diferența dintre ecran pasiv vs activ pe vârste (6–15 ani) și reguli realiste."
     },
     "en": {
-      "slug": "advanced-excel-vlookup-xlookup-sumifs-pivot-tables-charts-guide",
-      "categoryLabel": "Excel & Office",
-      "breadcrumbLabel": "Advanced Excel: XLOOKUP, SUMIFS, Pivot",
-      "metaDescription": "Practical spreadsheet guide: VLOOKUP vs XLOOKUP, multi-criteria SUMIFS/COUNTIFS, 4-step Pivot Tables, choosing the right chart type, and fixing #N/A errors."
+      "slug": "parental-controls-family-link-healthy-screen-time-guide",
+      "categoryLabel": "Parents & Teachers",
+      "breadcrumbLabel": "Parental Controls & Screen Time",
+      "metaDescription": "Practical parenting guide without daily battles: step-by-step Google Family Link and Apple Screen Time setup, passive vs active screen rules by age (6–15), and safe DNS filters."
     }
   },
   {
-    "id": "cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router",
-    "gradeTagRo": "Clasele V–VIII · Rețele",
-    "gradeTagEn": "Grades 5–8 · Networking",
+    "id": "python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri",
+    "gradeTagRo": "Clasele V–VIII · Python 3",
+    "gradeTagEn": "Grades 5–8 · Python 3",
     "ro": {
-      "slug": "cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router",
-      "categoryLabel": "Rețele & Securitate",
-      "breadcrumbLabel": "Internet: IP, DNS, TCP/UDP & Wi-Fi",
-      "metaDescription": "Ghid complet de rețelistică pentru elevi și părinți: călătoria unui pachet web, IPv4 vs IPv6, DNS, diferența TCP vs UDP la gaming, benzi Wi-Fi 2.4/5/6 GHz și comenzi ping/tracert."
+      "slug": "python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri",
+      "categoryLabel": "Programare & AI",
+      "breadcrumbLabel": "Python de la Zero: Liste, Bucle & Proiecte",
+      "metaDescription": "Învață Python 3 practic în browser fără instalare: variabile, f-strings, liste, dicționare, bucle for/while, funcții def plus 2 mini-proiecte (Quiz Scorer & Cifrul Cezar)."
     },
     "en": {
-      "slug": "how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide",
-      "categoryLabel": "Networks & Safety",
-      "breadcrumbLabel": "Internet: IP, DNS, TCP/UDP & Wi-Fi",
-      "metaDescription": "Complete networking guide for students & parents: packet journey, IPv4 vs IPv6, DNS lookup, TCP vs UDP for gaming, 2.4/5/6 GHz Wi-Fi bands & ping/traceroute tools."
-    }
-  },
-  {
-    "id": "algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort",
-    "gradeTagRo": "Clasele VII–VIII · OJI",
-    "gradeTagEn": "Grades 7–8 · Olympiad",
-    "ro": {
-      "slug": "algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort",
-      "categoryLabel": "C++ & Algoritmi",
-      "breadcrumbLabel": "Sortări C++: Bubble, Selection, std::sort",
-      "metaDescription": "Ghid complet de sortări în C++ pentru clasele VII–VIII și OJI: tabel complexitate Big-O, trasare pas cu pas pe vectorul [7,2,9,1,5], cod optimizat și comparatori std::sort()."
-    },
-    "en": {
-      "slug": "cpp-sorting-algorithms-bubble-selection-insertion-std-sort",
-      "categoryLabel": "C++ & Algorithms",
-      "breadcrumbLabel": "C++ Sorting: Bubble, Selection, std::sort",
-      "metaDescription": "Complete C++ sorting guide for grades 7–8 & competitive coding: Big-O table, step-by-step trace of [7,2,9,1,5], clean templates, and custom std::sort() comparators."
+      "slug": "python-from-scratch-kids-lists-loops-mini-projects",
+      "categoryLabel": "Coding & AI",
+      "breadcrumbLabel": "Python for Kids: Lists & Projects",
+      "metaDescription": "Learn Python 3 in your browser with zero setup: variables, f-strings, lists, dictionaries, for/while loops, functions, and 2 fun mini-projects (Quiz Scorer & Caesar Cipher)."
     }
   }
 ];

@@ -141,14 +141,14 @@ export const BLOG_BATCH_9: BlogArticle[] = [
         },
         {
           label: 'HTML5 Semantic & HTTPS (Clasa VIII)',
-          url: '/cursuri/g8_web_1/',
-          missionId: 'g8_web_1',
+          url: '/cursuri/g8_web_a/',
+          missionId: 'g8_web_a',
           description: 'Lecție interactivă despre structura documentului web modern.'
         },
         {
           label: 'CSS & Publicare Site Web (Clasa VIII)',
-          url: '/cursuri/g8_web_2/',
-          missionId: 'g8_web_2',
+          url: '/cursuri/g8_web_b/',
+          missionId: 'g8_web_b',
           description: 'Stilizare CSS, accesibilitate și publicare gratuită.'
         },
         {

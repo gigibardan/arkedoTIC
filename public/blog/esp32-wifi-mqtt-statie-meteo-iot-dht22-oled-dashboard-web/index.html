@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 Wi-Fi, MQTT &amp; Stație Meteo IoT cu DHT22 &amp; OLED | ArkyEdu</title>
+  <meta name="description" content="Treci de la circuite offline la Internet of Things real cu ESP32: siguranță logică 3.3V, citire temperatură/umiditate DHT22, afișaj OLED SSD1306 I2C (0x3C), MQTT și cod Wi-Fi Web Server.">
+  <meta name="keywords" content="esp32 proiect statie meteo iot, senzor dht22 esp32 cod arduino, ecran oled ssd1306 i2c 0x3c esp32, ce este protocolul mqtt iot, esp32 3.3v vs 5v pini gpio, web server wifi esp32 json">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta property="article:section" content="Robotică &amp; IoT">
+  <meta property="og:title" content="ESP32 Wi-Fi, MQTT &amp; Stație Meteo IoT cu DHT22 &amp; OLED | ArkyEdu">
+  <meta property="og:description" content="Treci de la circuite offline la Internet of Things real cu ESP32: siguranță logică 3.3V, citire temperatură/umiditate DHT22, afișaj OLED SSD1306 I2C (0x3C), MQTT și cod Wi-Fi Web Server.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ESP32 Wi-Fi, MQTT &amp; Stație Meteo IoT cu DHT22 &amp; OLED | ArkyEdu">
+  <meta name="twitter:description" content="Treci de la circuite offline la Internet of Things real cu ESP32: siguranță logică 3.3V, citire temperatură/umiditate DHT22, afișaj OLED SSD1306 I2C (0x3C), MQTT și cod Wi-Fi Web Server.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/#article",
+      "headline": "ESP32 Wi-Fi, MQTT & Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C & Server Web Local",
+      "description": "Treci de la circuite offline la Internet of Things real cu ESP32: siguranță logică 3.3V, citire temperatură/umiditate DHT22, afișaj OLED SSD1306 I2C (0x3C), MQTT și cod Wi-Fi Web Server.",
+      "keywords": "esp32 proiect statie meteo iot, senzor dht22 esp32 cod arduino, ecran oled ssd1306 i2c 0x3c esp32, ce este protocolul mqtt iot, esp32 3.3v vs 5v pini gpio, web server wifi esp32 json",
+      "articleSection": "Robotică & IoT",
+      "inLanguage": "ro",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": "https://www.arkyedu.com/assets/og-blog.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Ghiduri TIC",
+          "item": "https://www.arkyedu.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ESP32 Wi-Fi, MQTT & Stație IoT",
+          "item": "https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "De ce nu pot folosi delay(2000) într-un Web Server ESP32?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "delay(2000) îngheață procesorul timp de 2 secunde și blochează server.handleClient(), făcând pagina web sau API-ul JSON să răspundă greu ori să dea timeout. Folosește millis()."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce este un Broker MQTT și cum funcționează Publish/Subscribe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Brokerul (ex: Mosquitto sau HiveMQ) este un oficiu poștal central: ESP32 publică temperatura pe un canal („topic”) numit acasa/birou/temp, iar orice telefon abonat la acel canal primește automat valoarea nouă."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum aflu adresa I2C exactă a ecranului meu OLED dacă 0x3C nu merge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rulezi un sketch simplu „I2C Scanner” care testează adresele 1..127 în câteva milisecunde și afișează în Serial Monitor adresa găsită (uzual 0x3C sau 0x3D)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce înseamnă mesajul „isnan(t)” în codul pentru senzorul DHT22?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "isnan() verifică „Is Not A Number” — adică dacă senzorul a returnat o eroare de citire (fir slăbit sau citire prea rapidă sub 2 secunde), ignorăm valoarea coruptă în loc să stricăm datele JSON."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.75rem; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigare Principală">
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Clasa 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Clasa 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Clasa 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
+        <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/" class="lang-pill" title="ESP32 Wi-Fi, MQTT &amp; IoT Weather Station: DHT22 Sensor, I2C OLED &amp; Local JSON Server">EN</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Intră în Platformă</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Acasă</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <span aria-hidden="true">/</span>
+        <span>Robotică &amp; IoT</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">ESP32 Wi-Fi, MQTT &amp; Stație IoT</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">Robotică &amp; IoT</span>
+          <span aria-hidden="true">·</span>
+          <span>Clasa a VIII-a · IoT Wi-Fi</span>
+          <span aria-hidden="true">·</span>
+          <span>13 min citire</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-01">Actualizat 2026-12-01</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">ESP32 Wi-Fi, MQTT &amp; Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C &amp; Server Web Local</h1>
+        <p class="article-intro" itemprop="description">După ce ai stăpânit LED-urile și senzorii pe Arduino Uno prin cablu USB, următorul salt spectaculos la clubul de robotică este ca senzorii tăi să trimită temperatura, umiditatea sau alertele de gaz direct pe telefon prin Wi-Fi. Aici strălucește placa ESP32.</p>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=ESP32%20Wi-Fi%2C%20MQTT%20%26%20Sta%C8%9Bie%20Meteo%20IoT%3A%20Senzor%20DHT22%2C%20Ecran%20OLED%20I2C%20%26%20Server%20Web%20Local%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fesp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copiază link ghid</button>
+          <a href="https://www.arkyedu.com/blog/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← Blog & Ghiduri TIC</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Răspuns Rapid (TL;DR)</div>
+          <p class="tldr-text">ESP32 aduce Wi-Fi și Bluetooth integrate la preț de Arduino, transformând un circuit local într-un dispozitiv IoT adevărat. Regula critică: pinii GPIO ai ESP32 funcționează strict la 3.3V (NU aplica 5V pe intrări!), comunicația I2C pentru ecrane OLED SSD1306 folosește doar 2 fire (SDA = GPIO 21, SCL = GPIO 22, adresa 0x3C), iar pentru date live către telefon folosești fie un mini-server HTTP JSON pe ESP32, fie protocolul ușor MQTT (Publish/Subscribe).</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Cuprinsul articolului</div>
+          <ol class="toc-list">
+            <li><a href="#regula-3v3-si-pinout-esp32">1. Siguranță Hardware ESP32: 3.3V pe GPIO, Pini Strapping &amp; I2C (0x3C)</a></li>
+            <li><a href="#http-server-local-vs-mqtt-iot">2. Cum trimiți datele pe telefon: Mini Web Server HTTP vs. Protocol MQTT</a></li>
+            <li><a href="#cod-esp32-statie-meteo-wifi-json">3. Cod Complet Arduino IDE pentru ESP32: Citire DHT22 + Server Web JSON</a></li>
+            <li><a href="#checklist-h">Checklist Stație Meteo IoT ESP32</a></li>
+            <li><a href="#labs-h">Exersează IoT &amp; Smart City pe ArkyEdu</a></li>
+            <li><a href="#faq-h">Întrebări frecvente (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="regula-3v3-si-pinout-esp32">
+            <h2>1. Siguranță Hardware ESP32: 3.3V pe GPIO, Pini Strapping &amp; I2C (0x3C)</h2>
+            <p>Spre deosebire de Arduino Uno (care lucrează la 5V), cipul ESP32 este proiectat la 3.3V! Alimentarea plăcii se poate face prin USB (5V către regulatorul de pe placă), dar orice semnal de intrare pe pinii GPIO (de la senzori de 5V sau divizoare) trebuie limitat la 3.3V.</p>
+            <p>Pe magistrala I2C implicită a plăcilor ESP32 DevKit (30/38 pini), SDA este GPIO 21 și SCL este GPIO 22. Cu doar aceste două fire + alimentare 3.3V/GND controlezi simultan un ecran OLED SSD1306 (0x3C) și un senzor atmosferic BMP280 (0x76)!</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Tabel de cablare Stație Meteo IoT pe ESP32 DevKit</caption>
+                      <thead><tr><th>Componentă</th><th>Pin Componentă</th><th>Pin ESP32</th><th>Notă tehnică</th></tr></thead>
+                      <tbody><tr><td>Senzor DHT22 / AM2302</td><td>VCC / DATA / GND</td><td>3.3V / GPIO 4 / GND</td><td>Pune rezistor pull-up 10 kΩ între DATA și 3.3V (dacă nu e pe modul PCB)</td></tr><tr><td>Ecran OLED 0.96&quot; SSD1306</td><td>VCC / GND / SCL / SDA</td><td>3.3V / GND / GPIO 22 / GPIO 21</td><td>Adresa I2C uzuală: 0x3C</td></tr><tr><td>Wi-Fi &amp; ADC Atenție</td><td>GPIO 32–39 (ADC1)</td><td>Folosește ADC1 când Wi-Fi e pornit!</td><td>ADC2 (GPIO 0, 2, 4, 12–15, 25–27) NU merge simultan cu Wi-Fi!</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="http-server-local-vs-mqtt-iot">
+            <h2>2. Cum trimiți datele pe telefon: Mini Web Server HTTP vs. Protocol MQTT</h2>
+            <p>Ai două metode principale în IoT: 1) Server Web local pe ESP32 (accesibil în rețeaua de acasă la IP-ul plăcii, de ex. http://192.168.1.45/api — returnează JSON curat) sau 2) MQTT, un protocol extrem de ușor bazat pe un Broker central unde ESP32 publică mesaje pe un topic (Publish: casa/camera/temp) iar aplicația ta de telefon se abonează la acel topic (Subscribe).</p>
+            
+            <ul><li>HTTP Web Server / JSON: zero servere externe necesare, ideal pentru demonstrații rapide la școală pe același router Wi-Fi.</li><li>MQTT (QoS 0/1): consum minuscul de baterie și rețea, standardul industrial pentru sute de senzori Smart Home (Home Assistant).</li><li>Nu uita: dacă pui parola Wi-Fi (SSID/PASS) în cod, nu o publica pe GitHub — folosește un fișier separat secrets.h trecut în .gitignore!</li></ul>
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="cod-esp32-statie-meteo-wifi-json">
+            <h2>3. Cod Complet Arduino IDE pentru ESP32: Citire DHT22 + Server Web JSON</h2>
+            <p>Acest sketch Arduino IDE conectează ESP32 la Wi-Fi și servește instantaneu temperatura și umiditatea în format JSON (plus pagină HTML auto-actualizabilă) fără delay-uri blocante:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">ESP32 Stație Meteo Wi-Fi &amp; Endpoint JSON (/api)</div>
+                    <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;DHT.h&gt;
+
+const char* SSID = &quot;Nume_WiFi&quot;;
+const char* PASS = &quot;Parola_WiFi&quot;; // Pastreaza in secrets.h!
+
+#define DHTPIN 4
+#define DHTTYPE DHT22
+DHT dht(DHTPIN, DHTTYPE);
+WebServer server(80);
+
+float ultimaTemp = 0.0, ultimaUmid = 0.0;
+unsigned long ultimulCitit = 0;
+
+void handleJson() {
+  String json = &quot;{\&quot;tempC\&quot;:&quot; + String(ultimaTemp, 1) +
+                &quot;,\&quot;humidity\&quot;:&quot; + String(ultimaUmid, 1) + &quot;}&quot;;
+  server.send(200, &quot;application/json&quot;, json);
+}
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  WiFi.begin(SSID, PASS);
+  while (WiFi.status() != WL_CONNECTED) { delay(300); }
+  Serial.println(WiFi.localIP());
+  server.on(&quot;/api&quot;, handleJson);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+  if (millis() - ultimulCitit &gt;= 2500) { // Non-blocking la 2.5 secunde!
+    ultimulCitit = millis();
+    float t = dht.readTemperature();
+    float h = dht.readHumidity();
+    if (!isnan(t) &amp;&amp; !isnan(h)) { ultimaTemp = t; ultimaUmid = h; }
+  }
+}</code></pre>
+                    <div class="code-cap">Folosirea millis() păstrează serverul Web receptiv non-stop în timp ce senzorul DHT22 se citește la 2.5 secunde.</div>
+                  </div>
+            
+            <div class="callout-warn">
+                    <div class="callout-title">Capcana Pinilor ADC2 când folosești Wi-Fi pe ESP32</div>
+                    <p style="margin:0;">Dacă adaugi un senzor analogic (LDR sau MQ-2) pe un ESP32 cu Wi-Fi activ, leagă-l exclusiv pe pinii ADC1 (GPIO 32, 33, 34, 35, 36, 39). Citirea analogRead() pe pinii ADC2 eșuează cât timp modulul Wi-Fi este pornit!</p>
+                  </div>
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Checklist Stație Meteo IoT ESP32</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Toți senzorii legați la pinii GPIO ai ESP32 funcționează la 3.3V (niciodată 5V direct pe GPIO!).</li>
+            <li>Ecranul OLED I2C este cablat pe GPIO 21 (SDA) și GPIO 22 (SCL) la adresa 0x3C.</li>
+            <li>Senzorii analogici cu Wi-Fi activ folosesc exclusiv pini ADC1 (GPIO 32–39).</li>
+            <li>Citirea senzorului folosește millis(), nu delay(2500), ca serverul Wi-Fi să răspundă instant.</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Exersează IoT &amp; Smart City pe ArkyEdu</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/oras/" class="link-card">
+                <div class="link-card-title">Arkedo Smart City: Simulator IoT în Browser →</div>
+                <div class="link-card-desc">Simulează senzori, alarme și automatizări Smart City live.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/" class="link-card">
+                <div class="link-card-title">Arduino Uno vs. ESP32 vs. Micro:bit + 7 Greșeli Breadboard →</div>
+                <div class="link-card-desc">Comparație detaliată între plăcile de robotică.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/g8_robot_b/" class="link-card">
+                <div class="link-card-title">Proiect Integrator Smart Home IoT (Clasa VIII) →</div>
+                <div class="link-card-desc">Lecția finală cu senzori, actuatori și logică de automatizare.</div>
+              </a>
+            <a href="https://www.arkyedu.com/fise/fisa-proiect-clasa-8-arduino-uno-smart-city-senzori-ohm-millis/" class="link-card">
+                <div class="link-card-title">Fișă Proiect Arduino Smart City &amp; millis() (100p) →</div>
+                <div class="link-card-desc">Pregătește documentația și schema electrică după barem.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Întrebări frecvente (FAQ)</h2>
+          <div class="faq-block">
+              <div class="faq-question">De ce nu pot folosi delay(2000) într-un Web Server ESP32?</div>
+              <div class="faq-answer">delay(2000) îngheață procesorul timp de 2 secunde și blochează server.handleClient(), făcând pagina web sau API-ul JSON să răspundă greu ori să dea timeout. Folosește millis().</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce este un Broker MQTT și cum funcționează Publish/Subscribe?</div>
+              <div class="faq-answer">Brokerul (ex: Mosquitto sau HiveMQ) este un oficiu poștal central: ESP32 publică temperatura pe un canal („topic”) numit acasa/birou/temp, iar orice telefon abonat la acel canal primește automat valoarea nouă.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Cum aflu adresa I2C exactă a ecranului meu OLED dacă 0x3C nu merge?</div>
+              <div class="faq-answer">Rulezi un sketch simplu „I2C Scanner” care testează adresele 1..127 în câteva milisecunde și afișează în Serial Monitor adresa găsită (uzual 0x3C sau 0x3D).</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce înseamnă mesajul „isnan(t)” în codul pentru senzorul DHT22?</div>
+              <div class="faq-answer">isnan() verifică „Is Not A Number” — adică dacă senzorul a returnat o eroare de citire (fir slăbit sau citire prea rapidă sub 2 secunde), ignorăm valoarea coruptă în loc să stricăm datele JSON.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">Citește și alte ghiduri TIC</h2>
+            <a href="https://www.arkyedu.com/blog/" class="card-link">← Înapoi la Indexul Blogului</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/primul-site-web-clasa-8-html5-https-google-sites/" class="link-card">
+                  <div class="link-card-title">HTML5, HTTPS &amp; Google Sites (VIII) →</div>
+                  <div class="link-card-desc">Ghid complet pentru modulul de Web Design de clasa a VIII-a: anatomia unei pagini HTML5 semantice, meta charset, diferența HTTP vs HTTPS, SEO de bază și publicare în Google Sites.</div>
+                </a>
+            <a href="/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/" class="link-card">
+                  <div class="link-card-title">Proiect Arduino Smart Home &amp; millis() →</div>
+                  <div class="link-card-desc">Ghid practic de robotică Arduino Uno pentru clasa a VIII-a (manual Art Klett 2025): pini digitali/analogici, Legea lui Ohm (220 Ω), senzori PIR, HC-SR04, MQ-2 și multitasking cu millis().</div>
+                </a>
+            <a href="/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/" class="link-card">
+                  <div class="link-card-title">Robotică IoT: Arduino vs ESP32 &amp; PWM →</div>
+                  <div class="link-card-desc">Ghid complet de robotică școlară și IoT: comparație Arduino Uno R3/R4 vs ESP32 vs BBC Micro:bit, tensiuni 5V vs 3.3V, control PWM și protocol I2C cu cod C++ non-blocant.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Educație TIC & Coding 100% Gratuită.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog & Ghiduri TIC</a> • <a href="https://www.arkyedu.com/glosar/" style="color: var(--accent);">Glosar TIC (44)</a> • <a href="https://www.arkyedu.com/rss.xml" style="color: var(--accent);">RSS</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Link copiat!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>
