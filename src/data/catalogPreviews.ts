@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 36,
+  blog: 42,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,57 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr",
+    "gradeTagRo": "Clasele V–VIII & Părinți · Recuperare Cont",
+    "gradeTagEn": "Grades 5–8 & Parents · Account Recovery",
+    "ro": {
+      "slug": "cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr",
+      "categoryLabel": "Siguranță Cibernetică",
+      "breadcrumbLabel": "Recuperare Cont Spart & Urgențe",
+      "metaDescription": "Ghid de urgență pas cu pas dacă ți-au spart contul de WhatsApp („Votează pentru nepoata mea”), Instagram sau TikTok: deconectare dispozitive asociate, SIM/PIN, DNSC 1911 & 119."
+    },
+    "en": {
+      "slug": "hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide",
+      "categoryLabel": "Cyber Safety",
+      "breadcrumbLabel": "Hacked Account Recovery",
+      "metaDescription": "Step-by-step emergency playbook if your WhatsApp (\"Vote for my niece\" scam), Instagram, or TikTok gets hacked: kick out Linked Devices, reclaim email first, enable 2FA, and stop online blackmail."
+    }
+  },
+  {
+    "id": "prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme",
+    "gradeTagRo": "Clasele V–VIII & Profesori · Prompting AI",
+    "gradeTagEn": "Grades 5–8 & Teachers · AI Prompting",
+    "ro": {
+      "slug": "prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme",
+      "categoryLabel": "AI & Competențe Digitale",
+      "breadcrumbLabel": "Prompt Engineering pentru Școală",
+      "metaDescription": "Cum scrii prompturi avansate în ChatGPT, Gemini sau Claude fără halucinații: Zero-Shot vs Few-Shot, Chain-of-Thought, debugging C++ cu indicii și generare teste pentru profesori."
+    },
+    "en": {
+      "slug": "prompt-engineering-for-students-few-shot-study-prompts-guide",
+      "categoryLabel": "AI & Literacy",
+      "breadcrumbLabel": "Prompt Engineering for School",
+      "metaDescription": "Write high-precision AI prompts in ChatGPT, Gemini, or Claude without hallucinations: Zero-Shot vs Few-Shot, Socratic C++ debugging, Excel prompts, and teacher rubrics."
+    }
+  },
+  {
+    "id": "sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple",
+    "gradeTagRo": "Clasele VII–VIII & Liceu · SQL",
+    "gradeTagEn": "Grades 7–8 & High School · SQL",
+    "ro": {
+      "slug": "sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple",
+      "categoryLabel": "Programare & Date",
+      "breadcrumbLabel": "SQL & Baze de Date Relaționale",
+      "metaDescription": "Învață SQL de la zero cu exemple școlare clare: tabele, Primary Key vs Foreign Key, SELECT, WHERE, ORDER BY, COUNT/AVG, INNER JOIN și prevenirea SQL Injection."
+    },
+    "en": {
+      "slug": "sql-databases-for-students-select-where-join-guide",
+      "categoryLabel": "Coding & Data",
+      "breadcrumbLabel": "SQL & Relational Databases",
+      "metaDescription": "Learn SQL step by step with school database examples: tables, Primary vs Foreign Keys, SELECT, WHERE, ORDER BY, COUNT/AVG, INNER JOIN, and preventing SQL Injection."
+    }
+  },
   {
     "id": "ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu",
     "gradeTagRo": "Clasele V–VIII · OJI & Admitere",
@@ -122,57 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "Cyber Safety",
       "breadcrumbLabel": "File Extensions & VirusTotal",
       "metaDescription": "Spot disguised malware (.exe, .bat, .apk, .docm, double extension homework.pdf.exe) before double-clicking: enable Windows file extensions, inspect ZIP archives, and scan with VirusTotal."
-    }
-  },
-  {
-    "id": "javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser",
-    "gradeTagRo": "Clasele VII–VIII · Web JS",
-    "gradeTagEn": "Grades 7–8 · Web JS",
-    "ro": {
-      "slug": "javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser",
-      "categoryLabel": "Programare & Web JS",
-      "breadcrumbLabel": "JavaScript: DOM, Evenimente & Mini-Joc",
-      "metaDescription": "Învață JavaScript pas cu pas direct în browser: let/const, funcții arrow, selectare DOM cu querySelector, addEventListener, localStorage și cod complet pentru un joc de reacție."
-    },
-    "en": {
-      "slug": "javascript-for-kids-dom-events-first-browser-game-guide",
-      "categoryLabel": "Coding & Web JS",
-      "breadcrumbLabel": "JavaScript: DOM & Browser Game",
-      "metaDescription": "Learn modern JavaScript step by step in your browser: let vs const, querySelector, addEventListener, localStorage high scores, and a runnable HTML+CSS+JS reaction game."
-    }
-  },
-  {
-    "id": "control-parental-family-link-timp-ecran-sanatos-copii-ghid",
-    "gradeTagRo": "Părinți · 6–15 Ani",
-    "gradeTagEn": "Parents · Ages 6–15",
-    "ro": {
-      "slug": "control-parental-family-link-timp-ecran-sanatos-copii-ghid",
-      "categoryLabel": "Ghid Părinți & Profesori",
-      "breadcrumbLabel": "Control Parental & Screen Time (6–15 Ani)",
-      "metaDescription": "Ghid practic pentru părinți fără certuri zilnice: configurare pas cu pas Google Family Link și Apple Screen Time, diferența dintre ecran pasiv vs activ pe vârste (6–15 ani) și reguli realiste."
-    },
-    "en": {
-      "slug": "parental-controls-family-link-healthy-screen-time-guide",
-      "categoryLabel": "Parents & Teachers",
-      "breadcrumbLabel": "Parental Controls & Screen Time",
-      "metaDescription": "Practical parenting guide without daily battles: step-by-step Google Family Link and Apple Screen Time setup, passive vs active screen rules by age (6–15), and safe DNS filters."
-    }
-  },
-  {
-    "id": "python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri",
-    "gradeTagRo": "Clasele V–VIII · Python 3",
-    "gradeTagEn": "Grades 5–8 · Python 3",
-    "ro": {
-      "slug": "python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri",
-      "categoryLabel": "Programare & AI",
-      "breadcrumbLabel": "Python de la Zero: Liste, Bucle & Proiecte",
-      "metaDescription": "Învață Python 3 practic în browser fără instalare: variabile, f-strings, liste, dicționare, bucle for/while, funcții def plus 2 mini-proiecte (Quiz Scorer & Cifrul Cezar)."
-    },
-    "en": {
-      "slug": "python-from-scratch-kids-lists-loops-mini-projects",
-      "categoryLabel": "Coding & AI",
-      "breadcrumbLabel": "Python for Kids: Lists & Projects",
-      "metaDescription": "Learn Python 3 in your browser with zero setup: variables, f-strings, lists, dictionaries, for/while loops, functions, and 2 fun mini-projects (Quiz Scorer & Caesar Cipher)."
     }
   }
 ];

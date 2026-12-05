@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CURRICULA_MODULES, CurriculaModule } from '../src/data/curriculaData';
-import { BLOG_ARTICLES, BLOG_CATEGORIES, BlogArticle, getRelatedBlogArticles } from '../src/data/blog/index';
+import { BLOG_ARTICLES, BLOG_CATEGORIES, BlogArticle, getBlogCategoryOgImage, getRelatedBlogArticles } from '../src/data/blog/index';
 import {
   GLOSSARY_TERMS,
   GLOSSARY_CATEGORIES,
@@ -2183,7 +2183,9 @@ const blogBaseStyles = `
       margin-bottom: 1rem;
     }
     @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
-    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.75rem; }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
     .tldr-box {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(45, 212, 191, 0.4);
@@ -2720,6 +2722,9 @@ ${blogBaseStyles}
     const howToSteps = c.sections.flatMap((s) => s.numberedSteps || []);
     const related = getRelatedBlogArticles(article.id, 3);
 
+    const ogImageUrl = getBlogCategoryOgImage(article.category, true);
+    const ogImageRel = getBlogCategoryOgImage(article.category, false);
+
     const jsonLd: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@graph": [
@@ -2746,7 +2751,12 @@ ${blogBaseStyles}
             "name": "ArkyEdu",
             "logo": { "@type": "ImageObject", "url": "https://www.arkyedu.com/pwa-512x512.png" }
           },
-          "image": "https://www.arkyedu.com/assets/og-blog.jpg"
+          "image": {
+            "@type": "ImageObject",
+            "url": ogImageUrl,
+            "width": 1376,
+            "height": 768
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -2803,11 +2813,14 @@ ${blogBaseStyles}
   <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
   <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
   <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
-  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta property="og:image" content="${ogImageUrl}">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="${escapeHtmlText(`${c.categoryLabel} — ${c.breadcrumbLabel}`)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtmlText(c.metaTitle)}">
   <meta name="twitter:description" content="${escapeHtmlText(c.metaDescription)}">
-  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta name="twitter:image" content="${ogImageUrl}">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2869,6 +2882,9 @@ ${blogBaseStyles}
 
         <h1 class="article-h1" itemprop="headline">${escapeHtmlText(c.title)}</h1>
         <p class="article-intro" itemprop="description">${escapeHtmlText(c.intro)}</p>
+        <figure class="article-hero-cover">
+          <img src="${ogImageRel}" alt="${escapeHtmlText(`${c.categoryLabel} — ${c.breadcrumbLabel}`)}" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
 
         <!-- Compact Share Bar (WhatsApp & Copy Link) -->
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
@@ -4017,20 +4033,23 @@ function generateSitemap() {
     }
   ]);
 
-  const blogUrls: SitemapUrlEntry[] = BLOG_ARTICLES.flatMap((art) => [
-    {
-      loc: `https://www.arkyedu.com/blog/${art.ro.slug}/`,
-      priority: '0.90',
-      changefreq: 'weekly',
-      images: [{ loc: 'https://www.arkyedu.com/assets/og-blog.jpg', title: art.ro.title }]
-    },
-    {
-      loc: `https://www.arkyedu.com/blog/en/${art.en.slug}/`,
-      priority: '0.88',
-      changefreq: 'weekly',
-      images: [{ loc: 'https://www.arkyedu.com/assets/og-blog.jpg', title: art.en.title }]
-    }
-  ]);
+  const blogUrls: SitemapUrlEntry[] = BLOG_ARTICLES.flatMap((art) => {
+    const catOgUrl = getBlogCategoryOgImage(art.category, true);
+    return [
+      {
+        loc: `https://www.arkyedu.com/blog/${art.ro.slug}/`,
+        priority: '0.90',
+        changefreq: 'weekly',
+        images: [{ loc: catOgUrl, title: art.ro.title }]
+      },
+      {
+        loc: `https://www.arkyedu.com/blog/en/${art.en.slug}/`,
+        priority: '0.88',
+        changefreq: 'weekly',
+        images: [{ loc: catOgUrl, title: art.en.title }]
+      }
+    ];
+  });
 
   const glossaryUrls: SitemapUrlEntry[] = GLOSSARY_TERMS.flatMap((gt) => [
     {
@@ -4081,6 +4100,10 @@ function generateRssFeed() {
     const pubDate = new Date(`${art.publishedAt}T09:00:00Z`).toUTCString();
     const roUrl = `https://www.arkyedu.com/blog/${art.ro.slug}/`;
     const enUrl = `https://www.arkyedu.com/blog/en/${art.en.slug}/`;
+    const ogImgUrl = getBlogCategoryOgImage(art.category, true);
+    const ogImgRel = getBlogCategoryOgImage(art.category, false).replace(/^\/+/, '');
+    const ogImgDiskPath = path.join(publicDir, ogImgRel);
+    const ogImgLen = fs.existsSync(ogImgDiskPath) ? fs.statSync(ogImgDiskPath).size : 500000;
     return [
       `  <item>
     <title>${escapeHtmlText(art.ro.title)}</title>
@@ -4088,6 +4111,7 @@ function generateRssFeed() {
     <guid isPermaLink="true">${roUrl}</guid>
     <pubDate>${pubDate}</pubDate>
     <category>${escapeHtmlText(art.ro.categoryLabel)}</category>
+    <enclosure url="${ogImgUrl}" length="${ogImgLen}" type="image/jpeg" />
     <description>${escapeHtmlText(art.ro.tldr)}</description>
   </item>`,
       `  <item>
@@ -4096,6 +4120,7 @@ function generateRssFeed() {
     <guid isPermaLink="true">${enUrl}</guid>
     <pubDate>${pubDate}</pubDate>
     <category>${escapeHtmlText(art.en.categoryLabel)}</category>
+    <enclosure url="${ogImgUrl}" length="${ogImgLen}" type="image/jpeg" />
     <description>${escapeHtmlText(art.en.tldr)}</description>
   </item>`
     ];

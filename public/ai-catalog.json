@@ -107,17 +107,17 @@
     },
     {
       "identifier": "urn:air:arkyedu.com:blog:guides",
-      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (36 Guides RO & EN)",
+      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (42 Guides RO & EN)",
       "type": "text/html",
       "url": "https://www.arkyedu.com/blog/",
       "markdownDigestUrl": "https://www.arkyedu.com/blog-llm.txt",
       "representativeQueries": [
-        "Rezolvare erori C++ if while, șiruri cin.getline, matrici 2D, recursivitate, sortări și plan pregătire OJI / OTIC / admitere liceu Mate-Info",
-        "Python de la zero liste dicționare, JavaScript DOM și mini-joc, CSS Flexbox vs Grid, Git & GitHub Pages gratuit, WavePad/VideoPad & Creative Commons",
-        "Extensii fișiere periculoase VirusTotal ransomware, VPN vs HTTPS cookie-uri, Passkeys FIDO2, Wi-Fi DNS TCP/UDP și control parental Google Family Link",
-        "Arduino Uno vs ESP32 Wi-Fi MQTT DHT22 OLED I2C, robot mobil L298N Line Follower, Smart Home millis() și 7 greșeli breadboard",
-        "Cum recunosti un deepfake AI 2026, cum functioneaza tokenii ChatGPT LLM, diferenta RAG vs AI Agents, sistem binar ASCII RGB Von Neumann",
-        "JavaScript DOM mini-game, Git & GitHub Pages, ESP32 MQTT IoT, VirusTotal file safety, WavePad VideoPad Creative Commons, and CS Olympiad prep"
+        "Rezolvare erori C++ if while, șiruri cin.getline, matrici 2D, recursivitate, sortări, SQL SELECT JOIN și plan pregătire OJI / OTIC / admitere liceu Mate-Info",
+        "Python de la zero liste dicționare, JavaScript DOM și mini-joc, CSS Flexbox vs Grid, Git & GitHub Pages gratuit, Google Drive Forms & WavePad/VideoPad",
+        "Recuperare cont spart WhatsApp Instagram TikTok, extensii fișiere VirusTotal ransomware, VPN vs HTTPS, Passkeys FIDO2 și control parental Family Link",
+        "Arduino Uno vs ESP32 Wi-Fi MQTT DHT22 OLED I2C, imprimare 3D Tinkercad STL Slicer, robot mobil L298N, laptop lent Windows Task Manager SSD",
+        "Prompt engineering școală ChatGPT Gemini, cum recunosti un deepfake AI 2026, tokeni LLM, RAG vs AI Agents și sistem binar Von Neumann",
+        "SQL databases SELECT JOIN, prompt engineering for students, speed up slow Windows laptop, Google Drive permissions, hacked WhatsApp recovery, and Tinkercad 3D printing"
       ]
     },
     {

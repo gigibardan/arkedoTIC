@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (36 Articole Bilingve — 72 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (42 Articole Bilingve — 84 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 36 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 42 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -12,14 +12,15 @@
 
 ## 1. Index Tematic pe Categorii
 
-### AI & Competențe / AI & Literacy (5)
+### AI & Competențe / AI & Literacy (6)
 - [AI & ChatGPT la școală](https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/) · [EN: AI & ChatGPT at School](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/) (Clasele V–VIII)
 - [LLM: Tokeni & Halucinații AI](https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/) · [EN: LLMs: Tokens & Hallucinations](https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/) (Clasele VI–VIII · Profesori)
 - [Agenți AI, RAG & Cariere 2026–2030](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) · [EN: AI Agents, RAG & Future Careers](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/) (Clasele VII–VIII · Viitor)
 - [Python de la Zero: Liste, Bucle & Proiecte](https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/) · [EN: Python for Kids: Lists & Projects](https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/) (Clasele V–VIII · Python 3)
 - [Git & GitHub + GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) · [EN: Git & GitHub + Pages Hosting](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/) (Clasele VII–VIII · Git & GitHub)
+- [Prompt Engineering pentru Școală](https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/) · [EN: Prompt Engineering for School](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/) (Clasele V–VIII & Profesori · Prompting AI)
 
-### C++ & Algoritmi / C++ & Algorithms (8)
+### C++ & Algoritmi / C++ & Algorithms (9)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
 - [Scratch 3.0: Primul joc & Coordonate](https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/) · [EN: Scratch 3.0: First Game & Coordinates](https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/) (Clasele V–VI)
 - [OJI & Admitere Mate-Info C++](https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/) · [EN: C++ Olympiad & Binary Search](https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/) (Clasele VII–VIII · OJI)
@@ -28,41 +29,46 @@
 - [Sortări C++: Bubble, Selection, std::sort](https://www.arkyedu.com/blog/algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort/) · [EN: C++ Sorting: Bubble, Selection, std::sort](https://www.arkyedu.com/blog/en/cpp-sorting-algorithms-bubble-selection-insertion-std-sort/) (Clasele VII–VIII · OJI)
 - [C++: Șiruri, Matrici 2D & Recursivitate](https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/) · [EN: C++: Strings, 2D Arrays & Recursion](https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/) (Clasele VII–VIII · OJI)
 - [JavaScript: DOM, Evenimente & Mini-Joc](https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/) · [EN: JavaScript: DOM & Browser Game](https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/) (Clasele VII–VIII · Web JS)
+- [SQL & Baze de Date Relaționale](https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/) · [EN: SQL & Relational Databases](https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/) (Clasele VII–VIII & Liceu · SQL)
 
-### Excel & Birotică / Excel & Office (6)
+### Excel & Birotică / Excel & Office (7)
 - [Formule Excel & Rezolvare Erori](https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/) · [EN: Excel Formulas & Error Fixes](https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/) (Clasa a VIII-a)
 - [Referate corecte în Word & Docs](https://www.arkyedu.com/blog/word-google-docs-referate-scolare-diacritice-margini-cuprins/) · [EN: Formatting Papers in Word & Docs](https://www.arkyedu.com/blog/en/word-google-docs-school-reports-margins-headers-pdf/) (Clasele V–VII)
 - [Prezentări PowerPoint & Regula 6×6](https://www.arkyedu.com/blog/prezentari-powerpoint-regula-6x6-modelare-3d-scoala/) · [EN: PowerPoint & The 6×6 Rule](https://www.arkyedu.com/blog/en/powerpoint-6x6-rule-school-presentations-paint-3d-guide/) (Clasele V–VII)
 - [Excel Avansat: XLOOKUP, SUMIFS & Pivot](https://www.arkyedu.com/blog/excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte/) · [EN: Advanced Excel: XLOOKUP, SUMIFS, Pivot](https://www.arkyedu.com/blog/en/advanced-excel-vlookup-xlookup-sumifs-pivot-tables-charts-guide/) (Clasa a VIII-a · Proiecte)
 - [CSS Flexbox, Grid & Site Responsive](https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/) · [EN: CSS Flexbox, Grid & Responsive Web](https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/) (Clasa a VIII-a · Web)
 - [Audio, Video, Vectori & Copyright](https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/) · [EN: Audio, Video, Vector & Copyright](https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/) (Clasele VI–VII · Multimedia)
+- [Google Drive, Forms & Colaborare](https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/) · [EN: Google Drive, Forms & Cloud](https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/) (Clasele V–VIII & Profesori · Cloud)
 
-### Siguranță Online / Cyber Safety (6)
+### Siguranță Online / Cyber Safety (7)
 - [Siguranța pe TikTok, Roblox & Discord](https://www.arkyedu.com/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/) · [EN: Online Safety: TikTok, Roblox & Discord](https://www.arkyedu.com/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/) (Clasele V–VIII & Părinți)
 - [Deepfake & Voice Cloning (2026)](https://www.arkyedu.com/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/) · [EN: Deepfakes & Voice Cloning (2026)](https://www.arkyedu.com/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/) (Clasele V–VIII · Părinți)
 - [Internet: IP, DNS, TCP/UDP & Wi-Fi](https://www.arkyedu.com/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/) · [EN: Internet: IP, DNS, TCP/UDP & Wi-Fi](https://www.arkyedu.com/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/) (Clasele V–VIII · Rețele)
 - [Passkeys, Scam Discord/Steam & 3-2-1](https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/) · [EN: Passkeys, Scams & 3-2-1 Backups](https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/) (Clasele VI–VIII · Părinți)
 - [VPN, HTTPS, Cookie-uri & Intimitate](https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/) · [EN: VPN, HTTPS, Cookies & Privacy](https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/) (Clasele V–VIII · Intimitate)
 - [Extensii Fișiere, Malware & VirusTotal](https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/) · [EN: File Extensions & VirusTotal](https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/) (Clasele V–VIII · Securitate PC)
+- [Recuperare Cont Spart & Urgențe](https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/) · [EN: Hacked Account Recovery](https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/) (Clasele V–VIII & Părinți · Recuperare Cont)
 
-### Robotică & IoT / Robotics & IoT (5)
+### Robotică & IoT / Robotics & IoT (6)
 - [HTML5, HTTPS & Google Sites (VIII)](https://www.arkyedu.com/blog/primul-site-web-clasa-8-html5-https-google-sites/) · [EN: HTML5, HTTPS & Google Sites](https://www.arkyedu.com/blog/en/first-school-website-grade-8-html5-https-google-sites/) (Clasa a VIII-a)
 - [Proiect Arduino Smart Home & millis()](https://www.arkyedu.com/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/) · [EN: Arduino Smart Home & millis()](https://www.arkyedu.com/blog/en/arduino-smart-home-school-project-sensors-millis/) (Clasele VII–VIII)
 - [Robotică IoT: Arduino vs ESP32 & PWM](https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/) · [EN: IoT Robotics: Arduino vs ESP32 & PWM](https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/) (Clasele VII–VIII · IoT)
 - [Robot Mobil Arduino: Punte H & Line Follower](https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/) · [EN: Arduino Robot: H-Bridge & Line Follower](https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/) (Clasele VII–VIII · Robotică)
 - [ESP32 Wi-Fi, MQTT & Stație IoT](https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/) · [EN: ESP32 Wi-Fi, MQTT & Weather IoT](https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/) (Clasa a VIII-a · IoT Wi-Fi)
+- [Tinkercad & Imprimare 3D](https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/) · [EN: Tinkercad & 3D Printing](https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/) (Clasele VI–VIII · Modelare & Printare 3D)
 
-### Părinți & Profesori / Parents & Teachers (6)
+### Părinți & Profesori / Parents & Teachers (7)
 - [Alegere Laptop / PC Școală](https://www.arkyedu.com/blog/alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente/) · [EN: Student Laptop & PC Specs](https://www.arkyedu.com/blog/en/choosing-student-laptop-pc-middle-school-cpu-ram-ssd-guide/) (Clasele V–VIII · Părinți)
 - [Coding Gratuit vs. Școli Private](https://www.arkyedu.com/blog/cursuri-programare-copii-gratuit-vs-academii-private-logiscool/) · [EN: Free Coding vs. Paid Academies](https://www.arkyedu.com/blog/en/free-kids-coding-platforms-vs-paid-academies-parents-guide/) (Părinți · 10–15 ani)
 - [Playbook Profesor TIC & Olimpiadă](https://www.arkyedu.com/blog/ghid-profesor-tic-catalog-digital-olimpiada-gimnaziu/) · [EN: ICT Teacher Playbook & Contests](https://www.arkyedu.com/blog/en/ict-teacher-playbook-digital-gradebook-olympiad-prep-guide/) (Profesori TIC · V–VIII)
 - [Gaming Educativ & Vice Leonida](https://www.arkyedu.com/blog/gta-6-gaming-educativ-vice-leonida-tehnologie-tic-programare/) · [EN: Educational Gaming & Leonida](https://www.arkyedu.com/blog/en/gta-6-educational-gaming-vice-leonida-cs-coding-guide/) (Clasele V–VIII · Părinți)
 - [Control Parental & Screen Time (6–15 Ani)](https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/) · [EN: Parental Controls & Screen Time](https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/) (Părinți · 6–15 Ani)
 - [Plan Admitere Mate-Info & OJI / TIC](https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/) · [EN: CS Olympiad & HS Prep Roadmap](https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/) (Clasele V–VIII · OJI & Admitere)
+- [Optimizare Laptop & PC Lent](https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/) · [EN: Speed Up Slow Laptop & PC](https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/) (Clasele V–VIII & Părinți · Windows & Hardware)
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (36 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (42 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -567,3 +573,87 @@
   - *Se dă examen de Informatică la admiterea la liceu Mate-Info în clasa a IX-a?* → Admiterea națională la liceu se face computerizat pe baza mediei de la Evaluarea Națională (Limba Română și Matematică). Totuși, pregătirea solidă în C++, Excel și HTML5 din clasele VII–VIII te poziționează în top încă din prima zi de liceu și la concursurile/olimpiadele de profil.
   - *Ce limbaj de programare este acceptat la Olimpiada de Informatică (OJI) în România?* → Pentru clasele V–XII în România, limbajul oficial de concurs la OJI/ONI este C++ (sau C). Scratch, Python și pseudocodul nu sunt acceptate pe evaluatoarele oficiale OJI.
   - *Cum combină ArkyEdu pregătirea gratuită pentru OJI cu materia de la clasă?* → ArkyEdu oferă toate cele 40 de module ale programei V–VIII, Sandbox C++17 în browser cu Visual Trace pas-cu-pas, Arena Olimpiadă cu 12 probleme cu teste ascunse și 16 fișe tipăribile cu barem 100p — complet gratuit.
+
+### 37. SQL & Baze de Date Relaționale de la Zero: SELECT, WHERE, JOIN, GROUP BY & Siguranță
+- **EN Title**: SQL & Relational Databases from Scratch: SELECT, WHERE, JOIN, GROUP BY & Security
+- **URL RO**: https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/
+- **URL EN**: https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/
+- **Categorie & Nivel**: Programare & Date | Clasele VII–VIII & Liceu · SQL | 13 min citire
+- **Răspuns Rapid (TL;DR RO)**: SQL (Structured Query Language) este limbajul universal prin care ceri date din bazele de date relaționale (SQLite, PostgreSQL, MySQL). Spre deosebire de un fișier Excel unic, o bază de date împarte informația în tabele curate legate prin chei unice (PRIMARY KEY → FOREIGN KEY). Cele 4 comenzi fundamentale sunt SELECT (citește), INSERT (adaugă), UPDATE (modifică) și DELETE (șterge) — și orice interogare din aplicații reale trebuie să folosească parametri securizați ($1 / ?) pentru a bloca SQL Injection.
+- **Quick Answer (TL;DR EN)**: SQL (Structured Query Language) is the universal language for querying relational databases (SQLite, PostgreSQL, MySQL). Instead of repeating info in one messy spreadsheet, SQL splits data into linked tables via unique keys (PRIMARY KEY → FOREIGN KEY). The 4 core operations are SELECT (read), INSERT (create), UPDATE (modify), and DELETE (remove)—always using parameterized queries (?, $1) in real apps to block SQL Injection.
+- **Cuprins Capitole RO**: 1. De ce nu ținem toate datele în Excel? Tabele, Primary Key & Foreign Key · 2. Cele 6 Clauze SQL Esențiale + Exemplu Complet Catalog Școlar · 3. Două Capcane Fatale în SQL: DELETE fără WHERE și SQL Injection
+- **Checklist**: Fiecare tabel are o coloană PRIMARY KEY unică (id) și relațiile folosesc FOREIGN KEY. | Am verificat condiția WHERE printr-un SELECT înainte de a executa UPDATE sau DELETE. | La funcțiile de agregare (COUNT, SUM, AVG), coloanele nenumerice din SELECT sunt incluse în GROUP BY. | În codul aplicației (Node/Python/PHP) folosesc exclusiv interogări parametrizate contra SQL Injection.
+- **Întrebări Cheie (FAQ)**:
+  - *Care este diferența dintre SQL, MySQL, PostgreSQL și SQLite?* → SQL este limbajul standard de interogare. SQLite (într-un singur fișier local), PostgreSQL și MySQL sunt programele concrete (SGBD — Sisteme de Gestiune a Bazelor de Date) care stochează datele și execută comenzile SQL.
+  - *Când folosesc WHERE și când folosesc HAVING în SQL?* → WHERE filtrează rândurile individuale ÎNAINTE de grupare (ex: WHERE valoare >= 5), în timp ce HAVING filtrează grupurile DUPĂ aplicarea lui GROUP BY și a funcțiilor ca AVG() sau COUNT() (ex: HAVING AVG(valoare) >= 8.5).
+  - *Ce este o bază de date NoSQL (cum e Firebase Firestore) față de SQL?* → Bazele SQL organizează datele strict în tabele și rânduri cu schemă fixă și JOIN-uri puternice; bazele NoSQL (ca Firestore sau MongoDB) stochează documente flexibile de tip JSON, excelente pentru sincronizare live și structuri variabile.
+
+### 38. Prompt Engineering pentru Școală: 12 Prompturi Testate pentru C++, Excel, Engleză & Profesori
+- **EN Title**: Prompt Engineering for School: 12 Tested Study Prompts for C++, Excel, English & Teachers
+- **URL RO**: https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/
+- **URL EN**: https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/
+- **Categorie & Nivel**: AI & Competențe Digitale | Clasele V–VIII & Profesori · Prompting AI | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: Diferența dintre un răspuns slab/greșit de la AI și unul excelent stă în structura promptului. Folosește trei tehnici esențiale: (1) Few-Shot Prompting (dă-i 1–2 exemple exacte ale formatului dorit), (2) Socratic Tutor Mode („NU îmi da codul final; arată-mi doar unde greșește logica și dă-mi un indiciu”), și (3) Verificarea Încrucișată („Listează ce presupuneri ai făcut și unde ar putea exista cazuri limită n = 0”).
+- **Quick Answer (TL;DR EN)**: Great AI answers come from structured prompts, not magic tools. Rely on three core techniques: (1) Few-Shot Prompting (show 1–2 exact examples of the format you want), (2) Socratic Tutor Mode ("Do NOT give me the final code; only trace where my loop breaks and give one hint"), and (3) Edge-Case Verification ("List your assumptions and check n = 0").
+- **Cuprins Capitole RO**: 1. Zero-Shot, Few-Shot & Chain-of-Thought pe Înțelesul Tuturor · 2. Șabloane Copy-Paste pentru Elevi & Profesori (C++, Excel, Engleză, Teste) · 3. Cum Prinzi Halucinațiile AI în 30 de Secunde
+- **Checklist**: Am specificat nivelul exact (ex: clasa a VII-a, Code::Blocks, Excel RO cu ;). | Am cerut indicii, trace sau exemple (Few-Shot), nu temă făcută gata de copiat. | Am verificat orice cod în compilator/Sandbox și orice informație cu manualul. | Nu am introdus niciun nume real, parolă, adresă, CNP sau poză personală.
+- **Întrebări Cheie (FAQ)**:
+  - *Ce înseamnă Temperature într-un model AI precum ChatGPT?* → Temperature controlează cât de creativ sau strict este modelul la alegerea următorului token: o valoare mică (0.1–0.2) e ideală pentru C++, Excel și matematică (răspunsuri exacte), iar o valoare mai mare (0.7–0.9) e bună pentru brainstorming de idei.
+  - *De ce greșește uneori AI-ul la calcule matematice sau numărat litere?* → LLM-urile citesc textul în bucăți numite tokeni (nu literă cu literă) și prezic cuvinte statistice, nu rulează un calculator intern — decât dacă activează un instrument de rulare Python în spate.
+  - *Este bine să cer AI-ului să îmi rezume toată cartea pentru școală?* → Poți folosi rezumatul pentru recapitulare, dar pentru teme sau eseuri AI-ul inventează uneori scene sau citate care nu sunt în carte (halucinații). Citește pasajele reale și folosește AI-ul doar să îți pună întrebări de verificare.
+
+### 39. De ce merge greu laptopul sau PC-ul? 7 Pași Siguri de Optimizare Windows (Task Manager, Startup & SSD)
+- **EN Title**: Why Is My Laptop So Slow? 7 Safe Ways to Speed Up Windows (Task Manager, Startup & SSD)
+- **URL RO**: https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/
+- **URL EN**: https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/
+- **Categorie & Nivel**: Hardware & Părinți | Clasele V–VIII & Părinți · Windows & Hardware | 11 min citire
+- **Răspuns Rapid (TL;DR RO)**: În 90% din cazuri, un laptop sau PC lent nu are nevoie de „programe miraculoase de curățat RAM-ul” (care adesea sunt adware!), ci de 4 verificări gratuite în Windows: (1) deschide Task Manager (Ctrl+Shift+Esc) și vezi ce consumă CPU, Memory sau Disk 100%; (2) dezactivează aplicațiile inutile din tab-ul Startup Apps; (3) păstrează mereu minim 15–20% spațiu liber pe SSD (C:); (4) dacă încă are HDD mecanic sau doar 4 GB RAM, niciun software nu îl va face rapid — un upgrade la SSD face diferența de 5×–10×.
+- **Quick Answer (TL;DR EN)**: In 90% of cases, a sluggish laptop does NOT need shady "PC Cleaner / RAM Booster" apps (which are often adware!). Instead, use 4 safe built-in Windows fixes: (1) press Ctrl+Shift+Esc to open Task Manager and spot whether CPU, Memory, or Disk is hitting 100%; (2) disable heavy Startup Apps like game launchers; (3) keep at least 15–20% free space on your SSD (C:); and (4) replace any spinning HDD with an SSD for an instant 5×–10× speedup.
+- **Cuprins Capitole RO**: 1. Diagnostic în 60 de Secunde cu Task Manager (Ctrl + Shift + Esc) · 2. 5 Pași Curați în Windows (Fără Programe de pe Internet) · 3. Când nu mai ajută setările: Upgrade SSD & RAM vs. Laptop Nou
+- **Checklist**: Am verificat Task Manager → Startup Apps și am oprit lansatoarele de jocuri la pornire. | Am păstrat cel puțin 20 GB (sau 15–20%) spațiu liber pe partiția C:. | Am verificat Windows Update + Windows Security (Quick Scan) fără programe terțe suspecte. | Laptopul stă pe birou tare (nu pe pat/pătură) pentru ca fantele de aerisire să respire.
+- **Întrebări Cheie (FAQ)**:
+  - *Programele de tip „RAM Booster” chiar accelerează calculatorul?* → Nu! Ele doar golesc memoria cache pe care Windows-ul o pregătise inteligent pentru programele tale dese, forțând sistemul să recitească totul de pe disc și făcând laptopul mai lent imediat după aceea.
+  - *Cât spațiu liber trebuie să las pe SSD ca Windows să nu încetinească?* → Ideal păstrează cel puțin 15%–20% din capacitatea totală a SSD-ului liberă (minim 20–30 GB pe un SSD de 256 GB) pentru fișierele temporare, update-uri și algoritmul de wear-leveling al controlerului SSD.
+  - *De ce merge laptopul foarte bine la priză, dar sacadează pe baterie?* → Pe baterie, Windows activează modul Power Saver care limitează frecvența procesorului (CPU) pentru autonomie. Pentru proiecte grele sau compilări, verifică Settings → System → Power & battery → Power mode.
+
+### 40. Google Drive, Docs, Forms & Sheets la Școală: Permisiuni Corecte, Teste Auto-Corectate & Istoric Versiuni
+- **EN Title**: Google Drive, Docs, Forms & Sheets for School: Smart Permissions, Auto-Graded Quizzes & Version History
+- **URL RO**: https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/
+- **URL EN**: https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/
+- **Categorie & Nivel**: Cloud & Birotică | Clasele V–VIII & Profesori · Cloud | 11 min citire
+- **Răspuns Rapid (TL;DR RO)**: Când trimiți o temă sau un proiect pe Google Drive, NU da tuturor „Anyone with the link → Editor”, altfel oricine îl poate șterge sau modifica fără urmă: folosește Viewer (doar citire) pentru predare, Commenter (sugestii) pentru feedback și Editor strict colegilor nominalizați pe e-mail. Dacă un coleg șterge din greșeală o pagină în Docs/Slides, o recuperezi în 5 secunde cu Ctrl+Alt+Shift+H (Version History). În Google Forms, activând „Make this a quiz”, testul se corectează automat și exportă notele direct în Google Sheets.
+- **Quick Answer (TL;DR EN)**: Never set a school Drive document to "Anyone with the link → Editor" unless you want strangers deleting your work: use Viewer for final submissions, Commenter for teacher feedback, and Editor strictly for teammates invited by email. Accidentally deleted paragraphs? Recover them in seconds with Version History (Ctrl+Alt+Shift+H). In Google Forms, enable "Make this a quiz" to auto-grade answers and stream results directly into Google Sheets.
+- **Cuprins Capitole RO**: 1. Viewer vs. Commenter vs. Editor: Cum Partajezi Corect în Google Drive · 2. Istoricul Versiunilor (Version History) & Testul Auto-Corectat în Google Forms · 3. Ai rămas fără cei 15 GB gratuiți? Unde se ascunde spațiul ocupat
+- **Checklist**: Am verificat că NU am lăsat „Anyone with the link → Editor” pe un document public. | Pentru predare temă am selectat cel puțin Viewer sau Commenter (nu Restricted dacă profesorul nu e adăugat nominal). | În Google Forms am pus „Clasa” ca Dropdown și am testat linkul în Incognito înainte de trimitere. | Am organizat folderul de școală pe ani și materii (ex: Clasa_7 / Informatica / Proiecte).
+- **Întrebări Cheie (FAQ)**:
+  - *De ce primește profesorul mesajul „You need access” când deschide tema mea?* → Ai copiat linkul din bara de sus lăsând permisiunea pe „Restricted” fără să adaugi adresa profesorului sau fără să schimbi pe „Anyone with the link → Viewer”.
+  - *Documentele create nativ în Google Docs/Sheets ocupă mult din cei 15 GB?* → Fișierele text Google Docs/Sheets sunt foarte ușoare (câțiva KB–MB), în timp ce fișierele video MP4, arhivele ZIP mari, pozele din Google Photos și atașamentele PDF grele din Gmail consumă 95% din spațiu.
+  - *Pot lucra în Google Docs sau Slides și când pică internetul?* → Da! În Google Drive → Settings → Offline poți bifa „Create, open and edit your recent Google Docs, Sheets, and Slides files on this device while offline” (funcționează în Chrome/Edge și sincronizează automat când revine conexiunea).
+
+### 41. Mi s-a spart contul de WhatsApp, Instagram sau TikTok! Protocol de Recuperare în 5 Pași & Oprire Șantaj Online
+- **EN Title**: Hacked WhatsApp, Instagram or TikTok? 5-Step Emergency Recovery & Anti-Extortion Playbook
+- **URL RO**: https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/
+- **URL EN**: https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/
+- **Categorie & Nivel**: Siguranță Cibernetică | Clasele V–VIII & Părinți · Recuperare Cont | 11 min citire
+- **Răspuns Rapid (TL;DR RO)**: Dacă ai dat click pe un link („Votează pentru Maria” / „Uite cine e în poză”) și ai introdus un cod din 6 sau 8 caractere, atacatorul a legat contul tău pe telefonul lui ca Dispozitiv Asociat (Linked Device) sau a schimbat parola! Acționează în primele 3 minute: (1) pe WhatsApp intră în Setări → Dispozitive asociate (Linked Devices) și dă Log Out tuturor sesiunilor necunoscute; (2) schimbă parola de la E-MAIL-ul principal primul; (3) activează Two-Step Verification (PIN 6 cifre) pe WhatsApp și 2FA pe Instagram/TikTok; (4) în caz de șantaj sau furt financiar, NU plăti niciodată — salvează capturi de ecran și sună la 119 / DNSC 1911.
+- **Quick Answer (TL;DR EN)**: If you clicked a friend’s "Vote for me" link and typed an 6- or 8-character code, attackers linked your WhatsApp to their laptop via Linked Devices or stole your session! Act in the first 3 minutes: (1) open WhatsApp → Settings → Linked Devices and log out any unknown browsers; (2) change your primary EMAIL password first; (3) enable WhatsApp Two-Step Verification PIN + Authenticator 2FA on Instagram/TikTok; (4) if facing online blackmail, NEVER pay—screenshot evidence, block, and tell a trusted adult or helpline immediately.
+- **Cuprins Capitole RO**: 1. De ce nu primești alertă clasică? Trucul „Dispozitive Asociate” (Linked Devices) · 2. Protocolul de Urgență în 5 Pași (Dacă ai pierdut deja accesul) · 3. Ce faci dacă apar poze sau date cu tine fără acord (GDPR & Dreptul la Ștergere)
+- **Checklist**: Am verificat WhatsApp → Dispozitive asociate și am confirmat că apar doar dispozitivele mele. | Am activat PIN-ul Two-Step Verification pe WhatsApp și 2FA (cu aplicație Authenticator) pe Instagram/TikTok. | Nu introduc niciodată coduri primite pe SMS/WhatsApp pe site-uri de „votare”, „premii” sau „verificare”. | Știu numerele oficiale de ajutor gratuit în România: 119 (protecția copilului / cyberbullying) și 1911 (DNSC incidente cibernetice).
+- **Întrebări Cheie (FAQ)**:
+  - *Am dat click pe linkul „Votează pentru nepoata mea”, dar nu am introdus niciun cod. Sunt în pericol?* → De obicei simplul click fără introducerea numărului de telefon sau a codului de 6–8 caractere și fără descărcarea unui fișier .apk/.exe nu compromite contul. Verifică totuși Dispozitive asociate din WhatsApp ca să fii 100% liniștit.
+  - *De ce nu trebuie să plătești niciodată în caz de șantaj online (sextortion)?* → Plata confirmă atacatorului că are de unde stoarce bani și duce imediat la cereri mai mari, nu la ștergerea fișierelor. Întrerupe contactul, salvează dovezile, blochează contul și cere imediat ajutorul părinților, al Poliției sau al liniei 119.
+  - *De ce e mai sigur Google Authenticator decât codul prin SMS pentru 2FA?* → Codurile SMS pot fi interceptate prin phishing sau clonare SIM (SIM swapping), în timp ce aplicațiile Authenticator generează coduri offline din 30 în 30 de secunde exclusiv pe telefonul tău fizic.
+
+### 42. Modelare & Imprimare 3D pentru Școală: Tinkercad, Export .STL, Slicer (Infill, Supports) & Carcase Arduino
+- **EN Title**: 3D Modeling & 3D Printing for Students: Tinkercad, .STL Export, Slicer Settings & Arduino Cases
+- **URL RO**: https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/
+- **URL EN**: https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/
+- **Categorie & Nivel**: Robotică & Maker Lab | Clasele VI–VIII · Modelare & Printare 3D | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: Drumul de la idee la obiect real în 3D are 3 etape clare: (1) Modelare CAD în browser gratuit cu Tinkercad (combinând forme Solid și decupaje Hole cu Group Ctrl+G); (2) Export ca fișier .STL (sau .3MF); (3) Slicing în Bambu Studio / PrusaSlicer / Cura pentru a genera codul .GCODE al imprimantei. Pentru proiecte școlare și carcase de senzori Arduino, alege filament PLA (fără miros toxic), Layer Height 0.20 mm, Infill 15–20% (Gyroid/Grid) și lasă o toleranță de +0.3 mm ca piesele să intre una în alta!
+- **Quick Answer (TL;DR EN)**: Turning an idea into a real 3D-printed part takes 3 steps: (1) CAD modeling free in your browser with Tinkercad (combining Solid shapes and Hole cutouts via Group Ctrl+G); (2) Exporting as .STL or .3MF; (3) Slicing in Bambu Studio / PrusaSlicer / Cura into printer .GCODE. For school and Arduino enclosures, print with PLA (low odor, crisp edges), 0.20 mm Layer Height, 15–20% Infill, 3 walls, and always add +0.3 mm tolerance so real components fit snugly.
+- **Cuprins Capitole RO**: 1. Tinkercad în 10 Minute: Operații Booleene (Solid + Hole) & Regula Toleranței de 0.3 mm · 2. Filament PLA vs. PETG & Cele 4 Reguli de Siguranță în Laborator · 3. Checklist de Export înainte de a trimite fișierul la imprimantă
+- **Checklist**: Am verificat dimensiunile în milimetri și am adăugat toleranță de +0.3–0.4 mm pentru îmbinări/senzori. | Piesa este așezată perfect plat pe planul de lucru (Z = 0) fără părți suspendate inutile. | Am exportat .STL / .3MF și am inspectat primele 5 straturi în Preview-ul Slicer-ului. | Am ales PLA pentru proiecte de birou/clasă sau PETG dacă piesa stă în soare/căldură.
+- **Întrebări Cheie (FAQ)**:
+  - *Ce este diferența dintre un fișier .STL și un fișier .GCODE?* → .STL descrie forma geometrică 3D a obiectului (o plasă de triunghiuri), în timp ce .GCODE este lista de instrucțiuni exacte (coordonate X/Y/Z, temperaturi și viteze) generată de Slicer pentru o anumită imprimantă 3D.
+  - *De ce se desprinde piesa de pe masa imprimantei la jumătatea printării?* → Cele mai frecvente cauze sunt grăsimea de pe degete pe placa de printare (curăță cu alcool izopropilic sau apă caldă cu detergent), temperatura prea mică a patului sau lipsa unui Brim pe o bază foarte îngustă.
+  - *Este Tinkercad complet gratuit pentru elevi și profesori?* → Da! Tinkercad (creat de Autodesk) rulează 100% gratuit direct în browser fără instalare și oferă inclusiv un simulator de circuite Arduino Uno + cod C++/Blocks.

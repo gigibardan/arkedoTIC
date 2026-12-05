@@ -19,7 +19,7 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Comparație Cursuri Private vs ArkyEdu: https://www.arkyedu.com/comparatie-scoli-private/
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
-- Index RAG Blog & Ghiduri (36 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
+- Index RAG Blog & Ghiduri (42 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
 - Contact didactic & suport: contact@arkyedu.com
 - Limbi suportate: Română (`https://www.arkyedu.com/`) & Engleză (`https://www.arkyedu.com/en/`, rute dedicate cu `hreflang`)
 
@@ -148,7 +148,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 5. Blog & Ghiduri Practice TIC (36 Subiecte Ample — 72 Pagini Bilingve RO & EN)
+## 5. Blog & Ghiduri Practice TIC (42 Subiecte Ample — 84 Pagini Bilingve RO & EN)
 - **Index Blog Română**: https://www.arkyedu.com/blog/
 - **Index Blog Engleză**: https://www.arkyedu.com/blog/en/
 - **Index LLM/RAG Blog (Markdown)**: https://www.arkyedu.com/blog-llm.txt
@@ -188,6 +188,12 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - [Git & GitHub de la Zero pentru Elevi: Repository, Commit-uri & Site Gratuit cu GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) ([EN](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/))
 - [ESP32 Wi-Fi, MQTT & Stație Meteo IoT: Senzor DHT22, Ecran OLED I2C & Server Web Local](https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/) ([EN](https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/))
 - [Ghid Admitere Liceu Mate-Info, Olimpiada OJI & Olimpiada TIC (Clasele V–VIII): Plan de Pregătire pe Luni](https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/) ([EN](https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/))
+- [SQL & Baze de Date Relaționale de la Zero: SELECT, WHERE, JOIN, GROUP BY & Siguranță](https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/) ([EN](https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/))
+- [Prompt Engineering pentru Școală: 12 Prompturi Testate pentru C++, Excel, Engleză & Profesori](https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/) ([EN](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/))
+- [De ce merge greu laptopul sau PC-ul? 7 Pași Siguri de Optimizare Windows (Task Manager, Startup & SSD)](https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/) ([EN](https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/))
+- [Google Drive, Docs, Forms & Sheets la Școală: Permisiuni Corecte, Teste Auto-Corectate & Istoric Versiuni](https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/) ([EN](https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/))
+- [Mi s-a spart contul de WhatsApp, Instagram sau TikTok! Protocol de Recuperare în 5 Pași & Oprire Șantaj Online](https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/) ([EN](https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/))
+- [Modelare & Imprimare 3D pentru Școală: Tinkercad, Export .STL, Slicer (Infill, Supports) & Carcase Arduino](https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/) ([EN](https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/))
 
 ---
 

@@ -99,11 +99,11 @@ Hub Dueluri RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - **Frontend:** React 19 SPA, TypeScript, Tailwind CSS v4, Web Audio API sintetizat, Canvas 2D / WebGL.
 - **Backend & Cloud:** Firebase Firestore + Auth, sincronizare dueluri 1v1 în timp real, catalog digital multi-școală conform GDPR.
 - **PWA & Offline:** Instalabilă gratuit ca aplicație nativă pe Android, iOS, Windows, macOS și Linux.
-- **SEO & AI Discovery:** Schema.org JSON-LD (`WebSite` cu `SearchAction`, `WebApplication`, `EducationalOrganization`, `Course`, `LearningResource`, `VideoGame`, `Quiz`, `DefinedTerm`, `BlogPosting`, `FAQPage`, `HowTo`, `ItemList`, `BreadcrumbList`), `hreflang` bilingv `ro`/`en`, sitemap XML cu 270+ URL-uri curate, feed RSS (`/rss.xml`), fișiere LLM (`/llms.txt`, `/llms-full.txt`, `/blog-llm.txt`, `/fise-llm.txt`, `/leonida-llm.txt`, `/laborator-ai-llm.txt`, `/laborator-algoritmi-llm.txt`, `/ai-catalog.json`), protocol IndexNow (`/a7f4e9c281b54d3e9f6a0c4b2e8d1a5c.txt`), imagini OG `1200×630` (`/og-cover.png`), `robots.txt` deschis pentru crawlere AI (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`).
+- **SEO & AI Discovery:** Schema.org JSON-LD (`WebSite` cu `SearchAction`, `WebApplication`, `EducationalOrganization`, `Course`, `LearningResource`, `VideoGame`, `Quiz`, `DefinedTerm`, `BlogPosting`, `FAQPage`, `HowTo`, `ItemList`, `BreadcrumbList`), `hreflang` bilingv `ro`/`en`, sitemap XML cu 280+ URL-uri curate, feed RSS (`/rss.xml`), fișiere LLM (`/llms.txt`, `/llms-full.txt`, `/blog-llm.txt`, `/fise-llm.txt`, `/leonida-llm.txt`, `/laborator-ai-llm.txt`, `/laborator-algoritmi-llm.txt`, `/ai-catalog.json`), protocol IndexNow (`/a7f4e9c281b54d3e9f6a0c4b2e8d1a5c.txt`), imagini OG `1200×630` (`/og-cover.png`), `robots.txt` deschis pentru crawlere AI (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`).
 
 ---
 
-## 6. Blog & Ghiduri Practice TIC (36 Subiecte Ample — 72 Pagini Bilingve RO & EN)
+## 6. Blog & Ghiduri Practice TIC (42 Subiecte Ample — 84 Pagini Bilingve RO & EN)
 Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/en/ (EN) · Index RAG Markdown: https://www.arkyedu.com/blog-llm.txt · Feed RSS: https://www.arkyedu.com/rss.xml
 
 1. **AI & ChatGPT la școală fără plagiat (Metoda R.C.C.L.)** — https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/ ([EN](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/))
@@ -142,6 +142,12 @@ Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/e
 34. **Git & GitHub de la Zero pentru Elevi: Repository, Commit-uri & GitHub Pages Gratuit** — https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/ ([EN](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/))
 35. **ESP32 Wi-Fi, MQTT & Stație Meteo IoT (DHT22, OLED I2C `0x3C` & Server JSON)** — https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/ ([EN](https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/))
 36. **Ghid Admitere Liceu Mate-Info, Olimpiada OJI & Olimpiada TIC (Plan V–VIII)** — https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/ ([EN](https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/))
+37. **SQL & Baze de Date Relaționale de la Zero (`SELECT`, `WHERE`, `JOIN`, `GROUP BY`)** — https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/ ([EN](https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/))
+38. **Prompt Engineering pentru Școală: 12 Prompturi Testate (C++, Excel, Engleză & Profesori)** — https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/ ([EN](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/))
+39. **Optimizare Laptop & PC Lent în Windows (Task Manager, Startup, SSD & Răcire)** — https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/ ([EN](https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/))
+40. **Google Drive, Docs, Forms & Sheets la Școală (Permisiuni, Teste Auto-Corectate & `/copy`)** — https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/ ([EN](https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/))
+41. **Cont Spart WhatsApp, Instagram & TikTok: Recuperare în 5 Pași & Oprire Șantaj (119 / DNSC 1911)** — https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/ ([EN](https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/))
+42. **Modelare & Imprimare 3D pentru Școală (Tinkercad, `.STL`, Infill, Supports & Carcase Arduino)** — https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/ ([EN](https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/))
 
 ---
 

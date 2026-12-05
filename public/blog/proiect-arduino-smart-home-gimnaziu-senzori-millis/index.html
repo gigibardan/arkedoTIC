@@ -22,11 +22,14 @@
   <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
   <meta property="og:locale" content="ro_RO">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Robotică Arduino &amp; IoT — Proiect Arduino Smart Home &amp; millis()">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Proiect Arduino Uno Smart Home gimnaziu: PIR, HC-SR04 &amp; millis() | ArkyEdu">
   <meta name="twitter:description" content="Ghid practic de robotică Arduino Uno pentru clasa a VIII-a (manual Art Klett 2025): pini digitali/analogici, Legea lui Ohm (220 Ω), senzori PIR, HC-SR04, MQ-2 și multitasking cu millis().">
-  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +66,12 @@
           "url": "https://www.arkyedu.com/pwa-512x512.png"
         }
       },
-      "image": "https://www.arkyedu.com/assets/og-blog.jpg"
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg",
+        "width": 1376,
+        "height": 768
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -543,7 +551,9 @@
       margin-bottom: 1rem;
     }
     @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
-    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.75rem; }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
     .tldr-box {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(45, 212, 191, 0.4);
@@ -759,6 +769,9 @@
 
         <h1 class="article-h1" itemprop="headline">Proiect Smart Home cu Arduino Uno pentru gimnaziu (VII–VIII): Senzori PIR, Ultrasonic HC-SR04, MQ-2 și millis()</h1>
         <p class="article-intro" itemprop="description">Capitolul de Robotică și Sisteme Inteligente din clasele a VII-a și a VIII-a este momentul în care codul C++ prinde viață în lumea reală: aprinde lumini stradale când se întunecă, ridică bariere la apropierea unei mașini și declanșează alarme la scurgeri de gaz. În acest ghid complet îți arătăm schema de pini, de ce nu trebuie să uiți rezistorul la LED și cum înlocuiești funcția blocantă delay() cu millis().</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-cat-robotics-iot.jpg" alt="Robotică Arduino &amp; IoT — Proiect Arduino Smart Home &amp; millis()" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
 
         <!-- Compact Share Bar (WhatsApp & Copy Link) -->
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">

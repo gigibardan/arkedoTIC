@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Printing &amp; Tinkercad for Students: STL &amp; Infill | ArkyEdu</title>
+  <meta name="description" content="Go from 3D shapes to real prints in Tinkercad: Solid + Hole boolean modeling, 0.3 mm fit tolerances, Slicer settings (Layer Height, Infill, Supports), PLA vs PETG, and Arduino sensor mounts.">
+  <meta name="keywords" content="tinkercad 3d printing tutorial students, stl vs gcode explained, best slicer settings infill layer height walls, pla vs petg school projects, 3d print tolerance 0.3mm arduino case, 3d modeling grades 6-8">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta property="article:section" content="Robotics &amp; Maker Lab">
+  <meta property="og:title" content="3D Printing &amp; Tinkercad for Students: STL &amp; Infill | ArkyEdu">
+  <meta property="og:description" content="Go from 3D shapes to real prints in Tinkercad: Solid + Hole boolean modeling, 0.3 mm fit tolerances, Slicer settings (Layer Height, Infill, Supports), PLA vs PETG, and Arduino sensor mounts.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Robotics &amp; Maker Lab — Tinkercad &amp; 3D Printing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Printing &amp; Tinkercad for Students: STL &amp; Infill | ArkyEdu">
+  <meta name="twitter:description" content="Go from 3D shapes to real prints in Tinkercad: Solid + Hole boolean modeling, 0.3 mm fit tolerances, Slicer settings (Layer Height, Infill, Supports), PLA vs PETG, and Arduino sensor mounts.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/#article",
+      "headline": "3D Modeling & 3D Printing for Students: Tinkercad, .STL Export, Slicer Settings & Arduino Cases",
+      "description": "Go from 3D shapes to real prints in Tinkercad: Solid + Hole boolean modeling, 0.3 mm fit tolerances, Slicer settings (Layer Height, Infill, Supports), PLA vs PETG, and Arduino sensor mounts.",
+      "keywords": "tinkercad 3d printing tutorial students, stl vs gcode explained, best slicer settings infill layer height walls, pla vs petg school projects, 3d print tolerance 0.3mm arduino case, 3d modeling grades 6-8",
+      "articleSection": "Robotics & Maker Lab",
+      "inLanguage": "en",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/en/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ICT Blog & Guides",
+          "item": "https://www.arkyedu.com/blog/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tinkercad & 3D Printing",
+          "item": "https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between an .STL file and a .GCODE file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": ".STL stores the 3D triangle mesh geometry of your object, while .GCODE contains the machine-specific X/Y/Z toolpaths, temperatures, and speeds generated by your Slicer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my 3D print detach halfway through?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually skin oils on the build plate (wash with warm dish soap or isopropyl alcohol), too little bed heat, or printing a narrow base without a Brim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Tinkercad free for students and classrooms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Autodesk Tinkercad runs 100% free in the browser with no install required and even includes an Arduino Uno circuit + code simulator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hole size fits standard M3 robotics screws?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use 3.3–3.4 mm for a loose clearance hole where the bolt slides through, or 2.7–2.8 mm if you want an M3 screw to self-thread directly into the plastic."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Tinkercad & 3D Printing",
+      "description": "Turning an idea into a real 3D-printed part takes 3 steps: (1) CAD modeling free in your browser with Tinkercad (combining Solid shapes and Hole cutouts via Group Ctrl+G); (2) Exporting as .STL or .3MF; (3) Slicing in Bambu Studio / PrusaSlicer / Cura into printer .GCODE. For school and Arduino enclosures, print with PLA (low odor, crisp edges), 0.20 mm Layer Height, 15–20% Infill, 3 walls, and always add +0.3 mm tolerance so real components fit snugly.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Never touch the hot nozzle (~215 °C) or heated print bed (~60–80 °C) while printing or cooling."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Keep the room ventilated and keep paper or loose sleeves away from moving belts and gantries."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Always inspect Layer 1 in Slicer Preview: if one leg hovers 0.5 mm above the bed, the print will turn into plastic spaghetti."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Rotate parts flat on the build plate (flip a T-shape upside down) so gravity works with you instead of wasting support material."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Grade 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Grade 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Grade 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Grade 8</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/" class="lang-pill" title="Modelare &amp; Imprimare 3D pentru Școală: Tinkercad, Export .STL, Slicer (Infill, Supports) &amp; Carcase Arduino">RO</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Robotics &amp; Maker Lab</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Tinkercad &amp; 3D Printing</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">Robotics &amp; Maker Lab</span>
+          <span aria-hidden="true">·</span>
+          <span>Grades 6–8 · 3D Modeling &amp; Printing</span>
+          <span aria-hidden="true">·</span>
+          <span>12 min read</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-01">Updated 2026-12-01</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">3D Modeling &amp; 3D Printing for Students: Tinkercad, .STL Export, Slicer Settings &amp; Arduino Cases</h1>
+        <p class="article-intro" itemprop="description">Students start 3D graphics in Grade 6 and wire Arduino sensors or mobile robots in Grades 7–8. 3D printing connects both skills: design your own HC-SR04 ultrasonic sensor bracket or robot chassis in millimeters inside a browser, then watch a school maker-lab printer bring it to life.</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-cat-robotics-iot.jpg" alt="Robotics &amp; Maker Lab — Tinkercad &amp; 3D Printing" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=3D%20Modeling%20%26%203D%20Printing%20for%20Students%3A%20Tinkercad%2C%20.STL%20Export%2C%20Slicer%20Settings%20%26%20Arduino%20Cases%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fen%2F3d-printing-tinkercad-stl-slicer-infill-student-projects-guide%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copy guide link</button>
+          <a href="https://www.arkyedu.com/blog/en/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← ICT Blog & Guides</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Quick Answer (TL;DR)</div>
+          <p class="tldr-text">Turning an idea into a real 3D-printed part takes 3 steps: (1) CAD modeling free in your browser with Tinkercad (combining Solid shapes and Hole cutouts via Group Ctrl+G); (2) Exporting as .STL or .3MF; (3) Slicing in Bambu Studio / PrusaSlicer / Cura into printer .GCODE. For school and Arduino enclosures, print with PLA (low odor, crisp edges), 0.20 mm Layer Height, 15–20% Infill, 3 walls, and always add +0.3 mm tolerance so real components fit snugly.</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Table of Contents</div>
+          <ol class="toc-list">
+            <li><a href="#tinkercad-solid-hole-tolerance">1. Tinkercad in 10 Minutes: Solid + Hole Booleans &amp; The 0.3 mm Tolerance Rule</a></li>
+            <li><a href="#pla-vs-petg-lab-safety">2. PLA vs. PETG Filament &amp; 4 Essential Maker-Lab Safety Rules</a></li>
+            <li><a href="#pre-print-export-check">3. Checking Time &amp; Filament Cost Before Printing</a></li>
+            <li><a href="#checklist-h">Pre-Print 3D Slicing Checklist</a></li>
+            <li><a href="#labs-h">Connect 3D Design with Robotics on ArkyEdu</a></li>
+            <li><a href="#faq-h">Frequently Asked Questions (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="tinkercad-solid-hole-tolerance">
+            <h2>1. Tinkercad in 10 Minutes: Solid + Hole Booleans &amp; The 0.3 mm Tolerance Rule</h2>
+            <p>Unlike freehand 3D painting, CAD tools like Tinkercad work in exact millimeters. You build complex enclosures from primitive shapes (Boxes, Cylinders) using Solid mode to add plastic and Hole mode to carve cutouts when grouped (Ctrl+G).</p>
+            <p>No. 1 beginner mistake: if an HC-SR04 sensor measures 45.0 mm wide and you cut an exact 45.0 mm slot, melted plastic expansion will make it too tight! Always add 0.3–0.4 mm clearance (45.4 mm) for snug fits or 0.6 mm for sliding lids.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Student Slicer Cheat Sheet (Cura / PrusaSlicer / Bambu Studio)</caption>
+                      <thead><tr><th>Slicer Setting</th><th>Recommended School Default</th><th>What It Controls</th></tr></thead>
+                      <tbody><tr><td>Layer Height</td><td>0.20 mm (0.12 mm for fine text)</td><td>Vertical smoothness vs. total print time</td></tr><tr><td>Infill Density</td><td>15% – 20% (Gyroid / Grid)</td><td>Internal structure; above 40% is rarely needed for student parts</td></tr><tr><td>Wall Loops / Perimeters</td><td>2 – 3 walls</td><td>Shell thickness gives 80% of real part strength</td></tr><tr><td>Supports</td><td>Tree / Organic (only &gt; 45° overhang)</td><td>Holds mid-air overhangs; rotate parts flat to avoid them</td></tr><tr><td>Bed Adhesion (Brim)</td><td>Brim on tall or thin parts only</td><td>Stops narrow corners from peeling off the heated bed</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="pla-vs-petg-lab-safety">
+            <h2>2. PLA vs. PETG Filament &amp; 4 Essential Maker-Lab Safety Rules</h2>
+            <p>For 90% of classroom projects, pick PLA filament (cornstarch-based): it prints cleanly around 200–215 °C with minimal warping and low odor. Only switch to PETG if your 3D-printed weather station case will sit outdoors in direct summer sunlight (PLA softens above ~55 °C).</p>
+            <ol><li>Never touch the hot nozzle (~215 °C) or heated print bed (~60–80 °C) while printing or cooling.</li><li>Keep the room ventilated and keep paper or loose sleeves away from moving belts and gantries.</li><li>Always inspect Layer 1 in Slicer Preview: if one leg hovers 0.5 mm above the bed, the print will turn into plastic spaghetti.</li><li>Rotate parts flat on the build plate (flip a T-shape upside down) so gravity works with you instead of wasting support material.</li></ol>
+            
+            
+            
+            <div class="callout-tip">
+                    <div class="callout-title">From 3D Parts to Arduino Smart City on ArkyEdu</div>
+                    <p style="margin:0;">Use /oras/en/ to plan real Arduino enclosures: drill two Ø 16.4 mm holes spaced 26 mm center-to-center for an HC-SR04 ultrasonic sensor or design a neat housing for your SG90 servo gate.</p>
+                  </div>
+          </section>
+
+          <section class="art-section" id="pre-print-export-check">
+            <h2>3. Checking Time &amp; Filament Cost Before Printing</h2>
+            <p>Check Slicer estimates before sending files to the printer: a typical 8×5 cm robot bracket prints in 35–75 minutes and uses roughly 15–25 grams of PLA (under $0.50 in material).</p>
+            
+            
+            
+            
+            
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Pre-Print 3D Slicing Checklist</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Checked dimensions in millimeters and added +0.3–0.4 mm tolerance for sensor slots or lids.</li>
+            <li>Part rests completely flat on the build plate (Z = 0) with overhangs minimized.</li>
+            <li>Exported .STL / .3MF and inspected Layer 1 + overhangs in Slicer Preview.</li>
+            <li>Picked PLA for indoor desk/robot parts or PETG for hot outdoor enclosures.</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Connect 3D Design with Robotics on ArkyEdu</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/cursuri/paint-3d/" class="link-card">
+                <div class="link-card-title">3D Modeling in Paint 3D Mission (Grade 6) →</div>
+                <div class="link-card-desc">Build foundational 3D spatial intuition with primitive shapes.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/g8_robot_a/" class="link-card">
+                <div class="link-card-title">Arduino Uno &amp; Sensors Mission (Grade 8) →</div>
+                <div class="link-card-desc">Learn exact HC-SR04, PIR, and SG90 servo pinouts and use cases.</div>
+              </a>
+            <a href="https://www.arkyedu.com/oras/en/" class="link-card">
+                <div class="link-card-title">Arkedo Smart City: Arduino IoT Lab →</div>
+                <div class="link-card-desc">Test Smart Home &amp; robot circuits ready for custom 3D cases.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/" class="link-card">
+                <div class="link-card-title">Arduino Mobile Robot Guide (L298N &amp; Line Follower) →</div>
+                <div class="link-card-desc">Wire the complete robot drivetrain to mount inside your 3D chassis.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Frequently Asked Questions</h2>
+          <div class="faq-block">
+              <div class="faq-question">What is the difference between an .STL file and a .GCODE file?</div>
+              <div class="faq-answer">.STL stores the 3D triangle mesh geometry of your object, while .GCODE contains the machine-specific X/Y/Z toolpaths, temperatures, and speeds generated by your Slicer.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Why did my 3D print detach halfway through?</div>
+              <div class="faq-answer">Usually skin oils on the build plate (wash with warm dish soap or isopropyl alcohol), too little bed heat, or printing a narrow base without a Brim.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Is Tinkercad free for students and classrooms?</div>
+              <div class="faq-answer">Yes! Autodesk Tinkercad runs 100% free in the browser with no install required and even includes an Arduino Uno circuit + code simulator.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">What hole size fits standard M3 robotics screws?</div>
+              <div class="faq-answer">Use 3.3–3.4 mm for a loose clearance hole where the bolt slides through, or 2.7–2.8 mm if you want an M3 screw to self-thread directly into the plastic.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">More Study Guides</h2>
+            <a href="https://www.arkyedu.com/blog/en/" class="card-link">← Back to Blog Index</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/en/first-school-website-grade-8-html5-https-google-sites/" class="link-card">
+                  <div class="link-card-title">HTML5, HTTPS &amp; Google Sites →</div>
+                  <div class="link-card-desc">Complete Grade 8 web design guide: semantic HTML5 page template, UTF-8 charset, HTTP vs HTTPS security, relative vs absolute links, basic SEO, and publishing in Google Sites.</div>
+                </a>
+            <a href="/blog/en/arduino-smart-home-school-project-sensors-millis/" class="link-card">
+                  <div class="link-card-title">Arduino Smart Home &amp; millis() →</div>
+                  <div class="link-card-desc">Practical Grade 7–8 Arduino Uno robotics guide: digital vs analog A0–A5 pins, Ohm’s Law 220 Ω LED resistors, PIR motion, HC-SR04 distance, MQ-2 gas alarm, and non-blocking millis().</div>
+                </a>
+            <a href="/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/" class="link-card">
+                  <div class="link-card-title">IoT Robotics: Arduino vs ESP32 &amp; PWM →</div>
+                  <div class="link-card-desc">Complete student robotics guide: Arduino Uno vs ESP32 vs BBC Micro:bit comparison, 5V vs 3.3V safety, PWM duty cycle, I2C wiring, and 7 breadboard mistakes to avoid.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Free ICT & Coding Education.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Home</a> • <a href="https://www.arkyedu.com/blog/en/" style="color: var(--accent);">ICT Blog & Guides</a> • <a href="https://www.arkyedu.com/glosar/en/" style="color: var(--accent);">Glossary (44)</a> • <a href="https://www.arkyedu.com/rss.xml" style="color: var(--accent);">RSS</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>

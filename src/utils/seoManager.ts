@@ -163,6 +163,7 @@ export async function updateDynamicSeo(
   let hasPairedEnRoute = view === 'catalog';
   let robotsContent = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
   let dynamicJsonLd: Record<string, unknown> | null = null;
+  let blogArticleSocialImage: string | null = null;
 
   if (view === 'superadmin') {
     title = isEn ? 'School Admin Panel | ArkyEdu' : 'Administrare Școli & Clase | ArkyEdu';
@@ -344,7 +345,7 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'blog') {
-    const { findBlogArticleBySlug } = await import('../data/blog');
+    const { findBlogArticleBySlug, getBlogCategoryOgImage } = await import('../data/blog');
     if (requestToken !== activeSeoRequestToken) return;
     const article = findBlogArticleBySlug(blogSlug);
     hasPairedEnRoute = true;
@@ -356,6 +357,39 @@ export async function updateDynamicSeo(
       hreflangEnUrl = `${BASE_URL}/blog/en/${article.en.slug}/`;
       hreflangXDefaultUrl = hreflangRoUrl;
       canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      blogArticleSocialImage = getBlogCategoryOgImage(article.category, true);
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            '@id': `${canonicalUrl}#article`,
+            headline: content.title,
+            description: content.metaDescription,
+            keywords: content.keywords,
+            articleSection: content.categoryLabel,
+            inLanguage: isEn ? 'en' : 'ro',
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt,
+            isAccessibleForFree: true,
+            mainEntityOfPage: canonicalUrl,
+            image: {
+              '@type': 'ImageObject',
+              url: blogArticleSocialImage,
+              width: 1376,
+              height: 768,
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: content.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        ],
+      };
     } else {
       title = isEn
         ? 'ICT, Coding & Tech Guides Blog (Grades 5–8) | ArkyEdu'
@@ -661,7 +695,7 @@ export async function updateDynamicSeo(
       : view === 'algolab'
       ? `${BASE_URL}/assets/algo-lab-hero.jpg`
       : view === 'blog'
-      ? `${BASE_URL}/assets/og-blog.jpg`
+      ? blogArticleSocialImage || `${BASE_URL}/assets/og-blog.jpg`
       : view === 'fise'
       ? `${BASE_URL}/assets/og-worksheets.jpg`
       : view === 'arcade' || view === 'duel'

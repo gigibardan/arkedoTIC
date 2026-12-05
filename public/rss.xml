@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Tue, 01 Dec 2026 20:21:44 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 20:52:54 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -13,6 +13,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/</guid>
     <pubDate>Mon, 02 Nov 2026 09:00:00 GMT</pubDate>
     <category>AI &amp; Competențe Digitale</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Elevii de gimnaziu pot folosi ChatGPT sau Gemini ca pe un meditator digital, nu ca pe un automat de copiat teme. Formula câștigătoare este metoda în 4 pași (Rol + Context + Cerință + Limită): cere explicații pas cu pas și indicii, verifică mereu datele din manual și nu introduce niciodată date personale sau poze cu colegii.</description>
   </item>
   <item>
@@ -21,6 +22,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/</guid>
     <pubDate>Mon, 02 Nov 2026 09:00:00 GMT</pubDate>
     <category>AI &amp; Digital Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Middle school students should use ChatGPT or Gemini as an interactive tutor rather than a copy-paste homework machine. Use the 4-part prompt method (Role + Context + Request + Limit) to ask for hints and step-by-step explanations, verify every fact against school textbooks, and never enter personal data.</description>
   </item>
   <item>
@@ -29,6 +31,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/</guid>
     <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
     <category>Programare C++ &amp; Algoritmică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Majoritatea problemelor C++ la gimnaziu provin din 5 capcane clasice: scrierea lui = (atribuire) în loc de == (egalitate) în if, punerea unui ; chiar după paranteza if(...) sau while(...), uitarea actualizării lui n = n / 10 în buclă (buclă infinită), neinițializarea sumei s = 0 și netratarea cazului special n = 0 la algoritmii pe cifre.</description>
   </item>
   <item>
@@ -37,6 +40,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/</guid>
     <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ Coding &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Nine out of ten middle school C++ bugs come from five traps: writing = instead of == inside if(), placing a stray semicolon right after if(...) or while(...), forgetting n = n / 10 inside a digit loop (infinite loop), leaving sums uninitialized instead of int s = 0, and skipping the edge case n = 0.</description>
   </item>
   <item>
@@ -45,6 +49,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/</guid>
     <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
     <category>Excel &amp; Calcul Tabelar</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>Orice formulă Excel începe obligatoriu cu semnul =. În România (setări regionale RO), argumentele din funcții precum =IF(B2&gt;=5; &quot;Admis&quot;; &quot;Respins&quot;) se separă prin punct și virgulă (;), nu prin virgulă. Pentru a bloca o celulă când tragi formula în jos (Autofill), apasă F4 pentru a obține referința absolută $A$1.</description>
   </item>
   <item>
@@ -53,6 +58,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/</guid>
     <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
     <category>Spreadsheets &amp; Office Skills</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>Every spreadsheet formula must start with =. Depending on your computer’s regional settings, function arguments are separated by a comma (US/UK) or semicolon (many European locales). Press F4 to turn A1 into an absolute reference ($A$1) so Autofill keeps pointing to the exact same cell.</description>
   </item>
   <item>
@@ -61,6 +67,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/</guid>
     <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
     <category>Securitate Cibernetică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Cele mai multe conturi de Roblox, TikTok sau WhatsApp ale elevilor se pierd prin inginerie socială și phishing (site-uri de „Free Robux”, mesaje false de vot pe WhatsApp sau fișiere pe Discord), nu prin spargeri complexe. Activează autentificarea în 2 pași (2FA), verifică domeniul exact din bara de adresă și folosește fraze-parolă unice. În caz de hărțuire sau șantaj online, salvează capturi de ecran și sună gratuit la 119.</description>
   </item>
   <item>
@@ -69,6 +76,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/</guid>
     <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
     <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Most student accounts on Roblox, Discord, or WhatsApp are hijacked through social engineering—fake &quot;Free Robux&quot; pages, compromised WhatsApp &quot;vote for my cousin&quot; links, or shady Discord game downloads—not complex hacking. Turn on 2-Factor Authentication (2FA), inspect the exact domain before signing in, use unique passphrases, and save screenshots if cyberbullying occurs.</description>
   </item>
   <item>
@@ -77,6 +85,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/word-google-docs-referate-scolare-diacritice-margini-cuprins/</guid>
     <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
     <category>Word &amp; Tehnoredactare</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>Un referat școlar de nota 10 folosește tastatura „Română (Standard)” pentru ș și ț cu virgulă (nu cu sedilă), aliniere Justify (Stânga-Dreapta), font lizibil de 12 pt (Calibri, Arial sau Times New Roman), spațiu DUPĂ semnele de punctuație (niciodată înainte) și stiluri Heading 1/2 pentru cuprins automat și export curat în format PDF.</description>
   </item>
   <item>
@@ -85,6 +94,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/word-google-docs-school-reports-margins-headers-pdf/</guid>
     <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
     <category>Word Processing &amp; Layout</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>An A+ school paper uses A4 margins (2.5 cm / 1 inch), a consistent 12 pt font (Calibri, Arial, or Times New Roman), Justify paragraph alignment, Heading 1/2 styles for an automatic Table of Contents, &quot;Different First Page&quot; to hide the cover page number, and a final PDF export so layout never shifts.</description>
   </item>
   <item>
@@ -93,6 +103,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/</guid>
     <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
     <category>Programare Vizuală Scratch</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Scena din Scratch 3.0 are lățimea de 480 de pași (X de la -240 la +240) și înălțimea de 360 de pași (Y de la -180 la +180), cu centrul în (0, 0). Un joc complet are nevoie de 4 elemente: inițializare la „Când se dă click pe steag verde”, buclă „La infinit” pentru mișcare, condiție „Dacă atinge...” pentru coliziuni și o variabilă „Scor” care se resetează mereu la 0 la început.</description>
   </item>
   <item>
@@ -101,6 +112,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/</guid>
     <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
     <category>Scratch Visual Coding</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>The Scratch 3.0 stage spans 480 steps wide (X from -240 to +240) and 360 steps tall (Y from -180 to +180), centered at (0, 0). Every working game follows four building blocks: reset variables and positions under &quot;When green flag clicked&quot;, wrap controls in a &quot;Forever&quot; loop, check collisions with &quot;If touching...&quot;, and delete clones when they leave the stage.</description>
   </item>
   <item>
@@ -109,6 +121,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/primul-site-web-clasa-8-html5-https-google-sites/</guid>
     <pubDate>Fri, 13 Nov 2026 09:00:00 GMT</pubDate>
     <category>Web Design &amp; Tehnologii Web</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Orice pagină web modernă se bazează pe HTML5 semantic (&lt;!DOCTYPE html&gt;, &lt;head&gt; pentru metadate și &lt;body&gt; pentru conținut vizibil cu &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;). În clasa a VIII-a poți construi atât pagini scrise direct în HTML5 cu Notepad++/VS Code, cât și site-uri multipage publice pe HTTPS prin Google Sites, respectând ierarhia de titluri H1–H3 și descrieri alt pentru imagini.</description>
   </item>
   <item>
@@ -117,6 +130,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/first-school-website-grade-8-html5-https-google-sites/</guid>
     <pubDate>Fri, 13 Nov 2026 09:00:00 GMT</pubDate>
     <category>Web Design &amp; HTML5</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Every modern webpage starts with semantic HTML5 (&lt;!DOCTYPE html&gt;, &lt;head&gt; for metadata like UTF-8 charset and title, and &lt;body&gt; with &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, and &lt;footer&gt;). Whether coding from scratch or launching a multipage project in Google Sites, verify HTTPS security, use one clear &lt;h1&gt; per page, add alt descriptions to images, and preview mobile responsiveness.</description>
   </item>
   <item>
@@ -125,6 +139,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/</guid>
     <pubDate>Sat, 14 Nov 2026 09:00:00 GMT</pubDate>
     <category>Robotică Arduino &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Un proiect Smart Home cu Arduino Uno (conform programei și manualului Art Klett clasa a VIII-a) combină citirea senzorilor pe pini digitali (PIR mișcare, HC-SR04 ultrasonic) sau analogici A0–A5 (fotorezistor LDR, senzor gaz MQ-2) cu actuatori (LED cu rezistor de 220 Ω, servomotor SG90 pe PWM ~). Folosește millis() în locul lui delay() ca alerta de gaz să răspundă instant chiar când bariera se mișcă.</description>
   </item>
   <item>
@@ -133,6 +148,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/arduino-smart-home-school-project-sensors-millis/</guid>
     <pubDate>Sat, 14 Nov 2026 09:00:00 GMT</pubDate>
     <category>Arduino Robotics &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>A reliable middle school Arduino Uno Smart Home reads digital sensors (PIR motion, HC-SR04 ultrasonic) and analog A0–A5 inputs (LDR photoresistor, MQ-2 gas sensor) to drive actuators (220 Ω resistor-protected LEDs, PWM ~ SG90 servo gates). Replace blocking delay() calls with millis() timers so emergency alarms always trigger immediately.</description>
   </item>
   <item>
@@ -141,6 +157,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Hardware &amp; Părinți</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Pentru gimnaziu (Word, Excel, PowerPoint, browser cu 15 tab-uri, Scratch 3.0, C++ în Code::Blocks și Arduino IDE), specificația optimă în 2026 este: procesor Intel Core i3/i5 (gen. 12+) sau AMD Ryzen 3/5 (seria 5000/7000+), minimum 16 GB RAM (sau 8 GB cu posibilitate de upgrade), stocare SSD NVMe de 512 GB (fără HDD mecanic!), ecran IPS Full HD mat (1920×1080) și tastatură cu layout complet.</description>
   </item>
   <item>
@@ -149,6 +166,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/choosing-student-laptop-pc-middle-school-cpu-ram-ssd-guide/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Hardware &amp; Parents</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>For middle school ICT and coding (Docs, Excel, browser research, Scratch 3.0, C++, and Arduino IDE), the sweet-spot spec is an Intel Core i3/i5 (12th gen+) or AMD Ryzen 3/5 (5000/7000+), 16 GB RAM (or upgradeable 8 GB), a 512 GB NVMe SSD (avoid mechanical HDDs), a matte 1080p IPS display, and standard USB/HDMI ports.</description>
   </item>
   <item>
@@ -157,6 +175,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/prezentari-powerpoint-regula-6x6-modelare-3d-scoala/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Prezentări &amp; Grafică 3D</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>O prezentare școlară reușită respectă Regula 6×6 (maximum 6 idei scurte pe diapozitiv, maximum 6 cuvinte pe rând), folosește un font mare (minim 24 pt pentru text, 36–44 pt pentru titlu), asigură contrast puternic între fundal și text, folosește o singură tranziție discretă (Fade/Push) și nu pune pe slide-uri tot discursul — slide-ul susține prezentatorul, nu îl citește în locul lui.</description>
   </item>
   <item>
@@ -165,6 +184,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/powerpoint-6x6-rule-school-presentations-paint-3d-guide/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Slides &amp; 3D Design</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>An A+ school deck follows the 6×6 Rule (no more than 6 bullets per slide, roughly 6 words per line), enforces large readable type (24 pt+ body, 36–44 pt titles), uses high text-to-background contrast, sticks to one subtle transition (Fade/Morph), and keeps spoken details inside Speaker Notes instead of crowding slides.</description>
   </item>
   <item>
@@ -173,6 +193,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/cursuri-programare-copii-gratuit-vs-academii-private-logiscool/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Ghid Părinți &amp; Economii</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Un copil de 10–15 ani NU are nevoie de un abonament de 4.000–6.000 lei/an la o academie privată ca să devină pasionat de programare și tehnologie. Cu 2 sesiuni a câte 30 de minute pe săptămână pe ArkyEdu (100% gratuit, aliniat programei OMEN 3393/2017 &amp; OM 5420/2024), elevul parcurge progresiv Scratch 3.0, C++, Excel, HTML5, securitate cibernetică și robotică Arduino IoT — cu diplome 1–10 și 28 jocuri arcade.</description>
   </item>
   <item>
@@ -181,6 +202,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/free-kids-coding-platforms-vs-paid-academies-parents-guide/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Parents &amp; Education Guide</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Parents do not need $1,000+/year private coding subscriptions to raise tech-fluent kids. With two focused 30-minute sessions per week on ArkyEdu (100% free, zero ads, bilingual EN/RO), students ages 10–15 progress systematically from Scratch 3.0 to real C++, Excel formulas, HTML5, cybersecurity, and Arduino IoT—reinforced by 28 retro arcade games and live 1v1 duels.</description>
   </item>
   <item>
@@ -189,6 +211,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/ghid-profesor-tic-catalog-digital-olimpiada-gimnaziu/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Profesori &amp; Olimpiadă</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>În laboratoarele școlare cu calculatoare eterogene și timp limitat la 50 de minute, ArkyEdu elimină blocajele de instalare (Code::Blocks, Excel, Arduino IDE rulează direct în browser), aliniază toate cele 40 de module la programa OMEN 3393/2017 &amp; OM 5420/2024, oferă Portal Profesor cu catalog digital pe bareme 1–10 (izolare multi-școală GDPR + export PDF/CSV) și transformă ultimele 10 minute ale orei în recapitulare prin dueluri 1v1.</description>
   </item>
   <item>
@@ -197,6 +220,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/ict-teacher-playbook-digital-gradebook-olympiad-prep-guide/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
     <category>Teachers &amp; Olympiad Prep</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>In school labs with mixed hardware and tight 50-minute periods, ArkyEdu removes installation bottlenecks (C++, Excel, Scratch, HTML5, and Arduino labs run directly in the browser), provides a free Teacher Portal with automated 1–10 rubric grading and multi-school GDPR isolation, and turns the final 10 minutes into high-energy review via 4-character-code 1v1 duels.</description>
   </item>
   <item>
@@ -205,6 +229,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Siguranță AI &amp; Media</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>În 2026, un deepfake audio sau video convingător poate fi generat din doar 3–5 secunde de voce sau o singură fotografie. Nu te baza pe „ochiul liber” sau pe un singur detector automat: aplică metoda C.R.I.F. (Context, Resurse/Sursă, Indicii tehnice, Fapte verificate în 3 locuri) și stabilește în familie un cuvânt-cheie secret pentru apelurile de urgență.</description>
   </item>
   <item>
@@ -213,6 +238,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>AI Safety &amp; Media Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>In 2026, convincing fake audio or video can be generated from just 3–5 seconds of someone’s voice or a single selfie. Never rely on intuition alone or one automated detector: use the C.R.I.F. method (Context, Resource/Source, Indicators, Fact-check across 3 outlets) and set up a secret family safe-word for urgent phone calls.</description>
   </item>
   <item>
@@ -221,6 +247,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Olimpiadă</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Diferența dintre 40 de puncte (Time Limit Exceeded) și 100 de puncte la OJI sau la testarea de admitere mate-info ține de 4 tehnici C++ esențiale: calculul corect al complexității (max ~10^7–10^8 operații/secundă), testul de primalitate în O(√n) cu d*d &lt;= n, vectorii de frecvență fr[x] în O(n) în loc de două bucle O(n^2) și căutarea binară fără buclă infinită (left &lt;= right, mid = left + (right - left)/2).</description>
   </item>
   <item>
@@ -229,6 +256,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>The gap between a 40-point Time Limit Exceeded and a 100-point Olympiad submission comes down to four core C++ habits: matching your algorithm’s Big-O complexity to N (~10^7–10^8 ops/sec), checking primality in O(√n) with d*d &lt;= n, counting values in O(n) with frequency arrays fr[x]++, and writing bug-free binary search (left &lt;= right, mid = left + (right - left)/2).</description>
   </item>
   <item>
@@ -237,6 +265,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/sistem-binar-ascii-rgb-porti-logice-arhitectura-von-neumann/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Algoritmi &amp; Arhitectură</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Orice calculator înțelege doar două stări electrice: 0 (Oprit / 0V) și 1 (Pornit / +5V), numite biți. Grupați câte 8 biți formează 1 Byte (0–255), suficient pentru o literă ASCII sau o componentă de culoare RGB. Milioane de porți logice (AND, OR, NOT, XOR) construite din tranzistori calculează adunări și decizii în interiorul CPU-ului prin ciclul infinit Fetch → Decode → Execute.</description>
   </item>
   <item>
@@ -245,6 +274,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/binary-ascii-rgb-logic-gates-von-neumann-cpu-architecture/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Algorithms &amp; Architecture</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Computers only understand two voltage states—0 (OFF) and 1 (ON)—called bits. Eight bits make 1 Byte (0–255), enough for an ASCII letter or one RGB color channel. Millions of transistor logic gates (AND, OR, NOT, XOR) add numbers inside the ALU while the CPU runs the endless Fetch → Decode → Execute loop.</description>
   </item>
   <item>
@@ -253,6 +283,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Inteligență Artificială</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Un Model Lingvistic Mare (LLM — ChatGPT, Gemini, Claude) NU gândește ca un om și nu caută într-o bază de date cu fapte garantate. El sparge textul în bucăți numerice numite tokeni (~3–4 caractere fiecare) și prezice statistic următorul token cel mai probabil folosind funcția Softmax și parametrul Temperature. Tocmai pentru că optimizează „plauzibilitatea stilistică”, nu adevărul, LLM-ul poate inventa convingător citări sau formule false (halucinații AI).</description>
   </item>
   <item>
@@ -261,6 +292,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Artificial Intelligence</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>A Large Language Model (LLM) does NOT think like a human or look up verified encyclopedia facts. It splits text into numeric chunks called tokens (~3–4 characters each) and predicts the most statistically probable next token using Softmax and a Temperature setting. Because it optimizes linguistic plausibility rather than ground truth, an LLM can invent false citations or math answers convincingly (AI hallucinations).</description>
   </item>
   <item>
@@ -269,6 +301,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/gta-6-gaming-educativ-vice-leonida-tehnologie-tic-programare/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Gaming &amp; Educație Tech</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Copiii sunt fascinați în 2026 de lumi Open-World precum GTA 6 (Statul Leonida, Lucia &amp; Jason), Roblox sau Minecraft. În loc de interdicții oarbe sau „scroll pasiv”, aceleași mecanici captivante (hartă GPS, coordonate X/Y, misiuni pe regiuni, vehicule, sistem Heat 1★–5★ și Economy) pot fi folosite pozitiv pentru a preda Binar, C++, formule Excel, HTML5 și Arduino IoT — exact cum face hub-ul sigur și 100% non-violent Vice Leonida de pe ArkyEdu.</description>
   </item>
   <item>
@@ -277,6 +310,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/gta-6-educational-gaming-vice-leonida-cs-coding-guide/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Gaming &amp; Tech Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Students in 2026 are naturally excited about open-world games like GTA 6 (Leonida, Lucia &amp; Jason), Roblox, and Minecraft. Instead of passive short-video scrolling or blanket bans, the exact same mechanics—tactical maps, X/Y coordinates, vehicle physics, Heat state machines, and resource hubs—can teach Binary, C++, Excel, HTML5, and Arduino IoT inside ArkyEdu’s 100% safe, non-violent Vice Leonida Hub.</description>
   </item>
   <item>
@@ -285,6 +319,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/python-vs-cpp-pentru-copii-gimnaziu-comparatie-primul-program/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Programare &amp; Carieră</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>În România, programa oficială de gimnaziu (VII–VIII), Olimpiada de Informatică (OJI) și Bacalaureatul folosesc C++ datorită vitezei de execuție și înțelegerii exacte a memoriei și tipurilor de date. Python este mai ușor de citit la început și domină inteligența artificială și automatizările. Soluția optimă nu este „ori unul, ori altul”: V–VI Scratch vizual, VII–VIII C++ pentru școală + bazele Python în Sandbox pentru proiecte AI și scripting.</description>
   </item>
   <item>
@@ -293,6 +328,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/python-vs-cpp-for-kids-middle-school-comparison-first-language/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Coding &amp; Career</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>C++ excels in competitive programming (IOI/Olympiads), robotics (Arduino), and teaching how memory and types really work—and is the standard across Romanian middle/high schools. Python is easier to read on day one and dominates AI, data science, and automation. You don’t have to pick only one: start with Scratch in Grades 5–6, master core C++ in Grades 7–8, and use Python alongside it in the Sandbox for AI and fast scripting.</description>
   </item>
   <item>
@@ -301,6 +337,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Algoritmi</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>În gimnaziu (N &lt;= 1.000), algoritmii de sortare pătratici O(n²) — Bubble Sort cu oprire timpurie, Selection Sort și Insertion Sort — sunt esențiali pentru înțelegerea logicii de interschimbare și a testelor de clasă. Pentru Olimpiadă și N &gt;= 10.000 de elemente, folosește exclusiv std::sort(v, v + n) din &lt;algorithm&gt;, care rulează în O(n log n) și sortează 100.000 de numere în sub 0,03 secunde.</description>
   </item>
   <item>
@@ -309,6 +346,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/cpp-sorting-algorithms-bubble-selection-insertion-std-sort/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>For classroom benchmarks (N &lt;= 1,000), quadratic O(n²) sorts—early-exit Bubble Sort, Selection Sort, and Insertion Sort—build essential loop and swap intuition. For contests and N &gt;= 10,000, always use std::sort(v, v + n) from &lt;algorithm&gt;, which runs in guaranteed O(n log n) and sorts 100,000 numbers in under 0.03 seconds.</description>
   </item>
   <item>
@@ -317,6 +355,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Rețele &amp; Securitate</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Internetul transportă informația împărțită în pachete mici numerotate: DNS traduce numele ușor de reținut (arkyedu.com) în adresa IP numerică a serverului; TCP garantează că pachetele ajung intacte și în ordine (ideal pentru pagini web HTTPS port 443 și descărcări), iar UDP trimite pachetele fără confirmare pentru latență minimă (ideal pentru jocuri online, apeluri video și streaming). Pentru ping mic și stabil în jocuri, cablul Ethernet sau Wi-Fi pe 5/6 GHz bate întotdeauna banda aglomerată de 2.4 GHz.</description>
   </item>
   <item>
@@ -325,6 +364,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Networks &amp; Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>The Internet moves data in numbered packets: DNS translates human domain names (arkyedu.com) into numeric IP addresses; TCP guarantees reliable, in-order delivery (websites on HTTPS port 443, downloads), while UDP skips acknowledgments for lowest possible latency (multiplayer gaming, voice/video calls, live streams). For low, steady ping, Ethernet or 5/6 GHz Wi-Fi always beats congested 2.4 GHz.</description>
   </item>
   <item>
@@ -333,6 +373,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Excel &amp; Birotică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>După ce stăpânești SUM, AVERAGE și IF, următoarele 4 unelte transformă orice foaie de calcul într-un sistem inteligent: VLOOKUP(val; tabel; col; FALSE) sau modernul XLOOKUP() caută automat date între tabele (ex: prețul unui produs după cod), SUMIFS/COUNTIFS adună și numără pe multiple condiții simultan, Tabelele Pivot rezumă mii de rânduri în 10 secunde fără formule scrise manual, iar Graficele Smart (Bar vs Line vs Scatter) fac tiparele vizibile instant.</description>
   </item>
   <item>
@@ -341,6 +382,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/advanced-excel-vlookup-xlookup-sumifs-pivot-tables-charts-guide/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Excel &amp; Office</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>Once you master SUM, AVERAGE, and IF, four power tools turn any spreadsheet into an automated system: VLOOKUP(val, table, col, FALSE) or modern XLOOKUP() pulls matching records across sheets, SUMIFS/COUNTIFS aggregate across multiple filters at once, Pivot Tables summarize thousands of rows in 10 seconds with zero manual formulas, and matching chart types (Bar vs Line vs Scatter) make trends immediately clear.</description>
   </item>
   <item>
@@ -349,6 +391,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Robotică &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Pentru primii pași în clasele V–VI, BBC Micro:bit are senzori integrați și programare pe blocuri fără fire fragile. Pentru gimnaziu (VII–VIII) și breadboard clasic cu C++, Arduino Uno este regele robusteții pe 5V. Dacă vrei proiecte IoT conectate la Wi-Fi/Bluetooth (stație meteo pe telefon, Smart City live), treci la ESP32 — dar atenție critică: ESP32 lucrează strict pe 3.3V, nu pe 5V!</description>
   </item>
   <item>
@@ -357,6 +400,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Robotics &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>For Grades 5–6 beginners, BBC Micro:bit provides built-in sensors and block coding without fragile jumper wires. For middle/high school breadboard C++ projects, Arduino Uno is the rugged 5V classroom standard. When you are ready for Wi-Fi/Bluetooth IoT dashboards, upgrade to ESP32—just remember the golden rule: ESP32 GPIO pins run strictly at 3.3V, never 5V!</description>
   </item>
   <item>
@@ -365,6 +409,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Securitate Online</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Parolele scurte reciclate sunt principala cauză a furtului de conturi. În 2026, cele mai sigure trei măsuri gratuite sunt: (1) activarea Passkeys (FIDO2) pe conturile Google/Microsoft/Apple — imposibil de furat prin phishing pentru că sunt legate criptografic de domeniu; (2) folosirea unui manager de parole gratuit (ex: Bitwarden) + Authenticator TOTP în locul SMS-urilor; și (3) aplicarea regulii de backup 3-2-1 pentru proiectele școlare și pozele familiei.</description>
   </item>
   <item>
@@ -373,6 +418,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Reused short passwords cause most account takeovers. In 2026, three free upgrades eliminate 99% of risks: (1) enable FIDO2 Passkeys on Google/Microsoft/Apple—mathematically immune to phishing because keys bind strictly to domains; (2) use a free zero-knowledge password manager (e.g., Bitwarden) + Authenticator app TOTP instead of SMS; and (3) follow the 3-2-1 backup rule for schoolwork and family photos.</description>
   </item>
   <item>
@@ -381,6 +427,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>Inteligență Artificială</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>În 2026, simpla scriere de cod mecanic sau rezumarea unor texte este deja automatizată. Elevii care vor câștiga în următorul deceniu sunt cei care înțeleg arhitectura din spatele uneltelor moderne — Chatbot clasic vs. RAG (răspunsuri ancorate în documente reale) vs. Agenți AI (planificare și apelare de unelte) — și își construiesc 3 abilități greu de înlocuit: gândire algoritmică și debugging, verificare critică a surselor și un portofoliu digital real demonstrabil până la finalul clasei a VIII-a.</description>
   </item>
   <item>
@@ -389,6 +436,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/</guid>
     <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
     <category>AI &amp; Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>By 2026, boilerplate code and generic summaries are commoditized. Students who thrive over the next decade understand how modern AI systems differ—Chatbots vs. RAG (answers grounded in verified docs) vs. AI Agents (planning + tool execution)—and build three irreplaceable human pillars: algorithmic debugging, source verification, and a real Grade 8 portfolio of working projects.</description>
   </item>
   <item>
@@ -397,6 +445,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Algoritmi</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>În C++ de gimnaziu și OJI, cele 3 praguri majore după vectori sunt șirurile de caractere (atenție la bufferul rămas după cin &gt;&gt; n înainte de cin.getline!), matricile 2D (indexate de la 0 cu diagonala principală i == j și secundară i + j == n - 1, sau de la 1 cu i + j == n + 1) și recursivitatea (unde lipsa cazului de bază produce Stack Overflow instantaneu).</description>
   </item>
   <item>
@@ -405,6 +454,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>C++ &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Three essential C++ milestones after 1D arrays are string input (always call cin.ignore() after cin &gt;&gt; n before getline!), 2D matrices (using 0-based diagonal rules i == j and i + j == n - 1 plus 4-neighbor direction arrays di[]/dj[]), and recursion (always write a guaranteed base case first to prevent Stack Overflow).</description>
   </item>
   <item>
@@ -413,6 +463,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Programare &amp; AI</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Python 3 este cel mai prietenos limbaj text pentru copiii de 10–15 ani care trec de la Scratch spre programarea reală și Inteligența Artificială: nu are acolade {} sau punct-și-virgulă ;, folosește indentare curată cu 4 spații și îți permite să construiești liste, dicționare și mini-jocuri în doar 15–20 de linii de cod — testabile direct în Sandbox-ul ArkyEdu.</description>
   </item>
   <item>
@@ -421,6 +472,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Coding &amp; AI</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Python 3 is the most readable text programming language for students aged 10–15 moving past Scratch: zero curly braces or semicolons, clean 4-space indentation, and built-in lists and dictionaries that let kids build quizzes and ciphers in 15 lines—runnable right inside ArkyEdu’s browser Sandbox.</description>
   </item>
   <item>
@@ -429,6 +481,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Siguranță Online</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Lacătul HTTPS criptează conținutul paginilor și parolele tale între dispozitiv și server, dar administratorul rețelei Wi-Fi tot poate vedea ce domenii vizitezi (DNS/SNI). Un VPN creează un tunel criptat până la un server intermediar (util pe Wi-Fi public gratuit, dar evită VPN-urile „gratuite” dubioase care vând date!). Între timp, cookie-urile de sesiune te țin logat, iar trackerele third-party construiesc profiluri de reclame.</description>
   </item>
   <item>
@@ -437,6 +490,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>The HTTPS padlock encrypts passwords and page contents between your device and the server, yet the Wi-Fi router or ISP can still see which domains you visit. A trusted VPN wraps all traffic inside an encrypted tunnel (great on public Wi-Fi, whereas sketchy &quot;free&quot; VPNs often sell user data). Meanwhile, first-party cookies keep you logged in, while third-party trackers build ad profiles.</description>
   </item>
   <item>
@@ -445,6 +499,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Web Design &amp; Tehnologii Web</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>HTML construiește scheletul unui site, iar CSS controlează aspectul și adaptarea pe telefon (Responsive Web Design). Regula simplă: folosește Flexbox pentru aliniere pe o singură direcție (meniuri, bare de butoane) și CSS Grid pentru grile bidimensionale de carduri (grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))). Nu uita niciodată &lt;meta name=&quot;viewport&quot;&gt; și box-sizing: border-box!</description>
   </item>
   <item>
@@ -453,6 +508,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Web Design &amp; Office Tech</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>HTML provides structure while CSS handles visual layout and mobile responsiveness. Use Flexbox for 1D alignment (navigation bars, button rows) and CSS Grid for 2D card galleries (grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))). Always include &lt;meta name=&quot;viewport&quot;&gt; and * { box-sizing: border-box; }!</description>
   </item>
   <item>
@@ -461,6 +517,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Robotică &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Pinii unui Arduino Uno livrează maximum ~20–40 mA la 5V — dacă legi direct un motor DC (care cere 300–1.000 mA), riști să arzi microcontrollerul! Ai nevoie obligatoriu de un driver Punte H (L298N sau DRV8833), alimentat de la baterii externe cu GND comun la Arduino: pinii IN1/IN2 controlează sensul de rotație, iar pinul PWM ENA reglează viteza (0..255).</description>
   </item>
   <item>
@@ -469,6 +526,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Robotics &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Arduino pins deliver only ~20–40 mA—hooking a DC motor directly can fry the board. You need an H-Bridge driver (L298N or DRV8833) powered by an external battery sharing a common GND with Arduino: IN1/IN2 control direction while PWM on ENA controls speed (0..255).</description>
   </item>
   <item>
@@ -477,6 +535,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Ghid Părinți &amp; Profesori</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Un control parental eficient combină două piese: 1) limite tehnice clare (Google Family Link pe Android / Screen Time pe iOS + blocare automată la ora de somn și aprobare aplicații noi) și 2) diferența clară între consumul pasiv (TikTok/Shorts/Reels — max 20–30 min) și timpul activ creativ (coding, Scratch, C++, robotică, șah — încurajat). Interdicția totală fără explicație îi împinge pe copii să ocolească filtrele.</description>
   </item>
   <item>
@@ -485,6 +544,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/</guid>
     <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
     <category>Parents &amp; Teachers</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Effective digital parenting pairs two pillars: 1) OS-level guardrails (Google Family Link / Apple Screen Time with bedtime downtime and app-install approval) and 2) distinguishing passive scrolling (Shorts/TikTok—keep brief) from active creation (coding, Python, C++, robotics—encourage!). Total bans without explanation usually drive kids to work around filters.</description>
   </item>
   <item>
@@ -493,6 +553,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Programare &amp; Web JS</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>Dacă HTML este scheletul unei pagini și CSS este designul, JavaScript (JS) este creierul care reacționează la clicuri, calculează scoruri și modifică pagina în timp real fără reîncărcare. Folosește const pentru valori fixe (let când se schimbă), document.querySelector() pentru a prinde un element HTML și element.addEventListener(&quot;click&quot;, ...) pentru a declanșa acțiuni — totul rulabil direct în Sandbox-ul HTML5 ArkyEdu.</description>
   </item>
   <item>
@@ -501,6 +562,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Coding &amp; Web JS</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>HTML builds page structure, CSS styles it, and JavaScript (JS) adds real interactivity—reacting to clicks, updating scores, and saving records without reloading. Use const by default (let only when values change), document.querySelector() to grab elements, and addEventListener(&quot;click&quot;, ...) to respond to user actions.</description>
   </item>
   <item>
@@ -509,6 +571,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Multimedia &amp; Birotică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>În proiectele multimedia de gimnaziu (manual clasa a VII-a), regulile esențiale sunt: 1) înregistrează sunetul necomprimat (WAV 44.1 kHz) și exportă MP3 doar la final (normalize + fade-in/fade-out), 2) montează pe piste separate (Video, Audio Voiceover, Muzică de fundal -18 dB) exportând MP4 (H.264, 1080p, 30 fps), 3) folosește SVG pentru logo-uri scalabile fără pixelare și verifică mereu licențele Creative Commons (CC0 / CC BY) ca să nu încalci drepturile de autor.</description>
   </item>
   <item>
@@ -517,6 +580,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Multimedia &amp; Office</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
     <description>For top school multimedia projects: 1) record and edit lossless audio (WAV 44.1 kHz), normalize to -1 dB, add Fade In/Out, and export MP3 only at the end; 2) edit video on separate tracks (video, B-roll/titles, voice, and background music lowered to -20 dB) and export MP4 (H.264, 1080p, 30 fps); 3) use SVG for crisp scalable logos and always credit CC BY / CC0 sources.</description>
   </item>
   <item>
@@ -525,6 +589,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Siguranță Online</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Windows ascunde implicit extensiile fișierelor cunoscute — permițând atacatorilor să deghizeze un virus executabil în tema_mate.pdf.exe! Primul pas pe orice calculator: activează „File name extensions” în File Explorer. Nu rula niciodată fișiere .exe, .bat, .vbs, .scr, .lnk sau .apk descărcate din linkuri de Discord/YouTube înainte să le verifici pe VirusTotal.com și să ai activat Windows Defender + backup offline.</description>
   </item>
   <item>
@@ -533,6 +598,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
     <description>Windows hides known file extensions by default—letting attackers disguise an executable virus as homework.pdf.exe! Always turn on &quot;File name extensions&quot; in File Explorer, never run .exe, .bat, .vbs, .scr, or .apk files from random Discord/YouTube links, check suspicious downloads on VirusTotal.com first, and keep offline 3-2-1 backups against ransomware.</description>
   </item>
   <item>
@@ -541,6 +607,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Competențe &amp; Portofoliu</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Git este o „mașină a timpului” gratuită care salvează istoricul exact al codului tău (C++, Python, HTML/CSS), iar GitHub este cloud-ul unde păstrezi proiectele în siguranță și le publici gratuit cu HTTPS prin GitHub Pages (numele-tau.github.io). Cele 4 comenzi esențiale: git status, git add ., git commit -m &quot;mesaj clar&quot; și git push. Nu urca niciodată parole sau chei API pe GitHub!</description>
   </item>
   <item>
@@ -549,6 +616,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Future Skills &amp; Portfolio</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>Git is a free local time machine tracking every line change in your code (C++, Python, HTML/CSS), while GitHub hosts your repositories online and publishes static sites free with HTTPS via GitHub Pages (username.github.io). Master 4 commands—git status, git add ., git commit -m &quot;message&quot;, and git push—and never commit passwords or .env keys.</description>
   </item>
   <item>
@@ -557,6 +625,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Robotică &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>ESP32 aduce Wi-Fi și Bluetooth integrate la preț de Arduino, transformând un circuit local într-un dispozitiv IoT adevărat. Regula critică: pinii GPIO ai ESP32 funcționează strict la 3.3V (NU aplica 5V pe intrări!), comunicația I2C pentru ecrane OLED SSD1306 folosește doar 2 fire (SDA = GPIO 21, SCL = GPIO 22, adresa 0x3C), iar pentru date live către telefon folosești fie un mini-server HTTP JSON pe ESP32, fie protocolul ușor MQTT (Publish/Subscribe).</description>
   </item>
   <item>
@@ -565,6 +634,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Robotics &amp; IoT</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>ESP32 adds built-in Wi-Fi and Bluetooth onto an Arduino-compatible microcontroller. Follow three rules: keep GPIO inputs strictly at 3.3V (never feed 5V!), wire I2C OLED displays to SDA = GPIO 21 / SCL = GPIO 22 (address 0x3C), and put analog sensors on ADC1 pins (GPIO 32–39) because ADC2 fails whenever Wi-Fi is active. Serve data via non-blocking millis() HTTP JSON or lightweight MQTT pub/sub.</description>
   </item>
   <item>
@@ -573,6 +643,7 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Ghid Părinți &amp; Profesori</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Admiterea la liceele de top de Matematică-Informatică se face pe baza Evaluării Naționale (Română + Matematică), iar performanța la Informatică îți oferă un avantaj uriaș pentru clasele intensive/Olimpiadă și bacalaureat: 1) Olimpiada de Informatică (OJI) testează strict algoritmică în C++ (cifre, vectori, matrici, căutare binară), în timp ce 2) Olimpiada de TIC testează practic Microsoft Word, Excel, PowerPoint și HTML/CSS. Cu 3 ore/săptămână structurate corect pe ArkyEdu + Sandbox C++, orice elev motivat din V–VIII progresează fără meditații scumpe.</description>
   </item>
   <item>
@@ -581,7 +652,116 @@
     <guid isPermaLink="true">https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/</guid>
     <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
     <category>Parents &amp; Teachers</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
     <description>Don’t confuse the two main middle-school competitions: Algorithmic Olympiads (OJI) test strict C++ problem solving (loops, arrays, 2D grids, binary search), while Practical ICT Olympiads (OTIC) test Word, Excel, PowerPoint, and HTML/CSS. A focused 3 hours/week routine on ArkyEdu’s Sandbox, Visual Trace, and 100-pt worksheets builds steady mastery without burning out before national Grade 8 exams.</description>
+  </item>
+  <item>
+    <title>SQL &amp; Baze de Date Relaționale de la Zero: SELECT, WHERE, JOIN, GROUP BY &amp; Siguranță</title>
+    <link>https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Programare &amp; Date</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
+    <description>SQL (Structured Query Language) este limbajul universal prin care ceri date din bazele de date relaționale (SQLite, PostgreSQL, MySQL). Spre deosebire de un fișier Excel unic, o bază de date împarte informația în tabele curate legate prin chei unice (PRIMARY KEY → FOREIGN KEY). Cele 4 comenzi fundamentale sunt SELECT (citește), INSERT (adaugă), UPDATE (modifică) și DELETE (șterge) — și orice interogare din aplicații reale trebuie să folosească parametri securizați ($1 / ?) pentru a bloca SQL Injection.</description>
+  </item>
+  <item>
+    <title>SQL &amp; Relational Databases from Scratch: SELECT, WHERE, JOIN, GROUP BY &amp; Security</title>
+    <link>https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Coding &amp; Data</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
+    <description>SQL (Structured Query Language) is the universal language for querying relational databases (SQLite, PostgreSQL, MySQL). Instead of repeating info in one messy spreadsheet, SQL splits data into linked tables via unique keys (PRIMARY KEY → FOREIGN KEY). The 4 core operations are SELECT (read), INSERT (create), UPDATE (modify), and DELETE (remove)—always using parameterized queries (?, $1) in real apps to block SQL Injection.</description>
+  </item>
+  <item>
+    <title>Prompt Engineering pentru Școală: 12 Prompturi Testate pentru C++, Excel, Engleză &amp; Profesori</title>
+    <link>https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Competențe Digitale</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>Diferența dintre un răspuns slab/greșit de la AI și unul excelent stă în structura promptului. Folosește trei tehnici esențiale: (1) Few-Shot Prompting (dă-i 1–2 exemple exacte ale formatului dorit), (2) Socratic Tutor Mode („NU îmi da codul final; arată-mi doar unde greșește logica și dă-mi un indiciu”), și (3) Verificarea Încrucișată („Listează ce presupuneri ai făcut și unde ar putea exista cazuri limită n = 0”).</description>
+  </item>
+  <item>
+    <title>Prompt Engineering for School: 12 Tested Study Prompts for C++, Excel, English &amp; Teachers</title>
+    <link>https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>Great AI answers come from structured prompts, not magic tools. Rely on three core techniques: (1) Few-Shot Prompting (show 1–2 exact examples of the format you want), (2) Socratic Tutor Mode (&quot;Do NOT give me the final code; only trace where my loop breaks and give one hint&quot;), and (3) Edge-Case Verification (&quot;List your assumptions and check n = 0&quot;).</description>
+  </item>
+  <item>
+    <title>De ce merge greu laptopul sau PC-ul? 7 Pași Siguri de Optimizare Windows (Task Manager, Startup &amp; SSD)</title>
+    <link>https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Hardware &amp; Părinți</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
+    <description>În 90% din cazuri, un laptop sau PC lent nu are nevoie de „programe miraculoase de curățat RAM-ul” (care adesea sunt adware!), ci de 4 verificări gratuite în Windows: (1) deschide Task Manager (Ctrl+Shift+Esc) și vezi ce consumă CPU, Memory sau Disk 100%; (2) dezactivează aplicațiile inutile din tab-ul Startup Apps; (3) păstrează mereu minim 15–20% spațiu liber pe SSD (C:); (4) dacă încă are HDD mecanic sau doar 4 GB RAM, niciun software nu îl va face rapid — un upgrade la SSD face diferența de 5×–10×.</description>
+  </item>
+  <item>
+    <title>Why Is My Laptop So Slow? 7 Safe Ways to Speed Up Windows (Task Manager, Startup &amp; SSD)</title>
+    <link>https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Hardware &amp; Parents</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-parents-teachers.jpg" length="654269" type="image/jpeg" />
+    <description>In 90% of cases, a sluggish laptop does NOT need shady &quot;PC Cleaner / RAM Booster&quot; apps (which are often adware!). Instead, use 4 safe built-in Windows fixes: (1) press Ctrl+Shift+Esc to open Task Manager and spot whether CPU, Memory, or Disk is hitting 100%; (2) disable heavy Startup Apps like game launchers; (3) keep at least 15–20% free space on your SSD (C:); and (4) replace any spinning HDD with an SSD for an instant 5×–10× speedup.</description>
+  </item>
+  <item>
+    <title>Google Drive, Docs, Forms &amp; Sheets la Școală: Permisiuni Corecte, Teste Auto-Corectate &amp; Istoric Versiuni</title>
+    <link>https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cloud &amp; Birotică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
+    <description>Când trimiți o temă sau un proiect pe Google Drive, NU da tuturor „Anyone with the link → Editor”, altfel oricine îl poate șterge sau modifica fără urmă: folosește Viewer (doar citire) pentru predare, Commenter (sugestii) pentru feedback și Editor strict colegilor nominalizați pe e-mail. Dacă un coleg șterge din greșeală o pagină în Docs/Slides, o recuperezi în 5 secunde cu Ctrl+Alt+Shift+H (Version History). În Google Forms, activând „Make this a quiz”, testul se corectează automat și exportă notele direct în Google Sheets.</description>
+  </item>
+  <item>
+    <title>Google Drive, Docs, Forms &amp; Sheets for School: Smart Permissions, Auto-Graded Quizzes &amp; Version History</title>
+    <link>https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cloud &amp; Office Tech</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-excel-office.jpg" length="586572" type="image/jpeg" />
+    <description>Never set a school Drive document to &quot;Anyone with the link → Editor&quot; unless you want strangers deleting your work: use Viewer for final submissions, Commenter for teacher feedback, and Editor strictly for teammates invited by email. Accidentally deleted paragraphs? Recover them in seconds with Version History (Ctrl+Alt+Shift+H). In Google Forms, enable &quot;Make this a quiz&quot; to auto-grade answers and stream results directly into Google Sheets.</description>
+  </item>
+  <item>
+    <title>Mi s-a spart contul de WhatsApp, Instagram sau TikTok! Protocol de Recuperare în 5 Pași &amp; Oprire Șantaj Online</title>
+    <link>https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Siguranță Cibernetică</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
+    <description>Dacă ai dat click pe un link („Votează pentru Maria” / „Uite cine e în poză”) și ai introdus un cod din 6 sau 8 caractere, atacatorul a legat contul tău pe telefonul lui ca Dispozitiv Asociat (Linked Device) sau a schimbat parola! Acționează în primele 3 minute: (1) pe WhatsApp intră în Setări → Dispozitive asociate (Linked Devices) și dă Log Out tuturor sesiunilor necunoscute; (2) schimbă parola de la E-MAIL-ul principal primul; (3) activează Two-Step Verification (PIN 6 cifre) pe WhatsApp și 2FA pe Instagram/TikTok; (4) în caz de șantaj sau furt financiar, NU plăti niciodată — salvează capturi de ecran și sună la 119 / DNSC 1911.</description>
+  </item>
+  <item>
+    <title>Hacked WhatsApp, Instagram or TikTok? 5-Step Emergency Recovery &amp; Anti-Extortion Playbook</title>
+    <link>https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cyber-safety.jpg" length="527098" type="image/jpeg" />
+    <description>If you clicked a friend’s &quot;Vote for me&quot; link and typed an 6- or 8-character code, attackers linked your WhatsApp to their laptop via Linked Devices or stole your session! Act in the first 3 minutes: (1) open WhatsApp → Settings → Linked Devices and log out any unknown browsers; (2) change your primary EMAIL password first; (3) enable WhatsApp Two-Step Verification PIN + Authenticator 2FA on Instagram/TikTok; (4) if facing online blackmail, NEVER pay—screenshot evidence, block, and tell a trusted adult or helpline immediately.</description>
+  </item>
+  <item>
+    <title>Modelare &amp; Imprimare 3D pentru Școală: Tinkercad, Export .STL, Slicer (Infill, Supports) &amp; Carcase Arduino</title>
+    <link>https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Robotică &amp; Maker Lab</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
+    <description>Drumul de la idee la obiect real în 3D are 3 etape clare: (1) Modelare CAD în browser gratuit cu Tinkercad (combinând forme Solid și decupaje Hole cu Group Ctrl+G); (2) Export ca fișier .STL (sau .3MF); (3) Slicing în Bambu Studio / PrusaSlicer / Cura pentru a genera codul .GCODE al imprimantei. Pentru proiecte școlare și carcase de senzori Arduino, alege filament PLA (fără miros toxic), Layer Height 0.20 mm, Infill 15–20% (Gyroid/Grid) și lasă o toleranță de +0.3 mm ca piesele să intre una în alta!</description>
+  </item>
+  <item>
+    <title>3D Modeling &amp; 3D Printing for Students: Tinkercad, .STL Export, Slicer Settings &amp; Arduino Cases</title>
+    <link>https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Robotics &amp; Maker Lab</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
+    <description>Turning an idea into a real 3D-printed part takes 3 steps: (1) CAD modeling free in your browser with Tinkercad (combining Solid shapes and Hole cutouts via Group Ctrl+G); (2) Exporting as .STL or .3MF; (3) Slicing in Bambu Studio / PrusaSlicer / Cura into printer .GCODE. For school and Arduino enclosures, print with PLA (low odor, crisp edges), 0.20 mm Layer Height, 15–20% Infill, 3 walls, and always add +0.3 mm tolerance so real components fit snugly.</description>
   </item>
 </channel>
 </rss>

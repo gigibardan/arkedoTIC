@@ -10,6 +10,8 @@ import { BLOG_BATCH_8 } from './batch8';
 import { BLOG_BATCH_9 } from './batch9';
 import { BLOG_BATCH_10 } from './batch10';
 import { BLOG_BATCH_11 } from './batch11';
+import { BLOG_BATCH_12 } from './batch12';
+import { BLOG_BATCH_13 } from './batch13';
 
 export type {
   BlogArticle,
@@ -35,6 +37,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ...BLOG_BATCH_9,
   ...BLOG_BATCH_10,
   ...BLOG_BATCH_11,
+  ...BLOG_BATCH_12,
+  ...BLOG_BATCH_13,
 ];
 
 export const BLOG_CATEGORIES: { id: BlogCategoryId | 'all'; labelRo: string; labelEn: string }[] = [
@@ -66,3 +70,18 @@ export function getRelatedBlogArticles(currentId: string, limit = 3): BlogArticl
   });
   return sorted.slice(0, limit);
 }
+
+export const BLOG_CATEGORY_OG_IMAGES: Record<BlogCategoryId, string> = {
+  'ai-skills': '/assets/og-cat-ai-skills.jpg',
+  'cpp-algorithms': '/assets/og-cat-cpp-algorithms.jpg',
+  'excel-office': '/assets/og-cat-excel-office.jpg',
+  'cyber-safety': '/assets/og-cat-cyber-safety.jpg',
+  'robotics-iot': '/assets/og-cat-robotics-iot.jpg',
+  'parents-teachers': '/assets/og-cat-parents-teachers.jpg',
+};
+
+export function getBlogCategoryOgImage(category: BlogCategoryId | undefined, absolute = false): string {
+  const relPath = (category && BLOG_CATEGORY_OG_IMAGES[category]) || '/assets/og-blog.jpg';
+  return absolute ? `https://www.arkyedu.com${relPath}` : relPath;
+}
+

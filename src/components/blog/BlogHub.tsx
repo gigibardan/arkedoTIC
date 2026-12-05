@@ -21,6 +21,7 @@ import {
   BlogArticle,
   BlogCategoryId,
   BlogInternalLink,
+  getBlogCategoryOgImage,
   getRelatedBlogArticles,
 } from '../../data/blog';
 import { AllMissionId } from '../../types';
@@ -220,6 +221,19 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl" itemProp="description">
             {content.intro}
           </p>
+
+          <figure className="overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-950/70">
+            <img
+              src={getBlogCategoryOgImage(activeArticle.category)}
+              alt={`${content.categoryLabel} — ${content.breadcrumbLabel}`}
+              width={1376}
+              height={768}
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full aspect-video max-h-[300px] object-cover block"
+            />
+          </figure>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
@@ -742,23 +756,44 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             return (
               <div
                 key={cat.id}
-                className="rounded-xl bg-slate-950/65 border border-slate-800 p-4 space-y-2.5"
+                className="rounded-xl bg-slate-950/65 border border-slate-800 overflow-hidden flex flex-col"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sounds.playClick();
-                      setSelectedCategory(cat.id);
-                    }}
-                    className="text-xs font-bold text-teal-300 hover:text-teal-200 transition-colors cursor-pointer text-left"
-                  >
-                    {isEn ? cat.labelEn : cat.labelRo}
-                  </button>
-                  <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
-                    {items.length}
-                  </span>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setSelectedCategory(cat.id);
+                  }}
+                  aria-label={isEn ? `Filter by ${cat.labelEn}` : `Filtrează după ${cat.labelRo}`}
+                  className="block w-full aspect-video max-h-28 overflow-hidden border-b border-slate-800/80 cursor-pointer group"
+                >
+                  <img
+                    src={getBlogCategoryOgImage(cat.id as BlogCategoryId)}
+                    alt={isEn ? cat.labelEn : cat.labelRo}
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </button>
+                <div className="p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sounds.playClick();
+                        setSelectedCategory(cat.id);
+                      }}
+                      className="text-xs font-bold text-teal-300 hover:text-teal-200 transition-colors cursor-pointer text-left"
+                    >
+                      {isEn ? cat.labelEn : cat.labelRo}
+                    </button>
+                    <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
+                      {items.length}
+                    </span>
+                  </div>
                 <ul className="space-y-1.5 text-xs">
                   {items.map((art) => {
                     const c = isEn ? art.en : art.ro;
@@ -778,7 +813,8 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                       </li>
                     );
                   })}
-                </ul>
+                  </ul>
+                </div>
               </div>
             );
           })}
