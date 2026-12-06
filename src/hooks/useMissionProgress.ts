@@ -37,9 +37,9 @@ function readInitialMissionStates(): Record<string, MissionRuntimeState> {
     let score = 0;
     let elapsedSeconds = 0;
     try {
-      const savedLevel = localStorage.getItem(`arkedo_${m.localPrefix}_level`);
-      const savedScore = localStorage.getItem(`arkedo_${m.localPrefix}_score`);
-      const savedElapsed = localStorage.getItem(`arkedo_${m.localPrefix}_elapsed`);
+      const savedLevel = localStorage.getItem(`arkyedu_${m.localPrefix}_level`);
+      const savedScore = localStorage.getItem(`arkyedu_${m.localPrefix}_score`);
+      const savedElapsed = localStorage.getItem(`arkyedu_${m.localPrefix}_elapsed`);
       if (savedLevel) level = Number(savedLevel) || 1;
       if (savedScore) score = Number(savedScore) || 0;
       if (savedElapsed) elapsedSeconds = Number(savedElapsed) || 0;
@@ -55,9 +55,9 @@ function persistMissionRuntimeToStorage(missionId: string, state: MissionRuntime
   const meta = MISSION_META_BY_ID[missionId];
   if (!meta) return;
   try {
-    localStorage.setItem(`arkedo_${meta.localPrefix}_level`, String(state.level));
-    localStorage.setItem(`arkedo_${meta.localPrefix}_score`, String(state.score));
-    localStorage.setItem(`arkedo_${meta.localPrefix}_elapsed`, String(state.elapsedSeconds));
+    localStorage.setItem(`arkyedu_${meta.localPrefix}_level`, String(state.level));
+    localStorage.setItem(`arkyedu_${meta.localPrefix}_score`, String(state.score));
+    localStorage.setItem(`arkyedu_${meta.localPrefix}_elapsed`, String(state.elapsedSeconds));
   } catch {
     // Ignore storage errors
   }
@@ -72,9 +72,9 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
 
   const [activeMission, setActiveMission] = useState<AllMissionId | null>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_active_mission');
+      const saved = localStorage.getItem('arkyedu_active_mission');
       if (saved) {
-        const isDone = localStorage.getItem(`arkedo_completed_${saved}`) === 'true';
+        const isDone = localStorage.getItem(`arkyedu_completed_${saved}`) === 'true';
         if (!isDone) return saved as AllMissionId;
       }
     } catch {
@@ -88,7 +88,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
   const isMissionCompleted = useCallback(
     (mId: string): boolean => {
       try {
-        if (localStorage.getItem(`arkedo_completed_${mId}`) === 'true') return true;
+        if (localStorage.getItem(`arkyedu_completed_${mId}`) === 'true') return true;
       } catch {
         // Ignore
       }
@@ -123,13 +123,13 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
     return res;
   }, [isMissionCompleted]);
 
-  // Persist arkedo_active_mission whenever activeMission or completion state updates
+  // Persist arkyedu_active_mission whenever activeMission or completion state updates
   useEffect(() => {
     try {
       if (activeMission && !isMissionCompleted(activeMission)) {
-        localStorage.setItem('arkedo_active_mission', activeMission);
+        localStorage.setItem('arkyedu_active_mission', activeMission);
       } else {
-        localStorage.removeItem('arkedo_active_mission');
+        localStorage.removeItem('arkyedu_active_mission');
       }
     } catch {
       // Ignore
@@ -141,7 +141,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
     if (isCatalogView && activeMission && isMissionCompleted(activeMission)) {
       setActiveMission(null);
       try {
-        localStorage.removeItem('arkedo_active_mission');
+        localStorage.removeItem('arkyedu_active_mission');
       } catch {
         // Ignore
       }
@@ -175,7 +175,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
         const cur = prev[targetId] || { level: 1, score: 0, elapsedSeconds: 0 };
         const nextElapsed = cur.elapsedSeconds + 1;
         try {
-          localStorage.setItem(`arkedo_${meta.localPrefix}_elapsed`, String(nextElapsed));
+          localStorage.setItem(`arkyedu_${meta.localPrefix}_elapsed`, String(nextElapsed));
         } catch {
           // Ignore
         }
@@ -254,7 +254,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
         setIsTimerRunning(false);
         arky.triggerFinished();
         try {
-          localStorage.setItem(`arkedo_completed_${missionId}`, 'true');
+          localStorage.setItem(`arkyedu_completed_${missionId}`, 'true');
         } catch {
           // Ignore
         }
@@ -286,7 +286,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
       }));
 
       try {
-        localStorage.removeItem(`arkedo_completed_${missionId}`);
+        localStorage.removeItem(`arkyedu_completed_${missionId}`);
         persistMissionRuntimeToStorage(missionId, resetState);
       } catch {
         // Ignore
@@ -324,7 +324,7 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
     if (activeMission && isMissionCompleted(activeMission)) {
       setActiveMission(null);
       try {
-        localStorage.removeItem('arkedo_active_mission');
+        localStorage.removeItem('arkyedu_active_mission');
       } catch {
         // Ignore
       }

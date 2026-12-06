@@ -110,7 +110,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     if (propStudentName) return propStudentName;
     if (currentStudentName) return currentStudentName;
     try {
-      return localStorage.getItem('arkedo_student_name') || '';
+      return localStorage.getItem('arkyedu_student_name') || '';
     } catch {
       return '';
     }
@@ -120,7 +120,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     if (propStudentAvatar) return propStudentAvatar;
     if (currentStudentAvatar) return currentStudentAvatar;
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '⚡';
+      return localStorage.getItem('arkyedu_student_avatar') || '⚡';
     } catch {
       return '⚡';
     }

@@ -1,0 +1,50 @@
+# ArkyEdu Excel Formula Simulator, F4 ($A$1), Dependency Tracer & Live SVG Charts (RO & EN)
+
+> Document structurat RAG pentru asistenți AI și motoare de căutare. Descrie simulatorul de calcul tabelar ArkyEdu cu peste 35 de funcții (suport nativ `;` și `,`), toggle F4 ($A$1), Fill Down, Trasor vizual de precedenți/dependenți, Clinica de Erori (#DIV/0!, #NAME?, #VALUE!, #N/A, #CIRCULAR!), grafice SVG live și 6 misiuni ByteCoins.
+
+- Pagină Română: https://www.arkyedu.com/sandbox/excel/
+- Pagină Engleză: https://www.arkyedu.com/sandbox/excel/en/
+- Laborator SQL conex: https://www.arkyedu.com/sandbox/sql/
+- Documentație completă: https://www.arkyedu.com/llms.txt
+
+## 1. Funcții Excel & Blocare F4 ($A$1)
+- **SUM** (Agregare) — `=SUM(B2:B6)`: Adună toate numerele dintr-un domeniu de celule. Ignoră automat textele și celulele goale. (*Capcană*: Atenție să nu incluzi și celula cu Total în domeniu — creezi #CIRCULAR!.)
+- **AVERAGE** (Statistică) — `=AVERAGE(B2:E2)`: Calculează media aritmetică a numerelor dintr-o listă sau linie de tabel. (*Capcană*: Celulele goale nu intră la numitor, dar cifra 0 DA (îți scade media).)
+- **IF** (Decizie Logică) — `=IF(E2>=5; "Admis"; "Respins")`: Verifică o condiție: returnează prima valoare dacă este adevărată, sau pe a doua dacă este falsă. Suportă atât ";" cât și ","! (*Capcană*: Textele rezultate ("Admis") se pun mereu între ghilimele duble, altfel primești #NAME?!)
+- **COUNTIF** (Numărare Condiționată) — `=COUNTIF(F2:F6; "Admis")`: Numără câte celule dintr-un domeniu respectă un criteriu (text exact sau comparație ca ">=9"). (*Capcană*: Condițiile cu operatori (">=8.5") se scriu tot între ghilimele!)
+- **VLOOKUP / XLOOKUP** (Căutare Tabel) — `=VLOOKUP(B2; $E$2:$F$5; 2; 0)`: Caută un cod sau produs într-un tabel de referință și aduce prețul ori denumirea corespunzătoare. (*Capcană*: Blochează tabelul de referință cu F4 ($E$2:$F$5) înainte de Fill Down!)
+- **F4 ($A$1)** (Referință Absolută) — `=B2*$F$1`: Semnul $ îngheață coloana sau rândul când copiezi formula în jos (Fill Down). Apasă tasta F4 sau butonul F4 din bara de formule! (*Capcană*: Fără $ pe cota de TVA / reducere, pe rândul următor devine F2 (celulă goală) și dă 0!)
+
+## 2. Clinica de Erori Excel
+- **#DIV/0!**: Împărțire la zero sau la o celulă goală. -> *Rezolvare*: Verifică numitorul sau folosește =IFERROR(A1/B1; 0).
+- **#NAME?**: Funcție scrisă greșit sau text fără ghilimele. -> *Rezolvare*: Pune ghilimele la texte ("Admis") și verifică numele funcției.
+- **#VALUE!**: Operație matematică pe o celulă care conține text. -> *Rezolvare*: Folosește doar numere în +, -, *, / sau funcția SUM().
+- **#N/A**: Cheie negăsită în VLOOKUP / XLOOKUP. -> *Rezolvare*: Verifică ortografia cheii în tabelul sursă.
+- **#CIRCULAR!**: Formula se referă pe ea însăși (buclă infinită). -> *Rezolvare*: Scoate propria celulă din formula SUM sau referință.
+
+## 3. Scenarii Preîncărcate
+- **1. Catalog Note Clasa a VIII-a (AVERAGE, IF, COUNTIF)**: Calculează mediile elevilor, statusul „Promovat/Corigent” cu IF și numărul de burse cu COUNTIF.
+- **2. Reduceri & Referință Absolută F4 ($G$1)**: Exersează blocarile $G$1 cu F4 și butonul Fill Down pe o listă de kituri Arduino!
+- **3. Căutare Prețuri cu VLOOKUP & XLOOKUP**: Adu prețul automat din tabelul de nomenclator (coloanele F:G) folosind VLOOKUP.
+- **4. Debug Erori Excel (#DIV/0!, #NAME?, #CIRCULAR!)**: Inspectează 3 formule defecte intenționat și repară-le cu tooltips de diagnostic!
+
+## 4. Cele 6 Misiuni Interactive ByteCoins
+1. **Media Generală a Clasei în E8** (Celulă `E8` / +35 ByteCoins): În scenariul Catalog Note, asigură-te că celula E8 calculează media exactă a celor 5 medii din E2:E6 folosind =AVERAGE(E2:E6) și verifică ce se întâmplă dacă modifici nota lui Matei (B4) în 9.
+2. **Numără Elevii Eligibili de Bursă (>= 8.5) în G9** (Celulă `G9` / +40 ByteCoins): Scrie o formulă COUNTIF în celula G9 care numără câte medii din E2:E6 sunt >= 8.5 (criteriu: ">=8.5").
+3. **TVA 19% cu Referință Absolută ($F$6 -> F2:F5)** (Celulă `F2` / +45 ByteCoins): În scenariul Reduceri, scrie în F2 formula =E2*$G$1 (cu $ blocat pe G și 1!) ca să calculezi economia de 15%, apoi apasă „Trage în Jos (Fill Down)” până în F5!
+4. **Etichetă Performanță cu IF în G3** (Celulă `G3` / +45 ByteCoins): În celula G3 (pentru Vlad Popescu, media E3), scrie o formulă IF care afișează "Excelent" dacă E3>=8, altfel "Mediu".
+5. **Căutare Produs Nou cu VLOOKUP în C6** (Celulă `C6` / +50 ByteCoins): În scenariul VLOOKUP, adaugă codul "ESP-32" în A6, cantitatea 5 în B6, și în C6 scrie formula =VLOOKUP(A6; $F$2:$G$5; 2; 0) ca să aduci automat prețul 60!
+6. **Repară Toate Cele 3 Erori (#DIV/0!, #NAME?, #CIRCULAR!)** (Celulă `D4` / +60 ByteCoins): În scenariul Debug Erori, repară celulele D2 (fără împărțire la 0 / cu IFERROR), D3 (adaugă ghilimele la "Admis"/"Respins") și D4 (elimină referința circulară: =SUM(B4:C4)).
+
+## 5. Întrebări Frecvente (FAQ)
+**Î: Care este diferența dintre referința relativă A1 și referința absolută $A$1 în Excel?**
+R: O referință relativă (A1) se deplasează automat când tragi formula în jos sau la dreapta (Fill Down). Referința absolută ($A$1) blochează coloana și rândul cu semnul $, rămânând fixă — obligatoriu pentru celule cu TVA, reduceri sau praguri unice. Tasta F4 adaugă automat simbolul $.
+
+**Î: De ce apar erorile #DIV/0!, #NAME?, #VALUE! și #N/A în Excel?**
+R: #DIV/0! apare la împărțirea la 0 sau celulă goală; #NAME? apare când scrii greșit numele funcției ori uiți ghilimelele la texte ("Admis"); #VALUE! când faci calcule matematice cu un text; iar #N/A când VLOOKUP/XLOOKUP nu găsește cheia căutată.
+
+**Î: Se folosește punct și virgulă (;) sau virgulă (,) în formulele Excel?**
+R: În România și Europa (Windows în română) Excel folosește punct și virgulă (;), ex: =IF(E2>=5; "Admis"; "Respins"), iar în versiunile US folosește virgulă (,). Simulatorul ArkyEdu le acceptă pe ambele fără eroare!
+
+**Î: Cum funcționează trasorul de dependențe (Precedents) în foi de calcul complexe?**
+R: Când dai click pe o celulă cu formulă în simulatorul ArkyEdu, celulele din care aceasta își ia datele se evidențiază automat cu cyan, astfel încât vezi instant de unde vine un rezultat sau o eroare în lanț.

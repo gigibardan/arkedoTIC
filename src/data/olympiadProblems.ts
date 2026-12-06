@@ -1134,5 +1134,5 @@ export function getTodayOlympiadBonusKey(): string {
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
-  return `arkedo_oji_daily_bonus_${y}-${m}-${d}`;
+  return `arkyedu_oji_daily_bonus_${y}-${m}-${d}`;
 }

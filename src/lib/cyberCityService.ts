@@ -22,15 +22,15 @@ import {
   limit,
 } from 'firebase/firestore';
 
-const LOCAL_CITY_KEY = 'arkedo_cyber_city_data';
+const LOCAL_CITY_KEY = 'arkyedu_cyber_city_data';
 const STUDENTS_COLLECTION = 'elevi';
-const HIDE_DEMO_CITIES_KEY = 'arkedo_hide_demo_cities';
+const HIDE_DEMO_CITIES_KEY = 'arkyedu_hide_demo_cities';
 
 export const DEFAULT_STARTER_CITY: CyberCityData = {
   id: 'city_default',
   studentId: 'local_student',
   studentName: 'Campion TIC',
-  cityName: 'Neo-Arkedo Metropolis',
+  cityName: 'Neo-ArkyEdu Metropolis',
   gridSize: 5, // 5x5 = 25 plots
   buildings: {
     // 3 starter buildings on the center grid

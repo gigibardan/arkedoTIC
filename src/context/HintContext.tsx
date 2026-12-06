@@ -12,7 +12,7 @@ const HintContext = createContext<HintContextType | undefined>(undefined);
 export const HintProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [usedHints, setUsedHints] = useState<Set<string>>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_hints_used');
+      const saved = localStorage.getItem('arkyedu_hints_used');
       if (saved) {
         return new Set(JSON.parse(saved));
       }
@@ -24,7 +24,7 @@ export const HintProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     try {
-      localStorage.setItem('arkedo_hints_used', JSON.stringify(Array.from(usedHints)));
+      localStorage.setItem('arkyedu_hints_used', JSON.stringify(Array.from(usedHints)));
     } catch {
       // Ignore
     }
@@ -41,7 +41,7 @@ export const HintProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const resetHints = () => {
     setUsedHints(new Set());
     try {
-      localStorage.removeItem('arkedo_hints_used');
+      localStorage.removeItem('arkyedu_hints_used');
     } catch {
       // Ignore
     }

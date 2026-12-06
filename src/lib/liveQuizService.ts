@@ -25,8 +25,8 @@ import { logStudentResult } from './resultsService';
 
 const QUIZ_SESSIONS_COLLECTION = 'quiz_live_sessions';
 const QUIZ_PARTICIPANTS_SUB = 'participants';
-const LOCAL_SESSIONS_KEY = 'arkedo_live_quiz_sessions';
-const LOCAL_PARTICIPANTS_PREFIX = 'arkedo_live_quiz_players_';
+const LOCAL_SESSIONS_KEY = 'arkyedu_live_quiz_sessions';
+const LOCAL_PARTICIPANTS_PREFIX = 'arkyedu_live_quiz_players_';
 const QUIZ_BROADCAST_CHANNEL = 'arkyedu_live_quiz_sync';
 
 function logLiveQuizDiagnostic(error: unknown, op: string, path: string): void {

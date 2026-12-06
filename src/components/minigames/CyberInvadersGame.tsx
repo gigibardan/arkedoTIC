@@ -220,7 +220,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
   const studentName = propStudentName || (() => {
     try {
-      return localStorage.getItem('arkedo_student_name') || (lang === 'en' ? 'Cadet Pilot' : 'Campion TIC');
+      return localStorage.getItem('arkyedu_student_name') || (lang === 'en' ? 'Cadet Pilot' : 'Campion TIC');
     } catch {
       return lang === 'en' ? 'Cadet Pilot' : 'Campion TIC';
     }
@@ -228,7 +228,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
   const studentAvatar = propStudentAvatar || (() => {
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🚀';
+      return localStorage.getItem('arkyedu_student_avatar') || '🚀';
     } catch {
       return '🚀';
     }
@@ -240,7 +240,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_cyber_invaders') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_cyber_invaders') || '0');
     } catch {
       return 0;
     }
@@ -1307,7 +1307,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
       if (score > highScore) {
         setHighScore(score);
         try {
-          localStorage.setItem('arkedo_highscore_cyber_invaders', String(score));
+          localStorage.setItem('arkyedu_highscore_cyber_invaders', String(score));
         } catch {
           // Ignore
         }

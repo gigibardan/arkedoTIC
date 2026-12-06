@@ -5,3 +5,4 @@ export * from './AnswerExplanation';
 export * from './QuestionHint';
 export * from './GameLockedModal';
 export * from './UnloggedNoticeBadge';
+export * from './RichTooltip';

@@ -10,19 +10,23 @@ import {
   Code2,
   Coins,
   Cpu,
+  Database,
   HelpCircle,
   Home,
   Play,
   RotateCcw,
   Save,
+  Table2,
   Terminal,
   Trophy,
   XCircle,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useArky } from '../../context/ArkyContext';
+import { EXCEL_CHALLENGES } from '../../data/excelLabData';
 import { OLYMPIAD_PROBLEMS } from '../../data/olympiadProblems';
 import { SANDBOX_CHALLENGES, SandboxChallenge } from '../../data/sandboxChallenges';
+import { SQL_CHALLENGES } from '../../data/sqlLabData';
 import {
   addByteCoins,
   getActiveStudent,
@@ -40,10 +44,13 @@ import {
   SandboxExecutionResult,
   SandboxLanguage,
 } from '../../utils/sandboxRunner';
+import { RichTooltip } from '../common/RichTooltip';
 import { CppTraceVisualizer } from './CppTraceVisualizer';
+import { ExcelSimulatorLab } from './ExcelSimulatorLab';
 import { OlympiadArena } from './OlympiadArena';
+import { SqlPlaygroundLab } from './SqlPlaygroundLab';
 
-export type SandboxWorkspaceTab = 'editor' | 'trace' | 'olympiad';
+export type SandboxWorkspaceTab = 'editor' | 'trace' | 'olympiad' | 'sql' | 'excel';
 
 interface CodeSandboxHubProps {
   initialLanguage?: SandboxLanguage;
@@ -52,6 +59,7 @@ interface CodeSandboxHubProps {
   initialTraceCode?: string | null;
   initialTraceStdin?: string | null;
   initialTraceLabel?: string | null;
+  onTabChange?: (tab: SandboxWorkspaceTab) => void;
   onBackToHome: () => void;
   onSelectMission: (missionId: AllMissionId) => void;
   onOpenBlog?: (slug?: string | null) => void;
@@ -123,6 +131,7 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
   initialTraceCode = null,
   initialTraceStdin = null,
   initialTraceLabel = null,
+  onTabChange,
   onBackToHome,
   onSelectMission,
   onOpenBlog,
@@ -139,6 +148,11 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
   useEffect(() => {
     setWorkspaceMode(initialTab);
   }, [initialTab]);
+
+  const switchWorkspaceMode = (nextMode: SandboxWorkspaceTab) => {
+    setWorkspaceMode(nextMode);
+    onTabChange?.(nextMode);
+  };
 
   useEffect(() => {
     if (initialTraceCode) {
@@ -425,12 +439,14 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
   const totalChallenges = SANDBOX_CHALLENGES.length;
   const solvedCount = solvedIds.filter((id) => SANDBOX_CHALLENGES.some((c) => c.id === id)).length;
   const olympiadSolvedCount = solvedIds.filter((id) => OLYMPIAD_PROBLEMS.some((p) => p.id === id)).length;
+  const sqlSolvedCount = solvedIds.filter((id) => SQL_CHALLENGES.some((c) => c.id === id)).length;
+  const excelSolvedCount = solvedIds.filter((id) => EXCEL_CHALLENGES.some((c) => c.id === id)).length;
 
   const openInTraceVisualizer = (nextCode: string, nextStdin: string, label: string) => {
     setTraceExternalCode(nextCode);
     setTraceExternalStdin(nextStdin);
     setTraceExternalLabel(label);
-    setWorkspaceMode('trace');
+    switchWorkspaceMode('trace');
   };
 
   return (
@@ -473,6 +489,14 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
                 : `${olympiadSolvedCount}/${OLYMPIAD_PROBLEMS.length} Olimpiadă`}
             </span>
             <span aria-hidden="true">·</span>
+            <span className="text-cyan-300 font-semibold">
+              {sqlSolvedCount}/{SQL_CHALLENGES.length} SQL
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="text-emerald-300 font-semibold">
+              {excelSolvedCount}/{EXCEL_CHALLENGES.length} Excel
+            </span>
+            <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1 text-emerald-300">
               <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{getActiveStudent() ? (isEn ? 'Cloud Sync Active' : 'Sincronizare Cloud Activă') : (isEn ? 'Local Drafts Saved' : 'Salvare Locală Automată')}</span>
@@ -497,23 +521,31 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
       <div
         role="tablist"
         aria-label={isEn ? 'Sandbox workspace modes' : 'Moduri laborator coding'}
-        className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto max-w-full"
+        className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-950 border border-slate-800"
       >
         {(
           [
             {
               id: 'editor',
               icon: Code2,
-              labelRo: 'Editor & Teste (C++ / Python / HTML5)',
-              labelEn: 'Editor & Tests (C++ / Python / HTML5)',
+              labelRo: 'Editor C++ / Python / HTML5',
+              labelEn: 'Editor C++ / Python / HTML5',
               activeClass: 'bg-emerald-600 text-white',
+              tooltipTitleRo: 'IDE Multi-Limbaj în Browser',
+              tooltipTitleEn: 'Browser Multi-Language IDE',
+              tooltipDescRo: 'Rulează și verifică automat C++ (Code::Blocks), Python 3 și HTML5 + CSS cu teste instant și ByteCoins.',
+              tooltipDescEn: 'Run and auto-grade C++, Python 3, and HTML5/CSS directly in browser with instant feedback.',
             },
             {
               id: 'trace',
               icon: Cpu,
-              labelRo: 'Debug Vizual C++ (Trace RAM)',
-              labelEn: 'C++ Visual Trace Debugger',
+              labelRo: 'Debug Vizual C++ (RAM)',
+              labelEn: 'C++ Visual Trace (RAM)',
               activeClass: 'bg-cyan-600 text-white',
+              tooltipTitleRo: 'Depanator RAM Pas-cu-Pas',
+              tooltipTitleEn: 'Step-by-Step RAM Debugger',
+              tooltipDescRo: 'Vezi exact cum se modifică variabilele și vectorii linie cu linie, cu Breakpoints și Tabel de Urmărire.',
+              tooltipDescEn: 'Inspect line-by-line variable & array mutations, Breakpoints, and Trace Tables.',
             },
             {
               id: 'olympiad',
@@ -521,28 +553,65 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
               labelRo: `Olimpiada TIC (${olympiadSolvedCount}/${OLYMPIAD_PROBLEMS.length})`,
               labelEn: `ICT Olympiad (${olympiadSolvedCount}/${OLYMPIAD_PROBLEMS.length})`,
               activeClass: 'bg-amber-600 text-white',
+              tooltipTitleRo: 'Arenă Concurs & OJI',
+              tooltipTitleEn: 'Contest & OJI Judge',
+              tooltipDescRo: '12 probleme de olimpiadă evaluate pe câte 5 teste ascunse, cu Problema Zilei și badge-uri.',
+              tooltipDescEn: '12 tiered CS Olympiad problems evaluated against 5 automated test cases.',
+            },
+            {
+              id: 'sql',
+              icon: Database,
+              labelRo: `Baze de Date SQL (${sqlSolvedCount}/${SQL_CHALLENGES.length})`,
+              labelEn: `SQL Database Lab (${sqlSolvedCount}/${SQL_CHALLENGES.length})`,
+              activeClass: 'bg-sky-600 text-white',
+              tooltipTitleRo: 'Playground SQL & Pipeline',
+              tooltipTitleEn: 'SQL Playground & Pipeline',
+              tooltipDescRo: 'Execută SELECT, JOIN, WHERE, GROUP BY și HAVING pe 2 baze relaționale cu Inspector Pipeline pas-cu-pas.',
+              tooltipDescEn: 'Run SELECT, JOIN, WHERE, GROUP BY & HAVING on 2 relational schemas with visual execution stages.',
+            },
+            {
+              id: 'excel',
+              icon: Table2,
+              labelRo: `Simulator Excel (${excelSolvedCount}/${EXCEL_CHALLENGES.length})`,
+              labelEn: `Excel Formula Lab (${excelSolvedCount}/${EXCEL_CHALLENGES.length})`,
+              activeClass: 'bg-teal-600 text-white',
+              tooltipTitleRo: 'Foaie de Calcul & Grafice',
+              tooltipTitleEn: 'Live Spreadsheet & Charts',
+              tooltipDescRo: 'Motor Excel cu peste 35 de funcții (SUM, IF, COUNTIF, VLOOKUP), blocare F4 ($A$1), Fill Down și trasor de dependențe.',
+              tooltipDescEn: 'Spreadsheet engine with 35+ functions, F4 $A$1 locking, Fill Down, error clinics & live charts.',
             },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
           const active = workspaceMode === tab.id;
           return (
-            <button
+            <div
               key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => {
-                sounds.playClick();
-                setWorkspaceMode(tab.id);
-              }}
-              className={`inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                active ? tab.activeClass : 'text-slate-300 hover:text-white hover:bg-slate-900'
+              className={`inline-flex items-center gap-1 rounded-lg pr-1.5 transition-colors ${
+                active ? tab.activeClass : 'text-slate-300 hover:bg-slate-900'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{isEn ? tab.labelEn : tab.labelRo}</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  sounds.playClick();
+                  switchWorkspaceMode(tab.id);
+                }}
+                className="inline-flex items-center gap-2 pl-3 pr-1 py-2 min-h-[38px] text-xs font-bold cursor-pointer whitespace-nowrap"
+              >
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{isEn ? tab.labelEn : tab.labelRo}</span>
+              </button>
+              <RichTooltip
+                title={isEn ? tab.tooltipTitleEn : tab.tooltipTitleRo}
+                description={isEn ? tab.tooltipDescEn : tab.tooltipDescRo}
+                exampleLabel={isEn ? 'Info' : 'Detalii'}
+                preferredSide="bottom"
+                inlineIconOnly
+              />
+            </div>
           );
         })}
       </div>
@@ -559,7 +628,7 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
             setStdinValue(nextStdin);
             setExecResult(null);
             setTestResults(null);
-            setWorkspaceMode('editor');
+            switchWorkspaceMode('editor');
           }}
         />
       )}
@@ -569,6 +638,20 @@ export const CodeSandboxHub: React.FC<CodeSandboxHubProps> = ({
           solvedIds={solvedIds}
           onSolvedIdsChange={(next) => setSolvedIds(next)}
           onDebugInTrace={openInTraceVisualizer}
+        />
+      )}
+
+      {workspaceMode === 'sql' && (
+        <SqlPlaygroundLab
+          solvedIds={solvedIds}
+          onSolvedIdsChange={(next) => setSolvedIds(next)}
+        />
+      )}
+
+      {workspaceMode === 'excel' && (
+        <ExcelSimulatorLab
+          solvedIds={solvedIds}
+          onSolvedIdsChange={(next) => setSolvedIds(next)}
         />
       )}
 

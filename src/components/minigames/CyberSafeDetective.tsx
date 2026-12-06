@@ -290,7 +290,7 @@ export const CyberSafeDetective: React.FC<CyberSafeDetectiveProps> = ({ onBack, 
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_cyber') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_cyber') || '0');
     } catch {
       return 0;
     }
@@ -350,7 +350,7 @@ export const CyberSafeDetective: React.FC<CyberSafeDetectiveProps> = ({ onBack, 
       if (score > highScore) {
         setHighScore(score);
         try {
-          localStorage.setItem('arkedo_highscore_cyber', String(score));
+          localStorage.setItem('arkyedu_highscore_cyber', String(score));
           updateActiveArcadeScore('detective', score);
         } catch {
           // Ignore

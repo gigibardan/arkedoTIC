@@ -74,7 +74,7 @@ export function getRelatedWorksheets(currentId: string, limit = 3): WorksheetIte
   return [...sameGrade, ...others].slice(0, limit);
 }
 
-const WORKSHEETS_STORAGE_KEY = 'arkedo_completed_worksheets';
+const WORKSHEETS_STORAGE_KEY = 'arkyedu_completed_worksheets';
 
 export function getCompletedWorksheetsMap(): Record<string, CompletedWorksheetRecord> {
   try {

@@ -327,7 +327,7 @@ Pentru a menține standardul de excelență stabilit în Clasa a VII-a, Clasa a 
 - În `src/lib/studentAuthService.ts`:
   - Actualizarea `DEFAULT_LESSONS_PROGRESS` cu noile chei.
   - Actualizarea `computeTotalLessons()` pentru a include punctajele din clasa a VIII-a în scorul total XP.
-  - Actualizarea `syncProfileToLocalStorage()` pentru salvarea cheilor `arkedo_g8_*` în `localStorage`.
+  - Actualizarea `syncProfileToLocalStorage()` pentru salvarea cheilor `arkyedu_g8_*` în `localStorage`.
 
 ### ETAPA 3: Simulatoarele Interactive (`src/components/grade8/Grade8InteractiveSimulators.tsx`)
 - Dezvoltarea suitei de simulatoare interactive dedicate clasei a VIII-a:

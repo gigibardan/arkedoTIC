@@ -172,7 +172,7 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_firewall') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_firewall') || '0');
     } catch {
       return 0;
     }
@@ -217,7 +217,7 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
         if (score > highScore) {
           setHighScore(score);
           try {
-            localStorage.setItem('arkedo_highscore_firewall', String(score));
+            localStorage.setItem('arkyedu_highscore_firewall', String(score));
             updateActiveArcadeScore('firewall', score);
           } catch {
             // ignore

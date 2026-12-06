@@ -268,7 +268,7 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      const local = Number(localStorage.getItem('arkedo_highscore_vice_leonida') || '0');
+      const local = Number(localStorage.getItem('arkyedu_highscore_vice_leonida') || '0');
       const active = getActiveStudent();
       const cloud = active?.arcadeScores?.vice_leonida || 0;
       return Math.max(local, cloud);
@@ -422,7 +422,7 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
         simRef.current.highScore = finalScore;
         setHighScore(finalScore);
         try {
-          localStorage.setItem('arkedo_highscore_vice_leonida', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_vice_leonida', String(finalScore));
         } catch {
           // ignore
         }

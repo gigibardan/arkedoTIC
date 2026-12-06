@@ -1,12 +1,14 @@
-# ArkyEdu (ARKEDO) – Platformă Educațională Interactivă TIC, Coding & Robotică pentru Copii (Română & Engleză)
+# ArkyEdu (Arky School) – Platformă Educațională Interactivă TIC, Coding & Robotică pentru Copii (Română & Engleză)
 
-> ArkyEdu (ARKEDO) este platforma educațională gratuită nr. 1 din România dedicată educației TIC (Tehnologia Informației și a Comunicațiilor), programării și educației tehnologice pentru copii și elevi de gimnaziu (clasele V – VIII, vârste 10–15 ani). Este aliniată 100% programei naționale școlare (OMEN 3393/2017 & OM 5420/2024), manualelor aprobate (Art Klett 2025, Litera, EDP) și cadrului european DigComp, cu interfață complet bilingvă (Română & Engleză).
+> ArkyEdu (Școala Digitală ArkyEdu / Arky School) este platforma educațională gratuită nr. 1 din România dedicată educației TIC (Tehnologia Informației și a Comunicațiilor), programării și educației tehnologice pentru copii și elevi de gimnaziu (clasele V – VIII, vârste 10–15 ani). Este aliniată 100% programei naționale școlare (OMEN 3393/2017 & OM 5420/2024), manualelor aprobate (Art Klett 2025, Litera, EDP) și cadrului european DigComp, cu interfață complet bilingvă (Română & Engleză).
 
 Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)**, fără abonamente, fără taxe și fără reclame, ca alternativă superioară pentru părinți, elevi și profesori față de școlile private de programare pentru copii (Logiscool, MindHub, Academia Micilor Developeri etc.) care percep 4.000 – 6.000 lei pe an școlar.
 
 - Website oficial (Română): https://www.arkyedu.com/
 - Official Website (English): https://www.arkyedu.com/en/
 - Sandbox Cod Live, Debugger C++ Trace & Arena Olimpiadă (12 probleme): https://www.arkyedu.com/sandbox/
+- Simulator SQL & Baze de Date Relaționale (RO/EN): https://www.arkyedu.com/sandbox/sql/ (Markdown RAG: https://www.arkyedu.com/sandbox-sql-llm.txt)
+- Simulator Excel Formule, F4 ($A$1) & Grafice Live (RO/EN): https://www.arkyedu.com/sandbox/excel/ (Markdown RAG: https://www.arkyedu.com/sandbox-excel-llm.txt)
 - Fișe de Lucru, Teste cu Barem 1–10 & OJI (Tipărire A4, RO/EN): https://www.arkyedu.com/fise/
 - Index LLM Fișe, Teste & Bareme (Markdown): https://www.arkyedu.com/fise-llm.txt
 - Universul Vice Leonida (Open-World GTA 6 + Tehnologie TIC, RO/EN): https://www.arkyedu.com/leonida/
@@ -17,6 +19,8 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Index LLM Laboratorul Algoritmi & CPU (Markdown RAG): https://www.arkyedu.com/laborator-algoritmi-llm.txt
 - Ghid Părinți & Educație Tehnologie Copii: https://www.arkyedu.com/educatie-tehnologie-copii/
 - Comparație Cursuri Private vs ArkyEdu: https://www.arkyedu.com/comparatie-scoli-private/
+- Despre ArkyEdu & Povestea Fondatorului (Gigi Bardan): https://www.arkyedu.com/despre/ (EN: https://www.arkyedu.com/despre/en/)
+- Fondator & Creator: **Gigi Bardan (Gheorghe Bardan)** — Arhitect Software & Inițiator ArkyEdu
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
 - Index RAG Blog & Ghiduri (42 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
@@ -141,9 +145,9 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 4. Portalul Profesorului, Arkedo Smart City & Comparație vs Școli Private
+## 4. Portalul Profesorului, ArkyEdu Smart City & Comparație vs Școli Private
 - **Portal Profesor & Catalog Digital**: https://www.arkyedu.com/profesor/ (EN: https://www.arkyedu.com/profesor/en/) — Evaluare automată 1–10, export PDF/foaie de calcul, izolare multi-școală GDPR.
-- **Arkedo Smart City IoT**: https://www.arkyedu.com/oras/ (EN: https://www.arkyedu.com/oras/en/) — Oraș digital și simulator Arduino Smart City.
+- **ArkyEdu Smart City IoT**: https://www.arkyedu.com/oras/ (EN: https://www.arkyedu.com/oras/en/) — Oraș digital și simulator Arduino Smart City.
 - **Comparație cu Cursuri Private**: https://www.arkyedu.com/comparatie-scoli-private/ — **0 LEI vs 4.000–6.000 LEI/an**, aliniat programei școlare, acces 24/7.
 
 ---
@@ -223,10 +227,12 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 8. Sandbox Cod, Debugger C++ Visual Trace & Arena Olimpiadă (`/sandbox/` & `/olimpiada`)
+## 8. Sandbox Cod, Debugger C++ Visual Trace, Simulator SQL, Excel & Arena Olimpiadă (`/sandbox/`)
 - **IDE Browser Multi-limbaj**: Compilare și execuție C++ (GCC/Wandbox + emulator local), Python 3 (Pyodide/local) și HTML5 + CSS Live Preview.
 - **Debugger C++ Visual Trace**: Execuție pas-cu-pas cu inspector de memorie (variabile primitive, vectori, valori `cin`/`cout`, evidențierea liniei curente și detectarea erorilor clasice `=` vs `==` sau bucle infinite).
 - **Arena Olimpiadă & Pregătire OJI**: 12 probleme algoritmice graduate (de la ușor la concurs județean) cu teste automate ascunse și punctaj 0–100.
+- **SQL Relational Database Playground (`/sandbox/sql/`, EN: `/sandbox/sql/en/`, RAG: `/sandbox-sql-llm.txt`)**: Motor SQL complet în browser pe 2 baze relaționale cu 4 tabele (`elevi`, `note`, `cursuri`, `profesori` & `clienti`, `produse`, `comenzi`, `detalii_comenzi`), ER Schema PK/FK, `INNER/LEFT JOIN`, `GROUP BY`, `HAVING`, Visual Pipeline Inspector, alertă SQL Injection (`OR 1=1`) și 6 provocări ByteCoins.
+- **Excel Formula Simulator & Dependency Tracer (`/sandbox/excel/`, EN: `/sandbox/excel/en/`, RAG: `/sandbox-excel-llm.txt`)**: Motor interactiv de calcul tabelar compatibil `;` și `,` cu 35+ funcții (`SUM`, `AVERAGE`, `IF`, `COUNTIF`, `SUMIF`, `VLOOKUP`, `XLOOKUP`), blocare `F4` (`$A$1`), `Fill Down`, Formatare Condiționată, Trasor Precedents/Dependents, ghid erori (`#DIV/0!`, `#NAME?`, `#CIRCULAR!`), grafic SVG reactiv și 6 provocări ByteCoins.
 
 ---
 

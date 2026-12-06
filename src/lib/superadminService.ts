@@ -27,11 +27,11 @@ import { verifySuperAdminRecoveryCredential } from './credentialHash';
 
 // Default designated Superadmin Email
 export const PRIMARY_SUPERADMIN_EMAIL = 'Gheorghe.Bardan@gmail.com';
-const SESSION_STORAGE_SUPERADMIN_KEY = 'arkedo_superadmin_auth_user';
+const SESSION_STORAGE_SUPERADMIN_KEY = 'arkyedu_superadmin_auth_user';
 
 // Local storage fallback keys for offline / testing without cloud credentials
-const LOCAL_SCHOOLS_KEY = 'arkedo_local_schools';
-const LOCAL_TEACHERS_KEY = 'arkedo_local_teachers';
+const LOCAL_SCHOOLS_KEY = 'arkyedu_local_schools';
+const LOCAL_TEACHERS_KEY = 'arkyedu_local_teachers';
 
 /* ==========================================================
    1. AUTHENTICATION & SUPERADMIN SESSION VERIFICATION
@@ -48,7 +48,8 @@ export function isAuthorizedSuperadminEmail(email: string | null | undefined): b
   const normalized = email.trim().toLowerCase();
   return (
     normalized === PRIMARY_SUPERADMIN_EMAIL.toLowerCase() ||
-    normalized.endsWith('@arkedo.ro') ||
+    normalized.endsWith('@arkyedu.com') ||
+    normalized.endsWith('@arkyedu.ro') ||
     normalized.startsWith('admin@') ||
     normalized.startsWith('superadmin@')
   );

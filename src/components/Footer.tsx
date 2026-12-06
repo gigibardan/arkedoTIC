@@ -50,6 +50,7 @@ interface FooterProps {
   onNavigateToLeonida?: () => void;
   onNavigateToAiLab?: () => void;
   onNavigateToAlgoLab?: () => void;
+  onNavigateToAbout?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -69,10 +70,25 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateToLeonida,
   onNavigateToAiLab,
   onNavigateToAlgoLab,
+  onNavigateToAbout,
 }) => {
   const { lang, t } = useLanguage();
   const { openReportModal } = useReportIssue();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const aboutHref = lang === 'en' ? '/despre/en/' : '/despre/';
+
+  const handleAboutLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    sounds.playClick();
+    if (onNavigateToAbout) {
+      onNavigateToAbout();
+    } else {
+      onOpenLegal('about');
+    }
+  };
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -148,22 +164,27 @@ export const Footer: React.FC<FooterProps> = ({
                 : 'Platformă educativă și interactivă de TIC & Coding dedicată elevilor și profesorilor de gimnaziu (clasele V - VIII). 100% gratuită, fără reclame, aliniată programei naționale OMEN 3393/2017.'}
             </p>
 
-            <div className="space-y-2 pt-1">
-              <div className="text-xs font-mono font-bold text-teal-300">
-                {t.poweredBy || 'Powered by Gigi'}
-              </div>
+            <div className="space-y-2.5 pt-1">
+              <a
+                href={aboutHref}
+                onClick={handleAboutLinkClick}
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-teal-300 hover:text-teal-200 transition-colors group"
+                title={lang === 'en' ? 'Read about ArkyEdu & Gigi Bardan' : 'Citește povestea ArkyEdu & Gigi Bardan'}
+              >
+                <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>{t.poweredBy || 'Powered by Gigi Bardan'}</span>
+                <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+              </a>
 
               {/* Story link */}
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onOpenLegal('about');
-                }}
-                className="text-xs text-slate-300 hover:text-teal-300 transition-colors flex items-center gap-1.5 text-left py-1 cursor-pointer"
+              <a
+                href={aboutHref}
+                onClick={handleAboutLinkClick}
+                className="text-xs text-slate-300 hover:text-teal-300 transition-colors flex items-center gap-1.5 text-left py-1"
               >
                 <Heart className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                 <span>{lang === 'en' ? 'Read our Story & Mission →' : 'Povestea & Misiunea ArkyEdu →'}</span>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -367,6 +388,24 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
+                <a
+                  href={lang === 'en' ? '/sandbox/sql/en/' : '/sandbox/sql/'}
+                  className="hover:text-sky-300 text-slate-200 transition-colors flex items-center gap-2 text-left w-full group py-1 font-semibold"
+                >
+                  <FileCode className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>{lang === 'en' ? 'SQL Database Playground' : 'Simulator Baze de Date SQL'}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={lang === 'en' ? '/sandbox/excel/en/' : '/sandbox/excel/'}
+                  className="hover:text-teal-300 text-slate-200 transition-colors flex items-center gap-2 text-left w-full group py-1 font-semibold"
+                >
+                  <FileCode className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                  <span>{lang === 'en' ? 'Excel Formula Simulator' : 'Simulator Formule Excel'}</span>
+                </a>
+              </li>
+              <li>
                 <button
                   onClick={() => {
                     sounds.playClick();
@@ -484,6 +523,16 @@ export const Footer: React.FC<FooterProps> = ({
 
             <ul className="space-y-2 text-xs">
               <li>
+                <a
+                  href={aboutHref}
+                  onClick={handleAboutLinkClick}
+                  className="hover:text-teal-300 text-slate-300 transition-colors flex items-center gap-1.5 text-left py-0.5 font-medium"
+                >
+                  <Heart className="w-3 h-3 text-rose-400 shrink-0" />
+                  <span>{lang === 'en' ? 'About & Story (Gigi Bardan)' : 'Despre & Poveste (Gigi Bardan)'}</span>
+                </a>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={() => {
@@ -572,29 +621,41 @@ export const Footer: React.FC<FooterProps> = ({
 
         </div>
 
-        {/* Bottom Bar: Copyright, Curricular note & Technical / AI links */}
+        {/* Bottom Bar: Clean Copyright, Legal Actions & Powered by Gigi Bardan Story Link */}
         <div className="pt-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-slate-300">
-          <div className="text-center lg:text-left space-y-1">
-            <p className="text-slate-200">
-              © 2024 - 2026 <strong className="text-white">ArkyEdu</strong> (arkyedu.com). {lang === 'en' ? 'All rights reserved.' : 'Toate drepturile rezervate.'}
-            </p>
+          <div className="text-center lg:text-left space-y-1.5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-slate-200">
+              <span>
+                © 2024 - 2026 <strong className="text-white">ArkyEdu</strong> (arkyedu.com). {lang === 'en' ? 'All rights reserved.' : 'Toate drepturile rezervate.'}
+              </span>
+              <span className="text-slate-600 hidden sm:inline" aria-hidden="true">·</span>
+              <a
+                href={aboutHref}
+                onClick={handleAboutLinkClick}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-teal-500/15 border border-slate-800 hover:border-teal-500/40 text-teal-300 hover:text-teal-200 font-semibold transition-all group"
+                title={lang === 'en' ? 'Read the story behind ArkyEdu & Gigi Bardan' : 'Descoperă povestea ArkyEdu și a fondatorului Gigi Bardan'}
+              >
+                <Heart className="w-3 h-3 text-rose-400 shrink-0" />
+                <span>{t.poweredBy || 'Powered by Gigi Bardan'}</span>
+                <ChevronRight className="w-3 h-3 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
             <p className="text-[11px] text-slate-400">
               {t.footerSchoolCurriculum || 'Conform Programei Naționale de TIC pentru clasele V - VIII (OMEN 3393/2017) și Cadrului DigComp.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-2 text-xs">
-            <button
-              onClick={() => {
-                sounds.playClick();
-                onOpenLegal('about');
-              }}
-              className="text-slate-300 hover:text-white transition-colors py-1.5 cursor-pointer whitespace-nowrap"
+            <a
+              href={aboutHref}
+              onClick={handleAboutLinkClick}
+              className="text-slate-300 hover:text-teal-300 transition-colors py-1.5 whitespace-nowrap"
             >
               {lang === 'en' ? 'About Story' : 'Povestea ArkyEdu'}
-            </button>
+            </a>
             <span className="text-slate-600" aria-hidden="true">·</span>
             <button
+              type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenLegal('privacy');
@@ -605,26 +666,29 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
             <span className="text-slate-600" aria-hidden="true">·</span>
             <button
+              type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenLegal('cookies');
               }}
               className="text-slate-300 hover:text-white transition-colors py-1.5 cursor-pointer whitespace-nowrap"
             >
-              Cookie-uri
+              {lang === 'en' ? 'Cookies' : 'Cookie-uri'}
             </button>
             <span className="text-slate-600" aria-hidden="true">·</span>
             <button
+              type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenLegal('terms');
               }}
               className="text-slate-300 hover:text-white transition-colors py-1.5 cursor-pointer whitespace-nowrap"
             >
-              Termeni
+              {lang === 'en' ? 'Terms' : 'Termeni'}
             </button>
             <span className="text-slate-600" aria-hidden="true">·</span>
             <button
+              type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenLegal('contact');
@@ -644,85 +708,8 @@ export const Footer: React.FC<FooterProps> = ({
             >
               {lang === 'en' ? 'Report an Issue' : 'Raportează o problemă'}
             </button>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-300 hover:text-emerald-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Context structurat pentru LLM & Agenți AI (llmstxt.org)"
-            >
-              llms.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/llms-full.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-300 hover:text-cyan-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Documentație completă pentru modele de limbaj"
-            >
-              llms-full.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/fise-llm.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-300 hover:text-amber-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Index structurat Fișe, Bareme & Olimpiadă pentru LLM"
-            >
-              fise-llm.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/leonida-llm.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fuchsia-300 hover:text-fuchsia-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Index structurat Universul Vice Leonida (GTA 6 & TIC) pentru LLM"
-            >
-              leonida-llm.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/laborator-ai-llm.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal-300 hover:text-teal-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Index structurat Laboratorul AI & Detectorul Deepfake pentru LLM"
-            >
-              laborator-ai-llm.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/laborator-algoritmi-llm.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-300 hover:text-emerald-200 transition-colors font-mono text-[11px] py-1.5 whitespace-nowrap"
-              title="Index structurat Laboratorul de Algoritmi, Binar & CPU pentru LLM"
-            >
-              laborator-algoritmi-llm.txt
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors text-xs py-1.5 whitespace-nowrap"
-            >
-              Sitemap
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <a
-              href="/robots.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors text-xs py-1.5 whitespace-nowrap"
-            >
-              Robots.txt
-            </a>
             <button
+              type="button"
               onClick={() => {
                 sounds.playSuccess();
                 void clearCachesAndReloadLatest();

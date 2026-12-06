@@ -33,7 +33,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'vice_leonida_world',
     controlId: 'vice_leonida_world',
-    localStorageKey: 'arkedo_highscore_vice_leonida_world',
+    localStorageKey: 'arkyedu_highscore_vice_leonida_world',
     icon: '🗺️',
     nameRo: 'Vice Leonida: Open World',
     nameEn: 'Vice Leonida: Open World',
@@ -47,7 +47,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'vice_leonida',
     controlId: 'vice_leonida',
-    localStorageKey: 'arkedo_highscore_vice_leonida',
+    localStorageKey: 'arkyedu_highscore_vice_leonida',
     icon: '🌴',
     nameRo: 'Vice Leonida VI: Cyber Run',
     nameEn: 'Vice Leonida VI: Cyber Run',
@@ -61,7 +61,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_asteroids',
     controlId: 'cyber_asteroids',
-    localStorageKey: 'arkedo_highscore_cyber_asteroids',
+    localStorageKey: 'arkyedu_highscore_cyber_asteroids',
     icon: '☄️',
     nameRo: 'Cyber Asteroids 1979',
     nameEn: 'Cyber Asteroids 1979',
@@ -75,7 +75,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_sokoban',
     controlId: 'cyber_sokoban',
-    localStorageKey: 'arkedo_highscore_cyber_sokoban',
+    localStorageKey: 'arkyedu_highscore_cyber_sokoban',
     icon: '🤖',
     nameRo: 'Cyber Sokoban Server',
     nameEn: 'Cyber Sokoban Server',
@@ -89,7 +89,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_frogger',
     controlId: 'cyber_frogger',
-    localStorageKey: 'arkedo_highscore_cyber_frogger',
+    localStorageKey: 'arkyedu_highscore_cyber_frogger',
     icon: '🐸',
     nameRo: 'Cyber Frogger Network',
     nameEn: 'Cyber Frogger Network',
@@ -103,7 +103,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_arkanoid',
     controlId: 'cyber_arkanoid',
-    localStorageKey: 'arkedo_highscore_cyber_arkanoid',
+    localStorageKey: 'arkyedu_highscore_cyber_arkanoid',
     icon: '🧱',
     nameRo: 'Cyber Arkanoid',
     nameEn: 'Cyber Arkanoid',
@@ -117,7 +117,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_pacman',
     controlId: 'cyber_pacman',
-    localStorageKey: 'arkedo_highscore_cyber_pacman',
+    localStorageKey: 'arkyedu_highscore_cyber_pacman',
     icon: '🟡',
     nameRo: 'Cyber Pac-Man Bit',
     nameEn: 'Cyber Pac-Man Bit',
@@ -131,7 +131,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_invaders',
     controlId: 'cyber_invaders',
-    localStorageKey: 'arkedo_highscore_cyber_invaders',
+    localStorageKey: 'arkyedu_highscore_cyber_invaders',
     icon: '🚀',
     nameRo: 'Cyber Space Invaders',
     nameEn: 'Cyber Space Invaders',
@@ -145,7 +145,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'roblox_clicker',
     controlId: 'roblox_clicker',
-    localStorageKey: 'arkedo_highscore_roblox_clicker',
+    localStorageKey: 'arkyedu_highscore_roblox_clicker',
     icon: '🟥',
     nameRo: 'Roblox Clicker Arena',
     nameEn: 'Roblox Clicker Arena',
@@ -160,7 +160,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'voxel_architect',
     controlId: 'voxel_architect',
-    localStorageKey: 'arkedo_highscore_voxel_architect',
+    localStorageKey: 'arkyedu_highscore_voxel_architect',
     icon: '⛏️',
     nameRo: 'Minecraft Voxel Architect',
     nameEn: 'Minecraft Voxel Architect',
@@ -174,7 +174,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'redstone_lab',
     controlId: 'redstone_lab',
-    localStorageKey: 'arkedo_highscore_redstone_lab',
+    localStorageKey: 'arkyedu_highscore_redstone_lab',
     icon: '🔴',
     nameRo: 'Redstone Logic Lab',
     nameEn: 'Redstone Logic Lab',
@@ -188,7 +188,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_dino',
     controlId: 'cyber_dino',
-    localStorageKey: 'arkedo_highscore_cyber_dino',
+    localStorageKey: 'arkyedu_highscore_cyber_dino',
     icon: '🦖',
     nameRo: 'Cyber Dino Matrix',
     nameEn: 'Cyber Dino Matrix',
@@ -203,7 +203,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'typing',
     controlId: 'typing',
-    localStorageKey: 'arkedo_highscore_typing',
+    localStorageKey: 'arkyedu_highscore_typing',
     icon: '⌨️',
     nameRo: 'Vitezomanul Tastaturii',
     nameEn: 'Keyboard Speedster',
@@ -218,7 +218,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'mouse',
     controlId: 'mouse',
-    localStorageKey: 'arkedo_highscore_mouse',
+    localStorageKey: 'arkyedu_highscore_mouse',
     icon: '🖱️',
     nameRo: 'Maestrul Mouse-ului',
     nameEn: 'Mouse Agility Master',
@@ -230,7 +230,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'mouse_v2',
     controlId: 'mouse_v2',
-    localStorageKey: 'arkedo_highscore_mouse_v2',
+    localStorageKey: 'arkyedu_highscore_mouse_v2',
     icon: '⚡',
     nameRo: 'Mouse Master 2.0 PRO',
     nameEn: 'Mouse Master 2.0 PRO',
@@ -244,7 +244,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'game2048',
     controlId: '2048',
-    localStorageKey: 'arkedo_highscore_2048',
+    localStorageKey: 'arkyedu_highscore_2048',
     legacyAliases: ['2048'],
     icon: '🔢',
     nameRo: '2048 Bitwise',
@@ -259,7 +259,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'virus_sweeper',
     controlId: 'virus_sweeper',
-    localStorageKey: 'arkedo_highscore_virus_sweeper',
+    localStorageKey: 'arkyedu_highscore_virus_sweeper',
     icon: '💣',
     nameRo: 'Virus Sweeper',
     nameEn: 'Virus Sweeper',
@@ -271,7 +271,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'file_drop',
     controlId: 'file_drop',
-    localStorageKey: 'arkedo_highscore_file_drop',
+    localStorageKey: 'arkyedu_highscore_file_drop',
     icon: '📥',
     nameRo: 'File-Drop Tetris',
     nameEn: 'File-Drop Tetris',
@@ -283,7 +283,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'byte_slider',
     controlId: 'byte_slider',
-    localStorageKey: 'arkedo_highscore_byte_slider',
+    localStorageKey: 'arkyedu_highscore_byte_slider',
     icon: '🧩',
     nameRo: 'Byte Slider Puzzle',
     nameEn: 'Byte Slider Puzzle',
@@ -295,7 +295,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'rgb_pixel',
     controlId: 'rgb_pixel',
-    localStorageKey: 'arkedo_highscore_rgb_pixels',
+    localStorageKey: 'arkyedu_highscore_rgb_pixels',
     legacyAliases: ['rgb_pixels'],
     icon: '🎨',
     nameRo: 'RGB Pixel Master',
@@ -308,7 +308,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'pcbuilder',
     controlId: 'pcbuilder',
-    localStorageKey: 'arkedo_highscore_pcbuilder',
+    localStorageKey: 'arkyedu_highscore_pcbuilder',
     icon: '🔧',
     nameRo: 'PC Builder Tycoon',
     nameEn: 'PC Builder Tycoon',
@@ -320,7 +320,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'detective',
     controlId: 'detective',
-    localStorageKey: 'arkedo_highscore_cyber',
+    localStorageKey: 'arkyedu_highscore_cyber',
     legacyAliases: ['cyber'],
     icon: '🕵️',
     nameRo: 'Detectiv Cyber-Safe',
@@ -333,7 +333,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'files',
     controlId: 'files',
-    localStorageKey: 'arkedo_highscore_files',
+    localStorageKey: 'arkyedu_highscore_files',
     icon: '📁',
     nameRo: 'Sortatorul de Fișiere',
     nameEn: 'File Organizer',
@@ -345,7 +345,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'binary_factory',
     controlId: 'binary_factory',
-    localStorageKey: 'arkedo_highscore_binary_factory',
+    localStorageKey: 'arkyedu_highscore_binary_factory',
     icon: '⚡',
     nameRo: 'Fabrica Binară',
     nameEn: 'Binary Factory',
@@ -357,7 +357,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'maze',
     controlId: 'maze',
-    localStorageKey: 'arkedo_highscore_maze',
+    localStorageKey: 'arkyedu_highscore_maze',
     icon: '🧭',
     nameRo: 'Labirintul Algoritmic',
     nameEn: 'Algorithm Maze',
@@ -369,7 +369,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'firewall',
     controlId: 'firewall',
-    localStorageKey: 'arkedo_highscore_firewall',
+    localStorageKey: 'arkyedu_highscore_firewall',
     icon: '🛡️',
     nameRo: 'Firewall Defender',
     nameEn: 'Firewall Defender',
@@ -381,7 +381,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'page_craft',
     controlId: 'page_craft',
-    localStorageKey: 'arkedo_highscore_page_craft',
+    localStorageKey: 'arkyedu_highscore_page_craft',
     icon: '📰',
     nameRo: 'PageCraft Editor',
     nameEn: 'PageCraft Editor',
@@ -395,7 +395,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'hacker_defense',
     controlId: 'hacker_defense',
-    localStorageKey: 'arkedo_highscore_hacker_defense',
+    localStorageKey: 'arkyedu_highscore_hacker_defense',
     icon: '⚔️',
     nameRo: 'Hacker vs Defender',
     nameEn: 'Hacker vs Defender',
@@ -409,7 +409,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'cyber_snake',
     controlId: 'cyber_snake',
-    localStorageKey: 'arkedo_highscore_cyber_snake',
+    localStorageKey: 'arkyedu_highscore_cyber_snake',
     icon: '🐍',
     nameRo: 'Cyber Snake Algoritmic',
     nameEn: 'Cyber Snake',
@@ -423,7 +423,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
     scoreKey: 'circuit_master',
     controlId: 'circuit_master',
-    localStorageKey: 'arkedo_highscore_circuit_master',
+    localStorageKey: 'arkyedu_highscore_circuit_master',
     icon: '🔌',
     nameRo: 'Circuit Master 80s',
     nameEn: 'Circuit Master 80s',

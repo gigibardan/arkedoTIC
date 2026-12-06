@@ -575,7 +575,7 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
   // Common Highscore
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_page_craft') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_page_craft') || '0');
     } catch {
       return 0;
     }
@@ -752,7 +752,7 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
     if (blitzScore > highScore) {
       setHighScore(blitzScore);
       try {
-        localStorage.setItem('arkedo_highscore_page_craft', String(blitzScore));
+        localStorage.setItem('arkyedu_highscore_page_craft', String(blitzScore));
       } catch {
         // Ignore
       }
@@ -849,7 +849,7 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
       if (nextScore > highScore) {
         setHighScore(nextScore);
         try {
-          localStorage.setItem('arkedo_highscore_page_craft', String(nextScore));
+          localStorage.setItem('arkyedu_highscore_page_craft', String(nextScore));
         } catch {
           // Ignore
         }
@@ -879,7 +879,7 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
       if (newScore > highScore) {
         setHighScore(newScore);
         try {
-          localStorage.setItem('arkedo_highscore_page_craft', String(newScore));
+          localStorage.setItem('arkyedu_highscore_page_craft', String(newScore));
         } catch {
           // Ignore
         }

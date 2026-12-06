@@ -127,10 +127,10 @@ export const Level1_Structure: React.FC<Level1Props> = ({ onComplete }) => {
               <span className="w-3 h-3 rounded-full bg-amber-500 inline-block shadow-sm"></span>
               <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block shadow-sm"></span>
               <span className="font-semibold text-slate-300 ml-2 flex items-center gap-1.5">
-                <Laptop className="w-3.5 h-3.5 text-slate-400" /> ARKEDO File Explorer
+                <Laptop className="w-3.5 h-3.5 text-slate-400" /> ArkyEdu File Explorer
               </span>
             </div>
-            <span className="text-[11px] text-slate-400 font-mono">ARKEDO OS v5.0</span>
+            <span className="text-[11px] text-slate-400 font-mono">ArkyEdu OS v5.0</span>
           </div>
 
           {/* Breadcrumb Path Bar */}
@@ -350,7 +350,7 @@ export const Level1_Structure: React.FC<Level1Props> = ({ onComplete }) => {
           <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <span>
-              <strong>ARKEDO:</strong> {lang === 'en' ? 'A folder is a digital container for well-organized files!' : 'Un folder este un recipient digital pentru fișiere bine organizate!'}
+              <strong>ArkyEdu:</strong> {lang === 'en' ? 'A folder is a digital container for well-organized files!' : 'Un folder este un recipient digital pentru fișiere bine organizate!'}
             </span>
           </div>
         </div>

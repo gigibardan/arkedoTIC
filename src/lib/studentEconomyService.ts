@@ -20,7 +20,7 @@ export function getByteCoins(): number {
     return current.byteCoins;
   }
   try {
-    const saved = localStorage.getItem('arkedo_student_coins') ?? localStorage.getItem('arkedo_byte_coins');
+    const saved = localStorage.getItem('arkyedu_student_coins') ?? localStorage.getItem('arkyedu_byte_coins');
     if (saved) return Number(saved);
   } catch {}
   return 100;
@@ -30,8 +30,8 @@ export async function addByteCoins(amount: number, _reason?: string): Promise<nu
   const currentCoins = getByteCoins();
   const nextCoins = Math.max(0, currentCoins + amount);
   try {
-    localStorage.setItem('arkedo_student_coins', String(nextCoins));
-    localStorage.setItem('arkedo_byte_coins', String(nextCoins));
+    localStorage.setItem('arkyedu_student_coins', String(nextCoins));
+    localStorage.setItem('arkyedu_byte_coins', String(nextCoins));
   } catch {}
 
   const current = getActiveStudent();
@@ -62,7 +62,7 @@ export function getStudentInventory(): StudentInventory {
     return current.inventory;
   }
   try {
-    const saved = localStorage.getItem('arkedo_student_inventory');
+    const saved = localStorage.getItem('arkyedu_student_inventory');
     if (saved) return JSON.parse(saved);
   } catch {}
   return DEFAULT_INVENTORY;
@@ -74,7 +74,7 @@ export function getEquippedItems(): EquippedItems {
     return current.equipped;
   }
   try {
-    const saved = localStorage.getItem('arkedo_equipped_items');
+    const saved = localStorage.getItem('arkyedu_equipped_items');
     if (saved) return JSON.parse(saved);
   } catch {}
   return DEFAULT_EQUIPPED;
@@ -105,9 +105,9 @@ export async function buyShopItem(
   };
 
   try {
-    localStorage.setItem('arkedo_student_coins', String(updatedCoins));
-    localStorage.setItem('arkedo_byte_coins', String(updatedCoins));
-    localStorage.setItem('arkedo_student_inventory', JSON.stringify(updatedInventory));
+    localStorage.setItem('arkyedu_student_coins', String(updatedCoins));
+    localStorage.setItem('arkyedu_byte_coins', String(updatedCoins));
+    localStorage.setItem('arkyedu_student_inventory', JSON.stringify(updatedInventory));
   } catch {}
 
   const current = getActiveStudent();
@@ -153,7 +153,7 @@ export async function equipShopItem(
   }
 
   try {
-    localStorage.setItem('arkedo_equipped_items', JSON.stringify(updatedEquipped));
+    localStorage.setItem('arkyedu_equipped_items', JSON.stringify(updatedEquipped));
   } catch {}
 
   const current = getActiveStudent();
@@ -197,7 +197,7 @@ export async function openMysteryChest(): Promise<{
     };
 
     try {
-      localStorage.setItem('arkedo_student_inventory', JSON.stringify(updatedInventory));
+      localStorage.setItem('arkyedu_student_inventory', JSON.stringify(updatedInventory));
     } catch {}
 
     const current = getActiveStudent();

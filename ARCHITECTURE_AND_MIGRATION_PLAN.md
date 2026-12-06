@@ -1,5 +1,5 @@
 # Arhitectură Tehnică & Plan de Migrare Scalabil
-## Platforma Educațională TIC & Arcade (Arkedo)
+## Platforma Educațională TIC & Arcade (ArkyEdu)
 
 Acest document constituie planul de referință și foaia de parcurs pentru scalarea platformei, introducerea controlului multi-rol (Superadmin, Profesor, Elev), optimizarea extremă a costurilor pe **Netlify Legacy Free Plan** și migrarea incrementală către **Next.js (Static-First SSG + Client-Side Firebase)**.
 

@@ -286,7 +286,7 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_cyber_snake') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_cyber_snake') || '0');
     } catch {
       return 0;
     }
@@ -470,9 +470,9 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
 
     setScore(currentScore => {
       // High score check
-      const prevBest = Number(localStorage.getItem('arkedo_highscore_cyber_snake') || '0');
+      const prevBest = Number(localStorage.getItem('arkyedu_highscore_cyber_snake') || '0');
       if (currentScore > prevBest) {
-        localStorage.setItem('arkedo_highscore_cyber_snake', currentScore.toString());
+        localStorage.setItem('arkyedu_highscore_cyber_snake', currentScore.toString());
         setHighScore(currentScore);
       }
       // Save to student profile

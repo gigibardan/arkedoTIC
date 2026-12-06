@@ -465,7 +465,7 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
 
   const [totalDiamonds, setTotalDiamonds] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_redstone_diamonds') || '0');
+      return Number(localStorage.getItem('arkyedu_redstone_diamonds') || '0');
     } catch {
       return 0;
     }
@@ -473,7 +473,7 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
 
   const [totalScore, setTotalScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_redstone_lab') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_redstone_lab') || '0');
     } catch {
       return 0;
     }
@@ -481,7 +481,7 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
 
   const [completedLevels, setCompletedLevels] = useState<number[]>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_redstone_completed_levels');
+      const saved = localStorage.getItem('arkyedu_redstone_completed_levels');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -605,9 +605,9 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
           setTotalScore(newScore);
 
           try {
-            localStorage.setItem('arkedo_redstone_completed_levels', JSON.stringify(newCompleted));
-            localStorage.setItem('arkedo_redstone_diamonds', String(newDiamonds));
-            localStorage.setItem('arkedo_highscore_redstone_lab', String(newScore));
+            localStorage.setItem('arkyedu_redstone_completed_levels', JSON.stringify(newCompleted));
+            localStorage.setItem('arkyedu_redstone_diamonds', String(newDiamonds));
+            localStorage.setItem('arkyedu_highscore_redstone_lab', String(newScore));
             updateStudentArcadeScore('redstone_lab', newScore);
           } catch (e) {
             console.error(e);

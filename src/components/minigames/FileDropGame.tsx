@@ -123,7 +123,7 @@ const FILE_CATALOG: Omit<FileItem, 'id'>[] = [
     programs: 'Vizualizator Fotografii, GIMP, Lightroom',
   },
   {
-    name: 'logo_arkedo_vectorial',
+    name: 'logo_arkyedu_vectorial',
     extension: '.svg',
     category: 'images',
     description: 'Grafică vectorială scalabilă la infinit fără să își piardă din claritate.',
@@ -385,7 +385,7 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_file_drop') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_file_drop') || '0');
     } catch {
       return 0;
     }
@@ -617,7 +617,7 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
         if (finalScore > highScore) {
           setHighScore(finalScore);
           try {
-            localStorage.setItem('arkedo_highscore_file_drop', String(finalScore));
+            localStorage.setItem('arkyedu_highscore_file_drop', String(finalScore));
           } catch {
             // Local fallback
           }

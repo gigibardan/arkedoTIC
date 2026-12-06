@@ -2,7 +2,7 @@
 
 Documentație completă realizată după modularizarea nucleului **ArkyEdu** (platformă educațională TIC & Informatică pentru clasele V–VIII + Arcade, Sandbox, Evaluare Rapidă și Arena 1v1).
 
-> **Principiu de aur respectat la refactoring:** 100% retro-compatibilitate cu toate cheile `localStorage` (`arkedo_*`), cu structura colecțiilor Firestore (`elevi`, `rezultate_tic`, `scoli`, `setari_jocuri`, `recorduri_jocuri`, `cereri_deblocare`, `dueluri`) și cu toate API-urile publice exportate anterior.
+> **Principiu de aur respectat la refactoring:** 100% retro-compatibilitate cu toate cheile `localStorage` (`arkyedu_*`), cu structura colecțiilor Firestore (`elevi`, `rezultate_tic`, `scoli`, `setari_jocuri`, `recorduri_jocuri`, `cereri_deblocare`, `dueluri`) și cu toate API-urile publice exportate anterior.
 
 ---
 
@@ -65,11 +65,11 @@ Pentru a preveni importurile circulare și a separa responsabilitățile fără 
 2. **Misiunile de Robotică Clasa a VIII-a (`g8_robot_a`, `g8_robot_b`) lipseau din `TeacherScoreModal.tsx`**:
    - Deoarece `TeacherScoreModal` citește acum direct din `CARNET_MISSIONS`, toate cele **44 de misiuni** (inclusiv `g8_robot_a` și `g8_robot_b`) sunt disponibile cu filtrare pe clase (`Toate (44)`, `Cls. V`, `VI`, `VII`, `VIII`).
 3. **Desincronizare chei `localStorage` la Clasa a VIII-a (`g8_calc_a` vs `g8ca`)**:
-   - Unele componente vechi scriau `arkedo_g8ca_level`, iar cele noi `arkedo_g8_calc_a_level`.
+   - Unele componente vechi scriau `arkyedu_g8ca_level`, iar cele noi `arkyedu_g8_calc_a_level`.
    - S-a adăugat câmpul opțional `legacyLocalPrefix` în `CarnetMissionMeta` (`src/data/missionsRegistry.ts`), astfel încât `studentCore.ts`, `studentAuthService.ts` și `CoursesCatalog.tsx` citesc și sincronizează ambele formate transparent.
 4. **Resetarea individuală a unui joc Arcade nu actualiza `totalArcade`**:
    - În `TeacherScoreModal.tsx` și `studentTeacherAdminService.ts`, resetarea scorului unui singur joc recalculează corect `totalArcade` și `totalXP`.
-5. **Discrepanță chei ByteCoins (`arkedo_student_coins` vs `arkedo_byte_coins`)**:
+5. **Discrepanță chei ByteCoins (`arkyedu_student_coins` vs `arkyedu_byte_coins`)**:
    - Citirea are acum fallback între ambele chei, iar scrierea actualizează oglindit ambele chei pentru compatibilitate totală între componente vechi și noi.
 6. **Date lipsă în `VictoryScreen` pentru anumite module de Clasa a VI-a și a VII-a**:
    - Toate cele 44 de misiuni au acum intrări complete bilingve (`ro` / `en`) în `src/data/victoryMissionData.ts`, inclusiv fallback-uri compatibile cu traducerile din `LanguageContext`.
@@ -123,8 +123,8 @@ src/
 ```
 
 ### Fluxul de Persistență (Local-First + Cloud Sync)
-1. Orice progres de lecție se scrie **imediat** în `localStorage` prin `useMissionProgress.ts` (`arkedo_<localPrefix>_level`, `_score`, `_elapsed`, `arkedo_completed_<id>`).
-2. Dacă există un elev autentificat (`getActiveStudent()`), `updateActiveLessonProgress(...)` / `updateActiveArcadeScore(...)` actualizează profilul în memorie + `localStorage` (`arkedo_active_student_profile`) și trimite asincron către Firestore (`elevi/{id}`), cu gardian de eroare `isQuotaExhausted()`.
+1. Orice progres de lecție se scrie **imediat** în `localStorage` prin `useMissionProgress.ts` (`arkyedu_<localPrefix>_level`, `_score`, `_elapsed`, `arkyedu_completed_<id>`).
+2. Dacă există un elev autentificat (`getActiveStudent()`), `updateActiveLessonProgress(...)` / `updateActiveArcadeScore(...)` actualizează profilul în memorie + `localStorage` (`arkyedu_active_student_profile`) și trimite asincron către Firestore (`elevi/{id}`), cu gardian de eroare `isQuotaExhausted()`.
 3. La logare (`loginStudent`) sau reîmprospătare (`refreshActiveStudentFromCloud`), `syncProfileToLocalStorage(...)` oglindește datele din Cloud în `localStorage`, fără să piardă cheile legacy.
 
 ---
@@ -212,7 +212,7 @@ Adaugă definiția completă în `ARCADE_REGISTRY`:
 {
   scoreKey: 'cyber_tetris',
   controlId: 'cyber_tetris',
-  localStorageKey: 'arkedo_highscore_cyber_tetris',
+  localStorageKey: 'arkyedu_highscore_cyber_tetris',
   icon: '🧩',
   nameRo: 'Cyber Tetris Stack',
   nameEn: 'Cyber Tetris Stack',
@@ -231,11 +231,11 @@ Adaugă obiectul jocului în `ALL_GAMES` cu același `id` ca `controlId` (pentru
 
 #### Pasul 4: Componenta Jocului & Integrarea în `src/components/minigames/ArcadeHub.tsx`
 1. Creează componenta în `src/components/minigames/` (ex: `CyberTetrisGame.tsx`). La final de joc:
-   - Salvează highscore-ul în `localStorage` sub cheia exactă (`arkedo_highscore_cyber_tetris`);
+   - Salvează highscore-ul în `localStorage` sub cheia exactă (`arkyedu_highscore_cyber_tetris`);
    - Apelează `updateActiveArcadeScore('cyber_tetris', finalScore)` + `addByteCoins(...)` (opțional).
 2. În `ArcadeHub.tsx`:
    - Adaugă `'cyber_tetris'` în tipul `ActiveGame`;
-   - Citește highscore-ul cu `const cyberTetrisHighScore = readHighScore('arkedo_highscore_cyber_tetris');`;
+   - Citește highscore-ul cu `const cyberTetrisHighScore = readHighScore('arkyedu_highscore_cyber_tetris');`;
    - Adaugă cardul în grid și ramura de randare când `activeGame === 'cyber_tetris'`.
 
 ---

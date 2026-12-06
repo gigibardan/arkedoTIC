@@ -117,7 +117,7 @@ void loop() {
         'Fiecare LED are rezistor în serie de 220 Ω–330 Ω (Legea lui Ohm: R = (V_sursă − V_LED) / I).',
         'Toate sursele de alimentare (USB, baterii motoare) împart același fir de masă (GND comun).',
         'Dacă folosesc ESP32 (3.3V), niciun senzor de 5V nu intră direct pe GPIO fără divizor de tensiune.',
-        'Am testat logica algoritmului întâi în Arkedo Smart City (/oras/) și în misiunile Arduino.'
+        'Am testat logica algoritmului întâi în ArkyEdu Smart City (/oras/) și în misiunile Arduino.'
       ],
       faqs: [
         {
@@ -140,7 +140,7 @@ void loop() {
       internalLinksTitle: 'Simulează Robotică & Smart City Gratuit pe ArkyEdu',
       internalLinks: [
         {
-          label: 'Arkedo Smart City — Simulator IoT Interactiv',
+          label: 'ArkyEdu Smart City — Simulator IoT Interactiv',
           url: '/oras/',
           targetView: 'city',
           description: 'Testează senzori, automatizări de oraș inteligent și logică IoT în browser.'
@@ -270,7 +270,7 @@ void loop() {
         'Every LED has a 220 Ω–330 Ω series resistor.',
         'All external power supplies share a Common Ground (GND) wire.',
         '3.3V boards (ESP32 / Micro:bit) never receive raw 5V signals on GPIO pins.',
-        'Tested core automation logic inside Arkedo Smart City (/oras/) first.'
+        'Tested core automation logic inside ArkyEdu Smart City (/oras/) first.'
       ],
       faqs: [
         {
@@ -293,7 +293,7 @@ void loop() {
       internalLinksTitle: 'Simulate Robotics & Smart City IoT Free on ArkyEdu',
       internalLinks: [
         {
-          label: 'Arkedo Smart City — Live IoT Simulator',
+          label: 'ArkyEdu Smart City — Live IoT Simulator',
           url: '/oras/',
           targetView: 'city',
           description: 'Configure Smart City sensors and IoT triggers directly in your browser.'

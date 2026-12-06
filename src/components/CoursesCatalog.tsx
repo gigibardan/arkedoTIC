@@ -33,6 +33,8 @@ import {
   Compass,
   BrainCircuit,
   Cpu,
+  Database,
+  Table2,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useArky } from '../context/ArkyContext';
@@ -111,7 +113,7 @@ interface CoursesCatalogProps {
   onOpenSandbox?: (
     lang?: 'cpp' | 'python' | 'html',
     challengeId?: string,
-    tab?: 'editor' | 'trace' | 'olympiad'
+    tab?: 'editor' | 'trace' | 'olympiad' | 'sql' | 'excel'
   ) => void;
   onOpenCarnet?: () => void;
   onOpenEvaluare?: () => void;
@@ -161,7 +163,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
     const meta = MISSION_META_BY_ID[mId];
     const victoryLevelStr = String((meta?.maxLevels ?? getMaxPlayableLevels(mId)) + 1);
     try {
-      if (localStorage.getItem(`arkedo_completed_${mId}`) === 'true') return true;
+      if (localStorage.getItem(`arkyedu_completed_${mId}`) === 'true') return true;
       const prefixes = meta
         ? [meta.localPrefix, ...(meta.legacyLocalPrefix ? [meta.legacyLocalPrefix] : [])]
         : mId.startsWith('g8_')
@@ -169,8 +171,8 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
         : [];
       for (const prefix of prefixes) {
         if (
-          localStorage.getItem(`arkedo_${prefix}_level`) === victoryLevelStr ||
-          Number(localStorage.getItem(`arkedo_${prefix}_score`) || '0') >= 100
+          localStorage.getItem(`arkyedu_${prefix}_level`) === victoryLevelStr ||
+          Number(localStorage.getItem(`arkyedu_${prefix}_score`) || '0') >= 100
         ) {
           return true;
         }
@@ -230,7 +232,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
   const [isSelectingAvatar, setIsSelectingAvatar] = useState<boolean>(false);
   const [selectedAvatar, setSelectedAvatar] = useState<string>(() => {
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🎓';
+      return localStorage.getItem('arkyedu_student_avatar') || '🎓';
     } catch {
       return '🎓';
     }
@@ -293,7 +295,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
         if (fullUrl.includes('clasa-6') || fullUrl.includes('clasa-a-6') || fullUrl.includes('grade6') || fullUrl.includes('clasa-a-vi')) return 'grade6';
         if (fullUrl.includes('clasa-5') || fullUrl.includes('clasa-a-5') || fullUrl.includes('grade5') || fullUrl.includes('clasa-a-v')) return 'grade5';
       }
-      const saved = localStorage.getItem('arkedo_selected_grade');
+      const saved = localStorage.getItem('arkyedu_selected_grade');
       if (saved === 'grade8') return 'grade8';
       if (saved === 'grade7') return 'grade7';
       if (saved === 'grade6') return 'grade6';
@@ -307,7 +309,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
     sounds.playClick();
     setSelectedGrade(grade);
     try {
-      localStorage.setItem('arkedo_selected_grade', grade);
+      localStorage.setItem('arkyedu_selected_grade', grade);
     } catch {
       // Ignore
     }
@@ -346,7 +348,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       setActiveAccount((prev) => (prev ? { ...prev, avatar: emoji } : null));
     } else {
       try {
-        localStorage.setItem('arkedo_student_avatar', emoji);
+        localStorage.setItem('arkyedu_student_avatar', emoji);
       } catch {
         // Ignore
       }
@@ -366,7 +368,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
     setNameInput(profile.username);
     setSelectedAvatar(profile.avatar || '🎓');
     try {
-      localStorage.setItem('arkedo_student_avatar', profile.avatar || '🎓');
+      localStorage.setItem('arkyedu_student_avatar', profile.avatar || '🎓');
     } catch {
       // Ignore
     }
@@ -2182,6 +2184,28 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 type="button"
                 onClick={() => {
                   sounds.playClick();
+                  onOpenSandbox?.('cpp', undefined, 'sql');
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+              >
+                <Database className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'en' ? 'SQL DB Lab' : 'Simulator SQL'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
+                  onOpenSandbox?.('cpp', undefined, 'excel');
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+              >
+                <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Excel Lab' : 'Simulator Excel'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
                   onOpenSandbox?.('cpp', undefined, 'olympiad');
                 }}
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
@@ -2207,7 +2231,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
               {
                 langKey: 'cpp' as const,
@@ -2228,6 +2252,26 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 descEn: '4 progressive tiers, 5-test automated judge, Daily Spotlight (+50 BC), OJI dry-run quizzes & competitive ranks.',
                 ctaRo: 'Intră în Arena OJI',
                 ctaEn: 'Enter Olympiad Arena',
+              },
+              {
+                langKey: 'cpp' as const,
+                tabKey: 'sql' as const,
+                titleRo: 'Baze de Date SQL & Pipeline Vizual',
+                titleEn: 'SQL Database Lab & Execution Pipeline',
+                descRo: '2 baze relaționale (Catalog Școlar & Magazin Tech), ER Schema cu PK/FK, INNER/LEFT JOIN, GROUP BY, alertă SQLi și 6 provocări.',
+                descEn: '2 relational schemas, interactive PK/FK Schema Explorer, JOIN/GROUP BY pipeline steps & 6 ByteCoins challenges.',
+                ctaRo: 'Deschide Simulator SQL',
+                ctaEn: 'Launch SQL Lab',
+              },
+              {
+                langKey: 'cpp' as const,
+                tabKey: 'excel' as const,
+                titleRo: 'Simulator Excel cu Formule & Grafice',
+                titleEn: 'Excel Formula Lab, Tracer & Charts',
+                descRo: '35+ funcții (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP), blocare F4 ($A$1), Fill Down, ghid erori și grafic SVG live.',
+                descEn: '35+ functions (SUM, IF, COUNTIF, VLOOKUP, XLOOKUP), F4 $A$1 locking, Fill Down, error clinics & reactive SVG charts.',
+                ctaRo: 'Deschide Simulator Excel',
+                ctaEn: 'Launch Excel Lab',
               },
               {
                 langKey: 'python' as const,

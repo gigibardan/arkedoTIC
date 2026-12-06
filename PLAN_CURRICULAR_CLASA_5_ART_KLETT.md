@@ -3,7 +3,7 @@
 > **Autori**: Mihaela Giurgiulescu, Valeriu Benedicth Giurgiulescu  
 > **Aprobare**: Ordinul Ministrului Educației nr. 4065/16.06.2022  
 > **Curriculum**: Programa școlară aprobată prin OMEN nr. 3393/28.02.2017  
-> **Standard Didactic ARKEDO**: Arhitectură modulară, 2 Misiuni per Unitate (sau 3 unde este necesar), minim 5 – 7 ecrane interactive per misiune, protecție anti-spam cu buffer de reflecție de 5 secunde și explicații complete.
+> **Standard Didactic ArkyEdu**: Arhitectură modulară, 2 Misiuni per Unitate (sau 3 unde este necesar), minim 5 – 7 ecrane interactive per misiune, protecție anti-spam cu buffer de reflecție de 5 secunde și explicații complete.
 
 ---
 

@@ -100,7 +100,7 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
   // Student details
   const studentName = propStudentName || (() => {
     try {
-      return localStorage.getItem('arkedo_student_name') || (lang === 'en' ? 'Cadet Player' : 'Elev TIC');
+      return localStorage.getItem('arkyedu_student_name') || (lang === 'en' ? 'Cadet Player' : 'Elev TIC');
     } catch {
       return lang === 'en' ? 'Cadet Player' : 'Elev TIC';
     }
@@ -113,7 +113,7 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_cyber_dino') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_cyber_dino') || '0');
     } catch {
       return 0;
     }
@@ -136,9 +136,9 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
         setSoundMuted(!customEvent.detail);
       }
     };
-    window.addEventListener('arkedo_sound_change', handleSoundChange);
+    window.addEventListener('arkyedu_sound_change', handleSoundChange);
     return () => {
-      window.removeEventListener('arkedo_sound_change', handleSoundChange);
+      window.removeEventListener('arkyedu_sound_change', handleSoundChange);
     };
   }, []);
   const [campaignLevel, setCampaignLevel] = useState(1);
@@ -691,7 +691,7 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
                 if (finalScore > highScore) {
                   setHighScore(finalScore);
                   try {
-                    localStorage.setItem('arkedo_highscore_cyber_dino', String(finalScore));
+                    localStorage.setItem('arkyedu_highscore_cyber_dino', String(finalScore));
                     updateActiveArcadeScore('cyber_dino', finalScore);
                   } catch {
                     // Ignore storage limit

@@ -63,7 +63,7 @@ interface TeacherPortalProps {
 export const TeacherPortal: React.FC<TeacherPortalProps> = ({ onBackToHome, onOpenSuperAdmin }) => {
   const { t, lang } = useLanguage();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('arkedo_teacher_auth') === 'true';
+    return sessionStorage.getItem('arkyedu_teacher_auth') === 'true';
   });
   const [activeTab, setActiveTab] = useState<
     | 'gradebook'
@@ -124,7 +124,7 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({ onBackToHome, onOp
     if (isValid) {
       setIsAuthenticated(true);
       setAuthError(false);
-      sessionStorage.setItem('arkedo_teacher_auth', 'true');
+      sessionStorage.setItem('arkyedu_teacher_auth', 'true');
       sounds.playCorrect();
     } else {
       setAuthError(true);
@@ -134,7 +134,7 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({ onBackToHome, onOp
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    sessionStorage.removeItem('arkedo_teacher_auth');
+    sessionStorage.removeItem('arkyedu_teacher_auth');
     setPasswordInput('');
     sounds.playClick();
   };
@@ -198,13 +198,13 @@ export const TeacherPortal: React.FC<TeacherPortalProps> = ({ onBackToHome, onOp
         clearLocalResultsCache();
         await purgeZeroSecondGhostResults();
         try {
-          const savedName = localStorage.getItem('arkedo_student_name');
+          const savedName = localStorage.getItem('arkyedu_student_name');
           if (savedName && savedName.toUpperCase() === 'PRO') {
-            localStorage.removeItem('arkedo_student_name');
+            localStorage.removeItem('arkyedu_student_name');
           }
-          const activeProfileRaw = localStorage.getItem('arkedo_active_student_profile');
+          const activeProfileRaw = localStorage.getItem('arkyedu_active_student_profile');
           if (activeProfileRaw && activeProfileRaw.toLowerCase().includes('"pro"')) {
-            localStorage.removeItem('arkedo_active_student_profile');
+            localStorage.removeItem('arkyedu_active_student_profile');
           }
         } catch {}
         await fetchResults();

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Excel Formula Simulator, F4 ($A$1), Dependency Tracer &amp; Charts | ArkyEdu</title>
+  <meta name="description" content="Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.">
+  <meta name="keywords" content="excel formula simulator online, excel f4 absolute reference, spreadsheet dependency tracer, vlookup xlookup practice, excel errors div 0 name value, excel sandbox middle school">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/sandbox/excel/en/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/sandbox/excel/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/sandbox/excel/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/sandbox/excel/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Excel Formula Simulator, F4 ($A$1), Dependency Tracer &amp; Charts | ArkyEdu">
+  <meta property="og:description" content="Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.">
+  <meta property="og:url" content="https://www.arkyedu.com/sandbox/excel/en/">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Excel Formula Simulator, F4 ($A$1), Dependency Tracer &amp; Charts | ArkyEdu">
+  <meta name="twitter:description" content="Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "SoftwareApplication",
+        "LearningResource"
+      ],
+      "@id": "https://www.arkyedu.com/sandbox/excel/en/#excellab",
+      "name": "ArkyEdu Interactive Excel Formula Sandbox",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "educationalLevel": "Grades 6-9 (Ages 11-16)",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "url": "https://www.arkyedu.com/sandbox/excel/en/",
+      "image": "https://www.arkyedu.com/assets/og-excel-sandbox.jpg",
+      "description": "Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.",
+      "teaches": [
+        "35+ Spreadsheet Functions: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP, XLOOKUP, IFERROR",
+        "Relative (A1) vs Absolute ($A$1) References & F4 Lock Toggle + Fill Down",
+        "Visual Precedent & Dependent Cell Tracing + Cycle Detection (#CIRCULAR!)",
+        "Debugging #DIV/0!, #NAME?, #VALUE!, #N/A and Live SVG Chart Updates"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Excel Scenarios & Challenges",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Class Overall Average in E8",
+          "description": "In Gradebook scenario, verify E8 computes =AVERAGE(E2:E6) and raise B4 from 4 to 9 so the class average updates above 8.0!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Count Scholarship-Eligible Students (>= 8.5) in G9",
+          "description": "Write a COUNTIF formula in cell G9 counting how many averages in E2:E6 are >= 8.5 (criteria: \">=8.5\")."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "19% VAT Tax with F4 Absolute Reference ($G$1)",
+          "description": "In Discounts scenario, write =D2*$G$1 in F2 (using $ locks on G1) to compute the discount amount, then Fill Down to F5!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Honor Status Tier with IF in G3",
+          "description": "In cell G3 (Vlad Popescu, avg E3), write an IF formula returning \"Excellent\" if E3>=8, otherwise \"Standard\"."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Dynamic Product Lookup with VLOOKUP in C6",
+          "description": "In Lookup scenario, enter \"ESP-32\" in A6 and in C6 write =VLOOKUP(A6; $F$2:$G$5; 2; 0) to retrieve price 60!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Fix All 3 Spreadsheet Errors (#DIV/0!, #NAME?, #CIRCULAR!)",
+          "description": "In Errors Clinic scenario, repair D2 (prevent #DIV/0!), D3 (quote \"Admis\"/\"Respins\"), and D4 (fix #CIRCULAR! using =SUM(B4:C4))."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Code Sandbox",
+          "item": "https://www.arkyedu.com/sandbox/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Excel Simulator",
+          "item": "https://www.arkyedu.com/sandbox/excel/en/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between relative A1 and absolute $A$1 references?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Relative references (A1) shift automatically during Fill Down. Absolute references ($A$1) lock column and row with $ signs so discounts, tax rates, or lookup ranges stay fixed. Pressing F4 cycles these locks automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do #DIV/0!, #NAME?, #VALUE!, and #N/A happen in spreadsheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "#DIV/0! happens on division by zero or blank cells; #NAME? from misspelled functions or unquoted text; #VALUE! from math on text strings; and #N/A when VLOOKUP/XLOOKUP fails to match a key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should Excel formulas use semicolon (;) or comma (,) separators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "European locales typically use semicolons (;) while US English locales use commas (,). ArkyEdu’s Excel engine cleanly accepts both!"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Formula Precedent Tracer help debug spreadsheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clicking any formula cell highlights all precedent cells feeding into it, helping you trace broken links, shifted Fill Down references, or circular loops."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #34d399; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">📊</div>
+        <span class="logo-text">ArkyEdu <span style="color: #34d399;">EXCEL LAB</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/sandbox/en/">C++ &amp; Python</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/en/">SQL Lab</a>
+        <a href="https://www.arkyedu.com/blog/en/">Blog</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/sandbox/excel/" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">RO</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/?lang=en" class="nav-cta">Launch Excel Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">35+ Formule (; și ,) · F4 ($A$1)</span>
+        <span class="badge badge-free">Trasor Precedenți + Grafice SVG Live</span>
+        <span class="badge">Clinică Erori + 6 Misiuni</span>
+      </div>
+      <h1>Excel Formula Simulator, F4 ($A$1), Dependency Tracer & Charts</h1>
+      <p class="lead-text">Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/excel/?lang=en" class="btn-primary">📊 Launch Interactive Spreadsheet →</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/en/" class="btn-secondary">🗄️ Switch to SQL Playground →</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-excel-sandbox.jpg" alt="ArkyEdu Interactive Excel Formula Simulator with Dependency Tracer and Live Charts" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">1. Essential Functions, F4 ($A$1) & Error Clinic</h2>
+      <div class="grid-3">
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Aggregate</div>
+            <h3 class="card-title">SUM</h3>
+            <div style="margin-bottom:0.5rem;"><code>=SUM(B2:B6)</code></div>
+            <p class="card-desc">Adds all numbers inside a cell range while safely ignoring text and blanks.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Do not include the Total cell itself inside the range or Excel throws #CIRCULAR!.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Stats</div>
+            <h3 class="card-title">AVERAGE</h3>
+            <div style="margin-bottom:0.5rem;"><code>=AVERAGE(B2:E2)</code></div>
+            <p class="card-desc">Computes the arithmetic mean across a range of numbers.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Empty cells are ignored, whereas explicit 0 values lower the average.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Conditional</div>
+            <h3 class="card-title">IF</h3>
+            <div style="margin-bottom:0.5rem;"><code>=IF(E2&gt;=5; &quot;Admis&quot;; &quot;Respins&quot;)</code></div>
+            <p class="card-desc">Evaluates a logical condition and returns one value if TRUE or another if FALSE. Supports both &quot;;&quot; and &quot;,&quot; separators!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Text outputs must always be wrapped in double quotes or Excel throws #NAME?!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Conditional Count</div>
+            <h3 class="card-title">COUNTIF</h3>
+            <div style="margin-bottom:0.5rem;"><code>=COUNTIF(F2:F6; &quot;Admis&quot;)</code></div>
+            <p class="card-desc">Counts how many cells in a range match a criteria (exact text or comparison like &quot;&gt;=9&quot;).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Comparison criteria like &quot;&gt;=8.5&quot; must be enclosed in quotes!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Table Lookup</div>
+            <h3 class="card-title">VLOOKUP / XLOOKUP</h3>
+            <div style="margin-bottom:0.5rem;"><code>=VLOOKUP(B2; $E$2:$F$5; 2; 0)</code></div>
+            <p class="card-desc">Looks up an ID or product name in a reference table and returns its matching column value.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Lock the lookup table range with F4 ($E$2:$F$5) before dragging Fill Down!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Absolute Lock</div>
+            <h3 class="card-title">F4 ($A$1)</h3>
+            <div style="margin-bottom:0.5rem;"><code>=B2*$F$1</code></div>
+            <p class="card-desc">The $ symbol locks the column or row when copying formulas via Fill Down. Press F4 in the Formula Bar!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Without $ locking the tax/discount cell, Fill Down shifts F1 to F2 and breaks every row below!</p>
+          </article>
+        
+      </div>
+      <div class="grid-3" style="margin-top: 1.25rem;">
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#DIV/0!</h3>
+            <p class="card-desc">Division by zero or empty cell.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Check denominator or wrap with =IFERROR(A1/B1, 0).</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#NAME?</h3>
+            <p class="card-desc">Misspelled function or unquoted text.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Quote strings (&quot;Pass&quot;) and verify function name.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#VALUE!</h3>
+            <p class="card-desc">Arithmetic operation on a text cell.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Ensure arithmetic inputs are numbers or use SUM().</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#N/A</h3>
+            <p class="card-desc">Lookup key not found in VLOOKUP / XLOOKUP.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Verify the lookup key exists in the lookup column.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#CIRCULAR!</h3>
+            <p class="card-desc">Formula references itself directly or indirectly.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Remove the self-reference from your formula.</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">2. 4 Ready-to-Edit Scenarios & Relative vs Absolute ($A$1) Visual Guide</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        
+          <div class="card">
+            <h3 class="card-title">1. Grade 8 Gradebook (AVERAGE, IF, COUNTIF)</h3>
+            <p class="card-desc">Compute student averages, Pass/Fail status with IF, and honor counts via COUNTIF.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">2. Discounts &amp; F4 Absolute Lock ($G$1)</h3>
+            <p class="card-desc">Practice locking $G$1 with F4 and dragging formulas with Fill Down across STEM kits!</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">3. Price Lookup with VLOOKUP &amp; XLOOKUP</h3>
+            <p class="card-desc">Pull unit prices dynamically from a lookup catalog (F:G) using VLOOKUP.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">4. Excel Errors Debug Clinic (#DIV/0!, #NAME?, #CIRCULAR!)</h3>
+            <p class="card-desc">Inspect 3 intentionally broken formulas and repair them with live error diagnostics!</p>
+          </div>
+        
+      </div>
+      <div class="card">
+        <h3 class="card-title">Visual Diagram: Relative A1 vs Absolute $A$1 (F4) & Fill Down</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-excel-refs.jpg" alt="Visual comparison of Relative A1 vs Absolute $A$1 Excel cell locking during Fill Down" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">3. 6 ByteCoins Spreadsheet Challenges</h2>
+      <div class="grid-3">
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#1 · E8 · +35 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Class Overall Average in E8</h3>
+            <p class="card-desc" style="font-size:0.88rem;">In Gradebook scenario, verify E8 computes =AVERAGE(E2:E6) and raise B4 from 4 to 9 so the class average updates above 8.0!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#2 · G9 · +40 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Count Scholarship-Eligible Students (&gt;= 8.5) in G9</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Write a COUNTIF formula in cell G9 counting how many averages in E2:E6 are &gt;= 8.5 (criteria: &quot;&gt;=8.5&quot;).</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#3 · F2 · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">19% VAT Tax with F4 Absolute Reference ($G$1)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">In Discounts scenario, write =D2*$G$1 in F2 (using $ locks on G1) to compute the discount amount, then Fill Down to F5!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#4 · G3 · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Honor Status Tier with IF in G3</h3>
+            <p class="card-desc" style="font-size:0.88rem;">In cell G3 (Vlad Popescu, avg E3), write an IF formula returning &quot;Excellent&quot; if E3&gt;=8, otherwise &quot;Standard&quot;.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#5 · C6 · +50 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Dynamic Product Lookup with VLOOKUP in C6</h3>
+            <p class="card-desc" style="font-size:0.88rem;">In Lookup scenario, enter &quot;ESP-32&quot; in A6 and in C6 write =VLOOKUP(A6; $F$2:$G$5; 2; 0) to retrieve price 60!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#6 · D4 · +60 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Fix All 3 Spreadsheet Errors (#DIV/0!, #NAME?, #CIRCULAR!)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">In Errors Clinic scenario, repair D2 (prevent #DIV/0!), D3 (quote &quot;Admis&quot;/&quot;Respins&quot;), and D4 (fix #CIRCULAR! using =SUM(B4:C4)).</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Frequently Asked Questions — Excel Simulator</h2>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">What is the difference between relative A1 and absolute $A$1 references?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Relative references (A1) shift automatically during Fill Down. Absolute references ($A$1) lock column and row with $ signs so discounts, tax rates, or lookup ranges stay fixed. Pressing F4 cycles these locks automatically.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Why do #DIV/0!, #NAME?, #VALUE!, and #N/A happen in spreadsheets?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">#DIV/0! happens on division by zero or blank cells; #NAME? from misspelled functions or unquoted text; #VALUE! from math on text strings; and #N/A when VLOOKUP/XLOOKUP fails to match a key.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Should Excel formulas use semicolon (;) or comma (,) separators?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">European locales typically use semicolons (;) while US English locales use commas (,). ArkyEdu’s Excel engine cleanly accepts both!</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">How does the Formula Precedent Tracer help debug spreadsheets?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Clicking any formula cell highlights all precedent cells feeding into it, helping you trace broken links, shifted Fill Down references, or circular loops.</div>
+        </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive Excel Formula Simulator &amp; Dependency Tracer</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-excel-llm.txt" style="color: #34d399;">sandbox-excel-llm.txt</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/en/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

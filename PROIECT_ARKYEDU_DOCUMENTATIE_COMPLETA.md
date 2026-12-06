@@ -188,11 +188,11 @@ ArkyEdu folosește o arhitectură **hibridă tolerantă la deconectare (Offline-
 
 ### A. Salvarea Locală (LocalStorage)
 * **Chei utilizate**:
-  - `arkedo_student_name`: Numele elevului activ.
-  - `arkedo_active_mission`: Misiunea curentă selectată.
-  - `arkedo_active_student_profile`: Obiect complet cu XP, nivel, monede, articole deblocate.
-  - `arkedo_[modul]_level`, `arkedo_[modul]_score`, `arkedo_[modul]_elapsed`: Progresul punctual pe fiecare modul (hardware, files, internet1, internet2, text1, text2, algo1, algo2, scratch1, scratch2).
-  - `arkedo_sound_enabled`: Starea sunetului.
+  - `arkyedu_student_name`: Numele elevului activ.
+  - `arkyedu_active_mission`: Misiunea curentă selectată.
+  - `arkyedu_active_student_profile`: Obiect complet cu XP, nivel, monede, articole deblocate.
+  - `arkyedu_[modul]_level`, `arkyedu_[modul]_score`, `arkyedu_[modul]_elapsed`: Progresul punctual pe fiecare modul (hardware, files, internet1, internet2, text1, text2, algo1, algo2, scratch1, scratch2).
+  - `arkyedu_sound_enabled`: Starea sunetului.
 
 ### B. Salvarea în Cloud (Firebase Firestore)
 Modulul `src/lib/studentAuthService.ts` coordonează sincronizarea cu baza de date Firebase:

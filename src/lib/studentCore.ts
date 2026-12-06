@@ -15,15 +15,15 @@ import { ALL_LESSON_PROGRESS_KEYS, CARNET_MISSIONS } from '../data/missionsRegis
 export const STUDENTS_COLLECTION = 'elevi';
 export const RECORDS_COLLECTION = 'recorduri_jocuri';
 export const GLOBAL_RECORDS_DOC = 'arcade_records';
-export const LOCAL_PROFILE_KEY = 'arkedo_active_student_profile';
-export const LOCAL_RECORDS_CACHE_KEY = 'arkedo_cached_game_records';
-export const LOCAL_CLASS_GRADE_KEY = 'arkedo_student_class_grade';
-export const LOCAL_DAILY_STREAK_KEY = 'arkedo_daily_streak';
-export const LOCAL_DAILY_QUESTS_KEY = 'arkedo_daily_quests';
-export const LOCAL_BADGES_KEY = 'arkedo_unlocked_badges';
-export const LOCAL_SANDBOX_SOLVED_KEY = 'arkedo_sandbox_solved_ids';
-export const LOCAL_SANDBOX_SNIPPETS_KEY = 'arkedo_sandbox_snippets';
-export const LOCAL_QUICK_EVAL_HISTORY_KEY = 'arkedo_quick_eval_history';
+export const LOCAL_PROFILE_KEY = 'arkyedu_active_student_profile';
+export const LOCAL_RECORDS_CACHE_KEY = 'arkyedu_cached_game_records';
+export const LOCAL_CLASS_GRADE_KEY = 'arkyedu_student_class_grade';
+export const LOCAL_DAILY_STREAK_KEY = 'arkyedu_daily_streak';
+export const LOCAL_DAILY_QUESTS_KEY = 'arkyedu_daily_quests';
+export const LOCAL_BADGES_KEY = 'arkyedu_unlocked_badges';
+export const LOCAL_SANDBOX_SOLVED_KEY = 'arkyedu_sandbox_solved_ids';
+export const LOCAL_SANDBOX_SNIPPETS_KEY = 'arkyedu_sandbox_snippets';
+export const LOCAL_QUICK_EVAL_HISTORY_KEY = 'arkyedu_quick_eval_history';
 export const RECORDS_CACHE_TTL_MS = 60000; // 60 seconds TTL
 
 export interface GameRecord {
@@ -124,12 +124,12 @@ export function saveActiveStudentLocally(profile: StudentProfile | null): void {
   try {
     if (!profile) {
       localStorage.removeItem(LOCAL_PROFILE_KEY);
-      localStorage.removeItem('arkedo_student_name');
-      localStorage.removeItem('arkedo_student_avatar');
+      localStorage.removeItem('arkyedu_student_name');
+      localStorage.removeItem('arkyedu_student_avatar');
     } else {
       localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(profile));
-      localStorage.setItem('arkedo_student_name', profile.username);
-      localStorage.setItem('arkedo_student_avatar', profile.avatar || '🎓');
+      localStorage.setItem('arkyedu_student_name', profile.username);
+      localStorage.setItem('arkyedu_student_avatar', profile.avatar || '🎓');
     }
   } catch {
     // Ignore storage quota issues
@@ -139,14 +139,14 @@ export function saveActiveStudentLocally(profile: StudentProfile | null): void {
 export function logoutStudent(): void {
   saveActiveStudentLocally(null);
   try {
-    localStorage.removeItem('arkedo_student_classroom_meta');
+    localStorage.removeItem('arkyedu_student_classroom_meta');
   } catch {}
 }
 
 export function syncProfileToLocalStorage(profile: StudentProfile): void {
   try {
-    localStorage.setItem('arkedo_student_name', profile.username);
-    localStorage.setItem('arkedo_student_avatar', profile.avatar || '🎓');
+    localStorage.setItem('arkyedu_student_name', profile.username);
+    localStorage.setItem('arkyedu_student_avatar', profile.avatar || '🎓');
 
     // Sync all 28 Arcade scores generically from ARCADE_REGISTRY
     if (profile.arcadeScores) {
@@ -165,48 +165,48 @@ export function syncProfileToLocalStorage(profile: StudentProfile): void {
       for (const meta of CARNET_MISSIONS) {
         const entry = lpRecord[meta.lessonsKey];
         if (!entry) continue;
-        localStorage.setItem(`arkedo_${meta.localPrefix}_level`, String(entry.level || 1));
-        localStorage.setItem(`arkedo_${meta.localPrefix}_score`, String(entry.score || 0));
-        localStorage.setItem(`arkedo_${meta.localPrefix}_elapsed`, String(entry.elapsedSeconds || 0));
+        localStorage.setItem(`arkyedu_${meta.localPrefix}_level`, String(entry.level || 1));
+        localStorage.setItem(`arkyedu_${meta.localPrefix}_score`, String(entry.score || 0));
+        localStorage.setItem(`arkyedu_${meta.localPrefix}_elapsed`, String(entry.elapsedSeconds || 0));
         if (meta.legacyLocalPrefix) {
-          localStorage.setItem(`arkedo_${meta.legacyLocalPrefix}_level`, String(entry.level || 1));
-          localStorage.setItem(`arkedo_${meta.legacyLocalPrefix}_score`, String(entry.score || 0));
-          localStorage.setItem(`arkedo_${meta.legacyLocalPrefix}_elapsed`, String(entry.elapsedSeconds || 0));
+          localStorage.setItem(`arkyedu_${meta.legacyLocalPrefix}_level`, String(entry.level || 1));
+          localStorage.setItem(`arkyedu_${meta.legacyLocalPrefix}_score`, String(entry.score || 0));
+          localStorage.setItem(`arkyedu_${meta.legacyLocalPrefix}_elapsed`, String(entry.elapsedSeconds || 0));
         }
         if (entry.completed) {
-          localStorage.setItem(`arkedo_completed_${meta.id}`, 'true');
+          localStorage.setItem(`arkyedu_completed_${meta.id}`, 'true');
         }
       }
 
       for (const legacyKey of ['graphics1', 'graphics2'] as const) {
         const entry = lpRecord[legacyKey];
         if (entry) {
-          localStorage.setItem(`arkedo_${legacyKey}_level`, String(entry.level || 1));
-          localStorage.setItem(`arkedo_${legacyKey}_score`, String(entry.score || 0));
-          localStorage.setItem(`arkedo_${legacyKey}_elapsed`, String(entry.elapsedSeconds || 0));
+          localStorage.setItem(`arkyedu_${legacyKey}_level`, String(entry.level || 1));
+          localStorage.setItem(`arkyedu_${legacyKey}_score`, String(entry.score || 0));
+          localStorage.setItem(`arkyedu_${legacyKey}_elapsed`, String(entry.elapsedSeconds || 0));
         }
       }
     }
 
     // Byte-Coins, Inventory, Equipped Items, Diplomas & Carnet sync
     const coins = profile.byteCoins ?? 100;
-    localStorage.setItem('arkedo_student_coins', String(coins));
-    localStorage.setItem('arkedo_byte_coins', String(coins));
+    localStorage.setItem('arkyedu_student_coins', String(coins));
+    localStorage.setItem('arkyedu_byte_coins', String(coins));
     if (profile.inventory) {
-      localStorage.setItem('arkedo_student_inventory', JSON.stringify(profile.inventory));
+      localStorage.setItem('arkyedu_student_inventory', JSON.stringify(profile.inventory));
     }
     if (profile.equipped) {
-      localStorage.setItem('arkedo_equipped_items', JSON.stringify(profile.equipped));
+      localStorage.setItem('arkyedu_equipped_items', JSON.stringify(profile.equipped));
     }
     if (profile.diplomas) {
-      localStorage.setItem('arkedo_student_diplomas', JSON.stringify(profile.diplomas));
+      localStorage.setItem('arkyedu_student_diplomas', JSON.stringify(profile.diplomas));
     }
     if (profile.classGrade) {
       localStorage.setItem(LOCAL_CLASS_GRADE_KEY, profile.classGrade);
     }
     if (profile.classId && profile.classCode && profile.className) {
       localStorage.setItem(
-        'arkedo_student_classroom_meta',
+        'arkyedu_student_classroom_meta',
         JSON.stringify({
           classId: profile.classId,
           classCode: profile.classCode,

@@ -42,6 +42,7 @@ const WorksheetsHub = lazy(() => import('./components/worksheets/WorksheetsHub')
 const LeonidaUniverseHub = lazy(() => import('./components/leonida/LeonidaUniverseHub').then((m) => ({ default: m.LeonidaUniverseHub })));
 const AiDeepfakeLabHub = lazy(() => import('./components/ailab/AiDeepfakeLabHub').then((m) => ({ default: m.AiDeepfakeLabHub })));
 const AlgoCpuLabHub = lazy(() => import('./components/algolab/AlgoCpuLabHub').then((m) => ({ default: m.AlgoCpuLabHub })));
+const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
 
 export type AppView =
   | 'catalog'
@@ -60,7 +61,8 @@ export type AppView =
   | 'fise'
   | 'leonida'
   | 'ailab'
-  | 'algolab';
+  | 'algolab'
+  | 'about';
 
 function parseBlogSlugFromUrl(): string | null {
   if (typeof window === 'undefined') return null;
@@ -107,18 +109,21 @@ function resolveViewFromLocation(): AppView {
   if (pathname.startsWith('/laborator-algoritmi') || hash.startsWith('#laborator-algoritmi') || params.get('view') === 'algolab') return 'algolab';
   if (pathname.startsWith('/fise') || hash.startsWith('#fise')) return 'fise';
   if (pathname.startsWith('/sandbox') || pathname.startsWith('/olimpiada') || hash.startsWith('#sandbox') || hash.startsWith('#olimpiada')) return 'sandbox';
+  if (pathname.startsWith('/despre') || pathname.startsWith('/about') || hash === '#despre' || hash === '#about' || params.get('view') === 'about') return 'about';
   if (pathname.startsWith('/carnet') || hash.startsWith('#carnet')) return 'carnet';
   if (pathname.startsWith('/evaluare') || hash.startsWith('#evaluare')) return 'evaluare';
   if (pathname.startsWith('/quiz-live') || hash.startsWith('#quiz-live')) return 'livequiz';
   return 'catalog';
 }
 
-function parseSandboxTabFromUrl(): 'editor' | 'trace' | 'olympiad' {
+function parseSandboxTabFromUrl(): 'editor' | 'trace' | 'olympiad' | 'sql' | 'excel' {
   if (typeof window === 'undefined') return 'editor';
   const { pathname, hash, search } = window.location;
   const params = new URLSearchParams(search);
   const tab = params.get('tab');
-  if (tab === 'trace' || tab === 'olympiad') return tab;
+  if (tab === 'trace' || tab === 'olympiad' || tab === 'sql' || tab === 'excel') return tab;
+  if (/^\/sandbox\/sql(\/|$)/i.test(pathname) || hash.includes('sandbox-sql')) return 'sql';
+  if (/^\/sandbox\/excel(\/|$)/i.test(pathname) || hash.includes('sandbox-excel')) return 'excel';
   if (pathname.includes('/olimpiada') || hash.includes('olimpiada')) return 'olympiad';
   if (pathname.includes('/trace') || hash.includes('trace')) return 'trace';
   return 'editor';
@@ -144,12 +149,12 @@ function parseDuelModeFromUrl(): string | null {
 
 function loadInitialStudentName(): string {
   try {
-    const saved = localStorage.getItem('arkedo_student_name') || '';
+    const saved = localStorage.getItem('arkyedu_student_name') || '';
     if (saved.trim().toUpperCase() === 'PRO') {
-      localStorage.removeItem('arkedo_student_name');
-      const prof = localStorage.getItem('arkedo_active_student_profile');
+      localStorage.removeItem('arkyedu_student_name');
+      const prof = localStorage.getItem('arkyedu_active_student_profile');
       if (prof && prof.toLowerCase().includes('"pro"')) {
-        localStorage.removeItem('arkedo_active_student_profile');
+        localStorage.removeItem('arkyedu_active_student_profile');
       }
       return '';
     }
@@ -168,7 +173,7 @@ function GameContent() {
   const [initialDuelMode] = useState<string | null>(() => parseDuelModeFromUrl());
   const [sandboxLang, setSandboxLang] = useState<'cpp' | 'python' | 'html'>('cpp');
   const [sandboxChallengeId, setSandboxChallengeId] = useState<string | null>(null);
-  const [sandboxTab, setSandboxTab] = useState<'editor' | 'trace' | 'olympiad'>(() => parseSandboxTabFromUrl());
+  const [sandboxTab, setSandboxTab] = useState<'editor' | 'trace' | 'olympiad' | 'sql' | 'excel'>(() => parseSandboxTabFromUrl());
   const [sandboxTracePayload, setSandboxTracePayload] = useState<{ code: string; stdin: string; label: string } | null>(null);
   const [leonidaAutoLaunch, setLeonidaAutoLaunch] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -207,8 +212,8 @@ function GameContent() {
         setSoundEnabled(customEvent.detail);
       }
     };
-    window.addEventListener('arkedo_sound_change', handleSoundChange);
-    return () => window.removeEventListener('arkedo_sound_change', handleSoundChange);
+    window.addEventListener('arkyedu_sound_change', handleSoundChange);
+    return () => window.removeEventListener('arkyedu_sound_change', handleSoundChange);
   }, []);
 
   // Quietly record daily streak activity once on mount
@@ -225,8 +230,10 @@ function GameContent() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
-      if (hash === '#despre' || hash === '#about') openLegalModal('about');
-      else if (hash === '#gdpr' || hash === '#privacy' || hash === '#confidentialitate') openLegalModal('privacy');
+      if (hash === '#despre' || hash === '#about') {
+        setView('about');
+        forceScrollToTop();
+      } else if (hash === '#gdpr' || hash === '#privacy' || hash === '#confidentialitate') openLegalModal('privacy');
       else if (hash === '#cookies' || hash === '#cookie') openLegalModal('cookies');
       else if (hash === '#termeni' || hash === '#terms') openLegalModal('terms');
       else if (hash === '#contact' || hash === '#feedback') openLegalModal('contact');
@@ -299,8 +306,8 @@ function GameContent() {
 
   // Synchronize bilingual SEO titles, descriptions, OpenGraph & canonical tags
   useEffect(() => {
-    void updateDynamicSeo(view, lang, activeMission, blogSlug, glossarySlug, initialArcadeGame, initialDuelMode, worksheetSlug);
-  }, [view, lang, activeMission, blogSlug, glossarySlug, initialArcadeGame, initialDuelMode, worksheetSlug]);
+    void updateDynamicSeo(view, lang, activeMission, blogSlug, glossarySlug, initialArcadeGame, initialDuelMode, worksheetSlug, sandboxTab);
+  }, [view, lang, activeMission, blogSlug, glossarySlug, initialArcadeGame, initialDuelMode, worksheetSlug, sandboxTab]);
 
   // Keep global ReportIssueContext synchronized with current view/mission/level
   useEffect(() => {
@@ -324,7 +331,7 @@ function GameContent() {
   const handleSetStudentName = (name: string) => {
     setStudentName(name);
     try {
-      localStorage.setItem('arkedo_student_name', name);
+      localStorage.setItem('arkyedu_student_name', name);
     } catch {
       // Ignore
     }
@@ -357,13 +364,22 @@ function GameContent() {
       const basePath = lang === 'en' ? '/glosar/en/' : '/glosar/';
       window.history.pushState({}, '', nextSlug ? `${basePath}${nextSlug}/` : basePath);
     } else if (newView === 'sandbox') {
-      window.history.pushState({}, '', lang === 'en' ? '/sandbox/en/' : '/sandbox/');
+      const targetTab = nextSlug || sandboxTab;
+      if (targetTab === 'sql') {
+        window.history.pushState({}, '', lang === 'en' ? '/sandbox/sql/en/' : '/sandbox/sql/');
+      } else if (targetTab === 'excel') {
+        window.history.pushState({}, '', lang === 'en' ? '/sandbox/excel/en/' : '/sandbox/excel/');
+      } else {
+        window.history.pushState({}, '', lang === 'en' ? '/sandbox/en/' : '/sandbox/');
+      }
     } else if (newView === 'leonida') {
       window.history.pushState({}, '', lang === 'en' ? '/leonida/en/' : '/leonida/');
     } else if (newView === 'ailab') {
       window.history.pushState({}, '', lang === 'en' ? '/laborator-ai/en/' : '/laborator-ai/');
     } else if (newView === 'algolab') {
       window.history.pushState({}, '', lang === 'en' ? '/laborator-algoritmi/en/' : '/laborator-algoritmi/');
+    } else if (newView === 'about') {
+      window.history.pushState({}, '', lang === 'en' ? '/despre/en/' : '/despre/');
     } else if (newView === 'catalog') {
       window.history.pushState({}, '', lang === 'en' ? '/en/' : '/');
       clearCompletedActiveMission();
@@ -459,8 +475,9 @@ function GameContent() {
               if (targetLang) setSandboxLang(targetLang);
               setSandboxChallengeId(challengeId ?? null);
               setSandboxTracePayload(null);
-              setSandboxTab(tab ?? 'editor');
-              navigateToView('sandbox');
+              const nextTab = tab ?? 'editor';
+              setSandboxTab(nextTab);
+              navigateToView('sandbox', nextTab);
             }}
           />
         ) : (
@@ -553,6 +570,16 @@ function GameContent() {
                 initialTraceCode={sandboxTracePayload?.code ?? null}
                 initialTraceStdin={sandboxTracePayload?.stdin ?? null}
                 initialTraceLabel={sandboxTracePayload?.label ?? null}
+                onTabChange={(nextTab) => {
+                  setSandboxTab(nextTab);
+                  if (nextTab === 'sql') {
+                    window.history.pushState({}, '', lang === 'en' ? '/sandbox/sql/en/' : '/sandbox/sql/');
+                  } else if (nextTab === 'excel') {
+                    window.history.pushState({}, '', lang === 'en' ? '/sandbox/excel/en/' : '/sandbox/excel/');
+                  } else {
+                    window.history.pushState({}, '', lang === 'en' ? '/sandbox/en/' : '/sandbox/');
+                  }
+                }}
                 onBackToHome={() => navigateToView('catalog')}
                 onSelectMission={handleSelectMission}
                 onOpenBlog={(slug) => navigateToView('blog', slug ?? null)}
@@ -573,8 +600,9 @@ function GameContent() {
                   if (targetLang) setSandboxLang(targetLang);
                   setSandboxChallengeId(challengeId ?? null);
                   setSandboxTracePayload(null);
-                  setSandboxTab(tab ?? 'editor');
-                  navigateToView('sandbox');
+                  const nextTab = tab ?? 'editor';
+                  setSandboxTab(nextTab);
+                  navigateToView('sandbox', nextTab);
                 }}
               />
             ) : view === 'evaluare' ? (
@@ -630,6 +658,12 @@ function GameContent() {
                   navigateToView('sandbox');
                 }}
                 onOpenGlossary={(slug) => navigateToView('glossary', slug ?? null)}
+              />
+            ) : view === 'about' ? (
+              <AboutPage
+                onBackToCatalog={() => navigateToView('catalog')}
+                onOpenContact={() => openLegalModal('contact')}
+                onNavigateToView={(target) => navigateToView(target)}
               />
             ) : (
               <MissionStage
@@ -703,6 +737,7 @@ function GameContent() {
         }}
         onNavigateToAiLab={() => navigateToView('ailab')}
         onNavigateToAlgoLab={() => navigateToView('algolab')}
+        onNavigateToAbout={() => navigateToView('about')}
       />
 
       {legalModalOpen && (
@@ -710,6 +745,7 @@ function GameContent() {
           <LegalModal
             isOpen={legalModalOpen}
             initialTab={legalTab}
+            onNavigateToAbout={() => navigateToView('about')}
             onClose={() => {
               setLegalModalOpen(false);
               try {

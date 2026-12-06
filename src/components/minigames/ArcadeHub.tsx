@@ -197,40 +197,40 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
     }
   };
 
-  const typingHighScore = readHighScore('arkedo_highscore_typing');
-  const mouseHighScore = readHighScore('arkedo_highscore_mouse');
-  const mouseV2HighScore = readHighScore('arkedo_highscore_mouse_v2');
-  const game2048HighScore = readHighScore('arkedo_highscore_2048');
-  const cyberHighScore = readHighScore('arkedo_highscore_cyber');
-  const filesHighScore = readHighScore('arkedo_highscore_files');
-  const binaryFactoryHighScore = readHighScore('arkedo_highscore_binary_factory');
-  const mazeHighScore = readHighScore('arkedo_highscore_maze');
-  const firewallHighScore = readHighScore('arkedo_highscore_firewall');
-  const pcBuilderHighScore = readHighScore('arkedo_highscore_pcbuilder');
-  const rgbHighScore = readHighScore('arkedo_highscore_rgb_pixels');
-  const byteSliderHighScore = readHighScore('arkedo_highscore_byte_slider');
-  const fileDropHighScore = readHighScore('arkedo_highscore_file_drop');
-  const virusSweeperHighScore = readHighScore('arkedo_highscore_virus_sweeper');
-  const cyberDinoHighScore = readHighScore('arkedo_highscore_cyber_dino');
-  const redstoneLabHighScore = readHighScore('arkedo_highscore_redstone_lab');
-  const voxelArchitectHighScore = readHighScore('arkedo_highscore_voxel_architect');
-  const robloxClickerHighScore = readHighScore('arkedo_highscore_roblox_clicker');
-  const pageCraftHighScore = readHighScore('arkedo_highscore_page_craft');
-  const hackerDefenseHighScore = readHighScore('arkedo_highscore_duel_hacker_defense', 'arkedo_highscore_hacker_defense');
-  const cyberSnakeHighScore = readHighScore('arkedo_highscore_cyber_snake');
-  const circuitMasterHighScore = readHighScore('arkedo_highscore_circuit_master');
-  const cyberInvadersHighScore = readHighScore('arkedo_highscore_cyber_invaders');
-  const cyberPacmanHighScore = readHighScore('arkedo_highscore_cyber_pacman');
-  const cyberArkanoidHighScore = readHighScore('arkedo_highscore_cyber_arkanoid');
-  const cyberFroggerHighScore = readHighScore('arkedo_highscore_cyber_frogger');
-  const cyberSokobanHighScore = readHighScore('arkedo_highscore_cyber_sokoban');
-  const cyberAsteroidsHighScore = readHighScore('arkedo_highscore_cyber_asteroids');
-  const viceLeonidaHighScore = readHighScore('arkedo_highscore_vice_leonida');
-  const viceLeonidaWorldHighScore = readHighScore('arkedo_highscore_vice_leonida_world');
+  const typingHighScore = readHighScore('arkyedu_highscore_typing');
+  const mouseHighScore = readHighScore('arkyedu_highscore_mouse');
+  const mouseV2HighScore = readHighScore('arkyedu_highscore_mouse_v2');
+  const game2048HighScore = readHighScore('arkyedu_highscore_2048');
+  const cyberHighScore = readHighScore('arkyedu_highscore_cyber');
+  const filesHighScore = readHighScore('arkyedu_highscore_files');
+  const binaryFactoryHighScore = readHighScore('arkyedu_highscore_binary_factory');
+  const mazeHighScore = readHighScore('arkyedu_highscore_maze');
+  const firewallHighScore = readHighScore('arkyedu_highscore_firewall');
+  const pcBuilderHighScore = readHighScore('arkyedu_highscore_pcbuilder');
+  const rgbHighScore = readHighScore('arkyedu_highscore_rgb_pixels');
+  const byteSliderHighScore = readHighScore('arkyedu_highscore_byte_slider');
+  const fileDropHighScore = readHighScore('arkyedu_highscore_file_drop');
+  const virusSweeperHighScore = readHighScore('arkyedu_highscore_virus_sweeper');
+  const cyberDinoHighScore = readHighScore('arkyedu_highscore_cyber_dino');
+  const redstoneLabHighScore = readHighScore('arkyedu_highscore_redstone_lab');
+  const voxelArchitectHighScore = readHighScore('arkyedu_highscore_voxel_architect');
+  const robloxClickerHighScore = readHighScore('arkyedu_highscore_roblox_clicker');
+  const pageCraftHighScore = readHighScore('arkyedu_highscore_page_craft');
+  const hackerDefenseHighScore = readHighScore('arkyedu_highscore_duel_hacker_defense', 'arkyedu_highscore_hacker_defense');
+  const cyberSnakeHighScore = readHighScore('arkyedu_highscore_cyber_snake');
+  const circuitMasterHighScore = readHighScore('arkyedu_highscore_circuit_master');
+  const cyberInvadersHighScore = readHighScore('arkyedu_highscore_cyber_invaders');
+  const cyberPacmanHighScore = readHighScore('arkyedu_highscore_cyber_pacman');
+  const cyberArkanoidHighScore = readHighScore('arkyedu_highscore_cyber_arkanoid');
+  const cyberFroggerHighScore = readHighScore('arkyedu_highscore_cyber_frogger');
+  const cyberSokobanHighScore = readHighScore('arkyedu_highscore_cyber_sokoban');
+  const cyberAsteroidsHighScore = readHighScore('arkyedu_highscore_cyber_asteroids');
+  const viceLeonidaHighScore = readHighScore('arkyedu_highscore_vice_leonida');
+  const viceLeonidaWorldHighScore = readHighScore('arkyedu_highscore_vice_leonida_world');
 
   const avatar = (() => {
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🎓';
+      return localStorage.getItem('arkyedu_student_avatar') || '🎓';
     } catch {
       return '🎓';
     }

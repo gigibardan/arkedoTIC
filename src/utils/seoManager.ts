@@ -17,7 +17,8 @@ export type AppSeoView =
   | 'fise'
   | 'leonida'
   | 'ailab'
-  | 'algolab';
+  | 'algolab'
+  | 'about';
 
 const BASE_URL = 'https://www.arkyedu.com';
 
@@ -140,7 +141,8 @@ export async function updateDynamicSeo(
   glossarySlug: string | null = null,
   arcadeGame: string | null = null,
   duelMode: string | null = null,
-  worksheetSlug: string | null = null
+  worksheetSlug: string | null = null,
+  sandboxTab: 'editor' | 'trace' | 'olympiad' | 'sql' | 'excel' = 'editor'
 ): Promise<void> {
   if (typeof document === 'undefined') return;
 
@@ -172,6 +174,67 @@ export async function updateDynamicSeo(
     hreflangRoUrl = null;
     hreflangEnUrl = null;
     hreflangXDefaultUrl = null;
+  } else if (view === 'about') {
+    const { ABOUT_FAQS, ABOUT_SEO_META, FOUNDER_INFO } = await import('../data/aboutData');
+    if (requestToken !== activeSeoRequestToken) return;
+    const meta = isEn ? ABOUT_SEO_META.en : ABOUT_SEO_META.ro;
+    title = meta.title;
+    description = meta.description.slice(0, 158);
+    hreflangRoUrl = `${BASE_URL}/despre/`;
+    hreflangEnUrl = `${BASE_URL}/despre/en/`;
+    hreflangXDefaultUrl = hreflangRoUrl;
+    canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+    hasPairedEnRoute = true;
+    dynamicJsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          '@id': `${canonicalUrl}#aboutpage`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: isEn ? 'en' : 'ro',
+          mainEntity: { '@id': `${BASE_URL}/#organization` },
+          author: { '@id': `${BASE_URL}/despre/#founder` },
+          primaryImageOfPage: `${BASE_URL}/og-cover.png`,
+        },
+        {
+          '@type': 'Person',
+          '@id': `${BASE_URL}/despre/#founder`,
+          name: FOUNDER_INFO.name,
+          alternateName: [FOUNDER_INFO.legalName, 'Gigi'],
+          jobTitle: isEn ? FOUNDER_INFO.roleEn : FOUNDER_INFO.roleRo,
+          email: FOUNDER_INFO.email,
+          url: canonicalUrl,
+          worksFor: { '@id': `${BASE_URL}/#organization` },
+          knowsAbout: ['ICT Education', 'C++', 'Scratch', 'Arduino IoT', 'SQL', 'Excel', 'AI Literacy', 'EdTech'],
+        },
+        {
+          '@type': 'EducationalOrganization',
+          '@id': `${BASE_URL}/#organization`,
+          name: 'ArkyEdu',
+          url: `${BASE_URL}/`,
+          founder: { '@id': `${BASE_URL}/despre/#founder` },
+          email: FOUNDER_INFO.email,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'About ArkyEdu & Gigi Bardan' : 'Despre ArkyEdu & Gigi Bardan', item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: ABOUT_FAQS.map((f) => ({
+            '@type': 'Question',
+            name: isEn ? f.questionEn : f.questionRo,
+            acceptedAnswer: { '@type': 'Answer', text: isEn ? f.answerEn : f.answerRo },
+          })),
+        },
+      ],
+    };
   } else if (view === 'teacher') {
     title = isEn
       ? 'ICT Teacher Portal: Digital Gradebook, Rubrics 1–10 & Auto-Grading | ArkyEdu'
@@ -334,8 +397,8 @@ export async function updateDynamicSeo(
     }
   } else if (view === 'city') {
     title = isEn
-      ? 'Arkedo Smart City: Interactive Arduino IoT & Robotics Lab | ArkyEdu'
-      : 'Arkedo Smart City: Laborator IoT & Robotică Arduino | ArkyEdu';
+      ? 'ArkyEdu Smart City: Interactive Arduino IoT & Robotics Lab | ArkyEdu'
+      : 'ArkyEdu Smart City: Laborator IoT & Robotică Arduino | ArkyEdu';
     description = isEn
       ? 'Interactive Smart City & IoT robotics lab: PWM smart lighting, ultrasonic barriers, MQ-2 gas alerts, and Arduino Uno sensors in your browser.'
       : 'Simulator interactiv Smart City IoT pentru gimnaziu: iluminat PWM, senzori ultrasonici HC-SR04, alarmă gaz MQ-2 și microcontroller Arduino Uno.';
@@ -492,17 +555,69 @@ export async function updateDynamicSeo(
       };
     }
   } else if (view === 'sandbox') {
-    title = isEn
-      ? 'C++ Step Debugger, Code Sandbox & ICT Olympiad Arena | ArkyEdu'
-      : 'Debug Vizual C++ Pas-cu-Pas, Sandbox & Olimpiada TIC | ArkyEdu';
-    description = isEn
-      ? 'Step-by-step C++ RAM & array trace debugger with breakpoints, 12-problem ICT Olympiad Arena, Python 3 & HTML5 live sandbox in your browser.'
-      : 'Depanator vizual C++ pas-cu-pas cu memorie RAM și vectori, Arena Olimpiada TIC cu 12 probleme pe 5 teste, plus Python 3 și HTML5 direct în browser.';
-    hreflangRoUrl = `${BASE_URL}/sandbox/`;
-    hreflangEnUrl = `${BASE_URL}/sandbox/en/`;
-    hreflangXDefaultUrl = hreflangRoUrl;
-    canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
-    hasPairedEnRoute = true;
+    if (sandboxTab === 'sql') {
+      title = isEn
+        ? 'SQL Relational Database Playground & Pipeline Visualizer | ArkyEdu'
+        : 'Simulator SQL & Baze de Date Relaționale cu Pipeline Vizual | ArkyEdu';
+      description = isEn
+        ? 'Free browser SQL playground with 2 relational schemas, ER PK/FK explorer, step-by-step execution pipeline (FROM -> JOIN -> WHERE -> GROUP BY -> SELECT) & 6 challenges.'
+        : 'Laborator SQL gratuit în browser: 2 baze relaționale cu PK/FK, INNER/LEFT JOIN, GROUP BY, HAVING, Inspector Pipeline pas-cu-pas, alertă SQL Injection și 6 misiuni.';
+      hreflangRoUrl = `${BASE_URL}/sandbox/sql/`;
+      hreflangEnUrl = `${BASE_URL}/sandbox/sql/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': ['SoftwareApplication', 'LearningResource'],
+        name: isEn ? 'ArkyEdu SQL Database Playground' : 'Simulator Baze de Date SQL ArkyEdu',
+        url: canonicalUrl,
+        description,
+        image: `${BASE_URL}/assets/og-sql-sandbox.jpg`,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Web Browser',
+        isAccessibleForFree: true,
+        inLanguage: ['ro', 'en'],
+        offers: { '@type': 'Offer', price: '0', priceCurrency: isEn ? 'USD' : 'RON' },
+      };
+    } else if (sandboxTab === 'excel') {
+      title = isEn
+        ? 'Excel Formula Sandbox, Dependency Tracer & Live Charts | ArkyEdu'
+        : 'Simulator Excel Live cu Formule, F4 ($A$1), Trasor & Grafice | ArkyEdu';
+      description = isEn
+        ? 'Interactive browser spreadsheet simulator with 35+ Excel formulas (SUM, IF, COUNTIF, VLOOKUP, XLOOKUP), F4 $A$1 lock, Fill Down, error clinics & live SVG charts.'
+        : 'Simulator interactiv Excel pentru gimnaziu: 35+ funcții (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP), blocare F4 ($A$1), Fill Down, ghid erori și grafice live.';
+      hreflangRoUrl = `${BASE_URL}/sandbox/excel/`;
+      hreflangEnUrl = `${BASE_URL}/sandbox/excel/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': ['SoftwareApplication', 'LearningResource'],
+        name: isEn ? 'ArkyEdu Excel Formula Simulator' : 'Simulator Formule Excel ArkyEdu',
+        url: canonicalUrl,
+        description,
+        image: `${BASE_URL}/assets/og-excel-sandbox.jpg`,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Web Browser',
+        isAccessibleForFree: true,
+        inLanguage: ['ro', 'en'],
+        offers: { '@type': 'Offer', price: '0', priceCurrency: isEn ? 'USD' : 'RON' },
+      };
+    } else {
+      title = isEn
+        ? 'C++ Step Debugger, Code Sandbox & ICT Olympiad Arena | ArkyEdu'
+        : 'Debug Vizual C++ Pas-cu-Pas, Sandbox & Olimpiada TIC | ArkyEdu';
+      description = isEn
+        ? 'Step-by-step C++ RAM & array trace debugger with breakpoints, 12-problem ICT Olympiad Arena, Python 3 & HTML5 live sandbox in your browser.'
+        : 'Depanator vizual C++ pas-cu-pas cu memorie RAM și vectori, Arena Olimpiada TIC cu 12 probleme pe 5 teste, plus Python 3 și HTML5 direct în browser.';
+      hreflangRoUrl = `${BASE_URL}/sandbox/`;
+      hreflangEnUrl = `${BASE_URL}/sandbox/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+    }
   } else if (view === 'carnet') {
     title = isEn
       ? 'My Digital Portfolio: Grades, Diplomas & Streaks | ArkyEdu'
@@ -698,6 +813,10 @@ export async function updateDynamicSeo(
       ? blogArticleSocialImage || `${BASE_URL}/assets/og-blog.jpg`
       : view === 'fise'
       ? `${BASE_URL}/assets/og-worksheets.jpg`
+      : view === 'sandbox' && sandboxTab === 'sql'
+      ? `${BASE_URL}/assets/og-sql-sandbox.jpg`
+      : view === 'sandbox' && sandboxTab === 'excel'
+      ? `${BASE_URL}/assets/og-excel-sandbox.jpg`
       : view === 'arcade' || view === 'duel'
       ? `${BASE_URL}/assets/og-arcade-duel.jpg`
       : `${BASE_URL}/og-cover.png`;

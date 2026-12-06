@@ -93,7 +93,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 ? `Welcome! Joined ${finalProfile.className}`
                 : `Cont creat & înscris în ${finalProfile.className}!`
               : lang === 'en'
-              ? 'Welcome to Arkedo TIC!'
+              ? 'Welcome to ArkyEdu!'
               : 'Cont creat cu succes! Bun venit la TIC!'
           );
           sounds.playCorrect();

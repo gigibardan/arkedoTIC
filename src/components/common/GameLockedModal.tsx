@@ -29,7 +29,7 @@ export const GameLockedModal: React.FC<GameLockedModalProps> = ({
 
   const avatar = (() => {
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🎓';
+      return localStorage.getItem('arkyedu_student_avatar') || '🎓';
     } catch {
       return '🎓';
     }

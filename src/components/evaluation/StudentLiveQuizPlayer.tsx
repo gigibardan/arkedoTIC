@@ -70,7 +70,7 @@ export const StudentLiveQuizPlayer: React.FC<StudentLiveQuizPlayerProps> = ({
   const [avatar, setAvatar] = useState<string>(() => {
     if (activeAccount?.avatar) return activeAccount.avatar;
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🎓';
+      return localStorage.getItem('arkyedu_student_avatar') || '🎓';
     } catch {
       return '🎓';
     }

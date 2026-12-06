@@ -209,12 +209,12 @@ export const ILevel6_SafetyAndThreatsShield: React.FC<ILevel6Props> = ({ onCompl
           <button
             type="button"
             onClick={() => {
-              setPasswordInput('Arkedo#2026!Pro');
+              setPasswordInput('ArkyEdu#2026!Pro');
               sounds.playCorrect();
             }}
             className="px-3 py-1 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-mono font-bold transition cursor-pointer"
           >
-            {lang === 'en' ? '⚡ Try sample: Arkedo#2026!Pro' : '⚡ Exemplu: Arkedo#2026!Pro'}
+            {lang === 'en' ? '⚡ Try sample: ArkyEdu#2026!Pro' : '⚡ Exemplu: ArkyEdu#2026!Pro'}
           </button>
         </div>
 

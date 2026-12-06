@@ -205,6 +205,16 @@
       ]
     },
     {
+      "identifier": "urn:air:arkyedu.com:about:founder-gigi-bardan",
+      "displayName": "Despre ArkyEdu & Povestea Fondatorului Gigi Bardan (/despre/)",
+      "type": "text/html",
+      "url": "https://www.arkyedu.com/despre/",
+      "representativeQueries": [
+        "Cine a creat ArkyEdu — Gigi Bardan fondator si povestea platformei",
+        "Who founded ArkyEdu — Gigi Bardan free middle school ICT coding platform"
+      ]
+    },
+    {
       "identifier": "urn:air:arkyedu.com:curriculum:metadata",
       "displayName": "ArkyEdu Application Metadata",
       "type": "application/json",

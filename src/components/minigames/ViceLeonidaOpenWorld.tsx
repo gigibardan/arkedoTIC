@@ -105,8 +105,8 @@ interface SafehouseZone {
 
 const WORLD_W = 2600;
 const WORLD_H = 1800;
-const WORLD_STORAGE_KEY = 'arkedo_vice_leonida_world_state';
-const HIGHSCORE_STORAGE_KEY = 'arkedo_highscore_vice_leonida_world';
+const WORLD_STORAGE_KEY = 'arkyedu_vice_leonida_world_state';
+const HIGHSCORE_STORAGE_KEY = 'arkyedu_highscore_vice_leonida_world';
 
 const SAFEHOUSES: SafehouseZone[] = [
   { id: 'sh_vice', nameRo: 'Garaj Ocean Drive', nameEn: 'Ocean Drive Garage', x: 1840, y: 920, r: 58 },

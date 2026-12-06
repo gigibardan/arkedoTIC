@@ -435,7 +435,7 @@ export const I2Level3_EmailAnatomy: React.FC<I2Level3_EmailAnatomyProps> = ({
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
               <Mail className="w-4 h-4 text-sky-400" />
-              <span>{lang === 'en' ? 'New Message • ARKEDO Mail Client' : 'Mesaj Nou • Client de Poștă ARKEDO'}</span>
+              <span>{lang === 'en' ? 'New Message • ArkyEdu Mail Client' : 'Mesaj Nou • Client de Poștă ArkyEdu'}</span>
             </div>
             <span className="text-[11px] font-mono text-slate-500">Draft</span>
           </div>
@@ -454,7 +454,7 @@ export const I2Level3_EmailAnatomy: React.FC<I2Level3_EmailAnatomyProps> = ({
               className="flex-1 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500 font-mono"
             >
               <option value="">{lang === 'en' ? '-- Select Recipient --' : '-- Alege Destinatarul --'}</option>
-              <option value="profesor">profesor.tic@scoala-arkedo.ro (Profesor TIC)</option>
+              <option value="profesor">profesor.tic@scoala-arkyedu.ro (Profesor TIC)</option>
               <option value="anonymous_gamer">hacker999@free-games-cheat.xyz</option>
               <option value="spam_bot">offers-win-prize@spam-robot.top</option>
             </select>

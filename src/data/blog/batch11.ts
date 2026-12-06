@@ -400,7 +400,7 @@ void loop() {
       internalLinksTitle: 'Exersează IoT & Smart City pe ArkyEdu',
       internalLinks: [
         {
-          label: 'Arkedo Smart City: Simulator IoT în Browser',
+          label: 'ArkyEdu Smart City: Simulator IoT în Browser',
           url: '/oras/',
           targetView: 'city',
           description: 'Simulează senzori, alarme și automatizări Smart City live.'
@@ -552,7 +552,7 @@ void loop() {
       internalLinksTitle: 'Explore IoT & Smart City on ArkyEdu',
       internalLinks: [
         {
-          label: 'Arkedo Smart City: Browser IoT Simulator',
+          label: 'ArkyEdu Smart City: Browser IoT Simulator',
           url: '/oras/en/',
           targetView: 'city',
           description: 'Simulate ultrasonic, gas, and PWM lighting sensors live.'

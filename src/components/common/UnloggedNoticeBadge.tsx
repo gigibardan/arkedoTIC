@@ -17,7 +17,7 @@ export const UnloggedNoticeBadge: React.FC<UnloggedNoticeBadgeProps> = ({
   const { lang } = useLanguage();
   const [dismissed, setDismissed] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem('arkedo_unlogged_badge_dismissed') === 'true';
+      return sessionStorage.getItem('arkyedu_unlogged_badge_dismissed') === 'true';
     } catch {
       return false;
     }
@@ -43,7 +43,7 @@ export const UnloggedNoticeBadge: React.FC<UnloggedNoticeBadgeProps> = ({
     e.stopPropagation();
     setDismissed(true);
     try {
-      sessionStorage.setItem('arkedo_unlogged_badge_dismissed', 'true');
+      sessionStorage.setItem('arkyedu_unlogged_badge_dismissed', 'true');
     } catch {
       // Ignore
     }

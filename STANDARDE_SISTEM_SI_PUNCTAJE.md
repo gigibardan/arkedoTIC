@@ -1,5 +1,5 @@
 # 📘 ARHITECTURA COMPLETĂ, STANDARDE PEDAGOGICE ȘI MODELUL DE PUNCTAJ
-> **Platforma Educațională Interactivă TIC — ARKEDO (Misiunea TIC)**  
+> **Platforma Educațională Interactivă TIC — ArkyEdu (Misiunea TIC)**  
 > *Ghid Tehnic & Pedagogic de Referință pentru Dezvoltare și Scalare*
 
 ---
@@ -38,7 +38,7 @@
 
 ## 1. Viziune Generală & Pilonii Sistemului
 
-Platforma **ARKEDO** combină programa școlară oficială de TIC (Gimnaziu) cu gamificarea avansată. Elevii învață noțiuni teoretice și practice prin **5 piloni interconectați**:
+Platforma **ArkyEdu** combină programa școlară oficială de TIC (Gimnaziu) cu gamificarea avansată. Elevii învață noțiuni teoretice și practice prin **5 piloni interconectați**:
 
 ```
                  ┌────────────────────────────────────────────────────────┐
@@ -290,8 +290,8 @@ Sistemul este construit pe o arhitectură **Offline-First & Cloud-Synced**, asig
             ┌──────────────────────────┐┌──────────────────────────┐
             │   LOCAL STORAGE CACHE    ││    FIRESTORE DATABASE    │
             │  (Salvare Imediată 0ms)  ││ (Sincronizare Asincronă) │
-            │  - `arkedo_active_user`  ││ - Colecția `elevi`       │
-            │  - `arkedo_highscores_*` ││ - Colecția `recorduri_*` │
+            │  - `arkyedu_active_user`  ││ - Colecția `elevi`       │
+            │  - `arkyedu_highscores_*` ││ - Colecția `recorduri_*` │
             │  - `cybercity_progres_*` ││ - Colecția `solicitari_*`│
             └──────────────────────────┘└──────────────────────────┘
 ```
@@ -411,4 +411,4 @@ Pentru sprintul viitor, având acum toate standardele documentate și unificate,
    - Generarea unui PDF/Card vizual de absolvire a modulului cu competențele TIC dobândite (conform programei Ministerului Educației).
 
 ---
-*Document redactat și sincronizat cu baza de date ARKEDO TIC — Versiunea 1.0 (Octombrie 2026)*
+*Document redactat și sincronizat cu baza de date ArkyEdu TIC — Versiunea 1.0 (Octombrie 2026)*

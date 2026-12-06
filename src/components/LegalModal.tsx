@@ -31,12 +31,14 @@ interface LegalModalProps {
   isOpen: boolean;
   initialTab?: LegalTabType;
   onClose: () => void;
+  onNavigateToAbout?: () => void;
 }
 
 export const LegalModal: React.FC<LegalModalProps> = ({
   isOpen,
   initialTab = 'about',
   onClose,
+  onNavigateToAbout,
 }) => {
   const { lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<LegalTabType>(initialTab);
@@ -139,9 +141,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               ArkyEdu • Info & Legal
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 font-mono text-[11px] font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
-              Powered by Gigi
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-300 font-mono text-[11px] font-bold">
+              Powered by Gigi Bardan
             </span>
           </div>
 
@@ -248,8 +249,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   </h3>
                   <p className="text-emerald-300 text-xs sm:text-sm font-medium mt-1">
                     {lang === 'en'
-                      ? 'Born out of passion for education • Zero monetization • Powered by Gigi'
-                      : 'Născut din pasiune sinceră pentru educație • Fără nicio încasare • Powered by Gigi'}
+                      ? 'Born out of passion for education • Zero monetization • Powered by Gigi Bardan'
+                      : 'Născut din pasiune sinceră pentru educație • Fără nicio încasare • Powered by Gigi Bardan'}
                   </p>
                 </div>
               </div>
@@ -270,11 +271,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <p>
                   {lang === 'en' ? (
                     <>
-                      Created with devotion by <strong>Gigi</strong>, platform builder and digital enthusiast, ArkyEdu combines the official Romanian school curriculum (grades 5 through 8) with the magic of interactive web games, arcade simulators, drag-and-drop hardware assembly, and friendly visual programming.
+                      Created with devotion by <strong>Gigi Bardan</strong>, platform builder and digital education advocate, ArkyEdu combines the official Romanian school curriculum (grades 5 through 8) with the magic of interactive web games, arcade simulators, drag-and-drop hardware assembly, and friendly visual programming.
                     </>
                   ) : (
                     <>
-                      Creat cu dăruire de către <strong>Gigi</strong>, pasionat de educație digitală și arhitectură software, ArkyEdu îmbină programa școlară oficială pentru clasele V - VIII cu magia jocurilor interactive, a simulatoarelor arcade retro, a asamblării hardware prin drag-and-drop și a programării vizuale prietenoase.
+                      Creat cu dăruire de către <strong>Gigi Bardan</strong>, fondator, dezvoltator și pasionat de educație digitală, ArkyEdu îmbină programa școlară oficială pentru clasele V - VIII cu magia jocurilor interactive, a simulatoarelor arcade retro, a asamblării hardware prin drag-and-drop și a programării vizuale prietenoase.
                     </>
                   )}
                 </p>
@@ -338,6 +339,24 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                     </p>
                   </div>
                 </div>
+
+                {onNavigateToAbout && (
+                  <div className="pt-2 flex justify-end">
+                    <a
+                      href={lang === 'en' ? '/despre/en/' : '/despre/'}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        sounds.playClick();
+                        onClose();
+                        onNavigateToAbout();
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-300 font-bold text-xs transition-colors"
+                    >
+                      <span>{lang === 'en' ? 'Open full About & Founder Page →' : 'Deschide pagina completă Despre & Poveste →'}</span>
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -801,7 +820,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                     placeholder={
                       lang === 'en'
                         ? 'Write your feedback, question, or encouragement here...'
-                        : 'Scrie aici sugestia, feedback-ul sau întrebarea ta pentru Gigi și Arky...'
+                        : 'Scrie aici sugestia, feedback-ul sau întrebarea ta pentru Gigi Bardan și Arky...'
                     }
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-teal-400 resize-none"
                   ></textarea>

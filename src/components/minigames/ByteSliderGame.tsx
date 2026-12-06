@@ -138,7 +138,7 @@ export const ByteSliderGame: React.FC<ByteSliderProps> = ({ onBack, studentName 
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_byte_slider') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_byte_slider') || '0');
     } catch {
       return 0;
     }
@@ -326,7 +326,7 @@ export const ByteSliderGame: React.FC<ByteSliderProps> = ({ onBack, studentName 
       if (calculatedScore > highScore) {
         setHighScore(calculatedScore);
         try {
-          localStorage.setItem('arkedo_highscore_byte_slider', String(calculatedScore));
+          localStorage.setItem('arkyedu_highscore_byte_slider', String(calculatedScore));
         } catch {
           // LocalStorage fallback
         }

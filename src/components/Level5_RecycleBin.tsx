@@ -119,7 +119,7 @@ export const Level5_RecycleBin: React.FC<Level5Props> = ({ onComplete }) => {
                 <div className="animate-fadeIn flex flex-col items-center">
                   <div className="text-5xl mb-2">📁✨</div>
                   <div className="font-bold text-sm text-emerald-300 font-mono">
-                    Proiect_Final_ARKEDO
+                    Proiect_Final_ArkyEdu
                   </div>
                   <div className="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -156,7 +156,7 @@ export const Level5_RecycleBin: React.FC<Level5Props> = ({ onComplete }) => {
                       <span className="text-3xl">📁</span>
                       <div>
                         <div className="font-mono text-xs font-bold text-white">
-                          Proiect_Final_ARKEDO
+                          Proiect_Final_ArkyEdu
                         </div>
                         <div className="text-[10px] text-slate-400 font-mono">
                           {t.l5InitialLocation}

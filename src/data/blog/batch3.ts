@@ -821,7 +821,7 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
           bulletPoints: [
             'Secțiunea Word/Excel/PowerPoint (Clasa VI–VIII): Exersează referințe absolute $A$1, funcții imbricate IF/COUNTIF, formatări tipografice stricte și diagrame — exact subiectele probei practice de ONTIC gimnaziu.',
             'Secțiunea C++ Code::Blocks (Clasa VII–VIII): Parcurge algoritmii pe cifre (oglindit, palindrom, descompunere), tehnica celor 3 pahare, șirul Fibonacci, prelucrarea vectorilor și tehnica semaforului (g8_algo_e) + C++ Code Racer 1v1.',
-            'Secțiunea Robotică & IoT (Clasa VIII): Pregătește echipele pentru concursuri STEM cu proiectul Smart Home Arduino (millis(), senzori analogici/digitali, punte H L298N) și simulatorul Arkedo Smart City.'
+            'Secțiunea Robotică & IoT (Clasa VIII): Pregătește echipele pentru concursuri STEM cu proiectul Smart Home Arduino (millis(), senzori analogici/digitali, punte H L298N) și simulatorul ArkyEdu Smart City.'
           ]
         }
       ],

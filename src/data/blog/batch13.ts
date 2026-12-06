@@ -506,7 +506,7 @@ export const BLOG_BATCH_13: BlogArticle[] = [
           ],
           callout: {
             title: 'De la 3D la Smart City pe ArkyEdu',
-            text: 'În proiectele Arduino din /oras/ (Arkedo Smart City), poți combina cunoștințele de modelare 3D cu senzorii reali: carcasă pentru senzorul de distanță HC-SR04 (găuri Ø 16.4 mm la distanță de 26 mm centru-la-centru) și braț ușor pentru servomotorul SG90.',
+            text: 'În proiectele Arduino din /oras/ (ArkyEdu Smart City), poți combina cunoștințele de modelare 3D cu senzorii reali: carcasă pentru senzorul de distanță HC-SR04 (găuri Ø 16.4 mm la distanță de 26 mm centru-la-centru) și braț ușor pentru servomotorul SG90.',
             variant: 'example'
           }
         },
@@ -558,7 +558,7 @@ export const BLOG_BATCH_13: BlogArticle[] = [
           description: 'Cunoaște dimensiunile și pinii senzorilor HC-SR04, PIR și SG90.'
         },
         {
-          label: 'Arkedo Smart City: Laborator IoT & Robotică',
+          label: 'ArkyEdu Smart City: Laborator IoT & Robotică',
           url: '/oras/',
           targetView: 'city',
           description: 'Proiecte Smart Home & Robot Mobil gata de integrat în carcase 3D.'
@@ -668,7 +668,7 @@ export const BLOG_BATCH_13: BlogArticle[] = [
           description: 'Learn exact HC-SR04, PIR, and SG90 servo pinouts and use cases.'
         },
         {
-          label: 'Arkedo Smart City: Arduino IoT Lab',
+          label: 'ArkyEdu Smart City: Arduino IoT Lab',
           url: '/oras/en/',
           targetView: 'city',
           description: 'Test Smart Home & robot circuits ready for custom 3D cases.'

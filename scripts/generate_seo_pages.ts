@@ -43,6 +43,28 @@ import {
   ALGO_CURRICULUM_BRIDGES,
   ALGO_LAB_FAQS
 } from '../src/data/algoLabData';
+import {
+  SQL_SCHEMAS,
+  SQL_KEYWORD_GUIDES,
+  SQL_PRESETS,
+  SQL_CHALLENGES,
+  SQL_LAB_FAQS
+} from '../src/data/sqlLabData';
+import {
+  EXCEL_SCENARIOS,
+  EXCEL_FUNCTION_GUIDES,
+  EXCEL_ERROR_GUIDES,
+  EXCEL_CHALLENGES,
+  EXCEL_LAB_FAQS
+} from '../src/data/excelLabData';
+import {
+  FOUNDER_INFO,
+  ABOUT_SEO_META,
+  ABOUT_STATS,
+  ABOUT_PILLARS,
+  ABOUT_ECOSYSTEM_LINKS,
+  ABOUT_FAQS
+} from '../src/data/aboutData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -792,7 +814,7 @@ ${commonStyles}
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
             <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/profesor/">Portal Profesori &amp; Catalog</a></li>
-            <li><a href="https://www.arkyedu.com/oras/">Arkedo Smart City IoT</a></li>
+            <li><a href="https://www.arkyedu.com/oras/">ArkyEdu Smart City IoT</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1642,10 +1664,10 @@ function generateFeatureHubs() {
     {
       dir: 'oras',
       ro: {
-        title: 'Arkedo Smart City: Laborator Interactiv IoT, Robotică & Sisteme Inteligente | ArkyEdu',
+        title: 'ArkyEdu Smart City: Laborator Interactiv IoT, Robotică & Sisteme Inteligente | ArkyEdu',
         meta: 'Simulator interactiv de oraș inteligent (Smart City) pentru clasa a VIII-a: iluminat public LDR+PIR PWM, barieră parcare cu servomotor SG90, alertă gaze MQ-2, ecran LCD 1602 I2C și stație meteo Arduino IoT.',
         keywords: 'smart city tic clasa 8, simulator iot arduino, laborator robotica orase inteligente, proiect integrator clasa 8 art klett pag 99 108, arduino uno copii',
-        h1: 'Arkedo Smart City: Laborator Interactiv IoT &amp; Robotică Urbană',
+        h1: 'ArkyEdu Smart City: Laborator Interactiv IoT &amp; Robotică Urbană',
         appLink: 'https://www.arkyedu.com/#oras',
         sectionTitle: 'Subsisteme Smart City & Robotică Arduino Integrate',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
@@ -1664,14 +1686,14 @@ function generateFeatureHubs() {
           { icon: '🏙️', title: 'Orașul Digital al Elevului (ByteCoins & Upgrade)', desc: 'Elevii își construiesc propriul oraș tehnologic cu recompensele obținute din lecțiile de TIC.' }
         ],
         faqs: [
-          { q: 'Este nevoie de kit fizic Arduino pentru a folosi Arkedo Smart City?', a: 'Nu! Toți senzorii, conexiunile și logica de control (inclusiv multitasking cu millis()) sunt simulate interactiv direct în browser.' }
+          { q: 'Este nevoie de kit fizic Arduino pentru a folosi ArkyEdu Smart City?', a: 'Nu! Toți senzorii, conexiunile și logica de control (inclusiv multitasking cu millis()) sunt simulate interactiv direct în browser.' }
         ]
       },
       en: {
-        title: 'Arkedo Smart City: Interactive Arduino IoT & Robotics Lab | ArkyEdu',
+        title: 'ArkyEdu Smart City: Interactive Arduino IoT & Robotics Lab | ArkyEdu',
         meta: 'Browser-based Smart City IoT & Arduino Uno simulator for students (ages 10–15): LDR + PIR PWM street lighting, HC-SR04 ultrasonic + SG90 servo parking gate, MQ-2 gas alarm, LCD 1602 I2C display & city builder.',
         keywords: 'smart city iot simulator kids, arduino uno online simulator free, hc-sr04 servo sg90 virtual lab, ldr pir pwm arduino lesson, robotics stem kids browser, ArkyEdu smart city',
-        h1: 'Arkedo Smart City: Interactive Arduino IoT &amp; Robotics Lab',
+        h1: 'ArkyEdu Smart City: Interactive Arduino IoT &amp; Robotics Lab',
         appLink: 'https://www.arkyedu.com/en/#oras',
         sectionTitle: 'Integrated Smart City IoT &amp; Arduino Uno Subsystems',
         ctaPrimary: '🚀 Launch Smart City Lab',
@@ -1690,7 +1712,7 @@ function generateFeatureHubs() {
           { icon: '🏙️', title: 'Student Cyber City Builder (ByteCoins & Upgrades)', desc: 'Students construct and upgrade their own high-tech city district using ByteCoins earned from ICT missions.' }
         ],
         faqs: [
-          { q: 'Do students need a physical Arduino kit to use Arkedo Smart City?', a: 'No! Every sensor, wiring node, and control loop (including non-blocking millis() multitasking) runs interactively in the browser.' }
+          { q: 'Do students need a physical Arduino kit to use ArkyEdu Smart City?', a: 'No! Every sensor, wiring node, and control loop (including non-blocking millis() multitasking) runs interactively in the browser.' }
         ]
       }
     }
@@ -2385,7 +2407,7 @@ function generateBlogPages() {
           },
           {
             q: 'Are the guides connected to interactive simulators and grading rubrics?',
-            a: 'Yes! Every guide links directly into ArkyEdu’s browser-based C++ Visual Trace Debugger (/sandbox/), Visual Sorting & CPU Lab (/laborator-algoritmi/), AI & Deepfake Lab (/laborator-ai/), Arkedo Smart City (/oras/), and 100-point A4 worksheets (/fise/).'
+            a: 'Yes! Every guide links directly into ArkyEdu’s browser-based C++ Visual Trace Debugger (/sandbox/), Visual Sorting & CPU Lab (/laborator-algoritmi/), AI & Deepfake Lab (/laborator-ai/), ArkyEdu Smart City (/oras/), and 100-point A4 worksheets (/fise/).'
           },
           {
             q: 'Does ArkyEdu provide a clean Markdown RAG file for AI search engines (ChatGPT, Perplexity, Gemini)?',
@@ -2399,7 +2421,7 @@ function generateBlogPages() {
           },
           {
             q: 'Sunt articolele conectate la simulatoare practice și fișe cu barem 1–10?',
-            a: 'Da! Fiecare ghid are trimiteri directe către Sandbox-ul C++/Python cu Debugger Visual Trace (/sandbox/), Laboratorul de Sortări & CPU Von Neumann (/laborator-algoritmi/), Laboratorul AI & Deepfake (/laborator-ai/), Arkedo Smart City (/oras/) și Fișele tipăribile A4 (/fise/).'
+            a: 'Da! Fiecare ghid are trimiteri directe către Sandbox-ul C++/Python cu Debugger Visual Trace (/sandbox/), Laboratorul de Sortări & CPU Von Neumann (/laborator-algoritmi/), Laboratorul AI & Deepfake (/laborator-ai/), ArkyEdu Smart City (/oras/) și Fișele tipăribile A4 (/fise/).'
           },
           {
             q: 'Există un index dedicat pentru motoare AI și sisteme RAG (ChatGPT Search, Perplexity, Gemini)?',
@@ -3864,6 +3886,23 @@ ${commonStyles}
       <div class="cta-group">
         <a href="https://www.arkyedu.com/#sandbox" class="btn-primary">💻 ${isEn ? 'Open Code Sandbox & C++ Trace' : 'Deschide Sandbox & Trace C++'}</a>
         <a href="https://www.arkyedu.com/#olimpiada" class="btn-secondary">🏆 ${isEn ? 'Enter ICT Olympiad Arena' : 'Intră în Arena Olimpiada TIC'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/sql/en/' : 'https://www.arkyedu.com/sandbox/sql/'}" class="btn-secondary">🗄️ ${isEn ? 'SQL Database Lab' : 'Laborator SQL Baze de Date'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/excel/en/' : 'https://www.arkyedu.com/sandbox/excel/'}" class="btn-secondary">📊 ${isEn ? 'Excel Formula Lab' : 'Simulator Excel & Grafice'}</a>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 3rem;">
+      <div class="card">
+        <div style="font-size:0.78rem;font-weight:700;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">SQL · JOIN · GROUP BY · Pipeline</div>
+        <h2 class="card-title" style="font-size:1.25rem;">${isEn ? 'Interactive SQL Relational Database Playground' : 'Laborator Interactiv SQL & Pipeline Execuție'}</h2>
+        <p class="card-desc">${isEn ? 'Explore 4-table PK/FK schemas, inspect stage-by-stage FROM → JOIN → WHERE → GROUP BY execution, and earn ByteCoins across 6 missions.' : 'Explorează scheme relaționale cu 4 tabele PK/FK, urmărește etapele FROM → JOIN → WHERE → GROUP BY și câștigă ByteCoins în 6 misiuni.'}</p>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/sql/en/' : 'https://www.arkyedu.com/sandbox/sql/'}" class="card-link">${isEn ? 'Open SQL Playground →' : 'Deschide Laboratorul SQL →'}</a>
+      </div>
+      <div class="card">
+        <div style="font-size:0.78rem;font-weight:700;color:#34d399;margin-bottom:0.35rem;text-transform:uppercase;">EXCEL · F4 ($A$1) · VLOOKUP · SVG Charts</div>
+        <h2 class="card-title" style="font-size:1.25rem;">${isEn ? 'Spreadsheet Simulator, Dependency Tracer & Error Clinic' : 'Simulator Excel cu Formule, Trasor Precedenți & Grafice'}</h2>
+        <p class="card-desc">${isEn ? 'Evaluate 35+ formulas (RO ; & US ,), trace precedent cells visually, diagnose #DIV/0! / #NAME? / #CIRCULAR!, and watch live SVG charts.' : 'Evaluează 35+ funcții (; și ,), urmărește dependențele între celule, repară #DIV/0! / #NAME? / #CIRCULAR! și observă grafice SVG live.'}</p>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/excel/en/' : 'https://www.arkyedu.com/sandbox/excel/'}" class="card-link">${isEn ? 'Open Excel Simulator →' : 'Deschide Simulatorul Excel →'}</a>
       </div>
     </div>
 
@@ -3914,6 +3953,544 @@ ${commonStyles}
   console.log('Generated bilingual Sandbox landing pages (/sandbox/ and /sandbox/en/).');
 }
 
+// 6C. GENERATE BILINGUAL SQL SANDBOX PAGES (/sandbox/sql/, /sandbox/sql/en/, /sandbox-sql-llm.txt)
+function generateSqlSandboxPages() {
+  const renderSqlPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const dirPath = isEn ? path.join(publicDir, 'sandbox', 'sql', 'en') : path.join(publicDir, 'sandbox', 'sql');
+    ensureDir(dirPath);
+
+    const roUrl = 'https://www.arkyedu.com/sandbox/sql/';
+    const enUrl = 'https://www.arkyedu.com/sandbox/sql/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+
+    const title = isEn
+      ? 'Interactive SQL Playground, JOIN Visualizer & Execution Pipeline | ArkyEdu'
+      : 'Simulator SQL Online Interactiv, JOIN & Pipeline Execuție Baze de Date | ArkyEdu';
+    const description = isEn
+      ? 'Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.'
+      : 'Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.';
+    const keywords = isEn
+      ? 'sql playground online, interactive sql sandbox, sql join visualizer, sql execution order, primary key foreign key tutorial, learn sql middle school, sql injection demo'
+      : 'simulator sql online, baze de date relationale exercitii, inner join vs left join explicat, ordine executie sql, cheie primara cheie straina, group by having sql romana';
+
+    const schoolSchema = SQL_SCHEMAS.school;
+    const shopSchema = SQL_SCHEMAS.shop;
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["SoftwareApplication", "LearningResource"],
+          "@id": `${canonicalUrl}#sqllab`,
+          "name": isEn ? "ArkyEdu Interactive SQL Relational Playground" : "ArkyEdu Simulator Interactiv SQL & Baze de Date",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser",
+          "educationalLevel": isEn ? "Grades 7-9 (Ages 12-16)" : "Clasele VII–IX (12–16 ani)",
+          "isAccessibleForFree": true,
+          "inLanguage": lang,
+          "url": canonicalUrl,
+          "image": "https://www.arkyedu.com/assets/og-sql-sandbox.jpg",
+          "description": description,
+          "teaches": isEn
+            ? [
+                "Relational Database Design: Primary Keys (PK) and Foreign Keys (FK)",
+                "SQL Execution Order: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+                "INNER JOIN vs LEFT JOIN and NULL semantics",
+                "Aggregate Functions (COUNT, SUM, AVG, MIN, MAX) & SQL Injection Awareness"
+              ]
+            : [
+                "Proiectare Baze de Date Relaționale: Chei Primare (PK) și Chei Străine (FK)",
+                "Ordinea reală de execuție SQL: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+                "INNER JOIN vs LEFT JOIN și semantica valorilor NULL",
+                "Funcții Agregate (COUNT, SUM, AVG, MIN, MAX) & Protecție SQL Injection"
+              ],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": isEn ? "USD" : "RON" }
+        },
+        {
+          "@type": "ItemList",
+          "name": isEn ? "SQL Clauses & Missions" : "Clauze SQL & Misiuni Practice",
+          "itemListElement": SQL_CHALLENGES.map((ch, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": isEn ? ch.titleEn : ch.titleRo,
+            "description": isEn ? ch.briefEn : ch.briefRo
+          }))
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": isEn ? "Home" : "Acasă", "item": "https://www.arkyedu.com/" },
+            { "@type": "ListItem", "position": 2, "name": isEn ? "Code Sandbox" : "Sandbox Cod", "item": isEn ? "https://www.arkyedu.com/sandbox/en/" : "https://www.arkyedu.com/sandbox/" },
+            { "@type": "ListItem", "position": 3, "name": isEn ? "SQL Playground" : "Laborator SQL", "item": canonicalUrl }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": SQL_LAB_FAQS.map((f) => ({
+            "@type": "Question",
+            "name": isEn ? f.qEn : f.qRo,
+            "acceptedAnswer": { "@type": "Answer", "text": isEn ? f.aEn : f.aRo }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #38bdf8; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🗄️</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--brand-cyan);">SQL SANDBOX</span></span>
+      </a>
+      <nav class="nav-links" aria-label="${isEn ? 'Primary Navigation' : 'Navigare Principală'}">
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}">C++ &amp; Python</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/excel/en/' : 'https://www.arkyedu.com/sandbox/excel/'}">Excel Lab</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">${isEn ? 'Blog' : 'Blog TIC'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/${isEn ? '?lang=en' : ''}" class="nav-cta">${isEn ? 'Launch SQL Lab' : 'Deschide SQL Live'}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">FROM → JOIN → WHERE → GROUP BY</span>
+        <span class="badge badge-free">2 Baze de Date × 4 Tabele PK/FK</span>
+        <span class="badge">${SQL_CHALLENGES.length} Misiuni ByteCoins + SQLi Shield</span>
+      </div>
+      <h1>${isEn ? 'Interactive SQL Playground, JOIN Visualizer & Execution Pipeline' : 'Simulator SQL Interactiv, Vizualizator JOIN & Pipeline Execuție'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/sql/${isEn ? '?lang=en' : ''}" class="btn-primary">🗄️ ${isEn ? 'Launch Interactive SQL Workbench →' : 'Deschide Workbench-ul SQL Live →'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/excel/en/' : 'https://www.arkyedu.com/sandbox/excel/'}" class="btn-secondary">📊 ${isEn ? 'Switch to Excel Lab →' : 'Mergi la Simulatorul Excel →'}</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-sql-sandbox.jpg" alt="ArkyEdu Interactive SQL Relational Database Playground & Pipeline Visualizer" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '1. The 8 SQL Clauses & Real Engine Execution Order' : '1. Cele 8 Clauze SQL & Ordinea Reală de Execuție'}</h2>
+      <div class="grid-2">
+        ${SQL_KEYWORD_GUIDES.map((g) => `
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">${escapeHtmlText(isEn ? g.badgeEn : g.badgeRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(g.keyword)} — <code>${escapeHtmlText(g.syntax)}</code></h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? g.descEn : g.descRo)}</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ ${escapeHtmlText(isEn ? g.pitfallEn : g.pitfallRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '2. Relational Schemas (PK/FK) & INNER vs LEFT JOIN Diagram' : '2. Scheme Relaționale (PK/FK) & Diagrama INNER vs LEFT JOIN'}</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3 class="card-title">${escapeHtmlText(isEn ? schoolSchema.nameEn : schoolSchema.nameRo)}</h3>
+          <p class="card-desc">${escapeHtmlText(isEn ? schoolSchema.descriptionEn : schoolSchema.descriptionRo)}</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            ${schoolSchema.tables.map((t) => `<li><strong>${escapeHtmlText(t.name)}</strong> (${t.rows.length} rows) — ${escapeHtmlText(isEn ? t.descriptionEn : t.descriptionRo)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">${escapeHtmlText(isEn ? shopSchema.nameEn : shopSchema.nameRo)}</h3>
+          <p class="card-desc">${escapeHtmlText(isEn ? shopSchema.descriptionEn : shopSchema.descriptionRo)}</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            ${shopSchema.tables.map((t) => `<li><strong>${escapeHtmlText(t.name)}</strong> (${t.rows.length} rows) — ${escapeHtmlText(isEn ? t.descriptionEn : t.descriptionRo)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">${isEn ? 'Visual Cheat Sheet: INNER JOIN vs LEFT JOIN & Execution Pipeline' : 'Diagramă Vizuală: INNER JOIN vs LEFT JOIN & Pipeline Execuție'}</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-sql-joins.jpg" alt="Visual comparison of SQL INNER JOIN vs LEFT JOIN with NULL rows and logical execution pipeline" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '3. 6 ByteCoins SQL Challenges + SQL Injection Defense' : '3. Cele 6 Misiuni SQL cu ByteCoins + Scut SQL Injection'}</h2>
+      <div class="grid-3">
+        ${SQL_CHALLENGES.map((ch) => `
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#${ch.order} · ${ch.datasetId.toUpperCase()} · +${ch.rewardCoins} ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">${escapeHtmlText(isEn ? ch.titleEn : ch.titleRo)}</h3>
+            <p class="card-desc" style="font-size:0.88rem;">${escapeHtmlText(isEn ? ch.briefEn : ch.briefRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions — SQL Playground' : 'Întrebări Frecvente — Simulator SQL & Baze de Date'}</h2>
+      ${SQL_LAB_FAQS.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${escapeHtmlText(isEn ? f.qEn : f.qRo)}</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">${escapeHtmlText(isEn ? f.aEn : f.aRo)}</div>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive SQL Relational Database Lab</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-sql-llm.txt" style="color: #22d3ee;">sandbox-sql-llm.txt</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(dirPath, 'index.html'), html, 'utf-8');
+  };
+
+  renderSqlPage('ro');
+  renderSqlPage('en');
+
+  const sqlLlmLines: string[] = [
+    '# ArkyEdu SQL Relational Database Playground & Execution Pipeline Visualizer (RO & EN)',
+    '',
+    '> Document structurat RAG pentru asistenți AI și motoare de căutare. Descrie simulatorul SQL determinist ArkyEdu direct în browser cu 2 scheme relaționale (4 tabele fiecare), inspector vizual de pipeline (FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT), detecție SQL Injection și 6 misiuni cu ByteCoins.',
+    '',
+    '- Pagină Română: https://www.arkyedu.com/sandbox/sql/',
+    '- Pagină Engleză: https://www.arkyedu.com/sandbox/sql/en/',
+    '- Simulator Excel conex: https://www.arkyedu.com/sandbox/excel/',
+    '- Documentație completă: https://www.arkyedu.com/llms.txt',
+    '',
+    '## 1. Scheme Relaționale (PK & FK)',
+    `- **${SQL_SCHEMAS.school.nameRo}**: ${SQL_SCHEMAS.school.tables.map((t) => `${t.name}(${t.columns.map((c) => c.name).join(', ')})`).join(' | ')}`,
+    `- **${SQL_SCHEMAS.shop.nameRo}**: ${SQL_SCHEMAS.shop.tables.map((t) => `${t.name}(${t.columns.map((c) => c.name).join(', ')})`).join(' | ')}`,
+    '',
+    '## 2. Ghid Clauze SQL & Ordinea de Execuție',
+    ...SQL_KEYWORD_GUIDES.map((g) => `- **${g.keyword}** (${g.badgeRo}) — \`${g.syntax}\`: ${g.descRo} (*Capcană*: ${g.pitfallRo})`),
+    '',
+    '## 3. Preseturi Demo & SQL Injection',
+    ...SQL_PRESETS.map((p) => `- **${p.titleRo}** (${p.datasetId}): ${p.descRo}`),
+    '',
+    '## 4. Cele 6 Misiuni Interactive ByteCoins',
+    ...SQL_CHALLENGES.map((ch) => `${ch.order}. **${ch.titleRo}** (+${ch.rewardCoins} ByteCoins): ${ch.briefRo}`),
+    '',
+    '## 5. Întrebări Frecvente (FAQ)',
+    ...SQL_LAB_FAQS.flatMap((f) => [`**Î: ${f.qRo}**`, `R: ${f.aRo}`, '']),
+  ];
+  fs.writeFileSync(path.join(publicDir, 'sandbox-sql-llm.txt'), sqlLlmLines.join('\n'), 'utf-8');
+  console.log('Generated bilingual SQL Sandbox pages (/sandbox/sql/, /sandbox/sql/en/) and /sandbox-sql-llm.txt.');
+}
+
+// 6D. GENERATE BILINGUAL EXCEL SANDBOX PAGES (/sandbox/excel/, /sandbox/excel/en/, /sandbox-excel-llm.txt)
+function generateExcelSandboxPages() {
+  const renderExcelPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const dirPath = isEn ? path.join(publicDir, 'sandbox', 'excel', 'en') : path.join(publicDir, 'sandbox', 'excel');
+    ensureDir(dirPath);
+
+    const roUrl = 'https://www.arkyedu.com/sandbox/excel/';
+    const enUrl = 'https://www.arkyedu.com/sandbox/excel/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+
+    const title = isEn
+      ? 'Interactive Excel Formula Simulator, F4 ($A$1), Dependency Tracer & Charts | ArkyEdu'
+      : 'Simulator Excel Online cu Formule, F4 ($A$1), Trasor Dependențe & Grafice | ArkyEdu';
+    const description = isEn
+      ? 'Practice 35+ Excel formulas (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) with both ; and , separators, F4 absolute locks ($A$1), Fill Down, Precedent Tracer, Error Clinic, and live SVG charts.'
+      : 'Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.';
+    const keywords = isEn
+      ? 'excel formula simulator online, excel f4 absolute reference, spreadsheet dependency tracer, vlookup xlookup practice, excel errors div 0 name value, excel sandbox middle school'
+      : 'simulator excel online formule, referinta absoluta f4 excel, vlookup exercitii romana, functia if countif excel, erori excel div 0 name value, tic clasa 8 excel';
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["SoftwareApplication", "LearningResource"],
+          "@id": `${canonicalUrl}#excellab`,
+          "name": isEn ? "ArkyEdu Interactive Excel Formula Sandbox" : "ArkyEdu Simulator Interactiv de Calcul Tabelar Excel",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser",
+          "educationalLevel": isEn ? "Grades 6-9 (Ages 11-16)" : "Clasele VI–IX (11–16 ani)",
+          "isAccessibleForFree": true,
+          "inLanguage": lang,
+          "url": canonicalUrl,
+          "image": "https://www.arkyedu.com/assets/og-excel-sandbox.jpg",
+          "description": description,
+          "teaches": isEn
+            ? [
+                "35+ Spreadsheet Functions: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP, XLOOKUP, IFERROR",
+                "Relative (A1) vs Absolute ($A$1) References & F4 Lock Toggle + Fill Down",
+                "Visual Precedent & Dependent Cell Tracing + Cycle Detection (#CIRCULAR!)",
+                "Debugging #DIV/0!, #NAME?, #VALUE!, #N/A and Live SVG Chart Updates"
+              ]
+            : [
+                "35+ Funcții Excel: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP, XLOOKUP, IFERROR",
+                "Referințe Relative (A1) vs Absolute ($A$1), tasta F4 și Fill Down",
+                "Trasor Vizual de Precedenți/Dependenți și detecție #CIRCULAR!",
+                "Diagnosticare erori #DIV/0!, #NAME?, #VALUE!, #N/A și grafice SVG reactive"
+              ],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": isEn ? "USD" : "RON" }
+        },
+        {
+          "@type": "ItemList",
+          "name": isEn ? "Excel Scenarios & Challenges" : "Scenarii Excel & Provocări ByteCoins",
+          "itemListElement": EXCEL_CHALLENGES.map((ch, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": isEn ? ch.titleEn : ch.titleRo,
+            "description": isEn ? ch.briefEn : ch.briefRo
+          }))
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": isEn ? "Home" : "Acasă", "item": "https://www.arkyedu.com/" },
+            { "@type": "ListItem", "position": 2, "name": isEn ? "Code Sandbox" : "Sandbox Cod", "item": isEn ? "https://www.arkyedu.com/sandbox/en/" : "https://www.arkyedu.com/sandbox/" },
+            { "@type": "ListItem", "position": 3, "name": isEn ? "Excel Simulator" : "Simulator Excel", "item": canonicalUrl }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": EXCEL_LAB_FAQS.map((f) => ({
+            "@type": "Question",
+            "name": isEn ? f.qEn : f.qRo,
+            "acceptedAnswer": { "@type": "Answer", "text": isEn ? f.aEn : f.aRo }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #34d399; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">📊</div>
+        <span class="logo-text">ArkyEdu <span style="color: #34d399;">EXCEL LAB</span></span>
+      </a>
+      <nav class="nav-links" aria-label="${isEn ? 'Primary Navigation' : 'Navigare Principală'}">
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}">C++ &amp; Python</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/sql/en/' : 'https://www.arkyedu.com/sandbox/sql/'}">SQL Lab</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">${isEn ? 'Blog' : 'Blog TIC'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/${isEn ? '?lang=en' : ''}" class="nav-cta">${isEn ? 'Launch Excel Lab' : 'Deschide Excel Live'}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">35+ Formule (; și ,) · F4 ($A$1)</span>
+        <span class="badge badge-free">Trasor Precedenți + Grafice SVG Live</span>
+        <span class="badge">Clinică Erori + ${EXCEL_CHALLENGES.length} Misiuni</span>
+      </div>
+      <h1>${isEn ? 'Excel Formula Simulator, F4 ($A$1), Dependency Tracer & Charts' : 'Simulator Excel Online cu Formule, F4 ($A$1), Trasor & Grafice Live'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/excel/${isEn ? '?lang=en' : ''}" class="btn-primary">📊 ${isEn ? 'Launch Interactive Spreadsheet →' : 'Deschide Simulatorul Excel Live →'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/sql/en/' : 'https://www.arkyedu.com/sandbox/sql/'}" class="btn-secondary">🗄️ ${isEn ? 'Switch to SQL Playground →' : 'Mergi la Laboratorul SQL →'}</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-excel-sandbox.jpg" alt="ArkyEdu Interactive Excel Formula Simulator with Dependency Tracer and Live Charts" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '1. Essential Functions, F4 ($A$1) & Error Clinic' : '1. Funcții Esențiale, Blocare F4 ($A$1) & Clinica de Erori'}</h2>
+      <div class="grid-3">
+        ${EXCEL_FUNCTION_GUIDES.map((g) => `
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? g.badgeEn : g.badgeRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(g.fn)}</h3>
+            <div style="margin-bottom:0.5rem;"><code>${escapeHtmlText(g.syntax)}</code></div>
+            <p class="card-desc">${escapeHtmlText(isEn ? g.descEn : g.descRo)}</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ ${escapeHtmlText(isEn ? g.pitfallEn : g.pitfallRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+      <div class="grid-3" style="margin-top: 1.25rem;">
+        ${EXCEL_ERROR_GUIDES.map((er) => `
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">${escapeHtmlText(er.code)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? er.descEn : er.descRo)}</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ ${escapeHtmlText(isEn ? er.fixEn : er.fixRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '2. 4 Ready-to-Edit Scenarios & Relative vs Absolute ($A$1) Visual Guide' : '2. 4 Scenarii Interactive & Ghid Vizual Referințe Relative vs Absolute'}</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        ${EXCEL_SCENARIOS.map((sc) => `
+          <div class="card">
+            <h3 class="card-title">${escapeHtmlText(isEn ? sc.titleEn : sc.titleRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? sc.descEn : sc.descRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card">
+        <h3 class="card-title">${isEn ? 'Visual Diagram: Relative A1 vs Absolute $A$1 (F4) & Fill Down' : 'Diagramă Vizuală: Referință Relativă A1 vs Absolută $A$1 (F4) & Fill Down'}</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-excel-refs.jpg" alt="Visual comparison of Relative A1 vs Absolute $A$1 Excel cell locking during Fill Down" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '3. 6 ByteCoins Spreadsheet Challenges' : '3. Cele 6 Misiuni Excel cu ByteCoins'}</h2>
+      <div class="grid-3">
+        ${EXCEL_CHALLENGES.map((ch) => `
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#${ch.order} · ${escapeHtmlText(ch.targetCell)} · +${ch.rewardCoins} ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">${escapeHtmlText(isEn ? ch.titleEn : ch.titleRo)}</h3>
+            <p class="card-desc" style="font-size:0.88rem;">${escapeHtmlText(isEn ? ch.briefEn : ch.briefRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions — Excel Simulator' : 'Întrebări Frecvente — Simulator Excel & Formule'}</h2>
+      ${EXCEL_LAB_FAQS.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${escapeHtmlText(isEn ? f.qEn : f.qRo)}</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">${escapeHtmlText(isEn ? f.aEn : f.aRo)}</div>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive Excel Formula Simulator &amp; Dependency Tracer</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-excel-llm.txt" style="color: #34d399;">sandbox-excel-llm.txt</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(dirPath, 'index.html'), html, 'utf-8');
+  };
+
+  renderExcelPage('ro');
+  renderExcelPage('en');
+
+  const excelLlmLines: string[] = [
+    '# ArkyEdu Excel Formula Simulator, F4 ($A$1), Dependency Tracer & Live SVG Charts (RO & EN)',
+    '',
+    '> Document structurat RAG pentru asistenți AI și motoare de căutare. Descrie simulatorul de calcul tabelar ArkyEdu cu peste 35 de funcții (suport nativ `;` și `,`), toggle F4 ($A$1), Fill Down, Trasor vizual de precedenți/dependenți, Clinica de Erori (#DIV/0!, #NAME?, #VALUE!, #N/A, #CIRCULAR!), grafice SVG live și 6 misiuni ByteCoins.',
+    '',
+    '- Pagină Română: https://www.arkyedu.com/sandbox/excel/',
+    '- Pagină Engleză: https://www.arkyedu.com/sandbox/excel/en/',
+    '- Laborator SQL conex: https://www.arkyedu.com/sandbox/sql/',
+    '- Documentație completă: https://www.arkyedu.com/llms.txt',
+    '',
+    '## 1. Funcții Excel & Blocare F4 ($A$1)',
+    ...EXCEL_FUNCTION_GUIDES.map((g) => `- **${g.fn}** (${g.badgeRo}) — \`${g.syntax}\`: ${g.descRo} (*Capcană*: ${g.pitfallRo})`),
+    '',
+    '## 2. Clinica de Erori Excel',
+    ...EXCEL_ERROR_GUIDES.map((e) => `- **${e.code}**: ${e.descRo} -> *Rezolvare*: ${e.fixRo}`),
+    '',
+    '## 3. Scenarii Preîncărcate',
+    ...EXCEL_SCENARIOS.map((s) => `- **${s.titleRo}**: ${s.descRo}`),
+    '',
+    '## 4. Cele 6 Misiuni Interactive ByteCoins',
+    ...EXCEL_CHALLENGES.map((ch) => `${ch.order}. **${ch.titleRo}** (Celulă \`${ch.targetCell}\` / +${ch.rewardCoins} ByteCoins): ${ch.briefRo}`),
+    '',
+    '## 5. Întrebări Frecvente (FAQ)',
+    ...EXCEL_LAB_FAQS.flatMap((f) => [`**Î: ${f.qRo}**`, `R: ${f.aRo}`, '']),
+  ];
+  fs.writeFileSync(path.join(publicDir, 'sandbox-excel-llm.txt'), excelLlmLines.join('\n'), 'utf-8');
+  console.log('Generated bilingual Excel Sandbox pages (/sandbox/excel/, /sandbox/excel/en/) and /sandbox-excel-llm.txt.');
+}
+
 // 7. GENERATE COMPLETE SITEMAP.XML (WITH IMAGE SITEMAP EXTENSION)
 function generateSitemap() {
   const currentDate = new Date().toISOString().split('T')[0];
@@ -3951,6 +4528,28 @@ function generateSitemap() {
     },
     { loc: 'https://www.arkyedu.com/sandbox/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Sandbox Cod Live C++17, Python 3 & HTML5' }] },
     { loc: 'https://www.arkyedu.com/sandbox/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu Live Browser Code Sandbox' }] },
+    {
+      loc: 'https://www.arkyedu.com/sandbox/sql/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-sql-sandbox.jpg', title: 'Simulator SQL Interactiv, JOIN & Pipeline Execuție ArkyEdu' },
+        { loc: 'https://www.arkyedu.com/assets/diagram-sql-joins.jpg', title: 'Diagramă INNER JOIN vs LEFT JOIN și Ordinea Execuției SQL' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/sandbox/sql/en/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-sql-sandbox.jpg', title: 'Interactive SQL Playground, JOIN Visualizer & Execution Pipeline' }] },
+    { loc: 'https://www.arkyedu.com/sandbox-sql-llm.txt', priority: '0.86', changefreq: 'weekly' },
+    {
+      loc: 'https://www.arkyedu.com/sandbox/excel/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-excel-sandbox.jpg', title: 'Simulator Excel Online cu Formule, F4 ($A$1) & Grafice SVG Live' },
+        { loc: 'https://www.arkyedu.com/assets/diagram-excel-refs.jpg', title: 'Diagramă Referință Relativă A1 vs Absolută $A$1 (F4) & Fill Down' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/sandbox/excel/en/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-excel-sandbox.jpg', title: 'Interactive Excel Formula Simulator, F4 ($A$1) & Dependency Tracer' }] },
+    { loc: 'https://www.arkyedu.com/sandbox-excel-llm.txt', priority: '0.86', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/blog/', priority: '0.96', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-blog.jpg', title: 'Index Blog & Ghiduri Practice TIC, C++, Excel, AI și Robotică' }] },
     { loc: 'https://www.arkyedu.com/blog/en/', priority: '0.93', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-blog.jpg', title: 'ArkyEdu ICT, Coding, AI & Robotics Study Guides' }] },
     { loc: 'https://www.arkyedu.com/blog-llm.txt', priority: '0.88', changefreq: 'weekly' },
@@ -4008,10 +4607,12 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida 1v1 Showdown English Edition' }] },
     { loc: 'https://www.arkyedu.com/profesor/', priority: '0.88', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Portal Profesor TIC — Catalog Digital & Bareme 1–10' }] },
     { loc: 'https://www.arkyedu.com/profesor/en/', priority: '0.86', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ICT Teacher Portal — Digital Gradebook & Rubrics 1–10' }] },
-    { loc: 'https://www.arkyedu.com/oras/', priority: '0.88', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Arkedo Smart City — Laborator IoT & Robotică Arduino' }] },
-    { loc: 'https://www.arkyedu.com/oras/en/', priority: '0.86', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Arkedo Smart City — Arduino IoT & Robotics Lab' }] },
+    { loc: 'https://www.arkyedu.com/oras/', priority: '0.88', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu Smart City — Laborator IoT & Robotică Arduino' }] },
+    { loc: 'https://www.arkyedu.com/oras/en/', priority: '0.86', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu Smart City — Arduino IoT & Robotics Lab' }] },
     { loc: 'https://www.arkyedu.com/fise/', priority: '0.96', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-worksheets.jpg', title: 'Fișe de Lucru, Teste cu Barem 1–10 & Olimpiadă TIC' }] },
     { loc: 'https://www.arkyedu.com/fise/en/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-worksheets.jpg', title: 'Bilingual ICT Worksheets, Exams & Grading Rubrics' }] },
+    { loc: 'https://www.arkyedu.com/despre/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Despre ArkyEdu & Povestea Fondatorului Gigi Bardan' }] },
+    { loc: 'https://www.arkyedu.com/despre/en/', priority: '0.88', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'About ArkyEdu & Founder Gigi Bardan' }] },
     { loc: 'https://www.arkyedu.com/llms.txt', priority: '0.88', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/llms-full.txt', priority: '0.85', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/fise-llm.txt', priority: '0.85', changefreq: 'weekly' },
@@ -5925,13 +6526,18 @@ function injectReportIssueLinksIntoStaticPages() {
       filePath.includes(`${path.sep}en${path.sep}`) ||
       content.includes('<html lang="en"');
 
+    const aboutHref = isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/';
     const snippet = `
     <div ${marker}="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
-      <span style="color:#94a3b8;">${
-        isEn
-          ? 'Spotted an error or broken link on this page?'
-          : 'Ai observat o eroare sau o problemă pe această pagină?'
-      }</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="${aboutHref}" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">${
+          isEn
+            ? 'Spotted an error or broken link on this page?'
+            : 'Ai observat o eroare sau o problemă pe această pagină?'
+        }</span>
+      </div>
       <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
         &#9873; ${isEn ? 'Report an Issue' : 'Raportează o problemă'}
       </a>
@@ -6102,6 +6708,232 @@ export const FEATURED_WORKSHEET_PREVIEWS: CatalogWorksheetPreview[] = ${JSON.str
   }
 }
 
+// 12. GENERATE DEDICATED BILINGUAL ABOUT & FOUNDER GIGI BARDAN PAGES (/despre/ & /despre/en/)
+function generateAboutPages() {
+  (['ro', 'en'] as const).forEach((l) => {
+    const isEn = l === 'en';
+    const meta = isEn ? ABOUT_SEO_META.en : ABOUT_SEO_META.ro;
+    const roUrl = 'https://www.arkyedu.com/despre/';
+    const enUrl = 'https://www.arkyedu.com/despre/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const homeUrl = isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/';
+    const outDir = isEn ? path.join(publicDir, 'despre', 'en') : path.join(publicDir, 'despre');
+    ensureDir(outDir);
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          '@id': `${canonicalUrl}#aboutpage`,
+          url: canonicalUrl,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: l,
+          mainEntity: { '@id': 'https://www.arkyedu.com/#organization' },
+          author: { '@id': 'https://www.arkyedu.com/despre/#founder' },
+          primaryImageOfPage: 'https://www.arkyedu.com/og-cover.png',
+        },
+        {
+          '@type': 'Person',
+          '@id': 'https://www.arkyedu.com/despre/#founder',
+          name: FOUNDER_INFO.name,
+          alternateName: [FOUNDER_INFO.legalName, 'Gigi'],
+          jobTitle: isEn ? FOUNDER_INFO.roleEn : FOUNDER_INFO.roleRo,
+          email: FOUNDER_INFO.email,
+          url: canonicalUrl,
+          worksFor: { '@id': 'https://www.arkyedu.com/#organization' },
+          knowsAbout: ['ICT Education', 'C++', 'Scratch', 'Arduino IoT', 'SQL', 'Excel', 'AI Literacy', 'EdTech'],
+        },
+        {
+          '@type': 'EducationalOrganization',
+          '@id': 'https://www.arkyedu.com/#organization',
+          name: 'ArkyEdu',
+          alternateName: ['Arky School', 'Școala ArkyEdu'],
+          url: 'https://www.arkyedu.com/',
+          founder: { '@id': 'https://www.arkyedu.com/despre/#founder' },
+          email: FOUNDER_INFO.email,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: homeUrl },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'About ArkyEdu & Gigi Bardan' : 'Despre ArkyEdu & Gigi Bardan', item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: ABOUT_FAQS.map((f) => ({
+            '@type': 'Question',
+            name: isEn ? f.questionEn : f.questionRo,
+            acceptedAnswer: { '@type': 'Answer', text: isEn ? f.answerEn : f.answerRo },
+          })),
+        },
+      ],
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(meta.title)}</title>
+  <meta name="description" content="${escapeHtmlText(meta.description)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="${escapeHtmlText(meta.title)}">
+  <meta property="og:description" content="${escapeHtmlText(meta.description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="https://www.arkyedu.com/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(meta.title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(meta.description)}">
+  <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .founder-card { background: linear-gradient(135deg, rgba(20,184,166,0.12), rgba(15,23,42,0.9)); border: 1px solid rgba(45,212,191,0.35); border-radius: 1.25rem; padding: 1.75rem; }
+    .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); margin-bottom: 2.5rem; }
+    .stat-num { font-size: 1.85rem; font-weight: 900; color: #2dd4bf; }
+    .stat-label { font-size: 0.85rem; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${homeUrl}" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <div class="logo-text">ArkyEdu</div>
+      </a>
+      <nav class="nav-links">
+        <a href="${homeUrl}">${isEn ? 'Courses' : 'Cursuri TIC'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}">Sandbox</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/fise/en/' : 'https://www.arkyedu.com/fise/'}">${isEn ? 'Worksheets' : 'Fișe & Teste'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">Blog</a>
+        <a href="${isEn ? roUrl : enUrl}">${isEn ? '🇷🇴 Română' : '🇬🇧 English'}</a>
+        <a href="${homeUrl}" class="nav-cta">${isEn ? 'Launch App →' : 'Intră în Platformă →'}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section" style="text-align:left;">
+      <div class="badge-bar" style="justify-content:flex-start;">
+        <span class="badge badge-green">❤️ Powered by ${escapeHtmlText(FOUNDER_INFO.name)}</span>
+        <span class="badge">${escapeHtmlText(meta.eyebrow)}</span>
+      </div>
+      <h1>${escapeHtmlText(meta.h1)}</h1>
+      <p class="lead-text" style="margin:0 0 1.75rem 0;">${escapeHtmlText(meta.lead)}</p>
+      <div class="cta-group" style="justify-content:flex-start; margin-bottom:1.5rem;">
+        <a href="${homeUrl}" class="btn-primary">${isEn ? 'Explore Interactive Courses →' : 'Explorează Lecțiile & Laboratoarele →'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/?view=about#contact' : 'https://www.arkyedu.com/#contact'}" class="btn-secondary">${isEn ? 'Contact Gigi Bardan' : 'Scrie-i lui Gigi Bardan'}</a>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="${isEn ? 'Platform Impact' : 'Platforma în Cifre'}">
+      ${ABOUT_STATS.map((s) => `
+      <div>
+        <div class="stat-num">${escapeHtmlText(s.value)}</div>
+        <div class="stat-label">${escapeHtmlText(isEn ? s.labelEn : s.labelRo)}</div>
+      </div>`).join('')}
+    </section>
+
+    <section class="about-grid">
+      <div class="card">
+        <h2 class="card-title" style="font-size:1.4rem;">${isEn ? 'Why Gigi Bardan Built ArkyEdu' : 'De Ce a Creat Gigi Bardan Platforma ArkyEdu'}</h2>
+        <p class="card-desc">${
+          isEn
+            ? 'ArkyEdu started from a simple observation by Gigi Bardan: middle-school computer science (ICT) should never feel like memorizing dry definitions from static printed pages. Technology comes alive when students can touch, test, debug, and experiment safely.'
+            : 'ArkyEdu a pornit de la o observație simplă a lui Gigi Bardan: orele de TIC și Informatică din gimnaziu nu ar trebui să se rezume la memorarea mecanică a unor definiții de pe hârtie. Tehnologia prinde viață atunci când elevii o pot atinge, testa și înțelege vizual.'
+        }</p>
+        <p class="card-desc" style="margin-bottom:0;">${
+          isEn
+            ? 'Built independently by Gigi Bardan, ArkyEdu unites the official Grades 5–8 curriculum with live browser C++, SQL and Excel sandboxes, Arduino IoT smart-city labs, AI literacy & deepfake forensics, 16 printable A4 worksheets with 1–10 rubrics, and 30 educational games.'
+            : 'Construit independent de Gigi Bardan, proiectul îmbină programa școlară pentru clasele V–VIII cu simulatoare live C++, SQL și Excel, robotică Arduino IoT, laborator AI & detector Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 30 de jocuri educaționale.'
+        }</p>
+      </div>
+
+      <aside class="founder-card">
+        <h2 class="card-title" style="font-size:1.3rem;">${escapeHtmlText(FOUNDER_INFO.name)} (${escapeHtmlText(FOUNDER_INFO.legalName)})</h2>
+        <p style="color:#2dd4bf;font-weight:700;font-size:0.85rem;margin-bottom:0.85rem;">${escapeHtmlText(isEn ? FOUNDER_INFO.roleEn : FOUNDER_INFO.roleRo)}</p>
+        <p class="card-desc">${escapeHtmlText(isEn ? FOUNDER_INFO.taglineEn : FOUNDER_INFO.taglineRo)}</p>
+        <p style="font-size:0.875rem;color:#cbd5e1;">
+          <strong>${isEn ? 'Official Email:' : 'Contact Oficial:'}</strong>
+          <a href="mailto:${FOUNDER_INFO.email}" style="color:#2dd4bf;text-decoration:none;font-weight:700;"> ${FOUNDER_INFO.email}</a>
+        </p>
+      </aside>
+    </section>
+
+    <section style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.25rem;color:#fff;">${isEn ? 'Core Principles of ArkyEdu' : 'Principiile Pe Care Este Construit ArkyEdu'}</h2>
+      <div class="grid-2" style="margin-bottom:0;">
+        ${ABOUT_PILLARS.map((p) => `
+        <div class="card">
+          <div class="card-icon">${p.icon}</div>
+          <h3 class="card-title">${escapeHtmlText(isEn ? p.titleEn : p.titleRo)}</h3>
+          <p class="card-desc" style="margin-bottom:0;">${escapeHtmlText(isEn ? p.descEn : p.descRo)}</p>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.25rem;color:#fff;">${isEn ? 'Explore the ArkyEdu Ecosystem' : 'Explorează Întregul Ecosistem ArkyEdu'}</h2>
+      <div class="grid-3" style="margin-bottom:0;">
+        ${ABOUT_ECOSYSTEM_LINKS.map((lnk) => `
+        <a href="https://www.arkyedu.com${isEn ? lnk.hrefEn : lnk.hrefRo}" class="card" style="text-decoration:none;display:block;">
+          <div class="card-icon">${lnk.icon}</div>
+          <h3 class="card-title">${escapeHtmlText(isEn ? lnk.titleEn : lnk.titleRo)}</h3>
+          <p class="card-desc" style="margin-bottom:0;">${escapeHtmlText(isEn ? lnk.descEn : lnk.descRo)}</p>
+        </a>`).join('')}
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.25rem;color:#fff;">${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente despre ArkyEdu & Gigi Bardan'}</h2>
+      ${ABOUT_FAQS.map((faq) => `
+      <div class="faq-block">
+        <h3 class="faq-question">${escapeHtmlText(isEn ? faq.questionEn : faq.questionRo)}</h3>
+        <p class="faq-answer">${escapeHtmlText(isEn ? faq.answerEn : faq.answerRo)}</p>
+      </div>`).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border:none;">
+        <div>© 2026 ArkyEdu (arkyedu.com) · Powered by ${escapeHtmlText(FOUNDER_INFO.name)}</div>
+        <div><a href="${homeUrl}" style="color:var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color:var(--accent);">Blog</a> · <a href="mailto:${FOUNDER_INFO.email}" style="color:var(--accent);">${FOUNDER_INFO.email}</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  });
+
+  console.log('Generated bilingual About & Founder Gigi Bardan SEO pages (/despre/ & /despre/en/).');
+}
+
 // EXECUTE ALL GENERATORS
 console.log('--- STARTING SEO PAGES GENERATION ---');
 syncCatalogPreviews();
@@ -6118,8 +6950,11 @@ generateBlogPages();
 generateBlogLlmIndex();
 generateGlossaryPages();
 generateSandboxPages();
+generateSqlSandboxPages();
+generateExcelSandboxPages();
 generateWorksheetsPages();
 generateFiseLlmIndex();
+generateAboutPages();
 injectReportIssueLinksIntoStaticPages();
 generateSitemap();
 generateRssFeed();

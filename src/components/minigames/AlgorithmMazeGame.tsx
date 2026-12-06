@@ -201,7 +201,7 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_maze') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_maze') || '0');
     } catch {
       return 0;
     }
@@ -471,7 +471,7 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
         if (newScore > highScore) {
           setHighScore(newScore);
           try {
-            localStorage.setItem('arkedo_highscore_maze', String(newScore));
+            localStorage.setItem('arkyedu_highscore_maze', String(newScore));
             updateActiveArcadeScore('maze', newScore);
           } catch {
             // ignore

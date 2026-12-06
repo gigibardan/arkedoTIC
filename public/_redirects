@@ -2,10 +2,6 @@
 # Netlify Redirects Configuration for ArkyEdu
 # ==============================================================================
 
-# Redirect de la vechiul domeniu Netlify la domeniul oficial de producție (cu forțare 301!)
-https://arkedotic.netlify.app/*   https://www.arkyedu.com/:splat   301!
-http://arkedotic.netlify.app/*    https://www.arkyedu.com/:splat   301!
-
 # Redirect de la apex domain (fara www) la www (in caz ca nu e setat deja din DNS)
 https://arkyedu.com/*             https://www.arkyedu.com/:splat   301
 http://arkyedu.com/*              https://www.arkyedu.com/:splat   301
@@ -21,6 +17,10 @@ http://arkyedu.com/*              https://www.arkyedu.com/:splat   301
 /fise                             lang=en   /fise/en/                 301!
 /sandbox/                         lang=en   /sandbox/en/              301!
 /sandbox                          lang=en   /sandbox/en/              301!
+/sandbox/sql/                     lang=en   /sandbox/sql/en/          301!
+/sandbox/sql                      lang=en   /sandbox/sql/en/          301!
+/sandbox/excel/                   lang=en   /sandbox/excel/en/        301!
+/sandbox/excel                    lang=en   /sandbox/excel/en/        301!
 /leonida/                         lang=en   /leonida/en/              301!
 /leonida                          lang=en   /leonida/en/              301!
 /laborator-ai/                    lang=en   /laborator-ai/en/         301!
@@ -35,6 +35,8 @@ http://arkyedu.com/*              https://www.arkyedu.com/:splat   301
 /profesor                         lang=en   /profesor/en/             301!
 /oras/                            lang=en   /oras/en/                 301!
 /oras                             lang=en   /oras/en/                 301!
+/despre/                          lang=en   /despre/en/               301!
+/despre                           lang=en   /despre/en/               301!
 
 # Alias conform specificatiei llmstxt.org (.well-known/llms.txt)
 /.well-known/llms.txt             /llms.txt                           200

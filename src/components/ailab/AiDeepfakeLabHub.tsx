@@ -56,7 +56,7 @@ interface AiDeepfakeLabHubProps {
 
 type LabTabId = 'llm' | 'deepfake' | 'prompt' | 'guide';
 
-const STORAGE_KEY = 'arkedo_ai_lab_progress_v1';
+const STORAGE_KEY = 'arkyedu_ai_lab_progress_v1';
 
 interface AiLabProgressState {
   solvedDeepfakes: string[];

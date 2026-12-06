@@ -166,7 +166,7 @@ function getContextualIdleQuotes(lang: 'ro' | 'en'): string[] {
   const hash = window.location.hash.toLowerCase();
   let mission = '';
   try {
-    mission = (localStorage.getItem('arkedo_active_mission') || '').toLowerCase();
+    mission = (localStorage.getItem('arkyedu_active_mission') || '').toLowerCase();
   } catch {}
   const hour = new Date().getHours();
   const isEn = lang === 'en';

@@ -40,7 +40,7 @@ interface ProbeMetrics {
   browserOnline: boolean;
   swActive: boolean;
   swCount: number;
-  arkedoKeysCount: number;
+  arkyeduKeysCount: number;
   storageKB: number;
 }
 
@@ -51,7 +51,7 @@ function measureLocalStorageFootprint(): { count: number; kb: number } {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k) continue;
-      if (k.startsWith('arkedo_')) count++;
+      if (k.startsWith('arkyedu_')) count++;
       const v = localStorage.getItem(k) || '';
       totalBytes += (k.length + v.length) * 2;
     }
@@ -82,7 +82,7 @@ export const TeacherDiagnosticsPanel: React.FC<TeacherDiagnosticsPanelProps> = (
       browserOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
       swActive: false,
       swCount: 0,
-      arkedoKeysCount: ls.count,
+      arkyeduKeysCount: ls.count,
       storageKB: ls.kb,
     };
   });
@@ -133,7 +133,7 @@ export const TeacherDiagnosticsPanel: React.FC<TeacherDiagnosticsPanelProps> = (
           browserOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
           swActive,
           swCount,
-          arkedoKeysCount: ls.count,
+          arkyeduKeysCount: ls.count,
           storageKB: ls.kb,
         });
       } finally {
@@ -424,7 +424,7 @@ export const TeacherDiagnosticsPanel: React.FC<TeacherDiagnosticsPanelProps> = (
           </div>
           <div className="text-xl font-black text-white tabular-nums">{probe.storageKB} KB</div>
           <div className="text-xs text-slate-400 tabular-nums">
-            {probe.arkedoKeysCount} {isEn ? 'active ArkyEdu keys in browser' : 'chei ArkyEdu salvate local'}
+            {probe.arkyeduKeysCount} {isEn ? 'active ArkyEdu keys in browser' : 'chei ArkyEdu salvate local'}
           </div>
         </div>
 

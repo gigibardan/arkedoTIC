@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator Excel Online cu Formule, F4 ($A$1), Trasor Dependențe &amp; Grafice | ArkyEdu</title>
+  <meta name="description" content="Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.">
+  <meta name="keywords" content="simulator excel online formule, referinta absoluta f4 excel, vlookup exercitii romana, functia if countif excel, erori excel div 0 name value, tic clasa 8 excel">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/sandbox/excel/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/sandbox/excel/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/sandbox/excel/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/sandbox/excel/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulator Excel Online cu Formule, F4 ($A$1), Trasor Dependențe &amp; Grafice | ArkyEdu">
+  <meta property="og:description" content="Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.">
+  <meta property="og:url" content="https://www.arkyedu.com/sandbox/excel/">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simulator Excel Online cu Formule, F4 ($A$1), Trasor Dependențe &amp; Grafice | ArkyEdu">
+  <meta name="twitter:description" content="Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "SoftwareApplication",
+        "LearningResource"
+      ],
+      "@id": "https://www.arkyedu.com/sandbox/excel/#excellab",
+      "name": "ArkyEdu Simulator Interactiv de Calcul Tabelar Excel",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "educationalLevel": "Clasele VI–IX (11–16 ani)",
+      "isAccessibleForFree": true,
+      "inLanguage": "ro",
+      "url": "https://www.arkyedu.com/sandbox/excel/",
+      "image": "https://www.arkyedu.com/assets/og-excel-sandbox.jpg",
+      "description": "Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.",
+      "teaches": [
+        "35+ Funcții Excel: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP, XLOOKUP, IFERROR",
+        "Referințe Relative (A1) vs Absolute ($A$1), tasta F4 și Fill Down",
+        "Trasor Vizual de Precedenți/Dependenți și detecție #CIRCULAR!",
+        "Diagnosticare erori #DIV/0!, #NAME?, #VALUE!, #N/A și grafice SVG reactive"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RON"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Scenarii Excel & Provocări ByteCoins",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Media Generală a Clasei în E8",
+          "description": "În scenariul Catalog Note, asigură-te că celula E8 calculează media exactă a celor 5 medii din E2:E6 folosind =AVERAGE(E2:E6) și verifică ce se întâmplă dacă modifici nota lui Matei (B4) în 9."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Numără Elevii Eligibili de Bursă (>= 8.5) în G9",
+          "description": "Scrie o formulă COUNTIF în celula G9 care numără câte medii din E2:E6 sunt >= 8.5 (criteriu: \">=8.5\")."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TVA 19% cu Referință Absolută ($F$6 -> F2:F5)",
+          "description": "În scenariul Reduceri, scrie în F2 formula =E2*$G$1 (cu $ blocat pe G și 1!) ca să calculezi economia de 15%, apoi apasă „Trage în Jos (Fill Down)” până în F5!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Etichetă Performanță cu IF în G3",
+          "description": "În celula G3 (pentru Vlad Popescu, media E3), scrie o formulă IF care afișează \"Excelent\" dacă E3>=8, altfel \"Mediu\"."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Căutare Produs Nou cu VLOOKUP în C6",
+          "description": "În scenariul VLOOKUP, adaugă codul \"ESP-32\" în A6, cantitatea 5 în B6, și în C6 scrie formula =VLOOKUP(A6; $F$2:$G$5; 2; 0) ca să aduci automat prețul 60!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Repară Toate Cele 3 Erori (#DIV/0!, #NAME?, #CIRCULAR!)",
+          "description": "În scenariul Debug Erori, repară celulele D2 (fără împărțire la 0 / cu IFERROR), D3 (adaugă ghilimele la \"Admis\"/\"Respins\") și D4 (elimină referința circulară: =SUM(B4:C4))."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sandbox Cod",
+          "item": "https://www.arkyedu.com/sandbox/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Simulator Excel",
+          "item": "https://www.arkyedu.com/sandbox/excel/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Care este diferența dintre referința relativă A1 și referința absolută $A$1 în Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O referință relativă (A1) se deplasează automat când tragi formula în jos sau la dreapta (Fill Down). Referința absolută ($A$1) blochează coloana și rândul cu semnul $, rămânând fixă — obligatoriu pentru celule cu TVA, reduceri sau praguri unice. Tasta F4 adaugă automat simbolul $."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De ce apar erorile #DIV/0!, #NAME?, #VALUE! și #N/A în Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "#DIV/0! apare la împărțirea la 0 sau celulă goală; #NAME? apare când scrii greșit numele funcției ori uiți ghilimelele la texte (\"Admis\"); #VALUE! când faci calcule matematice cu un text; iar #N/A când VLOOKUP/XLOOKUP nu găsește cheia căutată."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se folosește punct și virgulă (;) sau virgulă (,) în formulele Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "În România și Europa (Windows în română) Excel folosește punct și virgulă (;), ex: =IF(E2>=5; \"Admis\"; \"Respins\"), iar în versiunile US folosește virgulă (,). Simulatorul ArkyEdu le acceptă pe ambele fără eroare!"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum funcționează trasorul de dependențe (Precedents) în foi de calcul complexe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Când dai click pe o celulă cu formulă în simulatorul ArkyEdu, celulele din care aceasta își ia datele se evidențiază automat cu cyan, astfel încât vezi instant de unde vine un rezultat sau o eroare în lanț."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #34d399; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">📊</div>
+        <span class="logo-text">ArkyEdu <span style="color: #34d399;">EXCEL LAB</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigare Principală">
+        <a href="https://www.arkyedu.com/sandbox/">C++ &amp; Python</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/">SQL Lab</a>
+        <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
+        <a href="https://www.arkyedu.com/glosar/">Glosar</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/sandbox/excel/en/" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">EN</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/" class="nav-cta">Deschide Excel Live</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">35+ Formule (; și ,) · F4 ($A$1)</span>
+        <span class="badge badge-free">Trasor Precedenți + Grafice SVG Live</span>
+        <span class="badge">Clinică Erori + 6 Misiuni</span>
+      </div>
+      <h1>Simulator Excel Online cu Formule, F4 ($A$1), Trasor & Grafice Live</h1>
+      <p class="lead-text">Exersează peste 35 de formule Excel (SUM, AVERAGE, IF, COUNTIF, VLOOKUP, XLOOKUP) cu ; sau ,, blocare F4 ($A$1), Fill Down, Trasor Precedenți, Clinica de Erori și grafice SVG live.</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/excel/" class="btn-primary">📊 Deschide Simulatorul Excel Live →</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/" class="btn-secondary">🗄️ Mergi la Laboratorul SQL →</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-excel-sandbox.jpg" alt="ArkyEdu Interactive Excel Formula Simulator with Dependency Tracer and Live Charts" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">1. Funcții Esențiale, Blocare F4 ($A$1) & Clinica de Erori</h2>
+      <div class="grid-3">
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Agregare</div>
+            <h3 class="card-title">SUM</h3>
+            <div style="margin-bottom:0.5rem;"><code>=SUM(B2:B6)</code></div>
+            <p class="card-desc">Adună toate numerele dintr-un domeniu de celule. Ignoră automat textele și celulele goale.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Atenție să nu incluzi și celula cu Total în domeniu — creezi #CIRCULAR!.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Statistică</div>
+            <h3 class="card-title">AVERAGE</h3>
+            <div style="margin-bottom:0.5rem;"><code>=AVERAGE(B2:E2)</code></div>
+            <p class="card-desc">Calculează media aritmetică a numerelor dintr-o listă sau linie de tabel.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Celulele goale nu intră la numitor, dar cifra 0 DA (îți scade media).</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Decizie Logică</div>
+            <h3 class="card-title">IF</h3>
+            <div style="margin-bottom:0.5rem;"><code>=IF(E2&gt;=5; &quot;Admis&quot;; &quot;Respins&quot;)</code></div>
+            <p class="card-desc">Verifică o condiție: returnează prima valoare dacă este adevărată, sau pe a doua dacă este falsă. Suportă atât &quot;;&quot; cât și &quot;,&quot;!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Textele rezultate (&quot;Admis&quot;) se pun mereu între ghilimele duble, altfel primești #NAME?!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Numărare Condiționată</div>
+            <h3 class="card-title">COUNTIF</h3>
+            <div style="margin-bottom:0.5rem;"><code>=COUNTIF(F2:F6; &quot;Admis&quot;)</code></div>
+            <p class="card-desc">Numără câte celule dintr-un domeniu respectă un criteriu (text exact sau comparație ca &quot;&gt;=9&quot;).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Condițiile cu operatori (&quot;&gt;=8.5&quot;) se scriu tot între ghilimele!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Căutare Tabel</div>
+            <h3 class="card-title">VLOOKUP / XLOOKUP</h3>
+            <div style="margin-bottom:0.5rem;"><code>=VLOOKUP(B2; $E$2:$F$5; 2; 0)</code></div>
+            <p class="card-desc">Caută un cod sau produs într-un tabel de referință și aduce prețul ori denumirea corespunzătoare.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Blochează tabelul de referință cu F4 ($E$2:$F$5) înainte de Fill Down!</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#34d399;margin-bottom:0.35rem;">Referință Absolută</div>
+            <h3 class="card-title">F4 ($A$1)</h3>
+            <div style="margin-bottom:0.5rem;"><code>=B2*$F$1</code></div>
+            <p class="card-desc">Semnul $ îngheață coloana sau rândul când copiezi formula în jos (Fill Down). Apasă tasta F4 sau butonul F4 din bara de formule!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Fără $ pe cota de TVA / reducere, pe rândul următor devine F2 (celulă goală) și dă 0!</p>
+          </article>
+        
+      </div>
+      <div class="grid-3" style="margin-top: 1.25rem;">
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#DIV/0!</h3>
+            <p class="card-desc">Împărțire la zero sau la o celulă goală.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Verifică numitorul sau folosește =IFERROR(A1/B1; 0).</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#NAME?</h3>
+            <p class="card-desc">Funcție scrisă greșit sau text fără ghilimele.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Pune ghilimele la texte (&quot;Admis&quot;) și verifică numele funcției.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#VALUE!</h3>
+            <p class="card-desc">Operație matematică pe o celulă care conține text.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Folosește doar numere în +, -, *, / sau funcția SUM().</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#N/A</h3>
+            <p class="card-desc">Cheie negăsită în VLOOKUP / XLOOKUP.</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Verifică ortografia cheii în tabelul sursă.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title" style="color:#fb7185;font-family:monospace;">#CIRCULAR!</h3>
+            <p class="card-desc">Formula se referă pe ea însăși (buclă infinită).</p>
+            <p style="font-size:0.85rem;color:#34d399;margin-top:0.4rem;">✅ Scoate propria celulă din formula SUM sau referință.</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">2. 4 Scenarii Interactive & Ghid Vizual Referințe Relative vs Absolute</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        
+          <div class="card">
+            <h3 class="card-title">1. Catalog Note Clasa a VIII-a (AVERAGE, IF, COUNTIF)</h3>
+            <p class="card-desc">Calculează mediile elevilor, statusul „Promovat/Corigent” cu IF și numărul de burse cu COUNTIF.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">2. Reduceri &amp; Referință Absolută F4 ($G$1)</h3>
+            <p class="card-desc">Exersează blocarile $G$1 cu F4 și butonul Fill Down pe o listă de kituri Arduino!</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">3. Căutare Prețuri cu VLOOKUP &amp; XLOOKUP</h3>
+            <p class="card-desc">Adu prețul automat din tabelul de nomenclator (coloanele F:G) folosind VLOOKUP.</p>
+          </div>
+        
+          <div class="card">
+            <h3 class="card-title">4. Debug Erori Excel (#DIV/0!, #NAME?, #CIRCULAR!)</h3>
+            <p class="card-desc">Inspectează 3 formule defecte intenționat și repară-le cu tooltips de diagnostic!</p>
+          </div>
+        
+      </div>
+      <div class="card">
+        <h3 class="card-title">Diagramă Vizuală: Referință Relativă A1 vs Absolută $A$1 (F4) & Fill Down</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-excel-refs.jpg" alt="Visual comparison of Relative A1 vs Absolute $A$1 Excel cell locking during Fill Down" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">3. Cele 6 Misiuni Excel cu ByteCoins</h2>
+      <div class="grid-3">
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#1 · E8 · +35 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Media Generală a Clasei în E8</h3>
+            <p class="card-desc" style="font-size:0.88rem;">În scenariul Catalog Note, asigură-te că celula E8 calculează media exactă a celor 5 medii din E2:E6 folosind =AVERAGE(E2:E6) și verifică ce se întâmplă dacă modifici nota lui Matei (B4) în 9.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#2 · G9 · +40 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Numără Elevii Eligibili de Bursă (&gt;= 8.5) în G9</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Scrie o formulă COUNTIF în celula G9 care numără câte medii din E2:E6 sunt &gt;= 8.5 (criteriu: &quot;&gt;=8.5&quot;).</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#3 · F2 · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">TVA 19% cu Referință Absolută ($F$6 -&gt; F2:F5)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">În scenariul Reduceri, scrie în F2 formula =E2*$G$1 (cu $ blocat pe G și 1!) ca să calculezi economia de 15%, apoi apasă „Trage în Jos (Fill Down)” până în F5!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#4 · G3 · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Etichetă Performanță cu IF în G3</h3>
+            <p class="card-desc" style="font-size:0.88rem;">În celula G3 (pentru Vlad Popescu, media E3), scrie o formulă IF care afișează &quot;Excelent&quot; dacă E3&gt;=8, altfel &quot;Mediu&quot;.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#5 · C6 · +50 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Căutare Produs Nou cu VLOOKUP în C6</h3>
+            <p class="card-desc" style="font-size:0.88rem;">În scenariul VLOOKUP, adaugă codul &quot;ESP-32&quot; în A6, cantitatea 5 în B6, și în C6 scrie formula =VLOOKUP(A6; $F$2:$G$5; 2; 0) ca să aduci automat prețul 60!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#6 · D4 · +60 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Repară Toate Cele 3 Erori (#DIV/0!, #NAME?, #CIRCULAR!)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">În scenariul Debug Erori, repară celulele D2 (fără împărțire la 0 / cu IFERROR), D3 (adaugă ghilimele la &quot;Admis&quot;/&quot;Respins&quot;) și D4 (elimină referința circulară: =SUM(B4:C4)).</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Întrebări Frecvente — Simulator Excel & Formule</h2>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Care este diferența dintre referința relativă A1 și referința absolută $A$1 în Excel?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">O referință relativă (A1) se deplasează automat când tragi formula în jos sau la dreapta (Fill Down). Referința absolută ($A$1) blochează coloana și rândul cu semnul $, rămânând fixă — obligatoriu pentru celule cu TVA, reduceri sau praguri unice. Tasta F4 adaugă automat simbolul $.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">De ce apar erorile #DIV/0!, #NAME?, #VALUE! și #N/A în Excel?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">#DIV/0! apare la împărțirea la 0 sau celulă goală; #NAME? apare când scrii greșit numele funcției ori uiți ghilimelele la texte (&quot;Admis&quot;); #VALUE! când faci calcule matematice cu un text; iar #N/A când VLOOKUP/XLOOKUP nu găsește cheia căutată.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Se folosește punct și virgulă (;) sau virgulă (,) în formulele Excel?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">În România și Europa (Windows în română) Excel folosește punct și virgulă (;), ex: =IF(E2&gt;=5; &quot;Admis&quot;; &quot;Respins&quot;), iar în versiunile US folosește virgulă (,). Simulatorul ArkyEdu le acceptă pe ambele fără eroare!</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Cum funcționează trasorul de dependențe (Precedents) în foi de calcul complexe?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Când dai click pe o celulă cu formulă în simulatorul ArkyEdu, celulele din care aceasta își ia datele se evidențiază automat cu cyan, astfel încât vezi instant de unde vine un rezultat sau o eroare în lanț.</div>
+        </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive Excel Formula Simulator &amp; Dependency Tracer</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-excel-llm.txt" style="color: #34d399;">sandbox-excel-llm.txt</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

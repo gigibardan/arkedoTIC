@@ -156,7 +156,7 @@ export const CPLevel7_FinalExamCertificate: React.FC<Props> = ({ onPass, student
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [showCertificate, setShowCertificate] = useState<boolean>(false);
 
-  const displayName = studentName || localStorage.getItem('arkedo_student_name') || (lang === 'ro' ? 'Elev Clasa a VII-a' : 'Grade 7 Student');
+  const displayName = studentName || localStorage.getItem('arkyedu_student_name') || (lang === 'ro' ? 'Elev Clasa a VII-a' : 'Grade 7 Student');
   const currentDate = new Date().toLocaleDateString(lang === 'ro' ? 'ro-RO' : 'en-US', { day: '2-digit', month: 'long', year: 'numeric' });
 
   const handleSelectAnswer = (qId: number, optIdx: number) => {

@@ -373,7 +373,7 @@ export const MinecraftVoxelArchitect: React.FC<MinecraftVoxelArchitectProps> = (
   // Stats & Progress
   const [completedMissions, setCompletedMissions] = useState<number[]>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_voxel_architect_completed');
+      const saved = localStorage.getItem('arkyedu_voxel_architect_completed');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -382,7 +382,7 @@ export const MinecraftVoxelArchitect: React.FC<MinecraftVoxelArchitectProps> = (
 
   const [totalDiamonds, setTotalDiamonds] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_voxel_architect_diamonds') || '0');
+      return Number(localStorage.getItem('arkyedu_voxel_architect_diamonds') || '0');
     } catch {
       return 0;
     }
@@ -390,7 +390,7 @@ export const MinecraftVoxelArchitect: React.FC<MinecraftVoxelArchitectProps> = (
 
   const [totalXP, setTotalXP] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_voxel_architect') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_voxel_architect') || '0');
     } catch {
       return 0;
     }
@@ -707,12 +707,12 @@ export const MinecraftVoxelArchitect: React.FC<MinecraftVoxelArchitectProps> = (
     setTotalXP(newXP);
 
     try {
-      localStorage.setItem('arkedo_voxel_architect_diamonds', String(newDiamonds));
-      localStorage.setItem('arkedo_highscore_voxel_architect', String(newXP));
+      localStorage.setItem('arkyedu_voxel_architect_diamonds', String(newDiamonds));
+      localStorage.setItem('arkyedu_highscore_voxel_architect', String(newXP));
       if (!completedMissions.includes(currentMission.id)) {
         const updated = [...completedMissions, currentMission.id];
         setCompletedMissions(updated);
-        localStorage.setItem('arkedo_voxel_architect_completed', JSON.stringify(updated));
+        localStorage.setItem('arkyedu_voxel_architect_completed', JSON.stringify(updated));
       }
     } catch {
       // Storage fallback

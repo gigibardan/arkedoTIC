@@ -49,7 +49,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
         '@type': 'WebSite',
         '@id': 'https://www.arkyedu.com/en/#website',
         name: 'ArkyEdu – Free Kids ICT, Coding & Robotics Platform',
-        alternateName: ['ArkyEdu', 'ARKEDO', 'ArkyEdu ICT'],
+        alternateName: ['ArkyEdu', 'Arky School', 'ArkyEdu ICT'],
         url: 'https://www.arkyedu.com/en/',
         inLanguage: 'en',
         publisher: { '@id': 'https://www.arkyedu.com/#organization' },
@@ -70,21 +70,29 @@ function buildEnglishIndexHtml(roHtml: string): string {
           { '@type': 'WebApplication', name: 'Live Code Sandbox C++ / Python / HTML5', url: 'https://www.arkyedu.com/sandbox/en/' },
           { '@type': 'CollectionPage', name: 'ICT Educational Arcade (30 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
           { '@type': 'CollectionPage', name: '1v1 Live Coding Duels Arena (21+ Modes)', url: 'https://www.arkyedu.com/duel/en/' },
-          { '@type': 'WebApplication', name: 'Arkedo Smart City Arduino IoT Lab', url: 'https://www.arkyedu.com/oras/en/' },
+          { '@type': 'WebApplication', name: 'ArkyEdu Smart City Arduino IoT Lab', url: 'https://www.arkyedu.com/oras/en/' },
           { '@type': 'WebApplication', name: 'ICT Teacher Portal & Digital Gradebook', url: 'https://www.arkyedu.com/profesor/en/' },
           { '@type': 'WebApplication', name: 'Vice Leonida Open-World GTA 6 Sandbox 2D', url: 'https://www.arkyedu.com/leonida/en/' },
           { '@type': 'WebApplication', name: 'Interactive AI Literacy & Deepfake Lab', url: 'https://www.arkyedu.com/laborator-ai/en/' },
           { '@type': 'WebApplication', name: 'Visual Algorithms & Von Neumann CPU Lab', url: 'https://www.arkyedu.com/laborator-algoritmi/en/' },
           { '@type': 'VideoGame', name: 'Vice Leonida VI: Cyber Runner (GTA 6 Arcade)', url: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' },
           { '@type': 'VideoGame', name: 'Vice Leonida 1v1: Cyber-Heist Showdown', url: 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' },
+          { '@type': 'AboutPage', name: 'About ArkyEdu & Founder Gigi Bardan', url: 'https://www.arkyedu.com/despre/en/' },
         ],
       },
       {
         '@type': 'EducationalOrganization',
         '@id': 'https://www.arkyedu.com/#organization',
         name: 'ArkyEdu',
-        alternateName: 'ARKEDO Digital Education',
+        alternateName: 'ArkyEdu Digital Education',
         url: 'https://www.arkyedu.com/en/',
+        founder: {
+          '@type': 'Person',
+          '@id': 'https://www.arkyedu.com/despre/#founder',
+          name: 'Gigi Bardan',
+          alternateName: ['Gheorghe Bardan', 'Gigi'],
+          url: 'https://www.arkyedu.com/despre/en/',
+        },
         logo: {
           '@type': 'ImageObject',
           url: 'https://www.arkyedu.com/pwa-512x512.png',
@@ -104,7 +112,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
         '@type': 'WebApplication',
         '@id': 'https://www.arkyedu.com/en/#webapp',
         name: 'ArkyEdu ICT & Coding Platform',
-        alternateName: ['ARKEDO', 'ArkyEdu', 'ArkyEdu ICT'],
+        alternateName: ['ArkyEdu', 'Arky School', 'ArkyEdu ICT'],
         applicationCategory: 'EducationalApplication',
         applicationSubCategory: 'ICT Education, Coding for Kids, Robotics Simulator',
         operatingSystem: 'All',
@@ -177,10 +185,11 @@ function buildEnglishIndexHtml(roHtml: string): string {
           <li><a href="/sandbox/en/">Live Browser Code Sandbox (C++17, Python 3 &amp; HTML5)</a></li>
           <li><a href="/arcade/en/">ICT Educational Arcade (30 Retro &amp; Coding Games)</a></li>
           <li><a href="/duel/en/">1v1 Live Coding Duels Arena (21+ Modes)</a></li>
-          <li><a href="/oras/en/">Arkedo Smart City: Arduino IoT &amp; Robotics Lab</a></li>
+          <li><a href="/oras/en/">ArkyEdu Smart City: Arduino IoT &amp; Robotics Lab</a></li>
           <li><a href="/profesor/en/">ICT Teacher Portal &amp; Digital Gradebook</a></li>
           <li><a href="/arcade/vice-leonida-gta6/en/">Vice Leonida VI: Cyber Runner Arcade Game</a></li>
           <li><a href="/duel/vice-leonida-1v1/en/">Vice Leonida 1v1: Cyber-Heist Showdown</a></li>
+          <li><a href="/despre/en/">About ArkyEdu &amp; Founder Gigi Bardan</a></li>
         </ul>
       </nav>
     </noscript>`;
@@ -189,7 +198,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
     .replace(/<html\s+lang="ro">/i, '<html lang="en">')
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${enTitle}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${enDesc}" />`)
-    .replace(/<meta\s+name="author"\s+content="[^"]*"\s*\/?>/i, '<meta name="author" content="ArkyEdu — Digital ICT Education" />')
+    .replace(/<meta\s+name="author"\s+content="[^"]*"\s*\/?>/i, '<meta name="author" content="Gigi Bardan — ArkyEdu (Digital ICT Education)" />')
     .replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${enKeywords}" />`)
     .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${enTitle}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${enOgDesc}" />`)

@@ -475,7 +475,7 @@ export const V1Level6_SchoolShortStudio: React.FC<V1Level6Props> = ({ onPass }) 
                     {lang === 'ro' ? 'Mihai Pop • Clasa a VII-a' : 'Michael Pop • Grade 7'}
                   </div>
                   <div className="text-[10px] text-rose-300">
-                    {lang === 'ro' ? 'Echipa de Robotică Arkedo' : 'Arkedo Robotics Team'}
+                    {lang === 'ro' ? 'Echipa de Robotică ArkyEdu' : 'ArkyEdu Robotics Team'}
                   </div>
                 </div>
               )}

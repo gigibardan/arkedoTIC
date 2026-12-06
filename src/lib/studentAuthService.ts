@@ -196,18 +196,18 @@ export async function registerStudent(
   for (const meta of CARNET_MISSIONS) {
     try {
       const rawLevel =
-        localStorage.getItem(`arkedo_${meta.localPrefix}_level`) ??
-        (meta.legacyLocalPrefix ? localStorage.getItem(`arkedo_${meta.legacyLocalPrefix}_level`) : null);
+        localStorage.getItem(`arkyedu_${meta.localPrefix}_level`) ??
+        (meta.legacyLocalPrefix ? localStorage.getItem(`arkyedu_${meta.legacyLocalPrefix}_level`) : null);
       const rawScore =
-        localStorage.getItem(`arkedo_${meta.localPrefix}_score`) ??
-        (meta.legacyLocalPrefix ? localStorage.getItem(`arkedo_${meta.legacyLocalPrefix}_score`) : null);
+        localStorage.getItem(`arkyedu_${meta.localPrefix}_score`) ??
+        (meta.legacyLocalPrefix ? localStorage.getItem(`arkyedu_${meta.legacyLocalPrefix}_score`) : null);
       const rawElapsed =
-        localStorage.getItem(`arkedo_${meta.localPrefix}_elapsed`) ??
-        (meta.legacyLocalPrefix ? localStorage.getItem(`arkedo_${meta.legacyLocalPrefix}_elapsed`) : null);
+        localStorage.getItem(`arkyedu_${meta.localPrefix}_elapsed`) ??
+        (meta.legacyLocalPrefix ? localStorage.getItem(`arkyedu_${meta.legacyLocalPrefix}_elapsed`) : null);
       const level = Number(rawLevel || '1') || 1;
       const score = Number(rawScore || '0') || 0;
       const elapsedSeconds = Number(rawElapsed || '0') || 0;
-      const completedFlag = localStorage.getItem(`arkedo_completed_${meta.id}`) === 'true';
+      const completedFlag = localStorage.getItem(`arkyedu_completed_${meta.id}`) === 'true';
       lpRecord[meta.lessonsKey] = {
         completed: completedFlag || level > meta.maxLevels,
         level,
@@ -219,9 +219,9 @@ export async function registerStudent(
 
   for (const legacyKey of ['graphics1', 'graphics2'] as const) {
     try {
-      const level = Number(localStorage.getItem(`arkedo_${legacyKey}_level`) || '1') || 1;
-      const score = Number(localStorage.getItem(`arkedo_${legacyKey}_score`) || '0') || 0;
-      const elapsedSeconds = Number(localStorage.getItem(`arkedo_${legacyKey}_elapsed`) || '0') || 0;
+      const level = Number(localStorage.getItem(`arkyedu_${legacyKey}_level`) || '1') || 1;
+      const score = Number(localStorage.getItem(`arkyedu_${legacyKey}_score`) || '0') || 0;
+      const elapsedSeconds = Number(localStorage.getItem(`arkyedu_${legacyKey}_elapsed`) || '0') || 0;
       lpRecord[legacyKey] = {
         completed: level >= 7,
         level,
@@ -533,10 +533,10 @@ export async function saveStudentDiploma(diploma: StudentDiploma): Promise<boole
   }
 
   try {
-    const raw = localStorage.getItem('arkedo_student_diplomas');
+    const raw = localStorage.getItem('arkyedu_student_diplomas');
     const existing = raw ? JSON.parse(raw) : {};
     existing[diploma.courseId] = diploma;
-    localStorage.setItem('arkedo_student_diplomas', JSON.stringify(existing));
+    localStorage.setItem('arkyedu_student_diplomas', JSON.stringify(existing));
   } catch (err) {
     console.warn('Eroare salvare diploma in cache local:', err);
   }
@@ -562,7 +562,7 @@ export function getStudentDiplomas(): Record<string, StudentDiploma> {
     return current.diplomas;
   }
   try {
-    const raw = localStorage.getItem('arkedo_student_diplomas');
+    const raw = localStorage.getItem('arkyedu_student_diplomas');
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -630,7 +630,7 @@ export async function updateStudentAvatar(
     saveActiveStudentLocally(current);
   } else {
     try {
-      localStorage.setItem('arkedo_student_avatar', avatar);
+      localStorage.setItem('arkyedu_student_avatar', avatar);
     } catch {}
   }
 
@@ -815,7 +815,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
 
     let localCacheDiplomas: Record<string, StudentDiploma> = {};
     try {
-      const raw = localStorage.getItem('arkedo_student_diplomas');
+      const raw = localStorage.getItem('arkyedu_student_diplomas');
       if (raw) localCacheDiplomas = JSON.parse(raw);
     } catch {}
     const mergedDiplomas: Record<string, StudentDiploma> = {
@@ -824,7 +824,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       ...(cloudData.diplomas || {})
     };
     try {
-      localStorage.setItem('arkedo_student_diplomas', JSON.stringify(mergedDiplomas));
+      localStorage.setItem('arkyedu_student_diplomas', JSON.stringify(mergedDiplomas));
     } catch {}
 
     const mergedOwned = Array.from(
@@ -984,8 +984,8 @@ export async function refreshActiveStudentFromCloud(): Promise<{
     }
     if (typeof mergedProfile.byteCoins === 'number') {
       try {
-        localStorage.setItem('arkedo_byte_coins', String(mergedProfile.byteCoins));
-        localStorage.setItem('arkedo_student_coins', String(mergedProfile.byteCoins));
+        localStorage.setItem('arkyedu_byte_coins', String(mergedProfile.byteCoins));
+        localStorage.setItem('arkyedu_student_coins', String(mergedProfile.byteCoins));
       } catch {}
     }
 

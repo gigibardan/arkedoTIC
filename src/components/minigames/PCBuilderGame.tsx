@@ -212,8 +212,8 @@ const PC_BUILD_LEVELS: PCBuildLevel[] = [
     nameEn: 'Level 3: AI Lab Workstation & Cloud Server',
     subtitleRo: 'Asamblare de mare precizie contra cronometru în laborator',
     subtitleEn: 'High-speed assembly under strict laboratory pressure',
-    targetDeviceRo: 'Server Didactic de Rețea Arkedo',
-    targetDeviceEn: 'Arkedo Network Education Server',
+    targetDeviceRo: 'Server Didactic de Rețea ArkyEdu',
+    targetDeviceEn: 'ArkyEdu Network Education Server',
     timeLimit: 40,
     requiredComponents: ['cpu', 'cooler', 'ram1', 'ram2', 'gpu', 'ssd', 'psu'],
     bonusNoteRo: 'Provocare viteză: Montează toate cele 7 piese înainte de expirarea celor 40 de secunde!',
@@ -247,7 +247,7 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_pcbuilder') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_pcbuilder') || '0');
     } catch {
       return 0;
     }
@@ -400,8 +400,8 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
       '❄️ [COOLER] Ventilatoarele pornesc la 1800 RPM. Temperatură procesor: 32°C.',
       '⚡ [RAM] Detectat DDR5 în Dual-Channel: 32 GB activi la 6000 MHz.',
       '🎮 [GPU] Placa grafică PCIe 4.0 x16 inițializată. Semnal video HDMI/DP OK.',
-      '💾 [SSD] Încărcare M.2 NVMe SSD: Partitie sistem ArkedoOS detectată.',
-      '🚀 [BOOT SUCCESS] Calculator asamblat perfect! ArkedoOS pornește în 2.3 secunde!',
+      '💾 [SSD] Încărcare M.2 NVMe SSD: Partitie sistem ArkyEduOS detectată.',
+      '🚀 [BOOT SUCCESS] Calculator asamblat perfect! ArkyEduOS pornește în 2.3 secunde!',
     ];
 
     for (let i = 0; i < steps.length; i++) {
@@ -421,7 +421,7 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
     if (finalScore > highScore) {
       setHighScore(finalScore);
       try {
-        localStorage.setItem('arkedo_highscore_pcbuilder', String(finalScore));
+        localStorage.setItem('arkyedu_highscore_pcbuilder', String(finalScore));
         updateActiveArcadeScore('pcbuilder', finalScore);
       } catch {
         // ignore
@@ -621,7 +621,7 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
                 <div className="flex items-center gap-2">
                   <CircuitBoard className="w-5 h-5 text-blue-400 shrink-0" />
                   <span className="text-xs font-black text-white font-mono tracking-wider uppercase">
-                    Placă de Bază ATX • Arkedo-Z790
+                    Placă de Bază ATX • ArkyEdu-Z790
                   </span>
                 </div>
                 <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/30 tabular-nums">

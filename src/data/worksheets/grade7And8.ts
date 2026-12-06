@@ -1267,7 +1267,7 @@ cout << m;`,
       theorySnapshot:
         'Arduino Uno PWM pins (`~`): `3, 5, 6, 9, 10, 11` (`0..255`). Analog inputs `A0–A5` return `0..1023`. HC-SR04 distance: `duration * 0.034 / 2`. Always wire a ~220 Ω resistor in series with LEDs.',
       teacherTips:
-        'Pair with the Arkedo Smart City Simulator view for visual prototyping.',
+        'Pair with the ArkyEdu Smart City Simulator view for visual prototyping.',
     },
     questions: [
       {

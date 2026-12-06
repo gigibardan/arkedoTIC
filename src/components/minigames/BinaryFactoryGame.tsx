@@ -57,7 +57,7 @@ export const BinaryFactoryGame: React.FC<BinaryFactoryGameProps> = ({ onBack, st
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_binary_factory') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_binary_factory') || '0');
     } catch {
       return 0;
     }
@@ -126,7 +126,7 @@ export const BinaryFactoryGame: React.FC<BinaryFactoryGameProps> = ({ onBack, st
         if (finalScore > highScore) {
           setHighScore(finalScore);
           try {
-            localStorage.setItem('arkedo_highscore_binary_factory', String(finalScore));
+            localStorage.setItem('arkyedu_highscore_binary_factory', String(finalScore));
             updateActiveArcadeScore('binary_factory', finalScore);
           } catch {
             // ignore

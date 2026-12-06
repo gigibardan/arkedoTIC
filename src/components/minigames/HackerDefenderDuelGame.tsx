@@ -323,9 +323,9 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
 
     if (isMatchFinished) {
       try {
-        const prevBest = Number(localStorage.getItem('arkedo_highscore_duel_hacker_defense') || '0');
+        const prevBest = Number(localStorage.getItem('arkyedu_highscore_duel_hacker_defense') || '0');
         if (myTotalScore > prevBest) {
-          localStorage.setItem('arkedo_highscore_duel_hacker_defense', String(myTotalScore));
+          localStorage.setItem('arkyedu_highscore_duel_hacker_defense', String(myTotalScore));
         }
       } catch {}
       const won = myTotalScore >= oppTotalScore;

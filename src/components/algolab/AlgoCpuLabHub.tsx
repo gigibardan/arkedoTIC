@@ -54,7 +54,7 @@ interface AlgoCpuLabHubProps {
 
 type AlgoLabTab = 'algorithms' | 'binary' | 'cpu' | 'logic';
 
-const STORAGE_KEY = 'arkedo_algo_lab_progress_v1';
+const STORAGE_KEY = 'arkyedu_algo_lab_progress_v1';
 
 interface AlgoLabProgress {
   solvedAlgoQuizzes: string[];

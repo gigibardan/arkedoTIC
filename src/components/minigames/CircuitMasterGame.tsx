@@ -112,7 +112,7 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
   const [health, setHealth] = useState<number>(100);
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_circuit_master') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_circuit_master') || '0');
     } catch {
       return 0;
     }
@@ -449,7 +449,7 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
     if (score > highScore) {
       setHighScore(score);
       try {
-        localStorage.setItem('arkedo_highscore_circuit_master', String(score));
+        localStorage.setItem('arkyedu_highscore_circuit_master', String(score));
       } catch {}
     }
 

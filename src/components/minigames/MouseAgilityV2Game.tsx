@@ -132,7 +132,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   const [currentStage, setCurrentStage] = useState<number>(1);
   const [unlockedStages, setUnlockedStages] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_mousev2_unlocked_stage') || '1');
+      return Number(localStorage.getItem('arkyedu_mousev2_unlocked_stage') || '1');
     } catch {
       return 1;
     }
@@ -141,7 +141,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   // Hardware upgrades
   const [upgrades, setUpgrades] = useState<HardwareUpgrades>(() => {
     try {
-      const raw = localStorage.getItem('arkedo_mousev2_upgrades');
+      const raw = localStorage.getItem('arkyedu_mousev2_upgrades');
       return raw ? { ...DEFAULT_UPGRADES, ...JSON.parse(raw) } : DEFAULT_UPGRADES;
     } catch {
       return DEFAULT_UPGRADES;
@@ -151,7 +151,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   // Mouse Bits currency for hardware upgrades
   const [mouseBits, setMouseBits] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_mousev2_bits') || '50');
+      return Number(localStorage.getItem('arkyedu_mousev2_bits') || '50');
     } catch {
       return 50;
     }
@@ -196,7 +196,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_mouse_v2') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_mouse_v2') || '0');
     } catch {
       return 0;
     }
@@ -211,8 +211,8 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
     setUpgrades(newUpgrades);
     setMouseBits(newBits);
     try {
-      localStorage.setItem('arkedo_mousev2_upgrades', JSON.stringify(newUpgrades));
-      localStorage.setItem('arkedo_mousev2_bits', String(newBits));
+      localStorage.setItem('arkyedu_mousev2_upgrades', JSON.stringify(newUpgrades));
+      localStorage.setItem('arkyedu_mousev2_bits', String(newBits));
     } catch {}
   };
 
@@ -627,7 +627,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
     setMouseBits((prev) => {
       const updated = prev + earnedBits;
       try {
-        localStorage.setItem('arkedo_mousev2_bits', String(updated));
+        localStorage.setItem('arkyedu_mousev2_bits', String(updated));
       } catch {}
       return updated;
     });
@@ -691,7 +691,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
       const nextUnlocked = currentStage + 1;
       setUnlockedStages(nextUnlocked);
       try {
-        localStorage.setItem('arkedo_mousev2_unlocked_stage', String(nextUnlocked));
+        localStorage.setItem('arkyedu_mousev2_unlocked_stage', String(nextUnlocked));
       } catch {}
     }
 
@@ -729,7 +729,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
     if (finalScore > highScore) {
       setHighScore(finalScore);
       try {
-        localStorage.setItem('arkedo_highscore_mouse_v2', String(finalScore));
+        localStorage.setItem('arkyedu_highscore_mouse_v2', String(finalScore));
       } catch {}
     }
     updateActiveArcadeScore('mouse_v2', finalScore);

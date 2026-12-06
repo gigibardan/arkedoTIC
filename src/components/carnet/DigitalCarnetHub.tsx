@@ -102,7 +102,7 @@ interface DigitalCarnetHubProps {
   onOpenSandbox?: (
     lang?: 'cpp' | 'python' | 'html',
     challengeId?: string,
-    tab?: 'editor' | 'trace' | 'olympiad'
+    tab?: 'editor' | 'trace' | 'olympiad' | 'sql' | 'excel'
   ) => void;
   onOpenEvaluare?: () => void;
   onOpenLiveQuiz?: () => void;
@@ -179,7 +179,7 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
   const currentAvatar = useMemo(() => {
     if (profile?.avatar) return profile.avatar;
     try {
-      return localStorage.getItem('arkedo_student_avatar') || '🎓';
+      return localStorage.getItem('arkyedu_student_avatar') || '🎓';
     } catch {
       return '🎓';
     }
@@ -330,34 +330,34 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       }
     }
     const localKeyMap: Partial<Record<keyof Omit<ArcadeScores, 'totalArcade'>, string>> = {
-      typing: 'arkedo_highscore_typing',
-      mouse: 'arkedo_highscore_mouse',
-      mouse_v2: 'arkedo_highscore_mouse_v2',
-      game2048: 'arkedo_highscore_2048',
-      pcbuilder: 'arkedo_highscore_pcbuilder',
-      detective: 'arkedo_highscore_cyber',
-      files: 'arkedo_highscore_files',
-      binary_factory: 'arkedo_highscore_binary_factory',
-      maze: 'arkedo_highscore_maze',
-      firewall: 'arkedo_highscore_firewall',
-      rgb_pixel: 'arkedo_highscore_rgb_pixels',
-      byte_slider: 'arkedo_highscore_byte_slider',
-      file_drop: 'arkedo_highscore_file_drop',
-      virus_sweeper: 'arkedo_highscore_virus_sweeper',
-      cyber_dino: 'arkedo_highscore_cyber_dino',
-      redstone_lab: 'arkedo_highscore_redstone_lab',
-      voxel_architect: 'arkedo_highscore_voxel_architect',
-      roblox_clicker: 'arkedo_highscore_roblox_clicker',
-      page_craft: 'arkedo_highscore_page_craft',
-      hacker_defense: 'arkedo_highscore_hacker_defense',
-      cyber_snake: 'arkedo_highscore_cyber_snake',
-      circuit_master: 'arkedo_highscore_circuit_master',
-      cyber_invaders: 'arkedo_highscore_cyber_invaders',
-      cyber_pacman: 'arkedo_highscore_cyber_pacman',
-      cyber_arkanoid: 'arkedo_highscore_cyber_arkanoid',
-      cyber_frogger: 'arkedo_highscore_cyber_frogger',
-      cyber_sokoban: 'arkedo_highscore_cyber_sokoban',
-      cyber_asteroids: 'arkedo_highscore_cyber_asteroids',
+      typing: 'arkyedu_highscore_typing',
+      mouse: 'arkyedu_highscore_mouse',
+      mouse_v2: 'arkyedu_highscore_mouse_v2',
+      game2048: 'arkyedu_highscore_2048',
+      pcbuilder: 'arkyedu_highscore_pcbuilder',
+      detective: 'arkyedu_highscore_cyber',
+      files: 'arkyedu_highscore_files',
+      binary_factory: 'arkyedu_highscore_binary_factory',
+      maze: 'arkyedu_highscore_maze',
+      firewall: 'arkyedu_highscore_firewall',
+      rgb_pixel: 'arkyedu_highscore_rgb_pixels',
+      byte_slider: 'arkyedu_highscore_byte_slider',
+      file_drop: 'arkyedu_highscore_file_drop',
+      virus_sweeper: 'arkyedu_highscore_virus_sweeper',
+      cyber_dino: 'arkyedu_highscore_cyber_dino',
+      redstone_lab: 'arkyedu_highscore_redstone_lab',
+      voxel_architect: 'arkyedu_highscore_voxel_architect',
+      roblox_clicker: 'arkyedu_highscore_roblox_clicker',
+      page_craft: 'arkyedu_highscore_page_craft',
+      hacker_defense: 'arkyedu_highscore_hacker_defense',
+      cyber_snake: 'arkyedu_highscore_cyber_snake',
+      circuit_master: 'arkyedu_highscore_circuit_master',
+      cyber_invaders: 'arkyedu_highscore_cyber_invaders',
+      cyber_pacman: 'arkyedu_highscore_cyber_pacman',
+      cyber_arkanoid: 'arkyedu_highscore_cyber_arkanoid',
+      cyber_frogger: 'arkyedu_highscore_cyber_frogger',
+      cyber_sokoban: 'arkyedu_highscore_cyber_sokoban',
+      cyber_asteroids: 'arkyedu_highscore_cyber_asteroids',
     };
     for (const [k, lsKey] of Object.entries(localKeyMap)) {
       if (!lsKey) continue;

@@ -1041,7 +1041,7 @@ void loop() {
         },
         {
           question: 'Unde pot exersa gratuit Arduino Uno, cablarea pe breadboard și Smart City IoT fără piese fizice?',
-          answer: 'Pe ArkyEdu găsești modulele interactive Robotică Arduino & Senzori și Smart Home IoT Integrator (Clasa a VIII-a), laboratorul Arkedo Smart City (/oras/), jocul arcade Circuit Master 80s și duelul 1v1 Circuit Clash Arduino.'
+          answer: 'Pe ArkyEdu găsești modulele interactive Robotică Arduino & Senzori și Smart Home IoT Integrator (Clasa a VIII-a), laboratorul ArkyEdu Smart City (/oras/), jocul arcade Circuit Master 80s și duelul 1v1 Circuit Clash Arduino.'
         }
       ],
       internalLinksTitle: 'Simulatoare Arduino, Smart City & Dueluri pe ArkyEdu',
@@ -1059,7 +1059,7 @@ void loop() {
           description: 'Iluminat PWM, barieră SG90, MQ-2, LCD I2C și multitasking millis().'
         },
         {
-          label: 'Arkedo Smart City — Simulator IoT Live',
+          label: 'ArkyEdu Smart City — Simulator IoT Live',
           url: '/oras/',
           targetView: 'city',
           description: 'Configurează și testează un oraș digital Smart City direct în browser.'
@@ -1196,7 +1196,7 @@ void loop() {
         },
         {
           question: 'Where can students practice Arduino circuits and Smart City IoT online for free?',
-          answer: 'ArkyEdu includes interactive Grade 8 Arduino Robotics and Smart Home IoT labs, the Arkedo Smart City simulator (/oras/), Circuit Master 80s in the Arcade, and 1v1 Circuit Clash duels.'
+          answer: 'ArkyEdu includes interactive Grade 8 Arduino Robotics and Smart Home IoT labs, the ArkyEdu Smart City simulator (/oras/), Circuit Master 80s in the Arcade, and 1v1 Circuit Clash duels.'
         }
       ],
       internalLinksTitle: 'Practice Arduino, Smart City IoT & Duels on ArkyEdu',
@@ -1214,7 +1214,7 @@ void loop() {
           description: 'PWM street lights, SG90 servo barrier, MQ-2 alarm, and millis().'
         },
         {
-          label: 'Arkedo Smart City — Live IoT Simulator',
+          label: 'ArkyEdu Smart City — Live IoT Simulator',
           url: '/oras/',
           targetView: 'city',
           description: 'Configure and test a browser-based digital Smart City.'

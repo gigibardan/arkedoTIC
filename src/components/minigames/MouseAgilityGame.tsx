@@ -62,7 +62,7 @@ export const MouseAgilityGame: React.FC<MouseAgilityGameProps> = ({ onBack, stud
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_mouse') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_mouse') || '0');
     } catch {
       return 0;
     }
@@ -150,7 +150,7 @@ export const MouseAgilityGame: React.FC<MouseAgilityGameProps> = ({ onBack, stud
       if (score > highScore) {
         setHighScore(score);
         try {
-          localStorage.setItem('arkedo_highscore_mouse', String(score));
+          localStorage.setItem('arkyedu_highscore_mouse', String(score));
         } catch {
           // Ignore
         }

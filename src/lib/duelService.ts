@@ -235,10 +235,10 @@ export interface DuelRoomData {
 // Generate client device ID to identify host vs guest
 export function getDeviceId(): string {
   try {
-    let id = localStorage.getItem('arkedo_duel_device_id');
+    let id = localStorage.getItem('arkyedu_duel_device_id');
     if (!id) {
       id = 'dev_' + Math.random().toString(36).substring(2, 10) + '_' + Date.now();
-      localStorage.setItem('arkedo_duel_device_id', id);
+      localStorage.setItem('arkyedu_duel_device_id', id);
     }
     return id;
   } catch {
@@ -499,8 +499,8 @@ export const DUEL_CYBER_SHIELD_ITEMS: CyberShieldItem[] = [
   },
   {
     id: 2,
-    sender: 'secretariat@scoala-arkedo.edu.ro',
-    senderEn: 'registrar@arkedo-academy.edu',
+    sender: 'secretariat@scoala-arkyedu.edu.ro',
+    senderEn: 'registrar@arky-school.edu',
     subject: '📚 Orarul cursurilor TIC pentru semestrul 2',
     subjectEn: '📚 Computer Science Lab Schedule - Semester 2',
     body: 'Bună ziua! Vă trimitem atașat noul tabel cu laboratoarele de informatică pentru clasa a V-a.',
@@ -886,7 +886,7 @@ export async function createDuelRoom(
 
   // Local fallback storage for single PC demo or simulated testing
   try {
-    localStorage.setItem('arkedo_local_duel_room_' + code, JSON.stringify(roomData));
+    localStorage.setItem('arkyedu_local_duel_room_' + code, JSON.stringify(roomData));
   } catch {}
   return roomData;
 }
@@ -954,11 +954,11 @@ export async function joinDuelRoom(
 
   // Local storage fallback
   try {
-    const local = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+    const local = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
     if (local) {
       const parsed = JSON.parse(local) as DuelRoomData;
       parsed.guest = guestPlayer;
-      localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+      localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       return { success: true, room: parsed };
     }
   } catch {}
@@ -1013,13 +1013,13 @@ export async function startBotPracticeMatch(roomCode: string): Promise<void> {
   }
 
   try {
-    const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+    const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
     if (raw) {
       const parsed = JSON.parse(raw) as DuelRoomData;
       parsed.guest = botGuest;
       parsed.status = 'playing';
       parsed.updatedAt = Date.now();
-      localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+      localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
     }
   } catch {}
 }
@@ -1050,12 +1050,12 @@ export async function sendClashSpawnEvent(
     }
   } else {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         const parsed = JSON.parse(raw) as DuelRoomData;
         (parsed as any)[fieldName] = trimmed;
         parsed.updatedAt = Date.now();
-        localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       }
     } catch {}
   }
@@ -1087,12 +1087,12 @@ export async function sendSabotageEvent(
     }
   } else {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         const parsed = JSON.parse(raw) as DuelRoomData;
         (parsed as any)[fieldName] = trimmed;
         parsed.updatedAt = Date.now();
-        localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       }
     } catch {}
   }
@@ -1124,12 +1124,12 @@ export async function sendFileDropEvent(
     }
   } else {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         const parsed = JSON.parse(raw) as DuelRoomData;
         (parsed as any)[fieldName] = trimmed;
         parsed.updatedAt = Date.now();
-        localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       }
     } catch {}
   }
@@ -1161,12 +1161,12 @@ export async function sendBattleshipEvent(
     }
   } else {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         const parsed = JSON.parse(raw) as DuelRoomData;
         (parsed as any)[fieldName] = trimmed;
         parsed.updatedAt = Date.now();
-        localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       }
     } catch {}
   }
@@ -1198,12 +1198,12 @@ export async function sendViceLeonidaEvent(
     }
   } else {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         const parsed = JSON.parse(raw) as DuelRoomData;
         (parsed as any)[fieldName] = trimmed;
         parsed.updatedAt = Date.now();
-        localStorage.setItem('arkedo_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
       }
     } catch {}
   }
@@ -1420,7 +1420,7 @@ export function subscribeToDuelRoom(
   // Local poller fallback
   const interval = setInterval(() => {
     try {
-      const raw = localStorage.getItem('arkedo_local_duel_room_' + cleanCode);
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
       if (raw) {
         onUpdate(JSON.parse(raw));
       }

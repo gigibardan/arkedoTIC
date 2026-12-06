@@ -36,9 +36,9 @@ import {
 const CLASSROOMS_COLLECTION = 'clase_grupe';
 const ASSIGNMENTS_COLLECTION = 'teme_assignments';
 
-const LOCAL_CLASSROOMS_KEY = 'arkedo_classroom_groups';
-const LOCAL_ASSIGNMENTS_KEY = 'arkedo_class_assignments';
-export const LOCAL_STUDENT_CLASS_KEY = 'arkedo_student_classroom_meta';
+const LOCAL_CLASSROOMS_KEY = 'arkyedu_classroom_groups';
+const LOCAL_ASSIGNMENTS_KEY = 'arkyedu_class_assignments';
+export const LOCAL_STUDENT_CLASS_KEY = 'arkyedu_student_classroom_meta';
 
 export enum ClassroomOpType {
   CREATE = 'create',
@@ -579,14 +579,14 @@ export function evaluateAssignmentTaskForStudent(
 
     if (readLocalFallback && meta) {
       try {
-        const lsCompleted = localStorage.getItem(`arkedo_completed_${meta.id}`) === 'true';
-        const lsLevel = Number(localStorage.getItem(`arkedo_${meta.localPrefix}_level`) || '1');
-        const lsScore = Number(localStorage.getItem(`arkedo_${meta.localPrefix}_score`) || '0');
+        const lsCompleted = localStorage.getItem(`arkyedu_completed_${meta.id}`) === 'true';
+        const lsLevel = Number(localStorage.getItem(`arkyedu_${meta.localPrefix}_level`) || '1');
+        const lsScore = Number(localStorage.getItem(`arkyedu_${meta.localPrefix}_score`) || '0');
         const legacyLevel = meta.legacyLocalPrefix
-          ? Number(localStorage.getItem(`arkedo_${meta.legacyLocalPrefix}_level`) || '1')
+          ? Number(localStorage.getItem(`arkyedu_${meta.legacyLocalPrefix}_level`) || '1')
           : 1;
         const legacyScore = meta.legacyLocalPrefix
-          ? Number(localStorage.getItem(`arkedo_${meta.legacyLocalPrefix}_score`) || '0')
+          ? Number(localStorage.getItem(`arkyedu_${meta.legacyLocalPrefix}_score`) || '0')
           : 0;
         level = Math.max(level, lsLevel, legacyLevel);
         score = Math.max(score, lsScore, legacyScore);

@@ -2,8 +2,8 @@ import { db, isCloudConnected } from './firebase';
 import { collection, getDocs, query, orderBy, doc, getDoc } from 'firebase/firestore';
 import { School } from '../types';
 
-const LOCAL_SCHOOLS_KEY = 'arkedo_local_schools';
-const TEACHER_SELECTED_SCHOOL_KEY = 'arkedo_teacher_selected_school_id';
+const LOCAL_SCHOOLS_KEY = 'arkyedu_local_schools';
+const TEACHER_SELECTED_SCHOOL_KEY = 'arkyedu_teacher_selected_school_id';
 
 export const DEFAULT_SCHOOL: School = {
   id: 'scoala_pilot_01',

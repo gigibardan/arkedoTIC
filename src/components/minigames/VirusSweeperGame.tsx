@@ -190,7 +190,7 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
   // High Score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_virus_sweeper') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_virus_sweeper') || '0');
     } catch {
       return 0;
     }
@@ -648,7 +648,7 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
     if (finalScore > highScore) {
       setHighScore(finalScore);
       try {
-        localStorage.setItem('arkedo_highscore_virus_sweeper', String(finalScore));
+        localStorage.setItem('arkyedu_highscore_virus_sweeper', String(finalScore));
       } catch {
         // Fallback
       }

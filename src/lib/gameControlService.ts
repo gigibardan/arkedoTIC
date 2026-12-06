@@ -399,8 +399,8 @@ export const ALL_GAMES: GameDefinition[] = [
   },
 ];
 
-const LOCAL_STORAGE_SETTINGS_KEY = 'arkedo_game_settings';
-const LOCAL_STORAGE_REQUESTS_KEY = 'arkedo_game_unlock_requests';
+const LOCAL_STORAGE_SETTINGS_KEY = 'arkyedu_game_settings';
+const LOCAL_STORAGE_REQUESTS_KEY = 'arkyedu_game_unlock_requests';
 const DEFAULT_CUSTOM_MESSAGE = 'Acest joc este închis de profesor, solicită deschiderea.';
 
 export const DEFAULT_GAME_SETTINGS: GameSettings = {
@@ -452,7 +452,7 @@ export function getLocalGameSettings(): GameSettings {
 export function saveLocalGameSettings(settings: GameSettings): void {
   try {
     localStorage.setItem(LOCAL_STORAGE_SETTINGS_KEY, JSON.stringify(settings));
-    window.dispatchEvent(new CustomEvent('arkedo_game_settings_changed', { detail: settings }));
+    window.dispatchEvent(new CustomEvent('arkyedu_game_settings_changed', { detail: settings }));
   } catch {
     // ignore
   }
@@ -516,12 +516,12 @@ export function subscribeGameSettings(callback: (settings: GameSettings) => void
     }
   };
 
-  window.addEventListener('arkedo_game_settings_changed', handleLocalChange);
+  window.addEventListener('arkyedu_game_settings_changed', handleLocalChange);
   window.addEventListener('storage', handleStorageChange);
 
   return () => {
     if (firestoreUnsub) firestoreUnsub();
-    window.removeEventListener('arkedo_game_settings_changed', handleLocalChange);
+    window.removeEventListener('arkyedu_game_settings_changed', handleLocalChange);
     window.removeEventListener('storage', handleStorageChange);
   };
 }
@@ -635,7 +635,7 @@ export async function sendUnlockRequest(
     // Păstrăm ultimele 50
     const updated = [newReq, ...existing.filter((r) => r.gameId !== gameId || r.studentName !== safeName)].slice(0, 50);
     localStorage.setItem(LOCAL_STORAGE_REQUESTS_KEY, JSON.stringify(updated));
-    window.dispatchEvent(new CustomEvent('arkedo_unlock_requests_changed', { detail: updated }));
+    window.dispatchEvent(new CustomEvent('arkyedu_unlock_requests_changed', { detail: updated }));
   } catch {
     // ignore
   }
@@ -715,11 +715,11 @@ export function subscribeUnlockRequests(callback: (requests: StudentUnlockReques
     }
   };
 
-  window.addEventListener('arkedo_unlock_requests_changed', handleLocalChange);
+  window.addEventListener('arkyedu_unlock_requests_changed', handleLocalChange);
 
   return () => {
     if (firestoreUnsub) firestoreUnsub();
-    window.removeEventListener('arkedo_unlock_requests_changed', handleLocalChange);
+    window.removeEventListener('arkyedu_unlock_requests_changed', handleLocalChange);
   };
 }
 
@@ -733,7 +733,7 @@ export async function deleteUnlockRequest(requestId: string): Promise<void> {
       const existing: StudentUnlockRequest[] = JSON.parse(raw);
       const filtered = existing.filter((r) => r.id !== requestId);
       localStorage.setItem(LOCAL_STORAGE_REQUESTS_KEY, JSON.stringify(filtered));
-      window.dispatchEvent(new CustomEvent('arkedo_unlock_requests_changed', { detail: filtered }));
+      window.dispatchEvent(new CustomEvent('arkyedu_unlock_requests_changed', { detail: filtered }));
     }
   } catch {
     // ignore
@@ -755,7 +755,7 @@ export async function deleteUnlockRequest(requestId: string): Promise<void> {
 export async function clearAllUnlockRequests(): Promise<void> {
   try {
     localStorage.removeItem(LOCAL_STORAGE_REQUESTS_KEY);
-    window.dispatchEvent(new CustomEvent('arkedo_unlock_requests_changed', { detail: [] }));
+    window.dispatchEvent(new CustomEvent('arkyedu_unlock_requests_changed', { detail: [] }));
   } catch {
     // ignore
   }

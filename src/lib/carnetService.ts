@@ -43,10 +43,10 @@ export function getMissionProgressSnapshot(
   let localElapsed = 0;
 
   try {
-    localCompleted = localStorage.getItem(`arkedo_completed_${meta.id}`) === 'true';
-    const rawLevel = localStorage.getItem(`arkedo_${meta.localPrefix}_level`);
-    const rawScore = localStorage.getItem(`arkedo_${meta.localPrefix}_score`);
-    const rawElapsed = localStorage.getItem(`arkedo_${meta.localPrefix}_elapsed`);
+    localCompleted = localStorage.getItem(`arkyedu_completed_${meta.id}`) === 'true';
+    const rawLevel = localStorage.getItem(`arkyedu_${meta.localPrefix}_level`);
+    const rawScore = localStorage.getItem(`arkyedu_${meta.localPrefix}_score`);
+    const rawElapsed = localStorage.getItem(`arkyedu_${meta.localPrefix}_elapsed`);
     if (rawLevel) localLevel = Math.max(1, Number(rawLevel) || 1);
     if (rawScore) localScore = Math.max(0, Number(rawScore) || 0);
     if (rawElapsed) localElapsed = Math.max(0, Number(rawElapsed) || 0);
@@ -170,7 +170,7 @@ export interface CarnetBadgeDef {
 
 export function getSandboxSolvedCount(): number {
   try {
-    const raw = localStorage.getItem('arkedo_sandbox_solved_ids');
+    const raw = localStorage.getItem('arkyedu_sandbox_solved_ids');
     if (!raw) return 0;
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.length : 0;

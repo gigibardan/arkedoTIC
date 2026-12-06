@@ -10,9 +10,9 @@ interface LanguageContextType {
   isAutoDetected: boolean;
 }
 
-const STORAGE_KEY = 'arkedo_lang';
-const OVERRIDE_KEY = 'arkedo_lang_manual_override';
-const TIMESTAMP_KEY = 'arkedo_lang_timestamp';
+const STORAGE_KEY = 'arkyedu_lang';
+const OVERRIDE_KEY = 'arkyedu_lang_manual_override';
+const TIMESTAMP_KEY = 'arkyedu_lang_timestamp';
 
 /**
  * Strict URL-based language detection (SEO-first, zero browser/navigator sniffing):
@@ -26,8 +26,8 @@ export function detectLanguageFromLocation(): Language | null {
 
   if (
     /^\/en(\/|$)/i.test(pathname) ||
-    /^\/(blog|glosar|fise|sandbox|leonida|laborator-ai|laborator-algoritmi|arcade|duel|oras|profesor|city)\/en(\/|$)/i.test(pathname) ||
-    /^\/(arcade\/vice-leonida-gta6|duel\/vice-leonida-1v1)\/en(\/|$)/i.test(pathname)
+    /^\/(blog|glosar|fise|sandbox|leonida|laborator-ai|laborator-algoritmi|arcade|duel|oras|profesor|city|despre)\/en(\/|$)/i.test(pathname) ||
+    /^\/(arcade\/vice-leonida-gta6|duel\/vice-leonida-1v1|sandbox\/sql|sandbox\/excel)\/en(\/|$)/i.test(pathname)
   ) {
     return 'en';
   }
@@ -44,7 +44,7 @@ export function detectLanguageFromLocation(): Language | null {
   if (
     pathname === '/' ||
     pathname === '/index.html' ||
-    /^\/(blog|glosar|fise|sandbox|leonida|laborator-ai|laborator-algoritmi|arcade|duel|oras|profesor|city)(\/|$)/i.test(pathname)
+    /^\/(blog|glosar|fise|sandbox|leonida|laborator-ai|laborator-algoritmi|arcade|duel|oras|profesor|city|despre)(\/|$)/i.test(pathname)
   ) {
     return 'ro';
   }

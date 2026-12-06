@@ -175,7 +175,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
   // High score handling
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      const local = Number(localStorage.getItem('arkedo_highscore_cyber_pacman') || '0');
+      const local = Number(localStorage.getItem('arkyedu_highscore_cyber_pacman') || '0');
       const active = getActiveStudent();
       const cloud = active?.arcadeScores?.cyber_pacman || 0;
       return Math.max(local, cloud);
@@ -776,7 +776,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
                 // Save highscore
                 try {
                   const finalScore = score;
-                  localStorage.setItem('arkedo_highscore_cyber_pacman', String(Math.max(highScore, finalScore)));
+                  localStorage.setItem('arkyedu_highscore_cyber_pacman', String(Math.max(highScore, finalScore)));
                 } catch {}
               } else {
                 // Reset positions only

@@ -15,7 +15,7 @@ export interface StudentResult {
 }
 
 const COLLECTION_NAME = 'rezultate_tic';
-const LOCAL_STORAGE_KEY = 'arkedo_tic_rezultate_backup';
+const LOCAL_STORAGE_KEY = 'arkyedu_tic_rezultate_backup';
 
 function getLocalResults(): StudentResult[] {
   try {
@@ -58,7 +58,7 @@ export async function logStudentResult(
   let resolvedSchoolName = schoolName;
   if (!resolvedSchoolId) {
     try {
-      const activeRaw = localStorage.getItem('arkedo_active_student_profile');
+      const activeRaw = localStorage.getItem('arkyedu_active_student_profile');
       if (activeRaw) {
         const parsed = JSON.parse(activeRaw);
         if (parsed.schoolId) resolvedSchoolId = parsed.schoolId;

@@ -17,7 +17,7 @@ export const translations = {
     timerLabel: 'Timp test',
     timerBottomPrefix: '⏱️ Cronometru test:',
     footerText: 'Informația este bazată pe manualele de TIC pentru clasele V - VIII.',
-    poweredBy: 'Powered by Gigi',
+    poweredBy: 'Powered by Gigi Bardan',
 
     // Courses Catalog / Home Page
     catalogTitle: 'TIC – Tehnologia Informației și a Comunicațiilor',
@@ -456,7 +456,7 @@ export const translations = {
     timerLabel: 'Test Time',
     timerBottomPrefix: '⏱️ Test stopwatch:',
     footerText: 'Information is based on the ICT textbooks for grades 5 - 8.',
-    poweredBy: 'Powered by Gigi',
+    poweredBy: 'Powered by Gigi Bardan',
 
     // Courses Catalog / Home Page
     catalogTitle: 'ICT – Information & Communications Technology',

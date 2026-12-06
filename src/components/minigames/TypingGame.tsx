@@ -62,7 +62,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
   // High Score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_typing') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_typing') || '0');
     } catch {
       return 0;
     }
@@ -122,7 +122,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
       if (finalWpm > highScore) {
         setHighScore(finalWpm);
         try {
-          localStorage.setItem('arkedo_highscore_typing', String(finalWpm));
+          localStorage.setItem('arkyedu_highscore_typing', String(finalWpm));
         } catch {
           // Ignore
         }

@@ -234,7 +234,7 @@ export const CyberFroggerGame: React.FC<CyberFroggerGameProps> = ({
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      const local = Number(localStorage.getItem('arkedo_highscore_cyber_frogger') || '0');
+      const local = Number(localStorage.getItem('arkyedu_highscore_cyber_frogger') || '0');
       const active = getActiveStudent();
       const cloud = active?.arcadeScores?.cyber_frogger || 0;
       return Math.max(local, cloud);
@@ -391,7 +391,7 @@ export const CyberFroggerGame: React.FC<CyberFroggerGameProps> = ({
         statsRef.current.highScore = finalScore;
         setHighScore(finalScore);
         try {
-          localStorage.setItem('arkedo_highscore_cyber_frogger', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_cyber_frogger', String(finalScore));
         } catch {
           // ignore
         }

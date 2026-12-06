@@ -312,7 +312,7 @@ const LEVELS: SokobanLevel[] = [
   },
 ];
 
-const STORAGE_PROGRESS_KEY = 'arkedo_sokoban_progress';
+const STORAGE_PROGRESS_KEY = 'arkyedu_sokoban_progress';
 
 export const CyberSokobanGame: React.FC<CyberSokobanGameProps> = ({
   onBack,
@@ -352,7 +352,7 @@ export const CyberSokobanGame: React.FC<CyberSokobanGameProps> = ({
 
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      const local = Number(localStorage.getItem('arkedo_highscore_cyber_sokoban') || '0');
+      const local = Number(localStorage.getItem('arkyedu_highscore_cyber_sokoban') || '0');
       const active = getActiveStudent();
       const cloud = active?.arcadeScores?.cyber_sokoban || 0;
       return Math.max(local, cloud);
@@ -682,7 +682,7 @@ export const CyberSokobanGame: React.FC<CyberSokobanGameProps> = ({
           if (newTotal > highScore) {
             setHighScore(newTotal);
             try {
-              localStorage.setItem('arkedo_highscore_cyber_sokoban', String(newTotal));
+              localStorage.setItem('arkyedu_highscore_cyber_sokoban', String(newTotal));
             } catch {
               // ignore
             }

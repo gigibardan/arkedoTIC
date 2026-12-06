@@ -449,7 +449,7 @@ void loop() {
           description: 'Misiune interactivă despre motoare, punte H și HC-SR04.'
         },
         {
-          label: 'Arkedo Smart City: Simulator IoT în Browser',
+          label: 'ArkyEdu Smart City: Simulator IoT în Browser',
           url: '/oras/',
           targetView: 'city',
           description: 'Testează automatizări cu senzori și actuatori virtuali.'
@@ -593,7 +593,7 @@ void loop() {
       internalLinksTitle: 'Explore Robotics & Smart City on ArkyEdu',
       internalLinks: [
         {
-          label: 'Arkedo Smart City: Arduino IoT Lab',
+          label: 'ArkyEdu Smart City: Arduino IoT Lab',
           url: '/oras/en/',
           targetView: 'city',
           description: 'Experiment with ultrasonic, gas, and PWM lighting systems in browser.'

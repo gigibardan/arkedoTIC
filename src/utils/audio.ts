@@ -11,7 +11,7 @@ class SoundManager {
   constructor() {
     if (typeof window !== 'undefined') {
       try {
-        const stored = localStorage.getItem('arkedo_sound_enabled');
+        const stored = localStorage.getItem('arkyedu_sound_enabled');
         if (stored !== null) {
           this.enabled = stored === 'true';
         } else {
@@ -27,11 +27,11 @@ class SoundManager {
     this.enabled = val;
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('arkedo_sound_enabled', String(val));
+        localStorage.setItem('arkyedu_sound_enabled', String(val));
       } catch {
         // Ignore
       }
-      window.dispatchEvent(new CustomEvent('arkedo_sound_change', { detail: val }));
+      window.dispatchEvent(new CustomEvent('arkyedu_sound_change', { detail: val }));
     }
     if (!val && this.ctx && this.ctx.state === 'running') {
       this.ctx.suspend().catch(() => {});

@@ -504,7 +504,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
               <ShieldCheck className="w-9 h-9 text-slate-950" />
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Arkedo Superadmin
+              ArkyEdu Superadmin
             </h1>
             <p className="text-xs text-slate-400 mt-1 max-w-xs">
               Acces securizat la administrarea centrală a școlilor, profesorilor, elevilor și scorurilor.
@@ -542,7 +542,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                 required
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                placeholder="admin@arkedo.ro"
+                placeholder="admin@arkyedu.com"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-colors"
               />
             </div>
@@ -671,7 +671,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-sm sm:text-base tracking-wide bg-gradient-to-r from-amber-400 via-orange-400 to-amber-200 bg-clip-text text-transparent truncate">
-                ARKEDO SUPERADMIN
+                ARKYEDU SUPERADMIN
               </span>
               <span className="hidden xs:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 whitespace-nowrap">
                 MASTER CONTROL
@@ -875,7 +875,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({
                   Tablou de Bord Superadmin
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  Stare globală a platformei Arkedo, fără a fi nevoie de acces manual în consola Firebase.
+                  Stare globală a platformei ArkyEdu, fără a fi nevoie de acces manual în consola Firebase.
                 </p>
               </div>
 

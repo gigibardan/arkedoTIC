@@ -427,7 +427,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
   // Overall Score
   const [score, setScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_rgb_pixels') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_rgb_pixels') || '0');
     } catch {
       return 0;
     }
@@ -477,7 +477,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
       setScore((prev) => {
         const next = prev + points;
         try {
-          localStorage.setItem('arkedo_highscore_rgb_pixels', String(next));
+          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
           updateActiveArcadeScore('rgb_pixel', next);
         } catch {}
         return next;
@@ -582,7 +582,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
       setScore((prev) => {
         const next = prev + 200;
         try {
-          localStorage.setItem('arkedo_highscore_rgb_pixels', String(next));
+          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
           updateActiveArcadeScore('rgb_pixel', next);
         } catch {}
         return next;
@@ -627,7 +627,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
       setScore((prev) => {
         const next = prev + 50;
         try {
-          localStorage.setItem('arkedo_highscore_rgb_pixels', String(next));
+          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
           updateActiveArcadeScore('rgb_pixel', next);
         } catch {}
         return next;
@@ -715,7 +715,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
                 </span>
               </div>
               <div className="text-[11px] text-slate-400 font-mono">
-                {studentName || (lang === 'en' ? 'Cadet Pilot' : 'Elev Arkedo')}
+                {studentName || (lang === 'en' ? 'Cadet Pilot' : 'Elev ArkyEdu')}
               </div>
             </div>
           </div>

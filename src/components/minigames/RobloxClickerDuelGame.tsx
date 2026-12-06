@@ -242,8 +242,8 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
   // Sound changes listener
   useEffect(() => {
     const handleSoundChange = (e: CustomEvent<boolean>) => setSoundMuted(!e.detail);
-    window.addEventListener('arkedo_sound_change', handleSoundChange as EventListener);
-    return () => window.removeEventListener('arkedo_sound_change', handleSoundChange as EventListener);
+    window.addEventListener('arkyedu_sound_change', handleSoundChange as EventListener);
+    return () => window.removeEventListener('arkyedu_sound_change', handleSoundChange as EventListener);
   }, []);
 
   // Compute Active Multiplier & CPS (Additive, Balanced Progression)
@@ -696,7 +696,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     }
 
     try {
-      localStorage.setItem('arkedo_highscore_roblox_clicker', String(myFinal));
+      localStorage.setItem('arkyedu_highscore_roblox_clicker', String(myFinal));
     } catch {}
 
     updateStudentArcadeScore('roblox_clicker', myFinal);
@@ -714,7 +714,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
       if (!soundMuted) sounds.playVictory();
 
       try {
-        localStorage.setItem('arkedo_highscore_roblox_clicker', String(currentBlox));
+        localStorage.setItem('arkyedu_highscore_roblox_clicker', String(currentBlox));
       } catch {}
 
       // Record high score & sync room with safety final write
@@ -734,7 +734,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
 
     const finalBlox = latestBloxRef.current;
     try {
-      localStorage.setItem('arkedo_highscore_roblox_clicker', String(finalBlox));
+      localStorage.setItem('arkyedu_highscore_roblox_clicker', String(finalBlox));
     } catch {}
 
     updateStudentArcadeScore('roblox_clicker', finalBlox);

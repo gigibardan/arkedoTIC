@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator SQL Online Interactiv, JOIN &amp; Pipeline Execuție Baze de Date | ArkyEdu</title>
+  <meta name="description" content="Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.">
+  <meta name="keywords" content="simulator sql online, baze de date relationale exercitii, inner join vs left join explicat, ordine executie sql, cheie primara cheie straina, group by having sql romana">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/sandbox/sql/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/sandbox/sql/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/sandbox/sql/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/sandbox/sql/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulator SQL Online Interactiv, JOIN &amp; Pipeline Execuție Baze de Date | ArkyEdu">
+  <meta property="og:description" content="Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.">
+  <meta property="og:url" content="https://www.arkyedu.com/sandbox/sql/">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simulator SQL Online Interactiv, JOIN &amp; Pipeline Execuție Baze de Date | ArkyEdu">
+  <meta name="twitter:description" content="Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "SoftwareApplication",
+        "LearningResource"
+      ],
+      "@id": "https://www.arkyedu.com/sandbox/sql/#sqllab",
+      "name": "ArkyEdu Simulator Interactiv SQL & Baze de Date",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "educationalLevel": "Clasele VII–IX (12–16 ani)",
+      "isAccessibleForFree": true,
+      "inLanguage": "ro",
+      "url": "https://www.arkyedu.com/sandbox/sql/",
+      "image": "https://www.arkyedu.com/assets/og-sql-sandbox.jpg",
+      "description": "Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.",
+      "teaches": [
+        "Proiectare Baze de Date Relaționale: Chei Primare (PK) și Chei Străine (FK)",
+        "Ordinea reală de execuție SQL: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+        "INNER JOIN vs LEFT JOIN și semantica valorilor NULL",
+        "Funcții Agregate (COUNT, SUM, AVG, MIN, MAX) & Protecție SQL Injection"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RON"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Clauze SQL & Misiuni Practice",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Elevii din clasa 8A sau 8B cu minim 800 puncte",
+          "description": "Afișează coloanele nume și puncte_arky pentru elevii care au clasa IN ('8A', '8B') și puncte_arky >= 800."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Notele de 10 cu Nume Elev & Titlu Curs (JOIN)",
+          "description": "Folosește INNER JOIN între elevi, note și cursuri ca să afișezi nume, titlu și valoare pentru toate notele egale cu 10."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Găsește elevul fără nicio notă (LEFT JOIN + IS NULL)",
+          "description": "Folosește LEFT JOIN între elevi și note și filtrează cu WHERE n.id IS NULL ca să îl găsești pe elevul care nu are încă nicio notă!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Numărul de elevi pe fiecare clasă (GROUP BY)",
+          "description": "Grupează tabelul elevi după coloana clasa și afișează clasa și COUNT(*) AS total_elevi, ordonat descrescător după total_elevi."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Magazin Tech: Top 2 Cele mai scumpe produse de Robotică/Senzori",
+          "description": "Din tabelul produse, afișează nume, categorie și pret pentru produsele cu pret >= 30, ordonate descrescător după pret, LIMIT 2."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Magazin Tech: Total Bucăți Comandate per Produs (JOIN + SUM + HAVING)",
+          "description": "Unește produse cu detalii_comenzi și afișează p.nume, SUM(d.cantitate) AS bucati pentru produsele care au minim 5 bucăți comandate (HAVING SUM(d.cantitate) >= 5)."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sandbox Cod",
+          "item": "https://www.arkyedu.com/sandbox/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Laborator SQL",
+          "item": "https://www.arkyedu.com/sandbox/sql/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Care este ordinea reală în care se execută un query SQL față de ordinea în care îl scriem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deși scriem SELECT primul, motorul bazei de date execută în ordine: 1) FROM, 2) JOIN, 3) WHERE, 4) GROUP BY, 5) HAVING, 6) SELECT, 7) ORDER BY și 8) LIMIT. De aceea Inspectorul de Pipeline din ArkyEdu îți arată exact ce rânduri rămân după fiecare etapă."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Care este diferența dintre INNER JOIN și LEFT JOIN în bazele de date relaționale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "INNER JOIN păstrează doar rândurile care au corespondent în ambele tabele (intersecția). LEFT JOIN păstrează toate rândurile din tabelul din stânga chiar dacă nu există potrivire în dreapta, completând coloanele lipsă cu NULL (ideal pentru a găsi elevii fără note sau clienții fără comenzi)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De ce nu pot folosi COUNT(*) sau AVG() în clauza WHERE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pentru că WHERE filtrează rândurile individuale ÎNAINTE ca GROUP BY să formeze grupurile și înainte să fie calculate mediile sau totalurile. Filtrarea după rezultate agregate se face întotdeauna cu clauza HAVING după GROUP BY."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce este o Cheie Primară (PK) și o Cheie Străină (FK)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cheia Primară (PK) identifică unic fiecare rând dintr-un tabel (ex: elevi.id). Cheia Străină (FK) dintr-un alt tabel (ex: note.elev_id) face trimitere către acel id, legând tabelele fără a duplica datele."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #38bdf8; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🗄️</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--brand-cyan);">SQL SANDBOX</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigare Principală">
+        <a href="https://www.arkyedu.com/sandbox/">C++ &amp; Python</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/">Excel Lab</a>
+        <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
+        <a href="https://www.arkyedu.com/glosar/">Glosar</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/sandbox/sql/en/" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">EN</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/" class="nav-cta">Deschide SQL Live</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">FROM → JOIN → WHERE → GROUP BY</span>
+        <span class="badge badge-free">2 Baze de Date × 4 Tabele PK/FK</span>
+        <span class="badge">6 Misiuni ByteCoins + SQLi Shield</span>
+      </div>
+      <h1>Simulator SQL Interactiv, Vizualizator JOIN & Pipeline Execuție</h1>
+      <p class="lead-text">Execută interogări SQL direct în browser pe 2 baze de date relaționale cu câte 4 tabele, vizualizează pipeline-ul FROM → JOIN → WHERE → GROUP BY → HAVING, învață PK/FK și câștigă ByteCoins.</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/sql/" class="btn-primary">🗄️ Deschide Workbench-ul SQL Live →</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/" class="btn-secondary">📊 Mergi la Simulatorul Excel →</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-sql-sandbox.jpg" alt="ArkyEdu Interactive SQL Relational Database Playground & Pipeline Visualizer" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">1. Cele 8 Clauze SQL & Ordinea Reală de Execuție</h2>
+      <div class="grid-2">
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 6 (Proiecție)</div>
+            <h3 class="card-title">SELECT — <code>SELECT col1, COUNT(*) AS total</code></h3>
+            <p class="card-desc">Alege ce coloane sau calcule (SUM, AVG, COUNT) apar în tabelul final. Atenție: deși o scrii prima, baza de date o execută aproape la final!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Evită SELECT * în aplicațiile mari dacă ai nevoie doar de 2 coloane — consumă memorie inutil.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 1 (Sursa)</div>
+            <h3 class="card-title">FROM — <code>FROM tabel [alias]</code></h3>
+            <p class="card-desc">Prima etapă executată de motorul SQL! Încarcă tabelul de bază de pe disc în memorie înainte de orice filtru sau sortare.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Dacă folosești alias (ex: e), folosește-l consecvent în tot query-ul.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 2 (Legătură FK)</div>
+            <h3 class="card-title">JOIN — <code>INNER JOIN t2 ON t1.id = t2.fk_id</code></h3>
+            <p class="card-desc">Unește două tabele pe baza unei Chei Primare (PK) și a unei Chei Străine (FK). INNER păstrează potrivirile; LEFT păstrează tot tabelul stâng (cu NULL unde lipsesc).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Nu uita clauza ON! Fără ea obții produs cartezian (fiecare rând × fiecare rând).</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 3 (Filtrare rânduri)</div>
+            <h3 class="card-title">WHERE — <code>WHERE conditie AND / OR ...</code></h3>
+            <p class="card-desc">Filtrează rândurile individuale ÎNAINTE de gruparea GROUP BY. Suportă =, &gt;, &lt;, LIKE, IN, BETWEEN și IS NULL.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Nu poți pune funcții agregate (SUM, COUNT) în WHERE — pentru ele folosești HAVING! Iar NULL se verifică cu IS NULL, nu = NULL.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 4 (Grupare)</div>
+            <h3 class="card-title">GROUP BY — <code>GROUP BY col1, col2</code></h3>
+            <p class="card-desc">Strânge rândurile cu aceeași valoare într-un singur „pachet” (ex: pe clase sau pe elev) ca să poți aplica COUNT, AVG, SUM, MAX.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Orice coloană neagregată din SELECT trebuie să apară în GROUP BY.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 5 (Filtrare grupuri)</div>
+            <h3 class="card-title">HAVING — <code>HAVING COUNT(*) &gt;= 2</code></h3>
+            <p class="card-desc">Filtrează grupurile create de GROUP BY DUPĂ calcularea agregatelor (spre deosebire de WHERE care filtrează rânduri individuale).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Folosește WHERE pentru condiții simple pe rânduri și HAVING doar pentru condiții pe grupuri agregate.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 7 (Sortare)</div>
+            <h3 class="card-title">ORDER BY — <code>ORDER BY col DESC, col2 ASC</code></h3>
+            <p class="card-desc">Ordonează tabelul rezultat crescător (ASC, implicit) sau descrescător (DESC). Se execută după SELECT.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ ORDER BY fără LIMIT sortează tot setul de date; adaugă DESC explicit pentru top-uri.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Etapa 8 (Trunchiere)</div>
+            <h3 class="card-title">LIMIT — <code>LIMIT 3</code></h3>
+            <p class="card-desc">Păstrează doar primele N rânduri după sortare — esențial pentru clasamente Top 3 / Top 5 și paginare.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ LIMIT fără ORDER BY returnează rânduri într-o ordine arbitrară!</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">2. Scheme Relaționale (PK/FK) & Diagrama INNER vs LEFT JOIN</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3 class="card-title">Catalog Școlar (Elevi, Note, Cursuri)</h3>
+          <p class="card-desc">Bază de date relațională cu 4 tabele interconectate prin Chei Primare (PK) și Chei Străine (FK).</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            <li><strong>elevi</strong> (7 rows) — Registrul elevilor din clasele VII–VIII.</li><li><strong>cursuri</strong> (4 rows) — Disciplinele TIC, C++, Excel și Robotică Arduino.</li><li><strong>note</strong> (10 rows) — Notele obținute de elevi la cursuri (observă că Alex Stoica id=6 nu are încă note!).</li><li><strong>profesori</strong> (3 rows) — Profesorii coordonatori pe fiecare catedră.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Magazin Tech Arky (Clienți, Produse, Comenzi)</h3>
+          <p class="card-desc">Schemă e-commerce cu clienți, produse hardware, comenzi și linii de comandă.</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            <li><strong>clienti</strong> (5 rows) — Clienții înregistrați în magazinul educațional de kituri STEM.</li><li><strong>produse</strong> (5 rows) — Catalogul de componente Arduino, senzori și periferice.</li><li><strong>comenzi</strong> (5 rows) — Comenzile plasate (client_id=5 Andrei Toma nu a plasat încă nicio comandă).</li><li><strong>detalii_comenzi</strong> (7 rows) — Tabel de legătură N:M între comenzi și produse.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Diagramă Vizuală: INNER JOIN vs LEFT JOIN & Pipeline Execuție</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-sql-joins.jpg" alt="Visual comparison of SQL INNER JOIN vs LEFT JOIN with NULL rows and logical execution pipeline" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">3. Cele 6 Misiuni SQL cu ByteCoins + Scut SQL Injection</h2>
+      <div class="grid-3">
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#1 · SCHOOL · +30 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Elevii din clasa 8A sau 8B cu minim 800 puncte</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Afișează coloanele nume și puncte_arky pentru elevii care au clasa IN (&#39;8A&#39;, &#39;8B&#39;) și puncte_arky &gt;= 800.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#2 · SCHOOL · +40 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Notele de 10 cu Nume Elev &amp; Titlu Curs (JOIN)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Folosește INNER JOIN între elevi, note și cursuri ca să afișezi nume, titlu și valoare pentru toate notele egale cu 10.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#3 · SCHOOL · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Găsește elevul fără nicio notă (LEFT JOIN + IS NULL)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Folosește LEFT JOIN între elevi și note și filtrează cu WHERE n.id IS NULL ca să îl găsești pe elevul care nu are încă nicio notă!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#4 · SCHOOL · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Numărul de elevi pe fiecare clasă (GROUP BY)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Grupează tabelul elevi după coloana clasa și afișează clasa și COUNT(*) AS total_elevi, ordonat descrescător după total_elevi.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#5 · SHOP · +50 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Magazin Tech: Top 2 Cele mai scumpe produse de Robotică/Senzori</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Din tabelul produse, afișează nume, categorie și pret pentru produsele cu pret &gt;= 30, ordonate descrescător după pret, LIMIT 2.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#6 · SHOP · +60 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Magazin Tech: Total Bucăți Comandate per Produs (JOIN + SUM + HAVING)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Unește produse cu detalii_comenzi și afișează p.nume, SUM(d.cantitate) AS bucati pentru produsele care au minim 5 bucăți comandate (HAVING SUM(d.cantitate) &gt;= 5).</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Întrebări Frecvente — Simulator SQL & Baze de Date</h2>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Care este ordinea reală în care se execută un query SQL față de ordinea în care îl scriem?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Deși scriem SELECT primul, motorul bazei de date execută în ordine: 1) FROM, 2) JOIN, 3) WHERE, 4) GROUP BY, 5) HAVING, 6) SELECT, 7) ORDER BY și 8) LIMIT. De aceea Inspectorul de Pipeline din ArkyEdu îți arată exact ce rânduri rămân după fiecare etapă.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Care este diferența dintre INNER JOIN și LEFT JOIN în bazele de date relaționale?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">INNER JOIN păstrează doar rândurile care au corespondent în ambele tabele (intersecția). LEFT JOIN păstrează toate rândurile din tabelul din stânga chiar dacă nu există potrivire în dreapta, completând coloanele lipsă cu NULL (ideal pentru a găsi elevii fără note sau clienții fără comenzi).</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">De ce nu pot folosi COUNT(*) sau AVG() în clauza WHERE?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Pentru că WHERE filtrează rândurile individuale ÎNAINTE ca GROUP BY să formeze grupurile și înainte să fie calculate mediile sau totalurile. Filtrarea după rezultate agregate se face întotdeauna cu clauza HAVING după GROUP BY.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Ce este o Cheie Primară (PK) și o Cheie Străină (FK)?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Cheia Primară (PK) identifică unic fiecare rând dintr-un tabel (ex: elevi.id). Cheia Străină (FK) dintr-un alt tabel (ex: note.elev_id) face trimitere către acel id, legând tabelele fără a duplica datele.</div>
+        </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive SQL Relational Database Lab</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-sql-llm.txt" style="color: #22d3ee;">sandbox-sql-llm.txt</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

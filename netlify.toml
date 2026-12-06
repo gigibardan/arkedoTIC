@@ -2,19 +2,6 @@
   publish = "dist"
   command = "npm run build"
 
-# Redirect de la vechiul domeniu Netlify la cel oficial de productie (cu fortare 301!)
-[[redirects]]
-  from = "https://arkedotic.netlify.app/*"
-  to = "https://www.arkyedu.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://arkedotic.netlify.app/*"
-  to = "https://www.arkyedu.com/:splat"
-  status = 301
-  force = true
-
 # Redirect de la apex domain la www
 [[redirects]]
   from = "https://arkyedu.com/*"
@@ -93,6 +80,34 @@
 [[redirects]]
   from = "/sandbox"
   to = "/sandbox/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/sandbox/sql/"
+  to = "/sandbox/sql/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/sandbox/sql"
+  to = "/sandbox/sql/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/sandbox/excel/"
+  to = "/sandbox/excel/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/sandbox/excel"
+  to = "/sandbox/excel/en/"
   status = 301
   force = true
   query = { lang = "en" }
@@ -191,6 +206,20 @@
 [[redirects]]
   from = "/oras"
   to = "/oras/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/despre/"
+  to = "/despre/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/despre"
+  to = "/despre/en/"
   status = 301
   force = true
   query = { lang = "en" }
@@ -405,6 +434,12 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
+  for = "/despre/*"
+  [headers.values]
+    Content-Type = "text/html; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
   for = "/og-cover.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
@@ -472,6 +507,20 @@
 
 [[headers]]
   for = "/laborator-algoritmi-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/sandbox-sql-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/sandbox-excel-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

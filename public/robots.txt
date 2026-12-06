@@ -36,6 +36,8 @@ Allow: /laborator-algoritmi/*
 Allow: /laborator-algoritmi-llm.txt
 Allow: /sandbox/
 Allow: /sandbox/*
+Allow: /despre/
+Allow: /despre/*
 Allow: /olimpiada
 Allow: /rss.xml
 Allow: /a7f4e9c281b54d3e9f6a0c4b2e8d1a5c.txt

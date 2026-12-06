@@ -204,8 +204,8 @@ export async function claimDailyQuestReward(
       : { date: today, claimedIds: [] };
 
   const storedCoins = Number(
-    localStorage.getItem('arkedo_student_coins') ??
-      localStorage.getItem('arkedo_byte_coins') ??
+    localStorage.getItem('arkyedu_student_coins') ??
+      localStorage.getItem('arkyedu_byte_coins') ??
       getActiveStudent()?.byteCoins ??
       0
   );
@@ -232,8 +232,8 @@ export async function claimDailyQuestReward(
   const newCoins = prevCoins + rewardCoins;
 
   try {
-    localStorage.setItem('arkedo_byte_coins', String(newCoins));
-    localStorage.setItem('arkedo_student_coins', String(newCoins));
+    localStorage.setItem('arkyedu_byte_coins', String(newCoins));
+    localStorage.setItem('arkyedu_student_coins', String(newCoins));
   } catch {}
 
   if (current) {

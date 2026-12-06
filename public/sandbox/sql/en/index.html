@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive SQL Playground, JOIN Visualizer &amp; Execution Pipeline | ArkyEdu</title>
+  <meta name="description" content="Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.">
+  <meta name="keywords" content="sql playground online, interactive sql sandbox, sql join visualizer, sql execution order, primary key foreign key tutorial, learn sql middle school, sql injection demo">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/sandbox/sql/en/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/sandbox/sql/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/sandbox/sql/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/sandbox/sql/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive SQL Playground, JOIN Visualizer &amp; Execution Pipeline | ArkyEdu">
+  <meta property="og:description" content="Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.">
+  <meta property="og:url" content="https://www.arkyedu.com/sandbox/sql/en/">
+  <meta property="og:site_name" content="ArkyEdu TIC & CS Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive SQL Playground, JOIN Visualizer &amp; Execution Pipeline | ArkyEdu">
+  <meta name="twitter:description" content="Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "SoftwareApplication",
+        "LearningResource"
+      ],
+      "@id": "https://www.arkyedu.com/sandbox/sql/en/#sqllab",
+      "name": "ArkyEdu Interactive SQL Relational Playground",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "educationalLevel": "Grades 7-9 (Ages 12-16)",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "url": "https://www.arkyedu.com/sandbox/sql/en/",
+      "image": "https://www.arkyedu.com/assets/og-sql-sandbox.jpg",
+      "description": "Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.",
+      "teaches": [
+        "Relational Database Design: Primary Keys (PK) and Foreign Keys (FK)",
+        "SQL Execution Order: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+        "INNER JOIN vs LEFT JOIN and NULL semantics",
+        "Aggregate Functions (COUNT, SUM, AVG, MIN, MAX) & SQL Injection Awareness"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SQL Clauses & Missions",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Grade 8 Students with >= 800 Points",
+          "description": "Select nume and puncte_arky for students where clasa IN ('8A', '8B') AND puncte_arky >= 800."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Perfect 10 Grades with Student & Course (JOIN)",
+          "description": "Use INNER JOIN across elevi, note, and cursuri to list nume, titlu, and valoare where valoare = 10."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Find the Unassessed Student (LEFT JOIN + IS NULL)",
+          "description": "Use LEFT JOIN from elevi to note and filter WHERE n.id IS NULL to find the student without any grades!"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Count Students per Class (GROUP BY)",
+          "description": "Group elevi by clasa and return clasa alongside COUNT(*) AS total_elevi, sorted descending by total_elevi."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Tech Store: Top 2 Most Expensive Products >= 30 RON",
+          "description": "From produse, return nume, categorie, and pret where pret >= 30, ordered descending by pret with LIMIT 2."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Tech Store: Units Sold per Product (JOIN + SUM + HAVING)",
+          "description": "Join produse with detalii_comenzi, returning p.nume and SUM(d.cantitate) AS bucati where HAVING SUM(d.cantitate) >= 5."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Code Sandbox",
+          "item": "https://www.arkyedu.com/sandbox/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SQL Playground",
+          "item": "https://www.arkyedu.com/sandbox/sql/en/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the real SQL execution order vs the written clause order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Even though SELECT is written first, SQL engines evaluate clauses in logical order: 1) FROM, 2) JOIN, 3) WHERE, 4) GROUP BY, 5) HAVING, 6) SELECT, 7) ORDER BY, and 8) LIMIT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between INNER JOIN and LEFT JOIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "INNER JOIN keeps only matching rows across both tables. LEFT JOIN keeps every row from the left table and fills unmatched right-side columns with NULL—great for finding missing links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why cannot aggregates like COUNT(*) or AVG() be used inside WHERE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because WHERE filters individual rows BEFORE GROUP BY forms buckets. Any filter on COUNT, SUM, AVG, MIN, or MAX belongs in the HAVING clause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Primary Keys (PK) and Foreign Keys (FK)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Primary Key (PK) uniquely identifies each row in a table (e.g., elevi.id). A Foreign Key (FK) in a child table (e.g., note.elev_id) points to that PK to connect tables without duplicating data."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+    .hero-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+    .diagram-img { width: 100%; border-radius: 1rem; border: 1px solid #334155; aspect-ratio: 4/3; object-fit: cover; margin-top: 1rem; }
+    code { background: #0f172a; padding: 0.15rem 0.45rem; border-radius: 0.35rem; color: #38bdf8; font-size: 0.85em; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🗄️</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--brand-cyan);">SQL SANDBOX</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/sandbox/en/">C++ &amp; Python</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/en/">Excel Lab</a>
+        <a href="https://www.arkyedu.com/blog/en/">Blog</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/sandbox/sql/" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">RO</a>
+        <a href="https://www.arkyedu.com/sandbox/sql/?lang=en" class="nav-cta">Launch SQL Lab</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">FROM → JOIN → WHERE → GROUP BY</span>
+        <span class="badge badge-free">2 Baze de Date × 4 Tabele PK/FK</span>
+        <span class="badge">6 Misiuni ByteCoins + SQLi Shield</span>
+      </div>
+      <h1>Interactive SQL Playground, JOIN Visualizer & Execution Pipeline</h1>
+      <p class="lead-text">Run SQL queries in your browser on two 4-table relational schemas, inspect FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY stages step by step, learn PK/FK links, and earn ByteCoins.</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/sandbox/sql/?lang=en" class="btn-primary">🗄️ Launch Interactive SQL Workbench →</a>
+        <a href="https://www.arkyedu.com/sandbox/excel/en/" class="btn-secondary">📊 Switch to Excel Lab →</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-sql-sandbox.jpg" alt="ArkyEdu Interactive SQL Relational Database Playground & Pipeline Visualizer" class="hero-img" loading="eager">
+    </div>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">1. The 8 SQL Clauses & Real Engine Execution Order</h2>
+      <div class="grid-2">
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 6 (Projection)</div>
+            <h3 class="card-title">SELECT — <code>SELECT col1, COUNT(*) AS total</code></h3>
+            <p class="card-desc">Selects which columns or aggregate calculations appear in the final output. Even though you write it first, SQL evaluates it near the end!</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Avoid SELECT * in large apps if you only need 2 columns—it wastes bandwidth.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 1 (Source)</div>
+            <h3 class="card-title">FROM — <code>FROM tabel [alias]</code></h3>
+            <p class="card-desc">First clause executed by the SQL engine! Loads the base table before any filter, grouping, or sorting.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ If you assign a table alias (e.g. e), use it consistently across SELECT, ON, and WHERE.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 2 (FK Link)</div>
+            <h3 class="card-title">JOIN — <code>INNER JOIN t2 ON t1.id = t2.fk_id</code></h3>
+            <p class="card-desc">Combines two tables via a Primary Key &amp; Foreign Key match. INNER keeps matches only; LEFT keeps every left row (filling unmatched columns with NULL).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Never forget the ON condition—omitting it causes a huge Cartesian cross join.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 3 (Row Filter)</div>
+            <h3 class="card-title">WHERE — <code>WHERE conditie AND / OR ...</code></h3>
+            <p class="card-desc">Filters individual rows BEFORE grouping. Supports =, &gt;, &lt;, LIKE, IN, BETWEEN, and IS NULL.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Aggregates like COUNT/SUM cannot go in WHERE—use HAVING for groups, and use IS NULL instead of = NULL.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 4 (Grouping)</div>
+            <h3 class="card-title">GROUP BY — <code>GROUP BY col1, col2</code></h3>
+            <p class="card-desc">Buckets rows sharing identical values into summary groups so COUNT, AVG, SUM, or MAX can evaluate per bucket.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Any non-aggregated column in SELECT must be listed in GROUP BY.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 5 (Group Filter)</div>
+            <h3 class="card-title">HAVING — <code>HAVING COUNT(*) &gt;= 2</code></h3>
+            <p class="card-desc">Filters already-grouped buckets AFTER aggregates are computed (unlike WHERE which filters individual rows earlier).</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Use WHERE for row-level predicates and save HAVING for aggregate group conditions.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 7 (Sorting)</div>
+            <h3 class="card-title">ORDER BY — <code>ORDER BY col DESC, col2 ASC</code></h3>
+            <p class="card-desc">Sorts the projected result ascending (ASC, default) or descending (DESC) after SELECT.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Always specify DESC explicitly when building leaderboards.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#22d3ee;margin-bottom:0.35rem;text-transform:uppercase;">Stage 8 (Cap rows)</div>
+            <h3 class="card-title">LIMIT — <code>LIMIT 3</code></h3>
+            <p class="card-desc">Caps output to the first N rows after sorting—essential for Top-N leaderboards and pagination.</p>
+            <p style="font-size:0.84rem;color:#fbbf24;margin-top:0.5rem;">⚠️ Using LIMIT without ORDER BY returns arbitrary rows!</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">2. Relational Schemas (PK/FK) & INNER vs LEFT JOIN Diagram</h2>
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3 class="card-title">School Gradebook (Students, Grades, Courses)</h3>
+          <p class="card-desc">Relational database with 4 tables linked via Primary Keys (PK) and Foreign Keys (FK).</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            <li><strong>elevi</strong> (7 rows) — Middle school student roster (Grades 7–8).</li><li><strong>cursuri</strong> (4 rows) — ICT, C++, Excel &amp; Arduino Robotics modules.</li><li><strong>note</strong> (10 rows) — Student grades per course (notice student id=6 has no grades yet for LEFT JOIN demos!).</li><li><strong>profesori</strong> (3 rows) — Lead instructors for each department.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Arky Tech Store (Customers, Products, Orders)</h3>
+          <p class="card-desc">E-commerce database schema with customers, hardware catalog, orders, and line items.</p>
+          <ul style="padding-left:1.15rem;color:#cbd5e1;font-size:0.9rem;margin-top:0.6rem;">
+            <li><strong>clienti</strong> (5 rows) — Registered customers for STEM robotics kits.</li><li><strong>produse</strong> (5 rows) — Arduino kits, sensors &amp; hardware catalog.</li><li><strong>comenzi</strong> (5 rows) — Placed orders (notice client_id=5 has 0 orders yet).</li><li><strong>detalii_comenzi</strong> (7 rows) — Many-to-many junction table linking orders to products.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Visual Cheat Sheet: INNER JOIN vs LEFT JOIN & Execution Pipeline</h3>
+        <img src="https://www.arkyedu.com/assets/diagram-sql-joins.jpg" alt="Visual comparison of SQL INNER JOIN vs LEFT JOIN with NULL rows and logical execution pipeline" class="diagram-img" loading="lazy">
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1.25rem; text-align: center;">3. 6 ByteCoins SQL Challenges + SQL Injection Defense</h2>
+      <div class="grid-3">
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#1 · SCHOOL · +30 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Grade 8 Students with &gt;= 800 Points</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Select nume and puncte_arky for students where clasa IN (&#39;8A&#39;, &#39;8B&#39;) AND puncte_arky &gt;= 800.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#2 · SCHOOL · +40 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Perfect 10 Grades with Student &amp; Course (JOIN)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Use INNER JOIN across elevi, note, and cursuri to list nume, titlu, and valoare where valoare = 10.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#3 · SCHOOL · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Find the Unassessed Student (LEFT JOIN + IS NULL)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Use LEFT JOIN from elevi to note and filter WHERE n.id IS NULL to find the student without any grades!</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#4 · SCHOOL · +45 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Count Students per Class (GROUP BY)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Group elevi by clasa and return clasa alongside COUNT(*) AS total_elevi, sorted descending by total_elevi.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#5 · SHOP · +50 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Tech Store: Top 2 Most Expensive Products &gt;= 30 RON</h3>
+            <p class="card-desc" style="font-size:0.88rem;">From produse, return nume, categorie, and pret where pret &gt;= 30, ordered descending by pret with LIMIT 2.</p>
+          </div>
+        
+          <div class="card">
+            <div style="font-size:0.78rem;font-weight:800;color:#fbbf24;margin-bottom:0.35rem;">#6 · SHOP · +60 ByteCoins</div>
+            <h3 class="card-title" style="font-size:1.05rem;">Tech Store: Units Sold per Product (JOIN + SUM + HAVING)</h3>
+            <p class="card-desc" style="font-size:0.88rem;">Join produse with detalii_comenzi, returning p.nume and SUM(d.cantitate) AS bucati where HAVING SUM(d.cantitate) &gt;= 5.</p>
+          </div>
+        
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Frequently Asked Questions — SQL Playground</h2>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">What is the real SQL execution order vs the written clause order?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Even though SELECT is written first, SQL engines evaluate clauses in logical order: 1) FROM, 2) JOIN, 3) WHERE, 4) GROUP BY, 5) HAVING, 6) SELECT, 7) ORDER BY, and 8) LIMIT.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">What is the difference between INNER JOIN and LEFT JOIN?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">INNER JOIN keeps only matching rows across both tables. LEFT JOIN keeps every row from the left table and fills unmatched right-side columns with NULL—great for finding missing links.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">Why cannot aggregates like COUNT(*) or AVG() be used inside WHERE?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">Because WHERE filters individual rows BEFORE GROUP BY forms buckets. Any filter on COUNT, SUM, AVG, MIN, or MAX belongs in the HAVING clause.</div>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">What are Primary Keys (PK) and Foreign Keys (FK)?</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">A Primary Key (PK) uniquely identifies each row in a table (e.g., elevi.id). A Foreign Key (FK) in a child table (e.g., note.elev_id) points to that PK to connect tables without duplicating data.</div>
+        </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Interactive SQL Relational Database Lab</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-sql-llm.txt" style="color: #22d3ee;">sandbox-sql-llm.txt</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/en/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

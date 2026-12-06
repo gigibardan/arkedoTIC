@@ -98,7 +98,7 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
 
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_files') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_files') || '0');
     } catch {
       return 0;
     }
@@ -138,7 +138,7 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
       if (score > highScore) {
         setHighScore(score);
         try {
-          localStorage.setItem('arkedo_highscore_files', String(score));
+          localStorage.setItem('arkyedu_highscore_files', String(score));
           updateActiveArcadeScore('files', score);
         } catch {
           // ignore

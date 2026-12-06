@@ -65,7 +65,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
   // High score
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      return Number(localStorage.getItem('arkedo_highscore_2048') || '0');
+      return Number(localStorage.getItem('arkyedu_highscore_2048') || '0');
     } catch {
       return 0;
     }
@@ -77,7 +77,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
   // Mobile scroll lock preference (default enabled on mobile for seamless swipe gameplay)
   const [lockScrollOnMobile, setLockScrollOnMobile] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_2048_scroll_lock');
+      const saved = localStorage.getItem('arkyedu_2048_scroll_lock');
       return saved !== null ? saved === 'true' : true;
     } catch {
       return true;
@@ -87,7 +87,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
   // Mobile control mode: 'both' | 'swipe' | 'dpad'
   const [controlMode, setControlMode] = useState<'both' | 'swipe' | 'dpad'>(() => {
     try {
-      const saved = localStorage.getItem('arkedo_2048_control_mode') as 'both' | 'swipe' | 'dpad';
+      const saved = localStorage.getItem('arkyedu_2048_control_mode') as 'both' | 'swipe' | 'dpad';
       return saved || 'both';
     } catch {
       return 'both';
@@ -100,7 +100,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
     const next = !lockScrollOnMobile;
     setLockScrollOnMobile(next);
     try {
-      localStorage.setItem('arkedo_2048_scroll_lock', String(next));
+      localStorage.setItem('arkyedu_2048_scroll_lock', String(next));
     } catch {
       // Ignore
     }
@@ -111,7 +111,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
     sounds.playClick();
     setControlMode(mode);
     try {
-      localStorage.setItem('arkedo_2048_control_mode', mode);
+      localStorage.setItem('arkyedu_2048_control_mode', mode);
     } catch {
       // Ignore
     }
@@ -336,7 +336,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
         if (newScore > highScore) {
           setHighScore(newScore);
           try {
-            localStorage.setItem('arkedo_highscore_2048', String(newScore));
+            localStorage.setItem('arkyedu_highscore_2048', String(newScore));
             updateActiveArcadeScore('game2048', newScore);
           } catch {
             // Ignore

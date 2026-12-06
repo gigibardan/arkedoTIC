@@ -135,8 +135,8 @@ export async function getGameAllTimeRecords(): Promise<Record<string, GameRecord
         records[game.scoreKey] = {
           gameKey: game.scoreKey,
           bestScore: localScore,
-          holderName: current?.username || localStorage.getItem('arkedo_student_name') || 'Campion Local',
-          holderAvatar: current?.avatar || localStorage.getItem('arkedo_student_avatar') || '🎓'
+          holderName: current?.username || localStorage.getItem('arkyedu_student_name') || 'Campion Local',
+          holderAvatar: current?.avatar || localStorage.getItem('arkyedu_student_avatar') || '🎓'
         };
       }
     } catch {}
@@ -165,9 +165,9 @@ export async function deleteStudentAccount(studentId: string, username?: string)
   }
 
   try {
-    const savedLocalName = (localStorage.getItem('arkedo_student_name') || '').trim().toLowerCase();
+    const savedLocalName = (localStorage.getItem('arkyedu_student_name') || '').trim().toLowerCase();
     if (cleanUser && savedLocalName === cleanUser) {
-      localStorage.removeItem('arkedo_student_name');
+      localStorage.removeItem('arkyedu_student_name');
     }
   } catch {}
 

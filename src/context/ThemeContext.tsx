@@ -13,7 +13,7 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const LOCAL_EQUIPPED_KEY = 'arkedo_equipped_items';
+const LOCAL_EQUIPPED_KEY = 'arkyedu_equipped_items';
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [equipped, setEquipped] = useState<EquippedItems>(() => {

@@ -38,17 +38,17 @@ Documentație tehnică realizată înaintea modularizării pentru a garanta păs
 ### 3.1 Chei `localStorage` Obligatorii (Retro-Compatibilitate 100%)
 Orice hook sau serviciu modular **TREBUIE** să păstreze exact aceste chei pentru a nu pierde progresul existent al elevilor:
 
-- `arkedo_active_mission` — ID-ul misiunii curente neterminate (`AllMissionId`)
-- `arkedo_completed_<missionId>` — `'true'` la finalizarea misiunii (ex: `arkedo_completed_hardware`, `arkedo_completed_g8_calc_a`)
-- `arkedo_<localPrefix>_level` — Nivelul curent (`1 .. maxLevels + 1`)
-- `arkedo_<localPrefix>_score` — Scorul curent (`0 .. 100`)
-- `arkedo_<localPrefix>_elapsed` — Secundele acumulate în misiune
-- `arkedo_student_name`, `arkedo_student_avatar`, `arkedo_student_class_grade`
-- `arkedo_active_student_profile` — Profilul elevului conectat (`StudentProfile`)
-- `arkedo_sandbox_progress` — Progresul și ciornele din `CodeSandboxHub` (`{ solvedIds, snippets }`)
-- `arkedo_quick_eval_history` — Istoricul simulărilor de evaluare (`QuickEvalAttempt[]`)
-- `arkedo_student_diplomas`, `arkedo_daily_streak`, `arkedo_daily_quests`
-- `arkedo_results_cache`, `arkedo_sound_enabled`, `arkedo_lang`, `arkedo_theme`
+- `arkyedu_active_mission` — ID-ul misiunii curente neterminate (`AllMissionId`)
+- `arkyedu_completed_<missionId>` — `'true'` la finalizarea misiunii (ex: `arkyedu_completed_hardware`, `arkyedu_completed_g8_calc_a`)
+- `arkyedu_<localPrefix>_level` — Nivelul curent (`1 .. maxLevels + 1`)
+- `arkyedu_<localPrefix>_score` — Scorul curent (`0 .. 100`)
+- `arkyedu_<localPrefix>_elapsed` — Secundele acumulate în misiune
+- `arkyedu_student_name`, `arkyedu_student_avatar`, `arkyedu_student_class_grade`
+- `arkyedu_active_student_profile` — Profilul elevului conectat (`StudentProfile`)
+- `arkyedu_sandbox_progress` — Progresul și ciornele din `CodeSandboxHub` (`{ solvedIds, snippets }`)
+- `arkyedu_quick_eval_history` — Istoricul simulărilor de evaluare (`QuickEvalAttempt[]`)
+- `arkyedu_student_diplomas`, `arkyedu_daily_streak`, `arkyedu_daily_quests`
+- `arkyedu_results_cache`, `arkyedu_sound_enabled`, `arkyedu_lang`, `arkyedu_theme`
 
 ### 3.2 Colecții Firestore
 - **`elevi`**: Profil complet elev (`username`, `passwordHash`, `schoolId`, `classGrade`, `arcadeScores`, `lessonsProgress`, `byteCoins`, `inventory`, `equipped`, `diplomas`, `dailyStreak`, `dailyQuests`, `badges`, `sandboxProgress`, `quickEvalHistory`, `cyberCity`, `duelStats`, `totalXP`).
