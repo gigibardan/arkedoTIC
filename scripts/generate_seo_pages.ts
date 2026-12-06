@@ -823,9 +823,7 @@ ${commonStyles}
             <li><a href="https://www.arkyedu.com/comparatie-scoli-private/">ArkyEdu vs Cursuri Private</a></li>
             <li><a href="https://www.arkyedu.com/blog/">Blog &amp; Ghiduri TIC (RO/EN)</a></li>
             <li><a href="https://www.arkyedu.com/glosar/">Glosar Bilingv TIC (44 Termeni A–Z)</a></li>
-            <li><a href="https://www.arkyedu.com/sitemap.xml">Harta Site-ului (Sitemap)</a></li>
-            <li><a href="https://www.arkyedu.com/rss.xml">Feed RSS Blog</a></li>
-            <li><a href="https://www.arkyedu.com/llms.txt">Documentație AI (LLMs)</a></li>
+            <li><a href="https://www.arkyedu.com/despre/">Despre ArkyEdu &amp; Gigi Bardan</a></li>
             <li><a href="mailto:contact@arkyedu.com">contact@arkyedu.com</a></li>
           </ul>
         </div>
@@ -954,6 +952,8 @@ function generateGradeHubs() {
   <meta name="twitter:title" content="${g.title}">
   <meta name="twitter:description" content="${g.meta}">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1211,6 +1211,8 @@ function generateComparisonPage() {
   <meta name="twitter:title" content="ArkyEdu vs Școli Private de Programare: 100% Gratuit vs 4.800 lei/an">
   <meta name="twitter:description" content="Comparație detaliată: Învață programare, robotică, Excel și web design conform programei școlare din România fără taxe.">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1423,7 +1425,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none; padding-top: 0;">
         <div>© 2026 ArkyEdu. Alternativa gratuită și de înaltă performanță pentru educația digitală din România.</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog &amp; Ghiduri TIC</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog &amp; Ghiduri TIC</a> • <a href="https://www.arkyedu.com/despre/" style="color: var(--accent);">Despre ArkyEdu</a></div>
       </div>
     </div>
   </footer>
@@ -1812,6 +1814,8 @@ function generateFeatureHubs() {
   <meta name="twitter:title" content="${data.title}">
   <meta name="twitter:description" content="${data.meta}">
   <meta name="twitter:image" content="${hubOgImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1928,8 +1932,8 @@ ${commonStyles}
         <div>
           <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> •
           <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color: var(--accent);">${isEn ? 'Guides & Blog' : 'Blog &amp; Ghiduri TIC'}</a> •
-          <a href="${isEn ? roCanonicalUrl : enCanonicalUrl}" style="color: var(--accent);">${isEn ? 'Română' : 'English'}</a> •
-          <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a>
+          <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a> •
+          <a href="${isEn ? roCanonicalUrl : enCanonicalUrl}" style="color: var(--accent);">${isEn ? 'Română' : 'English'}</a>
         </div>
       </div>
     </div>
@@ -2023,6 +2027,8 @@ function generateTechEducationPillar() {
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2159,7 +2165,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu — Platforma #1 Gratuită de Educație TIC &amp; Coding pentru Copii.</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog &amp; Ghiduri TIC</a> • <a href="https://www.arkyedu.com/glosar/" style="color: var(--accent);">Glosar TIC (44)</a> • <a href="https://www.arkyedu.com/llms.txt" style="color: var(--accent);">llms.txt</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog &amp; Ghiduri TIC</a> • <a href="https://www.arkyedu.com/glosar/" style="color: var(--accent);">Glosar TIC (44)</a> • <a href="https://www.arkyedu.com/despre/" style="color: var(--accent);">Despre ArkyEdu</a></div>
       </div>
     </div>
   </footer>
@@ -2526,6 +2532,9 @@ function generateBlogPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2685,7 +2694,7 @@ ${blogBaseStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu (arkyedu.com) — ${isEn ? 'Free Bilingual ICT & Coding Platform.' : 'Platformă Gratuită de Educație TIC & Coding.'}</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="https://www.arkyedu.com/blog-llm.txt" style="color: var(--accent);">blog-llm.txt</a> • <a href="https://www.arkyedu.com/llms.txt" style="color: var(--accent);">llms.txt</a> • <a href="https://www.arkyedu.com/rss.xml" style="color: var(--accent);">RSS</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary (44)' : 'Glosar TIC (44)'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/fise/en/' : 'https://www.arkyedu.com/fise/'}" style="color: var(--accent);">${isEn ? 'Worksheets' : 'Fișe &amp; Teste'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -2843,6 +2852,9 @@ ${blogBaseStyles}
   <meta name="twitter:title" content="${escapeHtmlText(c.metaTitle)}">
   <meta name="twitter:description" content="${escapeHtmlText(c.metaDescription)}">
   <meta name="twitter:image" content="${ogImageUrl}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
   <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3071,7 +3083,7 @@ ${blogBaseStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu — ${isEn ? 'Free ICT & Coding Education.' : 'Educație TIC & Coding 100% Gratuită.'}</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${indexUrl}" style="color: var(--accent);">${indexLabel}</a> • <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary (44)' : 'Glosar TIC (44)'}</a> • <a href="https://www.arkyedu.com/rss.xml" style="color: var(--accent);">RSS</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${indexUrl}" style="color: var(--accent);">${indexLabel}</a> • <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary (44)' : 'Glosar TIC (44)'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -3209,6 +3221,8 @@ function generateGlossaryPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -3323,7 +3337,7 @@ ${blogBaseStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu (arkyedu.com) — ${isEn ? 'Free Bilingual ICT & CS Glossary.' : 'Glosar Bilingv Gratuit de Informatică & TIC.'}</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${blogUrl}" style="color: var(--accent);">${isEn ? 'Blog & Guides' : 'Blog & Ghiduri'}</a> • <a href="https://www.arkyedu.com/educatie-tehnologie-copii/" style="color: var(--accent);">${isEn ? 'Tech Hub' : 'Educație Copii'}</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${blogUrl}" style="color: var(--accent);">${isEn ? 'Blog & Guides' : 'Blog & Ghiduri'}</a> • <a href="https://www.arkyedu.com/educatie-tehnologie-copii/" style="color: var(--accent);">${isEn ? 'Tech Hub' : 'Educație Copii'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -3518,6 +3532,8 @@ ${blogBaseStyles}
   <meta name="twitter:title" content="${escapeHtmlText(metaTitle)}">
   <meta name="twitter:description" content="${escapeHtmlText(metaDesc)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -3688,7 +3704,7 @@ ${blogBaseStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu — ${isEn ? 'Free ICT & Coding Education.' : 'Educație TIC & Coding 100% Gratuită.'}</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${indexUrl}" style="color: var(--accent);">${indexLabel}</a> • <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color: var(--accent);">${isEn ? 'Blog' : 'Blog TIC'}</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${indexUrl}" style="color: var(--accent);">${indexLabel}</a> • <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color: var(--accent);">${isEn ? 'Blog' : 'Blog TIC'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -3843,6 +3859,8 @@ function generateSandboxPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/og-cover.png">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -3938,7 +3956,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom" style="border: none;">
         <div>© 2026 ArkyEdu — ${isEn ? 'Free Browser Coding Labs.' : 'Laborator Gratuit de Programare în Browser.'}</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color: var(--accent);">${isEn ? 'Blog' : 'Blog TIC'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary' : 'Glosar TIC'}</a> • <a href="https://www.arkyedu.com/sitemap.xml" style="color: var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color: var(--accent);">${isEn ? 'Blog' : 'Blog TIC'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary' : 'Glosar TIC'}</a> • <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -4065,6 +4083,9 @@ function generateSqlSandboxPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-sql-sandbox.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/sandbox-sql-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -4180,7 +4201,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Interactive SQL Relational Database Lab</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-sql-llm.txt" style="color: #22d3ee;">sandbox-sql-llm.txt</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}" style="color: var(--accent);">Sandbox C++</a> · <a href="${isEn ? 'https://www.arkyedu.com/sandbox/excel/en/' : 'https://www.arkyedu.com/sandbox/excel/'}" style="color: var(--accent);">Excel Lab</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -4332,6 +4353,9 @@ function generateExcelSandboxPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-excel-sandbox.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/sandbox-excel-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -4449,7 +4473,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Interactive Excel Formula Simulator &amp; Dependency Tracer</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/sandbox-excel-llm.txt" style="color: #34d399;">sandbox-excel-llm.txt</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}" style="color: var(--accent);">Sandbox C++</a> · <a href="${isEn ? 'https://www.arkyedu.com/sandbox/sql/en/' : 'https://www.arkyedu.com/sandbox/sql/'}" style="color: var(--accent);">SQL Lab</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -5007,6 +5031,9 @@ function generateViceLeonidaSeoPages() {
   <meta name="twitter:title" content="${escapeHtmlText(p.title)}">
   <meta name="twitter:description" content="${escapeHtmlText(p.meta)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/leonida-hero.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/leonida-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -5211,6 +5238,9 @@ function generateLeonidaUniversePages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/leonida-hero.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/leonida-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -5330,7 +5360,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · State of Leonida Open-World CS Universe (Ages 10–15)</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/leonida-llm.txt" style="color: #f472b6;">leonida-llm.txt</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (30)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -5507,6 +5537,9 @@ function generateAiLabPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/ai-lab-hero.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/laborator-ai-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -5656,7 +5689,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · AI Literacy &amp; Deepfake Forensics Lab (Ages 10–15)</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/laborator-ai-llm.txt" style="color: #22d3ee;">laborator-ai-llm.txt</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}" style="color: var(--accent);">Sandbox</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -5826,6 +5859,9 @@ function generateAlgoLabPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/algo-lab-hero.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/laborator-algoritmi-llm.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -5964,7 +6000,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Visual Algorithms, Binary &amp; Von Neumann CPU Lab (Ages 10–15)</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">arkyedu.com</a> · <a href="https://www.arkyedu.com/laborator-algoritmi-llm.txt" style="color: #34d399;">laborator-algoritmi-llm.txt</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color: var(--accent);">${isEn ? 'Glossary' : 'Glosar'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -6115,6 +6151,9 @@ function generateWorksheetsPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-worksheets.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/fise-llm.txt">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <style>${commonStyles}</style>
@@ -6168,7 +6207,7 @@ function generateWorksheetsPages() {
     <div class="container">
       <div class="footer-bottom" style="border:none;">
         <div>© 2026 ArkyEdu · ${isEn ? '100% Free National ICT Curriculum Library.' : 'Bibliotecă Gratuită de Evaluare TIC V–VIII.'}</div>
-        <div><a href="https://www.arkyedu.com/llms.txt" style="color:var(--accent);">llms.txt</a> · <a href="https://www.arkyedu.com/fise-llm.txt" style="color:var(--accent);">fise-llm.txt</a> · <a href="https://www.arkyedu.com/sitemap.xml" style="color:var(--accent);">Sitemap</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color:var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}" style="color:var(--accent);">Blog TIC</a> · <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}" style="color:var(--accent);">${isEn ? 'Glossary' : 'Glosar'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -6274,6 +6313,9 @@ function generateWorksheetsPages() {
   <meta name="twitter:title" content="${escapeHtmlText(loc.metaTitle)}">
   <meta name="twitter:description" content="${escapeHtmlText(loc.metaDescription)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-worksheets.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" href="/fise-llm.txt">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <style>
@@ -6388,7 +6430,7 @@ function generateWorksheetsPages() {
     <div class="container">
       <div class="footer-bottom" style="border:none;">
         <div>© 2026 ArkyEdu · ${escapeHtmlText(ws.curriculumRef)}</div>
-        <div><a href="https://www.arkyedu.com/fise/" style="color:var(--accent);">${isEn ? 'All Worksheets' : 'Toate Fișele'}</a> · <a href="https://www.arkyedu.com/fise-llm.txt" style="color:var(--accent);">fise-llm.txt</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/fise/en/' : 'https://www.arkyedu.com/fise/'}" style="color:var(--accent);">${isEn ? 'All Worksheets' : 'Toate Fișele'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>

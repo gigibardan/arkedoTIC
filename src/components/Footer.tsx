@@ -27,7 +27,6 @@ import {
   Cpu,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useReportIssue } from '../context/ReportIssueContext';
 import { LegalTabType } from './LegalModal';
 import { sounds } from '../utils/audio';
 import { clearCachesAndReloadLatest } from '../utils/appUpdater';
@@ -73,7 +72,6 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateToAbout,
 }) => {
   const { lang, t } = useLanguage();
-  const { openReportModal } = useReportIssue();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const aboutHref = lang === 'en' ? '/despre/en/' : '/despre/';
 
@@ -164,26 +162,16 @@ export const Footer: React.FC<FooterProps> = ({
                 : 'Platformă educativă și interactivă de TIC & Coding dedicată elevilor și profesorilor de gimnaziu (clasele V - VIII). 100% gratuită, fără reclame, aliniată programei naționale OMEN 3393/2017.'}
             </p>
 
-            <div className="space-y-2.5 pt-1">
+            <div className="pt-1">
               <a
                 href={aboutHref}
                 onClick={handleAboutLinkClick}
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-teal-300 hover:text-teal-200 transition-colors group"
-                title={lang === 'en' ? 'Read about ArkyEdu & Gigi Bardan' : 'Citește povestea ArkyEdu & Gigi Bardan'}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>{t.poweredBy || 'Powered by Gigi Bardan'}</span>
-                <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-
-              {/* Story link */}
-              <a
-                href={aboutHref}
-                onClick={handleAboutLinkClick}
-                className="text-xs text-slate-300 hover:text-teal-300 transition-colors flex items-center gap-1.5 text-left py-1"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200 transition-colors group py-1"
+                title={lang === 'en' ? 'Read the story of ArkyEdu & Gigi Bardan' : 'Citește povestea ArkyEdu & Gigi Bardan'}
               >
                 <Heart className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                <span>{lang === 'en' ? 'Read our Story & Mission →' : 'Povestea & Misiunea ArkyEdu →'}</span>
+                <span>{t.poweredBy || 'Powered by Gigi Bardan'}</span>
+                <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </div>
@@ -632,7 +620,7 @@ export const Footer: React.FC<FooterProps> = ({
               <a
                 href={aboutHref}
                 onClick={handleAboutLinkClick}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-teal-500/15 border border-slate-800 hover:border-teal-500/40 text-teal-300 hover:text-teal-200 font-semibold transition-all group"
+                className="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 font-semibold transition-colors group py-1"
                 title={lang === 'en' ? 'Read the story behind ArkyEdu & Gigi Bardan' : 'Descoperă povestea ArkyEdu și a fondatorului Gigi Bardan'}
               >
                 <Heart className="w-3 h-3 text-rose-400 shrink-0" />
@@ -646,14 +634,6 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-2 text-xs">
-            <a
-              href={aboutHref}
-              onClick={handleAboutLinkClick}
-              className="text-slate-300 hover:text-teal-300 transition-colors py-1.5 whitespace-nowrap"
-            >
-              {lang === 'en' ? 'About Story' : 'Povestea ArkyEdu'}
-            </a>
-            <span className="text-slate-600" aria-hidden="true">·</span>
             <button
               type="button"
               onClick={() => {
@@ -696,17 +676,6 @@ export const Footer: React.FC<FooterProps> = ({
               className="text-teal-300 hover:text-teal-200 transition-colors font-medium py-1.5 cursor-pointer whitespace-nowrap"
             >
               Contact
-            </button>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => {
-                sounds.playClick();
-                openReportModal();
-              }}
-              className="text-amber-300 hover:text-amber-200 transition-colors font-semibold py-1.5 cursor-pointer whitespace-nowrap"
-            >
-              {lang === 'en' ? 'Report an Issue' : 'Raportează o problemă'}
             </button>
             <button
               type="button"
