@@ -442,7 +442,7 @@ function GameContent() {
         }}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 lg:p-8 pb-24 md:pb-8 flex flex-col gap-5 sm:gap-6 print:p-0 print:max-w-none">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-2.5 py-3 sm:p-6 lg:p-8 pb-24 md:pb-8 flex flex-col gap-4 sm:gap-6 print:p-0 print:max-w-none">
         {view === 'catalog' ? (
           <CoursesCatalog
             studentName={studentName}
@@ -507,7 +507,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'vice_leonida_world'
+                  initialArcadeGame === 'ai_swarm_survivors'
+                    ? 'ai_swarm_survivors'
+                    : initialArcadeGame === 'vice_leonida_world'
                     ? 'vice_leonida_world'
                     : initialArcadeGame === 'vice_leonida'
                     ? 'vice_leonida'
@@ -684,23 +686,23 @@ function GameContent() {
 
       {/* Floating Bottom Stopwatch Bar (shown during active lesson) */}
       {view === 'lesson' && isOngoing && (
-        <div className="sticky bottom-20 md:bottom-3 z-30 flex justify-center px-4 pointer-events-none">
-          <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl px-4 py-2.5 shadow-2xl flex items-center gap-4 text-xs font-mono pointer-events-auto ring-1 ring-teal-500/20">
+        <div className="sticky bottom-20 md:bottom-3 z-30 flex justify-center px-2.5 sm:px-4 pointer-events-none">
+          <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-2xl flex items-center gap-2.5 sm:gap-4 text-xs font-mono pointer-events-auto ring-1 ring-teal-500/20 max-w-full">
             {studentName && (
-              <div className="flex items-center gap-1.5 text-slate-300 border-r border-slate-700 pr-3 font-sans">
-                <User className="w-3.5 h-3.5 text-teal-400" />
-                <span className="font-bold text-teal-300 max-w-[110px] truncate">{studentName}</span>
+              <div className="flex items-center gap-1.5 text-slate-300 border-r border-slate-700 pr-2.5 sm:pr-3 font-sans min-w-0">
+                <User className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                <span className="font-bold text-teal-300 max-w-[90px] sm:max-w-[110px] truncate">{studentName}</span>
               </div>
             )}
 
-            <div className="flex items-center gap-1.5 text-cyan-300 tabular-nums">
-              <Clock className="w-4 h-4 text-cyan-400" />
+            <div className="flex items-center gap-1.5 text-cyan-300 tabular-nums shrink-0">
+              <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
               <span className="text-slate-400 hidden sm:inline">{t.timerLabel}:</span>
               <strong className="text-sm font-black text-cyan-200">{formatTimer(currentElapsedSeconds)}</strong>
             </div>
 
-            <div className="flex items-center gap-1.5 text-amber-300 border-l border-slate-700 pl-3 tabular-nums">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <div className="flex items-center gap-1.5 text-amber-300 border-l border-slate-700 pl-2.5 sm:pl-3 tabular-nums shrink-0">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
               <span className="font-bold">
                 {currentScore}/{maxScore} {t.pts}
               </span>
@@ -712,7 +714,7 @@ function GameContent() {
       {/* Global Visible Issue Report Strip (present on every view above Footer) */}
       <section
         aria-label={lang === 'en' ? 'Report an issue on this page' : 'Raportează o problemă de pe această pagină'}
-        className="print:hidden max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 pb-4"
+        className="print:hidden max-w-6xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 pb-4"
       >
         <ReportIssueButton variant="card" />
       </section>

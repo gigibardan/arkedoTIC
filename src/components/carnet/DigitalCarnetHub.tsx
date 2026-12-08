@@ -358,6 +358,9 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       cyber_frogger: 'arkyedu_highscore_cyber_frogger',
       cyber_sokoban: 'arkyedu_highscore_cyber_sokoban',
       cyber_asteroids: 'arkyedu_highscore_cyber_asteroids',
+      vice_leonida: 'arkyedu_highscore_vice_leonida',
+      vice_leonida_world: 'arkyedu_highscore_vice_leonida_world',
+      ai_swarm_survivors: 'arkyedu_highscore_ai_swarm_survivors',
     };
     for (const [k, lsKey] of Object.entries(localKeyMap)) {
       if (!lsKey) continue;
@@ -708,11 +711,11 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       )}
 
       {/* Hero Student Identity & KPI Header */}
-      <section className="rounded-3xl bg-slate-950/90 border border-slate-800 p-5 sm:p-6 shadow-2xl space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <section className="rounded-2xl sm:rounded-3xl bg-slate-950/90 border border-slate-800 p-3.5 sm:p-6 shadow-2xl space-y-5 sm:space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
           {/* Student Identity */}
-          <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-teal-500/20 to-emerald-500/20 border-2 border-emerald-500/40 flex items-center justify-center text-3xl sm:text-4xl shadow-lg shrink-0">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-teal-500/20 to-emerald-500/20 border-2 border-emerald-500/40 flex items-center justify-center text-2xl sm:text-4xl shadow-lg shrink-0">
               {currentAvatar}
             </div>
             <div className="min-w-0 space-y-1.5">
@@ -759,16 +762,16 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0 w-full lg:w-auto">
             <button
               type="button"
               onClick={() => {
                 sounds.playClick();
                 setIsShopOpen(true);
               }}
-              className="px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 border border-purple-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center gap-2 min-h-[42px]"
+              className="px-3 sm:px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 border border-purple-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[40px] whitespace-nowrap"
             >
-              <ShoppingBag className="w-4 h-4 text-purple-300" />
+              <ShoppingBag className="w-4 h-4 text-purple-300 shrink-0" />
               <span>{isEn ? 'Cyber Shop' : 'Magazin Cyber'}</span>
             </button>
 
@@ -779,9 +782,9 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
                   sounds.playClick();
                   onOpenWorksheets();
                 }}
-                className="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center gap-2 min-h-[42px] whitespace-nowrap"
+                className="px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[40px] whitespace-nowrap"
               >
-                <ClipboardCheck className="w-4 h-4 text-emerald-300" />
+                <ClipboardCheck className="w-4 h-4 text-emerald-300 shrink-0" />
                 <span>{isEn ? 'Worksheets (16)' : 'Fișe & Teste (16)'}</span>
               </button>
             )}
@@ -793,9 +796,9 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
                   sounds.playClick();
                   onOpenCity();
                 }}
-                className="px-3.5 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-200 border border-cyan-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center gap-2 min-h-[42px]"
+                className="col-span-2 sm:col-span-1 px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-200 border border-cyan-500/40 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[40px] whitespace-nowrap"
               >
-                <Building2 className="w-4 h-4 text-cyan-300" />
+                <Building2 className="w-4 h-4 text-cyan-300 shrink-0" />
                 <span>{isEn ? 'Cyber City' : 'Orașul Cyber'}</span>
               </button>
             )}
@@ -803,8 +806,8 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
         </div>
 
         {/* 4 Key Metrics Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-slate-800/90 tabular-nums">
-          <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-slate-800/90 tabular-nums">
+          <div className="p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5 sm:gap-3">
             <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>

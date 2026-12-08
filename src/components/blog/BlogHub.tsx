@@ -645,7 +645,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
       </nav>
 
       {/* Editorial Hero */}
-      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4">
+      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             <p className="text-xs font-semibold text-teal-300">
@@ -664,12 +664,12 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 : 'Articole ample cu tabele, cod verificat, cuprins rapid și FAQ-uri pentru elevi, părinți și profesori: C++ OJI, Python vs C++, Excel XLOOKUP, Tokeni & Agenți AI, Deepfake, Arduino/ESP32 IoT, Passkeys și Rețele.'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="grid grid-cols-1 xs:grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
             <a
               href={isEn ? '/blog/en/' : '/blog/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors whitespace-nowrap"
             >
               <BookOpen className="w-4 h-4 text-teal-300" aria-hidden="true" />
               <span>{isEn ? 'Static SEO Index' : 'Index HTML Static SEO'}</span>
@@ -678,7 +678,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
               href="/blog-llm.txt"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 text-xs font-semibold border border-teal-500/35 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 text-xs font-semibold border border-teal-500/35 transition-colors whitespace-nowrap"
             >
               <span>blog-llm.txt</span>
             </a>
@@ -731,7 +731,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
       {/* Structured Quick Topic Directory / Master Blog Index */}
       <section
         aria-labelledby="blog-directory-heading"
-        className="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-5 sm:p-6 space-y-4"
+        className="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-3.5 sm:p-6 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -839,14 +839,14 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
           {filteredArticles.map((article) => {
             const content = isEn ? article.en : article.ro;
             const gradeTag = isEn ? article.gradeTagEn : article.gradeTagRo;
             return (
               <article
                 key={article.id}
-                className="rounded-2xl bg-slate-800/40 hover:bg-slate-800/65 border border-slate-700/80 hover:border-teal-400/50 p-6 flex flex-col justify-between gap-4 transition-colors"
+                className="rounded-2xl bg-slate-800/40 hover:bg-slate-800/65 border border-slate-700/80 hover:border-teal-400/50 p-4 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">

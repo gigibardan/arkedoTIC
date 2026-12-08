@@ -537,8 +537,8 @@ export const GlossaryHub: React.FC<GlossaryHubProps> = ({
       </nav>
 
       {/* Hero + Filter Bar */}
-      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-8 space-y-4 sm:space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3.5 sm:gap-4">
           <div className="space-y-2 max-w-3xl">
             <p className="text-xs font-semibold text-teal-300 tabular-nums">
               {isEn
@@ -560,7 +560,7 @@ export const GlossaryHub: React.FC<GlossaryHubProps> = ({
             href={isEn ? '/glosar/en/' : '/glosar/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors shrink-0 whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors shrink-0 whitespace-nowrap"
           >
             <BookOpen className="w-4 h-4 text-teal-300" aria-hidden="true" />
             <span>{isEn ? 'Static HTML Version' : 'Versiune HTML Statică'}</span>
@@ -724,7 +724,7 @@ export const GlossaryHub: React.FC<GlossaryHubProps> = ({
             return (
               <article
                 key={item.id}
-                className="rounded-2xl bg-slate-800/40 hover:bg-slate-800/65 border border-slate-700/80 hover:border-teal-400/50 p-5 flex flex-col justify-between gap-4 transition-colors"
+                className="rounded-2xl bg-slate-800/40 hover:bg-slate-800/65 border border-slate-700/80 hover:border-teal-400/50 p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 transition-colors"
               >
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">

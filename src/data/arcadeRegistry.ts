@@ -31,6 +31,20 @@ export interface ArcadeGameRegistryEntry {
 
 export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
+    scoreKey: 'ai_swarm_survivors',
+    controlId: 'ai_swarm_survivors',
+    localStorageKey: 'arkyedu_highscore_ai_swarm_survivors',
+    icon: '🤖',
+    nameRo: 'AI Swarm Survivors',
+    nameEn: 'AI Swarm Survivors',
+    teacherNameRo: 'AI Swarm Survivors: Rogue Protocol',
+    teacherNameEn: 'AI Swarm Survivors: Rogue Protocol',
+    badgeRo: 'NOU 🔥',
+    badgeEn: 'NEW 🔥',
+    category: 'cyber',
+    xpCap: 3500,
+  },
+  {
     scoreKey: 'vice_leonida_world',
     controlId: 'vice_leonida_world',
     localStorageKey: 'arkyedu_highscore_vice_leonida_world',

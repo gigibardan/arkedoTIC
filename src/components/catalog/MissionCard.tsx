@@ -192,7 +192,7 @@ export const MissionCard: React.FC<MissionCardProps> = ({
 
   return (
     <article
-      className={`group rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between bg-slate-950/75 border shadow-lg ${
+      className={`group rounded-2xl p-3.5 sm:p-5 transition-all duration-200 flex flex-col justify-between bg-slate-950/75 border shadow-lg ${
         isCompleted
           ? 'border-emerald-500/60 bg-gradient-to-b from-emerald-950/20 to-slate-950/90'
           : isActive
@@ -202,10 +202,10 @@ export const MissionCard: React.FC<MissionCardProps> = ({
     >
       <div>
         {/* Card Header: Icon + Unboxed Meta Eyebrow + Status */}
-        <div className="flex items-start justify-between gap-3 mb-3.5">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-start justify-between gap-2.5 sm:gap-3 mb-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div
-              className={`w-11 h-11 rounded-xl border flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform ${theme.iconBg}`}
+              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center text-xl sm:text-2xl shrink-0 group-hover:scale-105 transition-transform ${theme.iconBg}`}
               aria-hidden="true"
             >
               {emoji}
@@ -221,12 +221,12 @@ export const MissionCard: React.FC<MissionCardProps> = ({
           </div>
 
           {isCompleted ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold font-mono shrink-0 whitespace-nowrap">
+            <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[10px] sm:text-[11px] font-bold font-mono shrink-0 whitespace-nowrap">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>{lang === 'en' ? 'Done · 10/10' : 'Nota 10'}</span>
             </span>
           ) : hasProgress ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[11px] font-bold font-mono shrink-0 whitespace-nowrap tabular-nums">
+            <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[10px] sm:text-[11px] font-bold font-mono shrink-0 whitespace-nowrap tabular-nums">
               {lang === 'en' ? `${activeLevel}/${levelsCount}` : `Pas ${activeLevel}/${levelsCount}`}
             </span>
           ) : (
@@ -293,7 +293,7 @@ export const MissionCard: React.FC<MissionCardProps> = ({
       </div>
 
       {/* Footer Status + Action Controls */}
-      <div className="pt-3.5 flex flex-col gap-2.5">
+      <div className="pt-3 flex flex-col gap-2">
         <div className="text-xs font-mono flex items-center justify-between gap-2 tabular-nums">
           {isCompleted ? (
             <span className="text-emerald-400 font-bold flex items-center gap-1.5">
@@ -311,13 +311,13 @@ export const MissionCard: React.FC<MissionCardProps> = ({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={extraAction ? 'grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2' : 'flex items-center gap-2'}>
           {extraAction && (
             <button
               type="button"
               onClick={extraAction.onClick}
               title={extraAction.title}
-              className="px-3 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer active:scale-95 min-h-[42px] whitespace-nowrap"
+              className="px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 min-h-[40px] sm:min-h-[42px] whitespace-nowrap"
             >
               <Gamepad2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
               <span>{extraAction.label}</span>
@@ -328,7 +328,7 @@ export const MissionCard: React.FC<MissionCardProps> = ({
             type="button"
             onClick={() => onOpenCurricula(curriculaId)}
             title={lang === 'en' ? 'View syllabus, theory and guide' : 'Vezi programa școlară, teoria și fișa didactică'}
-            className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 hover:text-white border border-slate-700 hover:border-sky-400/50 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer min-h-[42px] whitespace-nowrap"
+            className="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 hover:text-white border border-slate-700 hover:border-sky-400/50 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px] sm:min-h-[42px] shrink-0 whitespace-nowrap"
           >
             <BookOpen className="w-3.5 h-3.5 text-sky-400 shrink-0" />
             <span>{lang === 'en' ? 'Theory' : 'Teorie'}</span>
@@ -337,7 +337,7 @@ export const MissionCard: React.FC<MissionCardProps> = ({
           <button
             type="button"
             onClick={() => onStart(missionId)}
-            className={`flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] shadow-md min-h-[42px] whitespace-nowrap ${
+            className={`${extraAction ? 'col-span-2 sm:col-span-1 sm:flex-1' : 'flex-1 min-w-0'} px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] shadow-md min-h-[40px] sm:min-h-[42px] sm:whitespace-nowrap ${
               isCompleted
                 ? 'bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/50 hover:border-emerald-400'
                 : theme.primaryBtn
@@ -346,16 +346,16 @@ export const MissionCard: React.FC<MissionCardProps> = ({
             {isCompleted ? (
               <>
                 <Award className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>{lang === 'en' ? 'Diploma / Replay' : 'Diplomă / Reia'}</span>
+                <span className="truncate">{lang === 'en' ? 'Diploma / Replay' : 'Diplomă / Reia'}</span>
               </>
             ) : hasProgress ? (
               <>
-                <span>{resumeLabel}</span>
+                <span className="truncate">{resumeLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </>
             ) : (
               <>
-                <span>{startLabel}</span>
+                <span className="truncate">{startLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </>
             )}

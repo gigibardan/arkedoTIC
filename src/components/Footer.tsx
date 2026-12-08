@@ -136,11 +136,11 @@ export const Footer: React.FC<FooterProps> = ({
   ];
 
   return (
-    <footer className="print:hidden border-t border-slate-800/80 bg-slate-950/95 text-slate-300 pt-12 pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 mt-auto relative z-10">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <footer className="print:hidden border-t border-slate-800/80 bg-slate-950/95 text-slate-300 pt-8 sm:pt-12 pb-24 md:pb-10 px-3 sm:px-6 lg:px-8 mt-auto relative z-10">
+      <div className="max-w-7xl mx-auto space-y-7 sm:space-y-10">
         
         {/* Main Grid: balanced 1 -> 2 -> 3 -> 6 columns */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 pb-10 border-b border-slate-800/70">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-slate-800/70">
           
           {/* Column 1: Brand, Misiune & Powered by */}
           <div className="space-y-4">
@@ -204,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-amber-300 text-slate-300 transition-colors flex items-center gap-2 text-left w-full group py-1 cursor-pointer"
                 >
                   <Gamepad2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>{lang === 'en' ? 'Arcade Hub (30 Games)' : 'Sala Arcade (30 Mini-jocuri)'}</span>
+                  <span>{lang === 'en' ? 'Arcade Hub (31 Games)' : 'Sala Arcade (31 Mini-jocuri)'}</span>
                 </button>
               </li>
               <li>

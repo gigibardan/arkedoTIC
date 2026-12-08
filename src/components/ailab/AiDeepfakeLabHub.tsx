@@ -488,11 +488,11 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 pb-12">
+    <div className="flex flex-col gap-4 sm:gap-6 pb-12">
       {/* 1. HEADER & HERO WORKBENCH */}
-      <section className="rounded-3xl border border-slate-800 bg-slate-950 overflow-hidden shadow-2xl">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-950 overflow-hidden shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-5">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -527,7 +527,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
             </div>
 
             {/* KPI Strip */}
-            <div className="grid grid-cols-3 gap-4 pt-3 border-t border-slate-800 tabular-nums text-xs">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-3 border-t border-slate-800 tabular-nums text-[11px] sm:text-xs">
               <div>
                 <div className="text-slate-400 font-mono">{isEn ? 'Active Student' : 'Elev Activ'}</div>
                 <div className="text-white font-bold mt-0.5 truncate">{studentName || (isEn ? 'Guest Explorer' : 'Explorator')}</div>
@@ -634,7 +634,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
       {activeTab === 'llm' && (
         <div className="space-y-6">
           {/* 1A. Interactive Tokenizer */}
-          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -737,7 +737,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
           </section>
 
           {/* 1B. Next-Token Softmax Probability & Temperature Lab */}
-          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -886,7 +886,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
           </section>
 
           {/* 1C. Interactive Hallucination Spotter */}
-          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -989,7 +989,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
 
       {/* ================= TAB 2: DEEPFAKE FORENSICS (PHOTO, AUDIO, VIDEO, NEWS) ================= */}
       {activeTab === 'deepfake' && (
-        <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
             <div>
               <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -1148,7 +1148,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
 
       {/* ================= TAB 3: PROMPT ARCHITECT (C.R.I.F. BLOCK BUILDER) ================= */}
       {activeTab === 'prompt' && (
-        <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
             <div>
               <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -1355,7 +1355,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
       {/* ================= TAB 4: CURRICULUM BRIDGES & FAQ ================= */}
       {activeTab === 'guide' && (
         <div className="space-y-6">
-          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-white font-heading">
@@ -1427,7 +1427,7 @@ export const AiDeepfakeLabHub: React.FC<AiDeepfakeLabHubProps> = ({
             </div>
           </section>
 
-          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
               <h2 className="text-lg sm:text-xl font-black text-white font-heading">
                 {isEn ? 'Frequently Asked Questions — AI & Deepfake Lab' : 'Întrebări Frecvente — Laboratorul AI & Deepfake'}

@@ -90,11 +90,11 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
   }
 
   return (
-    <div className="flex flex-col gap-8 pb-12">
+    <div className="flex flex-col gap-5 sm:gap-8 pb-12">
       {/* 1. HERO SHOWCASE */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 relative z-10">
+          <div className="lg:col-span-7 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-6 relative z-10">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -129,7 +129,7 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -137,9 +137,9 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
                   forceScrollToTop();
                   setPlayingOpenWorld(true);
                 }}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-500 hover:from-fuchsia-500 hover:to-amber-400 text-white font-black text-sm inline-flex items-center gap-2 shadow-lg shadow-fuchsia-600/25 cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
+                className="col-span-2 sm:col-span-1 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-xl bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-500 hover:from-fuchsia-500 hover:to-amber-400 text-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-fuchsia-600/25 cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
               >
-                <Play className="w-4 h-4 fill-white" />
+                <Play className="w-4 h-4 fill-white shrink-0" />
                 <span>{isEn ? 'Play 2D Open-World Now' : 'Joacă Open-World 2D Acum'}</span>
               </button>
 
@@ -149,10 +149,10 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
                   sounds.playClick();
                   onOpenCyberRunner();
                 }}
-                className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-200 border border-cyan-500/40 font-bold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-200 border border-cyan-500/40 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Gamepad2 className="w-4 h-4 text-cyan-400" />
-                <span>{isEn ? 'Cyber Runner Arcade' : 'Cyber Runner Arcade'}</span>
+                <Gamepad2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span>{isEn ? 'Cyber Runner' : 'Cyber Runner'}</span>
               </button>
 
               <button
@@ -161,9 +161,9 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
                   sounds.playClick();
                   onOpenLeonidaDuel();
                 }}
-                className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-rose-200 border border-rose-500/40 font-bold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 hover:bg-slate-800 text-rose-200 border border-rose-500/40 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Swords className="w-4 h-4 text-rose-400" />
+                <Swords className="w-4 h-4 text-rose-400 shrink-0" />
                 <span>{isEn ? '1v1 Live Duel' : 'Duel Live 1v1'}</span>
               </button>
             </div>

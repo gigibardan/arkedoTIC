@@ -1152,9 +1152,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-6 select-none font-sans">
+    <div className="w-full max-w-5xl mx-auto p-2.5 sm:p-6 select-none font-sans">
       {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 mb-6 p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
         <div className="flex items-start sm:items-center gap-3">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/20 ring-2 ring-amber-400/30 shrink-0">
             <Swords className="w-6 h-6" />
@@ -1233,14 +1233,14 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
             {/* Game Mode Selection Column */}
             <div className={`lg:col-span-7 space-y-4 ${mobileLobbyTab === 'join' ? 'hidden lg:block' : 'block'}`}>
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg">
                 {/* Prominent Top Quick-Action Hero (Instant Create without scrolling) */}
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-950/90 via-indigo-950/80 to-slate-900 border-2 border-purple-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3.5 mb-5">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/90 via-indigo-950/80 to-slate-900 border-2 border-purple-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 sm:mb-5">
                   <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <div className="w-11 h-11 rounded-xl bg-purple-600/30 border border-purple-400/50 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-purple-600/30 border border-purple-400/50 flex items-center justify-center text-xl shrink-0 shadow-inner">
                       🎯
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1253,12 +1253,12 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={handleCreateRoom}
                       disabled={isCreating}
-                      className="flex-1 sm:flex-none min-h-[42px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-colors duration-200 active:scale-95 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                      className="flex-1 sm:flex-none min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-colors duration-200 active:scale-95 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                     >
                       <Sparkles className="w-4 h-4 shrink-0" />
                       <span>{isCreating ? (lang === 'en' ? 'Creating...' : 'Se creează...') : (lang === 'en' ? 'Create Duel Room 🚀' : 'Creează Cameră Acum 🚀')}</span>
@@ -1274,7 +1274,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                         }, 50);
                       }}
                       aria-label={lang === 'en' ? 'Jump to Join Room with code' : 'Sari direct la conectare cu cod'}
-                      className="min-h-[42px] px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 hover:text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                      className="min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 hover:text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
                       title={lang === 'en' ? 'Jump to Join Room with code' : 'Sari direct la conectare cu cod'}
                     >
                       <Users className="w-4 h-4" />
@@ -1433,7 +1433,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               ref={joinBoxRef}
               className={`lg:col-span-5 space-y-4 ${mobileLobbyTab === 'create' ? 'hidden lg:block' : 'block'}`}
             >
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col justify-between h-full">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col justify-between h-full">
                 <div>
                   {mobileLobbyTab === 'join' && (
                     <button

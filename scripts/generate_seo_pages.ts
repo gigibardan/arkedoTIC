@@ -1473,12 +1473,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 30 Jocuri Retro & GTA 6 Open-World | ArkyEdu',
-        meta: 'Colecție completă de 30 mini-jocuri arcade și open-world gratuite pentru educație TIC și coding copii: Vice Leonida Open-World Story (GTA 6), Cyber Runner, Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
-        keywords: 'jocuri arcade tic, vice leonida gta 6 joc, gta 6 open world browser educativ, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, cyber frogger retea, cyber sokoban servere, circuit master 80s, redstone logic simulator, pc builder simulator',
-        h1: 'Arcade Didactic TIC: 30 de Jocuri Retro &amp; Vice Leonida Open-World (GTA 6)',
+        title: 'Arcade TIC: 31 Jocuri Retro, Roguelike & GTA 6 Open-World | ArkyEdu',
+        meta: 'Colecție completă de 31 mini-jocuri arcade gratuite pentru educație TIC și coding copii: AI Swarm Survivors Roguelike, Vice Leonida Open-World Story (GTA 6), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
+        keywords: 'jocuri arcade tic, ai swarm survivors roguelike, vice leonida gta 6 joc, gta 6 open world browser educativ, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, cyber frogger retea, cyber sokoban servere, circuit master 80s, pc builder simulator',
+        h1: 'Arcade Didactic TIC: 31 de Jocuri Retro, Roguelike &amp; GTA 6 Open-World',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 30 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 31 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1489,6 +1489,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike cu 3 agenți cibernetici, 3 arene, 6 arme automate cu evoluții, Dash cu invulnerabilitate, Terminale de Hack și Boși Zero-Day!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors' },
           { icon: '🗺️', title: 'Vice Leonida: Open-World Story (GTA 6 Sandbox 2D)', desc: 'Explorează liber toate cele 6 regiuni din Statul Leonida (Vice City, Leonida Keys, Port Gellhorn, Grassrivers, Mount Kalaga, Ambrosia) cu Lucia & Jason, 5 vehicule + Hydro-Airboat, poliție VCPD 1★–5★ și misiuni TIC!', href: 'https://www.arkyedu.com/leonida/' },
           { icon: '🌴', title: 'Vice Leonida VI: Cyber Runner (GTA 6 Tech)', desc: 'Traversează 4 sectoare din Statul Leonida (Vice Beach, Venetian Causeway, Port Gellhorn, Grassrivers Airboat) cu Lucia Caminos & Jason Duval, Nitro, EMP și hack-uri binare pe 4 biți.', href: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/' },
           { icon: '🟡', title: 'Cyber Pac-Man: Labirintul Biților', desc: 'Colectează pachete de date pe placa de bază și activează scutul antivirus răspunzând fulger la întrebări TIC.' },
@@ -1503,17 +1504,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 30 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: biți și conversii binare pe 4/8 biți (inclusiv în Vice Leonida Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, securitate cibernetică, sintaxă C++ și robotică Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 30 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 31 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: biți și conversii binare pe 4/8 biți (inclusiv în Vice Leonida Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, securitate cibernetică, sisteme AI, sintaxă C++ și robotică Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 31 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Educational Arcade: 30 Retro Coding & GTA 6 Open-World Games | ArkyEdu',
-        meta: 'Play 30 free educational retro & open-world coding games in your browser: Vice Leonida Open-World Story (GTA 6 Tech), Cyber Runner, Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
-        keywords: 'kids coding arcade games free, educational retro browser games, vice leonida gta 6 educational game, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, pc builder simulator kids, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 30 Retro Games &amp; Vice Leonida Open-World (GTA 6)',
+        title: 'ICT Educational Arcade: 31 Retro, Roguelike & GTA 6 Open-World Games | ArkyEdu',
+        meta: 'Play 31 free educational retro, roguelike & open-world coding games in your browser: AI Swarm Survivors, Vice Leonida Open-World Story (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
+        keywords: 'kids coding arcade games free, ai swarm survivors roguelike, educational retro browser games, vice leonida gta 6 educational game, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, pc builder simulator kids, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 31 Retro, Roguelike &amp; GTA 6 Open-World Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 30 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 31 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1524,6 +1525,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike featuring 3 cyber agents, 3 arenas, 6 auto-firing weapons with evolutions, i-frame Dash, Hack Terminals & Zero-Day Bosses!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors&lang=en' },
           { icon: '🗺️', title: 'Vice Leonida: Open-World Story (GTA 6 2D Sandbox)', desc: 'Roam all 6 regions of the State of Leonida (Vice City, Leonida Keys, Port Gellhorn, Grassrivers, Mount Kalaga, Ambrosia) with Lucia & Jason, 5 vehicles + Hydro-Airboat, VCPD 1★–5★ chases & ICT missions!', href: 'https://www.arkyedu.com/leonida/en/' },
           { icon: '🌴', title: 'Vice Leonida VI: Cyber Runner (GTA 6 Tech)', desc: 'Dash across 4 Leonida sectors (Vice Beach, Venetian Causeway, Port Gellhorn, Grassrivers Airboat) with Lucia Caminos & Jason Duval, Nitro, EMP bursts and 4-bit binary hacks.', href: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' },
           { icon: '🟡', title: 'Cyber Pac-Man: Maze of Bits', desc: 'Collect data packets on the motherboard and activate your antivirus shield by answering quick-fire ICT & coding prompts.' },
@@ -1538,8 +1540,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 30 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: 4-bit & 8-bit binary math (including inside Vice Leonida Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, cybersecurity, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 30 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 31 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: 4-bit & 8-bit binary math (including inside Vice Leonida Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, cybersecurity, AI swarms, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 31 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },

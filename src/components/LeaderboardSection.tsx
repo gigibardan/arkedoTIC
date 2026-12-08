@@ -153,14 +153,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
   };
 
   return (
-    <div className="bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-950 border-2 border-indigo-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div className="bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-950 border-2 border-indigo-500/30 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 shadow-2xl relative overflow-hidden">
       {/* Ambient glow */}
       <div className="absolute top-0 left-1/3 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-0"></div>
       <div className="absolute bottom-0 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
-      <div className="relative z-10 flex flex-col gap-6">
+      <div className="relative z-10 flex flex-col gap-5 sm:gap-6">
         {/* Header Section with Title, Tabs and Filters */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800 pb-4 sm:pb-5">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-slate-950 shadow-md shrink-0">
@@ -175,8 +175,8 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
               {lang === 'en' 
-                ? 'Scores update dynamically across lab sessions. Compete in 28 Arcade Mini-Games & Mastery Lessons!'
-                : 'Salvat în Cloud între ore. Competiție la cele 28 de Jocuri Arcade și Misiunile din Manual!'}
+                ? 'Scores update dynamically across lab sessions. Compete in 31 Arcade Mini-Games & Mastery Lessons!'
+                : 'Salvat în Cloud între ore. Competiție la cele 31 de Jocuri Arcade și Misiunile din Manual!'}
             </p>
           </div>
 
@@ -188,7 +188,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   setActiveTab('total');
                   sounds.playClick();
                 }}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-2 rounded-xl text-[11px] xs:text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
                   activeTab === 'total'
                     ? 'bg-amber-500 text-slate-950 shadow-md font-black'
                     : 'text-slate-400 hover:text-white'
@@ -203,7 +203,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   setActiveTab('arcade');
                   sounds.playClick();
                 }}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-2 rounded-xl text-[11px] xs:text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
                   activeTab === 'arcade'
                     ? 'bg-indigo-600 text-white shadow-md font-black'
                     : 'text-slate-400 hover:text-white'
@@ -218,7 +218,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   setActiveTab('lessons');
                   sounds.playClick();
                 }}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-2 rounded-xl text-[11px] xs:text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
                   activeTab === 'lessons'
                     ? 'bg-teal-600 text-white shadow-md font-black'
                     : 'text-slate-400 hover:text-white'
@@ -233,7 +233,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   setActiveTab('duels');
                   sounds.playClick();
                 }}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-2 rounded-xl text-[11px] xs:text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-95 min-h-[38px] whitespace-nowrap ${
                   activeTab === 'duels'
                     ? 'bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md font-black'
                     : 'text-slate-400 hover:text-white'
@@ -244,7 +244,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="grid grid-cols-[1fr_1.25fr_auto] sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
               {/* Grade Filter */}
               <select
                 value={selectedGradeFilter}
@@ -253,7 +253,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   sounds.playClick();
                 }}
                 aria-label={lang === 'en' ? 'Filter by Grade' : 'Filtrează după Clasă'}
-                className="flex-1 sm:flex-none bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer min-h-[40px] touch-manipulation"
+                className="w-full sm:w-auto min-w-0 bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer min-h-[40px] truncate touch-manipulation"
               >
                 <option value="all">{lang === 'en' ? 'All Grades' : 'Toate Clasele'}</option>
                 <option value="5">{lang === 'en' ? 'Grade 5' : 'Clasa a V-a'}</option>
@@ -263,8 +263,8 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
               </select>
 
               {/* School Filter */}
-              <div className="relative flex-1 sm:flex-none min-w-[170px] max-w-full sm:max-w-[230px]">
-                <Building2 className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400 pointer-events-none" />
+              <div className="relative min-w-0 sm:w-[210px]">
+                <Building2 className="w-3.5 h-3.5 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-indigo-400 pointer-events-none" />
                 <select
                   value={selectedSchoolFilter}
                   onChange={(e) => {
@@ -272,7 +272,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     sounds.playClick();
                   }}
                   aria-label={lang === 'en' ? 'Filter by School' : 'Filtrează după Școală'}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer min-h-[40px] truncate touch-manipulation"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-7 sm:pl-8 pr-2 sm:pr-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer min-h-[40px] truncate touch-manipulation"
                 >
                   <option value="all">{lang === 'en' ? 'All Schools' : 'Toate Școlile'}</option>
                   {schools.map((s) => (
@@ -307,7 +307,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedStudentForDetails(topThree[1])}
-                  className="order-2 md:order-1 bg-slate-950/75 border-2 border-slate-700 hover:border-slate-500 rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center cursor-pointer transition-colors relative group shadow-xl"
+                  className="order-2 md:order-1 bg-slate-950/75 border-2 border-slate-700 hover:border-slate-500 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center text-center cursor-pointer transition-colors relative group shadow-xl"
                 >
                   <div className="absolute -top-3 px-3 py-0.5 rounded-full bg-slate-700 border border-slate-500 text-slate-200 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                     <Medal className="w-3 h-3 text-slate-300" />
@@ -333,7 +333,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   </span>
                 </button>
               ) : (
-                <div className="order-2 md:order-1 h-36 border-2 border-dashed border-slate-800 rounded-3xl flex items-center justify-center text-slate-400 text-xs font-mono">
+                <div className="order-2 md:order-1 h-32 sm:h-36 border-2 border-dashed border-slate-800 rounded-2xl sm:rounded-3xl flex items-center justify-center text-slate-400 text-xs font-mono">
                   #2 {lang === 'en' ? 'Awaiting' : 'În așteptare'}
                 </div>
               )}
@@ -343,7 +343,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedStudentForDetails(topThree[0])}
-                  className="order-1 md:order-2 bg-gradient-to-b from-amber-500/15 via-slate-950/90 to-slate-950 border-2 border-amber-400 hover:border-amber-300 shadow-2xl shadow-amber-500/20 rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center cursor-pointer transition-colors relative group md:-translate-y-2 ring-2 ring-amber-400/30"
+                  className="order-1 md:order-2 bg-gradient-to-b from-amber-500/15 via-slate-950/90 to-slate-950 border-2 border-amber-400 hover:border-amber-300 shadow-2xl shadow-amber-500/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center text-center cursor-pointer transition-colors relative group md:-translate-y-2 ring-2 ring-amber-400/30"
                 >
                   <div className="absolute -top-3.5 px-3.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider flex items-center gap-1 shadow-md">
                     <Crown className="w-3.5 h-3.5 fill-current" />
@@ -379,7 +379,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedStudentForDetails(topThree[2])}
-                  className="order-3 md:order-3 bg-slate-950/75 border-2 border-amber-800/80 hover:border-amber-600 rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center cursor-pointer transition-colors relative group shadow-xl"
+                  className="order-3 md:order-3 bg-slate-950/75 border-2 border-amber-800/80 hover:border-amber-600 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center text-center cursor-pointer transition-colors relative group shadow-xl"
                 >
                   <div className="absolute -top-3 px-3 py-0.5 rounded-full bg-amber-900 border border-amber-700 text-amber-200 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                     <Medal className="w-3 h-3 text-amber-500" />
@@ -533,7 +533,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-slate-900 border-2 border-indigo-500/40 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
+            className="bg-slate-900 border-2 border-indigo-500/40 rounded-2xl sm:rounded-3xl max-w-2xl w-full p-3.5 sm:p-6 shadow-2xl flex flex-col gap-4 sm:gap-5 max-h-[90dvh] overflow-y-auto"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">

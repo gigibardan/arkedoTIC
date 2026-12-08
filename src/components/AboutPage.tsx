@@ -84,18 +84,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           {meta.lead}
         </p>
 
-        <div className="flex flex-wrap items-center gap-4 pt-2">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 pt-2">
           <button
             type="button"
             onClick={() => {
               sounds.playClick();
               onBackToCatalog();
             }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-teal-500/20 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[42px] rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold text-xs sm:text-base transition-all shadow-lg shadow-teal-500/20 cursor-pointer"
           >
-            <BookOpen className="w-4 h-4" />
-            <span>{isEn ? 'Explore Lessons & Interactive Labs' : 'Explorează Lecțiile & Laboratoarele'}</span>
-            <ArrowRight className="w-4 h-4" />
+            <BookOpen className="w-4 h-4 shrink-0" />
+            <span>{isEn ? 'Explore Lessons & Labs' : 'Explorează Lecțiile & Lab'}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
 
           <button
@@ -104,9 +104,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               sounds.playClick();
               onOpenContact();
             }}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-700 hover:border-teal-500/50 bg-slate-900/70 hover:bg-slate-800/80 text-slate-200 font-semibold text-sm transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 min-h-[42px] rounded-xl border border-slate-700 hover:border-teal-500/50 bg-slate-900/70 hover:bg-slate-800/80 text-slate-200 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
           >
-            <Mail className="w-4 h-4 text-teal-400" />
+            <Mail className="w-4 h-4 text-teal-400 shrink-0" />
             <span>{isEn ? 'Message Gigi Bardan' : 'Scrie-i lui Gigi Bardan'}</span>
           </button>
         </div>
@@ -160,7 +160,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Developed independently by <strong className="text-white">Gigi Bardan</strong>, ArkyEdu brings
                 together the national curriculum for Grades 5 through 8 with hands-on browser simulators: C++
                 memory tracing, live SQL and Excel engines, Arduino IoT smart-city circuits, AI literacy &amp;
-                deepfake forensics, 16 printable A4 worksheets with official 1–10 rubrics, and 30 educational arcade
+                deepfake forensics, 16 printable A4 worksheets with official 1–10 rubrics, and 31 educational arcade
                 games.
               </>
             ) : (
@@ -168,7 +168,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Construit independent de <strong className="text-white">Gigi Bardan</strong>, proiectul îmbină
                 integral programa școlară pentru clasele V–VIII cu simulatoare practice direct în browser: Debugger
                 C++ cu memorie vizuală, motoare interactive SQL și Excel, circuite Arduino Smart City, laborator de
-                alfabetizare AI și detecție Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 30 de jocuri educative.
+                alfabetizare AI și detecție Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 31 de jocuri educative.
               </>
             )}
           </p>
@@ -191,7 +191,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         {/* Founder Identity Card */}
-        <aside className="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-6 sm:p-7 space-y-5">
+        <aside className="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 sm:p-7 space-y-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shrink-0 shadow-lg shadow-teal-500/20">
               GB
@@ -257,11 +257,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <h2 className="text-2xl sm:text-3xl font-black text-white font-['Fredoka']">
           {isEn ? 'Core Principles of ArkyEdu' : 'Principiile Pe Care Este Construit ArkyEdu'}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
           {ABOUT_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800 hover:border-teal-500/40 transition-colors space-y-2.5"
+              className="p-4 sm:p-6 rounded-2xl bg-slate-800/40 border border-slate-800 hover:border-teal-500/40 transition-colors space-y-2.5"
             >
               <div className="flex items-center gap-3">
                 <span className="text-2xl" aria-hidden="true">{pillar.icon}</span>
@@ -278,7 +278,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* Meet Arky Mascot */}
-      <section className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/30 border border-teal-500/25 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+      <section className="p-4 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/30 border border-teal-500/25 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
         <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-400 flex items-center justify-center shrink-0 text-3xl shadow-lg shadow-teal-500/20">
           🤖
         </div>
@@ -319,7 +319,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   sounds.playClick();
                   onNavigateToView(resolveViewForHref(item.hrefRo));
                 }}
-                className="group p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-teal-400/50 transition-all flex flex-col justify-between gap-3"
+                className="group p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-teal-400/50 transition-all flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center gap-2.5">
@@ -348,9 +348,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <HelpCircle className="w-6 h-6 text-cyan-400 shrink-0" />
           <span>{isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente despre ArkyEdu & Gigi Bardan'}</span>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
           {ABOUT_FAQS.map((faq) => (
-            <div key={faq.questionEn} className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+            <div key={faq.questionEn} className="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
               <h3 className="text-sm sm:text-base font-bold text-white">
                 {isEn ? faq.questionEn : faq.questionRo}
               </h3>

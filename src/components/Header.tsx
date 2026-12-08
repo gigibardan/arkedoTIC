@@ -232,10 +232,10 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* Sticky Single-Row Header */}
-      <header className="print:hidden bg-slate-950/92 backdrop-blur-xl border-b border-slate-800/90 sticky top-0 z-40 px-3 sm:px-5 lg:px-6 h-14 sm:h-16 flex items-center shadow-lg">
+      <header className="print:hidden bg-slate-950/92 backdrop-blur-xl border-b border-slate-800/90 sticky top-0 z-40 px-2.5 sm:px-5 lg:px-6 h-14 sm:h-16 flex items-center shadow-lg">
         <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Left Zone: Single-line Brand Wordmark or Back + Active View Title */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-initial">
             {currentView !== 'catalog' ? (
               <>
                 <button
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="hidden sm:inline">{t.backToCourses}</span>
                   <span className="inline sm:hidden text-xs font-bold">{lang === 'en' ? 'Courses' : 'Cursuri'}</span>
                 </button>
-                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white font-heading truncate max-w-[150px] xs:max-w-[200px] sm:max-w-[240px] lg:max-w-[260px]">
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white font-heading truncate max-w-[140px] xs:max-w-[195px] sm:max-w-[240px] lg:max-w-[260px]">
                   {getHeaderTitle()}
                 </span>
               </>
@@ -779,10 +779,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Right Controls: Lesson Stats / Student Chip / Install / Language / Audio / Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Lesson Stats (Timer & Score) */}
+            {/* Lesson Stats (Timer & Score on sm+ desktop/tablet; mobile uses floating stopwatch bar) */}
             {currentView === 'lesson' && (
-              <div className="flex items-center gap-1.5 bg-slate-900 px-2 sm:px-2.5 py-1 rounded-xl border border-slate-700/80 shadow-inner tabular-nums">
-                <div className="flex items-center gap-1 text-[11px] sm:text-xs font-mono text-cyan-300 font-bold">
+              <div className="hidden sm:flex items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-xl border border-slate-700/80 shadow-inner tabular-nums">
+                <div className="flex items-center gap-1 text-xs font-mono text-cyan-300 font-bold">
                   <Clock className="w-3 h-3 text-cyan-400" />
                   <span>{formatTime(elapsedSeconds)}</span>
                 </div>
@@ -790,7 +790,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="flex items-center gap-1 text-xs font-black font-heading text-amber-300">
                   <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                   <span>{score}</span>
-                  <span className="text-slate-400 text-[10px] hidden sm:inline">/{maxScore}</span>
+                  <span className="text-slate-400 text-[10px]">/{maxScore}</span>
                 </div>
               </div>
             )}
@@ -899,8 +899,8 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Slide-Down Quick Menu Sheet (Mobile < md) */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-14 z-30 bg-slate-900/98 backdrop-blur-2xl border-b border-slate-800 shadow-2xl p-4 max-h-[calc(100dvh-116px)] overflow-y-auto animate-in slide-in-from-top-4 duration-200">
-          <div className="space-y-3 max-w-md mx-auto">
+        <div className="md:hidden fixed inset-x-0 top-14 z-30 bg-slate-900/98 backdrop-blur-2xl border-b border-slate-800 shadow-2xl p-3 sm:p-4 max-h-[calc(100dvh-118px)] overflow-y-auto animate-in slide-in-from-top-4 duration-200">
+          <div className="space-y-2.5 max-w-md mx-auto">
             {/* Student Profile Quick Card */}
             <button
               type="button"
@@ -908,7 +908,7 @@ export const Header: React.FC<HeaderProps> = ({
                 if (onEditStudentName) onEditStudentName();
                 setIsMobileMenuOpen(false);
               }}
-              className="w-full text-left p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between cursor-pointer hover:border-emerald-500/40 transition touch-manipulation active:scale-[0.98]"
+              className="w-full text-left p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between cursor-pointer hover:border-emerald-500/40 transition touch-manipulation active:scale-[0.98]"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-xl shrink-0">
@@ -1271,7 +1271,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Bottom Navigation Dock (Phones < md) */}
       <nav
         aria-label={lang === 'en' ? 'Mobile Bottom Navigation' : 'Navigație rapidă mobil'}
-        className="print:hidden md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/90 shadow-[0_-8px_25px_rgba(0,0,0,0.7)] px-2 py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="print:hidden md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/90 shadow-[0_-8px_25px_rgba(0,0,0,0.7)] px-1.5 py-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
       >
         <div className="max-w-md mx-auto grid grid-cols-5 gap-1">
           <button
@@ -1281,14 +1281,14 @@ export const Header: React.FC<HeaderProps> = ({
               setIsMobileMenuOpen(false);
               onNavigateToCatalog();
             }}
-            className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer touch-manipulation active:scale-95 min-h-[46px] ${
+            className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer touch-manipulation active:scale-95 min-h-[44px] ${
               currentView === 'catalog' || currentView === 'lesson'
                 ? 'bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/40'
                 : 'text-slate-400 hover:text-slate-200 border border-transparent'
             }`}
           >
             <BookOpen className={`w-4 h-4 ${currentView === 'catalog' || currentView === 'lesson' ? 'text-emerald-400' : ''}`} />
-            <span className="text-[10px] mt-1 tracking-tight font-bold whitespace-nowrap">{lang === 'en' ? 'Courses' : 'Cursuri'}</span>
+            <span className="text-[10px] mt-0.5 tracking-tight font-bold whitespace-nowrap">{lang === 'en' ? 'Courses' : 'Cursuri'}</span>
           </button>
 
           {onNavigateToArcade && (

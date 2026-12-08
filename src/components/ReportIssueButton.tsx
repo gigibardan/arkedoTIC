@@ -131,19 +131,19 @@ export const ReportIssueButton: React.FC<ReportIssueButtonProps> = ({
   if (variant === 'card') {
     return (
       <div
-        className={`rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-amber-500/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${className}`}
+        className={`rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-amber-500/40 px-3.5 py-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 transition-colors ${className}`}
       >
-        <div className="flex items-start sm:items-center gap-3 min-w-0">
+        <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
             <AlertTriangle className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs sm:text-sm font-bold text-slate-100">
+            <p className="text-xs sm:text-sm font-bold text-slate-100 leading-snug">
               {lang === 'en'
                 ? 'Spotted a bug, typo or broken task on this page?'
                 : 'Ai observat o eroare, o greșeală sau un element care nu funcționează?'}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
               {lang === 'en'
                 ? 'Send a quick report — this page URL and context are linked automatically.'
                 : 'Trimite un raport rapid — URL-ul exact al paginii și contextul se atașează automat.'}
@@ -153,7 +153,7 @@ export const ReportIssueButton: React.FC<ReportIssueButtonProps> = ({
         <button
           type="button"
           onClick={handleClick}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer shrink-0 whitespace-nowrap shadow-sm active:scale-95"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer shrink-0 whitespace-nowrap shadow-sm active:scale-95"
         >
           <Flag className="w-3.5 h-3.5 shrink-0" />
           <span>{defaultText}</span>

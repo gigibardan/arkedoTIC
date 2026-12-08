@@ -144,12 +144,12 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
     : GRADE_7_CURRICULA_MODULES.filter(m => getUnitTag(m.missionId) === activeTabUnit);
 
   return (
-    <div id="sectiune-misiuni-clasa-7" className="scroll-mt-6 flex flex-col gap-6">
+    <div id="sectiune-misiuni-clasa-7" className="scroll-mt-6 flex flex-col gap-4 sm:gap-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start sm:items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shrink-0 mt-0.5 sm:mt-0">
-            <Cpu className="w-5 h-5 text-white" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shrink-0 mt-0.5 sm:mt-0">
+            <Cpu className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
           <div>
             <h2 className="text-lg sm:text-2xl font-black text-white font-heading tracking-wide text-balance">
@@ -162,14 +162,14 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-          <span className="text-xs font-mono font-semibold text-cyan-300 bg-cyan-950/70 px-3 py-1.5 rounded-xl border border-cyan-500/35 whitespace-nowrap">
+          <span className="text-xs font-mono font-semibold text-cyan-300 bg-cyan-950/70 px-3 py-1 rounded-xl border border-cyan-500/35 whitespace-nowrap">
             {lang === 'en' ? 'C++ & Digital Media Ready' : 'C++ & Media Digitală Activ'}
           </span>
         </div>
       </div>
 
       {/* 4 Major Units Roadmap Matrix Banner */}
-      <div className="bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-indigo-950/40 border border-cyan-500/30 rounded-3xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-indigo-950/40 border border-cyan-500/30 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-xl relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
           <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -251,8 +251,8 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div className="p-3.5 rounded-2xl bg-blue-950/40 border border-blue-500/35 flex flex-col justify-between gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-blue-950/40 border border-blue-500/35 flex flex-col justify-between gap-2">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-lg">📝</span>
@@ -331,7 +331,7 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
       </div>
 
       {/* Grid of 12 Interactive Mission Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
         {filteredModules.map((module) => {
           const isDone = Boolean(completedMissions[module.missionId]);
           const enInfo = GRADE_7_EN_MAP[module.missionId] || GRADE_7_EN_MAP[module.id];
@@ -345,7 +345,7 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
           return (
             <div
               key={module.id}
-              className={`bg-slate-900/90 border-2 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden ${
+              className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden ${
                 isDone
                   ? 'border-emerald-500/75 shadow-emerald-500/10'
                   : 'border-slate-800 hover:border-cyan-500/60 hover:shadow-cyan-500/10'
@@ -418,14 +418,14 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
               </div>
 
               {/* Action Buttons Footer */}
-              <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="pt-3.5 border-t border-slate-800 grid grid-cols-1 xs:grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     sounds.playClick();
                     onOpenCurriculaModal(module.id);
                   }}
-                  className="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto px-2.5 sm:px-3.5 py-2 min-h-[40px] sm:min-h-[42px] rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 text-[11px] xs:text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                   title={lang === 'en' ? 'View complete curriculum, textbook theory and questions' : 'Vezi programa completă, teoria din manual și întrebările frecvente'}
                 >
                   <BookOpen className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -442,7 +442,7 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
                       onOpenCurriculaModal(module.id);
                     }
                   }}
-                  className={`flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer active:scale-95 shadow-lg whitespace-nowrap ${
+                  className={`w-full sm:w-auto sm:flex-1 justify-center px-2.5 sm:px-4 py-2 min-h-[40px] sm:min-h-[42px] rounded-xl text-[11px] xs:text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-lg whitespace-nowrap ${
                     isDone
                       ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/50'
                       : 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black shadow-cyan-600/30'
@@ -457,7 +457,7 @@ export const Grade7CatalogSection: React.FC<Grade7CatalogSectionProps> = ({
                     <>
                       <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                       <span>{lang === 'en' ? 'Start Mission' : 'Lansează Misiunea'}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </>
                   )}
                 </button>

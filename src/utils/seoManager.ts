@@ -155,8 +155,8 @@ export async function updateDynamicSeo(
     : 'ArkyEdu – Educație TIC, Coding & Robotică Copii (V–VIII)';
 
   let description = isEn
-    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 30 arcade games & 21+ 1v1 duels.'
-    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 30 jocuri arcade și 21+ dueluri 1v1.';
+    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 31 arcade games & 21+ 1v1 duels.'
+    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 31 jocuri arcade și 21+ dueluri 1v1.';
 
   let canonicalUrl = isEn ? `${BASE_URL}/en/` : `${BASE_URL}/`;
   let hreflangRoUrl: string | null = `${BASE_URL}/`;
@@ -305,11 +305,11 @@ export async function updateDynamicSeo(
       };
     } else {
       title = isEn
-        ? 'ICT Educational Arcade: 30 Retro Coding & Tech Games | ArkyEdu'
-        : 'Arcade TIC: 30 Jocuri Educative Programare & Hardware | ArkyEdu';
+        ? 'ICT Educational Arcade: 31 Retro, Open-World & Roguelike Games | ArkyEdu'
+        : 'Arcade TIC: 31 Jocuri Educative, Open-World & Roguelike | ArkyEdu';
       description = isEn
-        ? 'Play 30 free educational retro & open-world games: Vice Leonida Open-World (GTA 6), Cyber Runner, Cyber Pac-Man, Arkanoid, Frogger, Sokoban & PC Builder.'
-        : '30 mini-jocuri arcade gratuite pentru educație digitală: Vice Leonida Open-World (GTA 6), Cyber Runner, Pac-Man, Arkanoid, Frogger, Sokoban & PC Builder.';
+        ? 'Play 31 free educational retro, roguelike & open-world games: AI Swarm Survivors, Vice Leonida Open-World (GTA 6), Cyber Pac-Man, Arkanoid, Frogger & PC Builder.'
+        : '31 mini-jocuri arcade gratuite pentru educație digitală: AI Swarm Survivors Roguelike, Vice Leonida Open-World (GTA 6), Pac-Man, Arkanoid, Frogger & PC Builder.';
       hreflangRoUrl = `${BASE_URL}/arcade/`;
       hreflangEnUrl = `${BASE_URL}/arcade/en/`;
       hreflangXDefaultUrl = hreflangRoUrl;

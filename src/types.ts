@@ -66,6 +66,7 @@ export interface ArcadeScores {
   cyber_asteroids?: number;
   vice_leonida?: number;
   vice_leonida_world?: number;
+  ai_swarm_survivors?: number;
   totalArcade: number;
 }
 

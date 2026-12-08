@@ -31,6 +31,7 @@ import { CyberSokobanGame } from './CyberSokobanGame';
 import { CyberAsteroidsGame } from './CyberAsteroidsGame';
 import { ViceLeonidaCyberRun } from './ViceLeonidaCyberRun';
 import { ViceLeonidaOpenWorld } from './ViceLeonidaOpenWorld';
+import { AiSwarmSurvivorsGame } from './AiSwarmSurvivorsGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -83,10 +84,11 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'ai_swarm_survivors';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  ai_swarm_survivors: { cat: 'cyber', search: 'ai swarm survivors vampire brotato roguelike bullet heaven weapons evolution dash boss terminal armory' },
   vice_leonida_world: { cat: 'cyber', search: 'gta 6 gta6 vice leonida open world sandbox car driving lucia jason vcpd keys mount kalaga ambrosia grassrivers airboat' },
   vice_leonida: { cat: 'cyber', search: 'gta 6 gta6 vice leonida city lucia jason beach port gellhorn grassrivers airboat binary' },
   cyber_asteroids: { cat: 'retro', search: 'asteroids 1979 vector space ship boss ozn' },
@@ -227,6 +229,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const cyberAsteroidsHighScore = readHighScore('arkyedu_highscore_cyber_asteroids');
   const viceLeonidaHighScore = readHighScore('arkyedu_highscore_vice_leonida');
   const viceLeonidaWorldHighScore = readHighScore('arkyedu_highscore_vice_leonida_world');
+  const aiSwarmHighScore = readHighScore('arkyedu_highscore_ai_swarm_survivors');
 
   const avatar = (() => {
     try {
@@ -242,7 +245,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
     const title = gameDef ? (lang === 'en' ? gameDef.titleEn : gameDef.titleRo) : 'Mini-Joc';
     return (
       <div className="flex flex-col items-center justify-center p-6 min-h-[50vh] text-center">
-        <div className="max-w-md w-full bg-slate-900 border-2 border-rose-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div className="max-w-md w-full bg-slate-900 border-2 border-rose-500/50 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xl">
           <div className="w-16 h-16 rounded-2xl bg-rose-500/20 border-2 border-rose-500/40 flex items-center justify-center text-rose-400 mx-auto mb-3 shadow-lg">
             <Lock className="w-8 h-8" />
           </div>
@@ -295,6 +298,16 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'ai_swarm_survivors') {
+    return (
+      <AiSwarmSurvivorsGame
+        studentName={studentName || 'Cyber Cadet'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -587,7 +600,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* System High Score Record & Record Holder */}
         <div
-          className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-950/50 border border-amber-500/40 text-[10px] font-mono text-amber-300 shadow-sm max-w-[155px] sm:max-w-[200px]"
+          className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-950/50 border border-amber-500/40 text-[10px] font-mono text-amber-300 shadow-sm max-w-[140px] xs:max-w-[175px] sm:max-w-[200px]"
           title={lang === 'en' ? 'All-Time System High Score Record' : 'Recordul absolut din sistem pe acest joc'}
         >
           <Crown className="w-3 h-3 text-amber-400 shrink-0" />
@@ -606,12 +619,12 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   };
 
   return (
-    <div className="flex flex-col gap-8 pb-10">
+    <div className="flex flex-col gap-5 sm:gap-8 pb-10">
       {/* Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950/70 to-slate-900 border-2 border-indigo-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950/70 to-slate-900 border-2 border-indigo-500/30 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-2xl">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <button
@@ -681,10 +694,10 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
           {(
             [
-              { id: 'all', ro: '🎮 Toate (30)', en: '🎮 All (30)' },
+              { id: 'all', ro: '🎮 Toate (31)', en: '🎮 All (31)' },
               { id: 'retro', ro: '🕹️ Retro Arcade (7)', en: '🕹️ Retro Arcade (7)' },
               { id: 'logic', ro: '🧠 Logică & Cod (6)', en: '🧠 Logic & Code (6)' },
-              { id: 'cyber', ro: '🛡️ Cyber & Hardware (9)', en: '🛡️ Cyber & Hardware (9)' },
+              { id: 'cyber', ro: '🛡️ Cyber & Hardware (10)', en: '🛡️ Cyber & Hardware (10)' },
               { id: 'agility', ro: '⚡ Viteză & Creativ (8)', en: '⚡ Agility & Creative (8)' },
             ] as const
           ).map((cat) => (
@@ -729,10 +742,61 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
       </div>
 
       {/* Mini-Games Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+        {/* Newest Flagship Game: AI Swarm Survivors: Rogue Protocol */}
+        {isArcadeCardVisible('ai_swarm_survivors') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-cyan-950/45 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'ai_swarm_survivors') ? 'border-cyan-400/80 hover:border-cyan-300 shadow-cyan-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-600 border border-cyan-300/50 flex items-center justify-center text-white shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">🤖</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('ai_swarm_survivors')}
+                {renderScoreBadges('ai_swarm_survivors', aiSwarmHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 text-[10px] font-mono font-black uppercase tracking-wider border border-cyan-400/30">
+                {lang === 'en' ? 'NEW 🔥 ACTION ROGUELIKE' : 'NOU 🔥 ROGUELIKE ACȚIUNE'}
+              </span>
+              <span className="text-[10px] font-mono text-amber-300 font-bold">
+                {lang === 'en' ? '6 WEAPONS · EVOLUTIONS' : '6 ARME · EVOLUȚII'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-cyan-300 transition-colors">
+              {lang === 'en' ? 'AI Swarm Survivors: Rogue Protocol 🤖⚡' : 'AI Swarm Survivors: Rogue Protocol 🤖⚡'}
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Bullet-heaven action roguelike: choose 3 Cyber Agents & 3 Arenas, fire 6 auto-weapons, evolve synergies, Dash through Zero-Day Bosses, hack Terminals & upgrade Armory!'
+                : 'Roguelike de acțiune tip Vampire Survivors: 3 Agenți & 3 Arene, 6 arme automate cu evoluții, Dash cu invulnerabilitate, Terminale de Hack și Boși Zero-Day!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-cyan-300 font-mono font-bold">⚡ Bullet-Heaven Protocol</span>
+            {renderGameActionButton(
+              'ai_swarm_survivors',
+              'AI Swarm Survivors: Rogue Protocol',
+              'AI Swarm Survivors: Rogue Protocol',
+              'Intră în Arenă ⚡',
+              'Deploy Agent ⚡',
+              'bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 shadow-cyan-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
         {/* Flagship Open-World Game: Vice Leonida: Open-World Story (GTA 6 Sandbox) */}
         {isArcadeCardVisible('vice_leonida_world') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-amber-950/35 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-amber-950/35 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'vice_leonida_world') ? 'border-amber-400/80 hover:border-amber-300 shadow-amber-500/20' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -783,7 +847,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Vice Leonida VI: Cyber Runner (GTA 6 Tech Edition) */}
         {isArcadeCardVisible('vice_leonida') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-fuchsia-950/50 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-fuchsia-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'vice_leonida') ? 'border-fuchsia-400/80 hover:border-fuchsia-300 shadow-fuchsia-500/20' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-fuchsia-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -834,7 +898,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Cyber Asteroids (NEW 1979 Vector Space Shooter) */}
         {isArcadeCardVisible('cyber_asteroids') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-sky-950/50 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-sky-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_asteroids') ? 'border-sky-400/80 hover:border-sky-300 shadow-sky-500/15' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -885,7 +949,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Cyber Sokoban (NEW 1982 Server Logistics Puzzle) */}
         {isArcadeCardVisible('cyber_sokoban') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-orange-950/40 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-orange-950/40 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_sokoban') ? 'border-orange-400/80 hover:border-orange-300 shadow-orange-500/15' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -936,7 +1000,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Cyber Frogger (NEW 1981 Network Hopper) */}
         {isArcadeCardVisible('cyber_frogger') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-emerald-950/50 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-emerald-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_frogger') ? 'border-emerald-400/80 hover:border-emerald-300 shadow-emerald-500/15' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -987,7 +1051,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Cyber Arkanoid (NEW 1986 Brick Breaker) */}
         {isArcadeCardVisible('cyber_arkanoid') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-sky-950/50 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-sky-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_arkanoid') ? 'border-sky-400/80 hover:border-sky-300 shadow-sky-500/15' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1038,7 +1102,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game 1: Cyber Pac-Man (NEW Authentic 1980s Retro Arcade) */}
         {isArcadeCardVisible('cyber_pacman') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_pacman') ? 'border-yellow-400/80 hover:border-yellow-300 shadow-yellow-500/15' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1090,7 +1154,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Featured Game: Cyber Invaders (NEW Space Arcade 1980s) */}
         {isArcadeCardVisible('cyber_invaders') && (
-        <div className={`bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_invaders') ? 'border-cyan-500/70 hover:border-cyan-400 shadow-cyan-500/10' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1141,7 +1205,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 1: Speed Typing */}
         {isArcadeCardVisible('typing') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'typing') ? 'border-slate-700/80 hover:border-cyan-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1186,7 +1250,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 2: Mouse Agility */}
         {isArcadeCardVisible('mouse') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'mouse') ? 'border-slate-700/80 hover:border-emerald-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1231,7 +1295,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 2B: Mouse Agility V2 (PRO COMPLEX) */}
         {isArcadeCardVisible('mouse_v2') && (
-        <div className={`bg-gradient-to-b from-slate-900 to-slate-950 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-slate-900 to-slate-950 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'mouse_v2') ? 'border-cyan-500/40 hover:border-cyan-400 shadow-cyan-950/30' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute top-0 right-0 px-3 py-0.5 bg-gradient-to-l from-amber-500 to-cyan-500 text-slate-950 font-black text-[9px] uppercase tracking-wider rounded-bl-xl font-mono shadow-md">
@@ -1281,7 +1345,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 3: 2048 Binary */}
         {isArcadeCardVisible('2048') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, '2048') ? 'border-slate-700/80 hover:border-amber-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1331,7 +1395,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 4: PC Builder (Constructorul de PC-uri - Misiunea Hardware) */}
         {isArcadeCardVisible('pcbuilder') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'pcbuilder') ? 'border-slate-700/80 hover:border-blue-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1376,7 +1440,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 5: Cyber Dino: Matrix Rush (Dinozaurul Chrome TIC) */}
         {isArcadeCardVisible('cyber_dino') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden bg-gradient-to-b from-emerald-950/30 to-slate-900 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden bg-gradient-to-b from-emerald-950/30 to-slate-900 ${
           isGameOpen(gameSettings, 'cyber_dino') ? 'border-emerald-500/60 hover:border-emerald-400' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1426,7 +1490,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 6: Cyber-Safe Detective */}
         {isArcadeCardVisible('detective') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'detective') ? 'border-slate-700/80 hover:border-rose-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1471,7 +1535,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 7: File Organizer Express */}
         {isArcadeCardVisible('files') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'files') ? 'border-slate-700/80 hover:border-blue-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1516,7 +1580,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 8: Redstone Logic Lab (Minecraft TIC Edition) - Position 8 */}
         {isArcadeCardVisible('redstone_lab') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden bg-gradient-to-b from-rose-950/25 to-slate-900 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden bg-gradient-to-b from-rose-950/25 to-slate-900 ${
           isGameOpen(gameSettings, 'redstone_lab') ? 'border-rose-500/60 hover:border-rose-400' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1568,7 +1632,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 9: Binary Bit Factory */}
         {isArcadeCardVisible('binary_factory') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'binary_factory') ? 'border-slate-700/80 hover:border-amber-400/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1613,7 +1677,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 10: Algorithm Maze Robot */}
         {isArcadeCardVisible('maze') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'maze') ? 'border-slate-700/80 hover:border-emerald-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1658,7 +1722,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 11: Firewall Defender */}
         {isArcadeCardVisible('firewall') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'firewall') ? 'border-slate-700/80 hover:border-red-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1703,7 +1767,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 12: RGB Pixel Master (Grafică Digitală 2D & Pixeli) */}
         {isArcadeCardVisible('rgb_pixel') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'rgb_pixel') ? 'border-slate-700/80 hover:border-purple-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1748,7 +1812,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 13: Byte Slider 3x3 (Puzzle-ul Unităților de Date & Jocul 15) */}
         {isArcadeCardVisible('byte_slider') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'byte_slider') ? 'border-slate-700/80 hover:border-emerald-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -1794,7 +1858,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 14: File-Drop (Tetris cu Fișiere & Extensii) */}
         {isArcadeCardVisible('file_drop') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'file_drop') ? 'border-slate-700/80 hover:border-sky-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-28 h-28 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1842,7 +1906,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 15: Cyber-Safe Minesweeper (Căutătorul de Viruși) */}
         {isArcadeCardVisible('virus_sweeper') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'virus_sweeper') ? 'border-slate-700/80 hover:border-rose-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-28 h-28 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1890,7 +1954,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 16: Roblox Blox Clicker Champion (Hardware Clicker, Pet Gacha & Boss Raids) */}
         {isArcadeCardVisible('roblox_clicker') && (
-        <div className={`bg-gradient-to-b from-slate-900 via-rose-950/30 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-slate-900 via-rose-950/30 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'roblox_clicker') ? 'border-rose-500/60 hover:border-rose-400' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1943,7 +2007,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 17: Minecraft Voxel Logic Architect (Arhitectul de Calculatoare Voxel) */}
         {isArcadeCardVisible('voxel_architect') && (
-        <div className={`bg-gradient-to-b from-stone-900 via-emerald-950/20 to-stone-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-stone-900 via-emerald-950/20 to-stone-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'voxel_architect') ? 'border-emerald-500/60 hover:border-emerald-400' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1996,7 +2060,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 18: PageCraft: Table & Layout Architect (Module 4B) */}
         {isArcadeCardVisible('page_craft') && (
-        <div className={`bg-slate-900/90 border-2 rounded-3xl p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
+        <div className={`bg-slate-900/90 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 ${
           isGameOpen(gameSettings, 'page_craft') ? 'border-slate-700/80 hover:border-indigo-500/60' : 'border-rose-500/40 opacity-95'
         }`}>
           <div>
@@ -2048,7 +2112,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 19: Hacker vs. Defender (Atac & Peticire 1v1) */}
         {isArcadeCardVisible('hacker_defense') && (
-        <div className={`bg-gradient-to-b from-slate-900 via-rose-950/25 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-slate-900 via-rose-950/25 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'hacker_defense') ? 'border-rose-500/60 hover:border-emerald-400' : 'border-rose-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -2101,7 +2165,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 20: Cyber Snake / Șarpele Algoritmic 🐍 (Gândire Algoritmică & Scratch) */}
         {isArcadeCardVisible('cyber_snake') && (
-        <div className={`bg-gradient-to-b from-slate-900 via-emerald-950/25 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-slate-900 via-emerald-950/25 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'cyber_snake') ? 'border-emerald-500/60 hover:border-cyan-400' : 'border-emerald-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -2154,7 +2218,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
         {/* Game 21: Circuit Master Retro 80s: Arduino & Smart City ⚡ */}
         {isArcadeCardVisible('circuit_master') && (
-        <div className={`bg-gradient-to-b from-slate-900 via-amber-950/20 to-slate-900 border-2 rounded-3xl p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+        <div className={`bg-gradient-to-b from-slate-900 via-amber-950/20 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'circuit_master') ? 'border-amber-500/60 hover:border-amber-400' : 'border-amber-500/40 opacity-95'
         }`}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -2232,7 +2296,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
       {/* Featured 1v1 Realtime Duel Arena Card (Placed after games grid) */}
       {onOpenDuel && (
-        <div className={`relative overflow-hidden border-2 rounded-3xl p-5 sm:p-6 shadow-2xl transition-all ${
+        <div className={`relative overflow-hidden border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 sm:p-6 shadow-2xl transition-all ${
           isGameOpen(gameSettings, 'duel')
             ? 'bg-gradient-to-r from-rose-950/70 via-slate-900 to-amber-950/60 border-rose-500/50'
             : 'bg-slate-950/90 border-rose-500/40 opacity-90'

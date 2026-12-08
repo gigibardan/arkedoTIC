@@ -376,6 +376,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Cyber Tech V-VIII',
   },
   {
+    id: 'ai_swarm_survivors',
+    titleRo: 'AI Swarm Survivors: Rogue Protocol 🤖⚡',
+    titleEn: 'AI Swarm Survivors: Rogue Protocol 🤖⚡',
+    category: 'Roguelike Acțiune & Upgrade-uri',
+    categoryEn: 'Action Roguelike & Upgrades',
+    iconName: 'Cpu',
+    descRo: 'Supraviețuire Bullet-Heaven inspirată din Vampire Survivors & sisteme AI: 3 agenți cibernetici, 3 arene, 6 arme automate cu evoluții, Dash cu i-frames, Terminale de Hack și Boși Zero-Day!',
+    descEn: 'Bullet-Heaven Action Roguelike inspired by Vampire Survivors & AI Swarms: 3 cyber agents, 3 arenas, 6 auto-weapons with evolutions, i-frame Dash, Hack Terminals & Zero-Day Bosses!',
+    gradeBadge: 'Roguelike V-VIII',
+  },
+  {
     id: 'duel',
     titleRo: 'Arena Duel 1v1',
     titleEn: 'Multiplayer 1v1 Duel Arena',

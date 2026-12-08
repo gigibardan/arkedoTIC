@@ -208,7 +208,7 @@ export const StudentLiveQuizPlayer: React.FC<StudentLiveQuizPlayerProps> = ({
           <span>{isEn ? 'Back' : 'Înapoi'}</span>
         </button>
 
-        <div className="rounded-3xl bg-slate-950 border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-950 border border-slate-800 p-4 sm:p-8 shadow-2xl space-y-5 sm:space-y-6">
           <div className="space-y-2 text-center">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-300">
               <Radio className="w-7 h-7" />

@@ -641,21 +641,21 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
     activeMissionLevel > 1;
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8 pb-10">
+    <div className="flex flex-col gap-4 sm:gap-7 pb-8 sm:pb-10">
       {/* 1. STREAMLINED HERO + STUDENT PASS + ARKY COMPANION */}
       <section
         aria-label={lang === 'en' ? 'ArkyEdu Hero & Student Station' : 'Secțiune Principală ArkyEdu'}
-        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/35 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 lg:p-8 shadow-2xl"
+        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/35 border border-slate-800 rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 lg:p-8 shadow-2xl"
       >
         {/* Subtle ambient corner glow */}
         <div className="absolute -top-24 right-1/4 w-96 h-96 bg-teal-500/8 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="absolute -bottom-24 -left-16 w-80 h-80 bg-emerald-500/8 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           {/* Left Column: Clean Title + Primary CTA + Compact Student Access Pass */}
-          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          <div className="lg:col-span-7 flex flex-col gap-3.5 sm:gap-5">
             {/* Unboxed Clean Curriculum Eyebrow */}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-teal-300 font-semibold">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs font-mono text-teal-300 font-semibold">
               <span className="inline-flex items-center gap-1.5">
                 <School className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>{t.catalogBadge}</span>
@@ -672,14 +672,14 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-300 to-cyan-200">
                   {lang === 'en' ? 'ICT' : 'TIC'}
                 </span>
-                <span className="text-slate-500 font-light mx-2">–</span>
+                <span className="text-slate-500 font-light mx-1.5 sm:mx-2">–</span>
                 <span>
                   {lang === 'en'
                     ? 'Information & Communications Technology'
                     : 'Tehnologia Informației și a Comunicațiilor'}
                 </span>
               </h1>
-              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed mt-2 max-w-2xl">
+              <p className="text-slate-300 text-xs sm:text-[15px] leading-relaxed mt-1.5 sm:mt-2 max-w-2xl">
                 {lang === 'en'
                   ? 'Explore interactive modules for Grades 5–8 with hands-on simulators, coding sandboxes, teacher pro tips, and official merit diplomas.'
                   : 'Platformă educațională digitală pentru clasele V–VIII cu misiuni interactive, simulatoare de sistem de operare, C++ / Python, jocuri arcade și diplome oficiale de merit.'}
@@ -687,24 +687,24 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
             </div>
 
             {/* Primary Focal CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
               {hasResumableMission && activeMissionId ? (
                 <button
                   type="button"
                   onClick={() => handleAttemptStart(activeMissionId)}
-                  className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-[0.98] min-h-[46px]"
+                  className="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-[0.98] min-h-[42px]"
                 >
-                  <span>{lang === 'en' ? 'Resume Active Mission' : 'Continuă Misiunea Activă'}</span>
+                  <span>{lang === 'en' ? 'Resume Mission' : 'Continuă Misiunea'}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={scrollToMissions}
-                  className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-[0.98] min-h-[46px]"
+                  className="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-[0.98] min-h-[42px]"
                 >
                   <BookOpen className="w-4 h-4 shrink-0" />
-                  <span>{lang === 'en' ? 'Choose Grade & Start Learning' : 'Alege Clasa și Începe'}</span>
+                  <span>{lang === 'en' ? 'Choose Grade' : 'Alege Clasa și Începe'}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               )}
@@ -716,18 +716,18 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     sounds.playClick();
                     onOpenSandbox('cpp');
                   }}
-                  className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 hover:border-teal-400/50 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[46px]"
+                  className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 hover:border-teal-400/50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[42px]"
                 >
                   <Code2 className="w-4 h-4 text-teal-400 shrink-0" />
-                  <span>{lang === 'en' ? 'Code Sandbox (C++ / Python)' : 'Sandbox Cod (C++ / Python)'}</span>
+                  <span>{lang === 'en' ? 'Code Sandbox' : 'Sandbox Cod (C++ / Python)'}</span>
                 </button>
               )}
             </div>
 
             {/* Compact Student Access Pass Card */}
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xl">
+            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xl">
               {/* Pass Top Bar */}
-              <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5 mb-3">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-400/35 flex items-center justify-center text-teal-300 shrink-0">
                     <BadgeCheck className="w-4 h-4 text-teal-400" />
@@ -870,7 +870,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                      <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto">
                         {onOpenCarnet && (
                           <button
                             type="button"
@@ -878,10 +878,10 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                               sounds.playClick();
                               onOpenCarnet();
                             }}
-                            className="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 hover:text-white text-xs font-bold transition border border-amber-500/40 cursor-pointer flex items-center gap-1.5 min-h-[38px]"
+                            className="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 hover:text-white text-xs font-bold transition border border-amber-500/40 cursor-pointer flex items-center justify-center gap-1.5 min-h-[38px] whitespace-nowrap"
                           >
-                            <Award className="w-3.5 h-3.5 text-amber-400" />
-                            <span>{lang === 'en' ? 'Digital Portfolio' : 'Carnet Digital'}</span>
+                            <Award className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span>{lang === 'en' ? 'Portfolio' : 'Carnet Digital'}</span>
                           </button>
                         )}
                         {onOpenEvaluare && (
@@ -891,18 +891,20 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                               sounds.playClick();
                               onOpenEvaluare();
                             }}
-                            className="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 hover:text-white text-xs font-bold transition border border-cyan-500/40 cursor-pointer flex items-center gap-1.5 min-h-[38px]"
+                            className="px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 hover:text-white text-xs font-bold transition border border-cyan-500/40 cursor-pointer flex items-center justify-center gap-1.5 min-h-[38px] whitespace-nowrap"
                           >
-                            <ClipboardCheck className="w-3.5 h-3.5 text-cyan-400" />
+                            <ClipboardCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                             <span>{lang === 'en' ? 'Quick Quiz' : 'Test Rapid'}</span>
                           </button>
                         )}
                         <button
                           type="button"
                           onClick={handleStartRename}
-                          className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold transition border border-slate-700 cursor-pointer flex items-center gap-1.5 min-h-[38px]"
+                          className={`px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold transition border border-slate-700 cursor-pointer flex items-center justify-center gap-1.5 min-h-[38px] whitespace-nowrap ${
+                            onOpenCarnet && onOpenEvaluare ? 'col-span-2 sm:col-span-1' : ''
+                          }`}
                         >
-                          <Edit3 className="w-3.5 h-3.5 text-slate-400" />
+                          <Edit3 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                           <span>{t.studentNameChangeBtn}</span>
                         </button>
                       </div>
@@ -921,22 +923,22 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     const cityCoins = typeof byteCoins === 'number' ? byteCoins : activeAccount?.byteCoins ?? 0;
 
                     return (
-                      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 tabular-nums">
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-2">
-                          <span className="text-base shrink-0" aria-hidden="true">⭐</span>
-                          <div className="min-w-0">
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-3 border-t border-slate-800 tabular-nums">
+                        <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col xs:flex-row items-start xs:items-center gap-1 xs:gap-2">
+                          <span className="text-sm sm:text-base shrink-0 leading-none" aria-hidden="true">⭐</span>
+                          <div className="min-w-0 w-full">
                             <div className="text-[10px] text-amber-300/90 font-mono uppercase font-bold truncate">
                               {lang === 'en' ? 'XP' : 'Puncte'}
                             </div>
                             <div className="text-xs sm:text-sm font-black text-amber-300 font-heading truncate">
-                              {totalPoints.toLocaleString()} XP
+                              {totalPoints.toLocaleString()}
                             </div>
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-2">
-                          <span className="text-base shrink-0" aria-hidden="true">🪙</span>
-                          <div className="min-w-0">
+                        <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col xs:flex-row items-start xs:items-center gap-1 xs:gap-2">
+                          <span className="text-sm sm:text-base shrink-0 leading-none" aria-hidden="true">🪙</span>
+                          <div className="min-w-0 w-full">
                             <div className="text-[10px] text-purple-300/90 font-mono uppercase font-bold truncate">
                               ByteCoins
                             </div>
@@ -946,9 +948,9 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-2">
-                          <span className="text-base shrink-0" aria-hidden="true">🏙️</span>
-                          <div className="min-w-0">
+                        <div className="p-2 sm:p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col xs:flex-row items-start xs:items-center gap-1 xs:gap-2">
+                          <span className="text-sm sm:text-base shrink-0 leading-none" aria-hidden="true">🏙️</span>
+                          <div className="min-w-0 w-full">
                             <div className="text-[10px] text-cyan-300/90 font-mono uppercase font-bold truncate">
                               {lang === 'en' ? 'City' : 'Oraș TIC'}
                             </div>
@@ -1021,7 +1023,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               ) : (
                 /* Signed Out: Compact 3-Mode Student Pass Form */
                 <div className="flex flex-col gap-2.5">
-                  <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800">
+                  <div className="grid grid-cols-3 gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800">
                     <button
                       type="button"
                       onClick={() => {
@@ -1030,13 +1032,13 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                         setRegisterError('');
                         sounds.playClick();
                       }}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px] ${
+                      className={`py-2 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer min-h-[40px] ${
                         passMode === 'login'
                           ? 'bg-teal-500 text-slate-950 font-black shadow-sm'
                           : 'text-slate-300 hover:text-white hover:bg-slate-900'
                       }`}
                     >
-                      <LogIn className="w-3.5 h-3.5 shrink-0" />
+                      <LogIn className="w-3.5 h-3.5 shrink-0 hidden xs:block" />
                       <span className="truncate">{lang === 'en' ? 'Sign In' : 'Autentificare'}</span>
                     </button>
 
@@ -1048,13 +1050,13 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                         setRegisterError('');
                         sounds.playClick();
                       }}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px] ${
+                      className={`py-2 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer min-h-[40px] ${
                         passMode === 'register'
                           ? 'bg-amber-500 text-slate-950 font-black shadow-sm'
                           : 'text-slate-300 hover:text-white hover:bg-slate-900'
                       }`}
                     >
-                      <KeyRound className="w-3.5 h-3.5 shrink-0" />
+                      <KeyRound className="w-3.5 h-3.5 shrink-0 hidden xs:block" />
                       <span className="truncate">{lang === 'en' ? 'New Account' : 'Cont Nou'}</span>
                     </button>
 
@@ -1066,13 +1068,13 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                         setRegisterError('');
                         sounds.playClick();
                       }}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px] ${
+                      className={`py-2 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer min-h-[40px] ${
                         passMode === 'guest'
                           ? 'bg-slate-800 text-white border border-slate-600'
                           : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                       }`}
                     >
-                      <User className="w-3.5 h-3.5 shrink-0" />
+                      <User className="w-3.5 h-3.5 shrink-0 hidden xs:block" />
                       <span className="truncate">{lang === 'en' ? 'Guest' : 'Vizitator'}</span>
                     </button>
                   </div>
@@ -1363,7 +1365,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 width={224}
                 height={315}
                 fetchPriority="high"
-                className="relative z-10 w-36 sm:w-44 md:w-52 h-auto object-contain drop-shadow-[0_12px_22px_rgba(20,184,166,0.3)] group-hover:scale-105 transition-transform duration-300"
+                className="relative z-10 w-28 sm:w-44 md:w-52 h-auto object-contain drop-shadow-[0_12px_22px_rgba(20,184,166,0.3)] group-hover:scale-105 transition-transform duration-300"
               />
               <span className="mt-1 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 group-hover:border-teal-400/60 text-[11px] font-bold text-teal-300 flex items-center gap-1.5 transition-colors">
                 <Volume2 className="w-3 h-3 text-teal-400" />
@@ -1386,7 +1388,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
         if (!pendingEval && !onOpenLiveQuiz) return null;
 
         return (
-          <section className="rounded-2xl bg-slate-900/85 border border-slate-800 px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <section className="rounded-2xl bg-slate-900/85 border border-slate-800 px-3.5 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300 shrink-0">
                 <CalendarClock className="w-4 h-4" />
@@ -1423,7 +1425,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
               {pendingEval && nextTask && (
                 <button
                   type="button"
@@ -1442,7 +1444,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                       onOpenCarnet();
                     }
                   }}
-                  className="px-3.5 py-2 min-h-[38px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <span>{lang === 'en' ? 'Solve Homework' : 'Rezolvă Tema'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1456,7 +1458,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     sounds.playClick();
                     onOpenLiveQuiz();
                   }}
-                  className="px-3.5 py-2 min-h-[38px] rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/40 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="flex-1 sm:flex-none px-3.5 py-2 min-h-[40px] rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/40 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Radio className="w-3.5 h-3.5 text-rose-400" />
                   <span>{lang === 'en' ? 'Live Quiz (PIN)' : 'Quiz Live (PIN)'}</span>
@@ -1469,15 +1471,15 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
 
       {/* 2. QUICK EXPLORER STRIP (4 High-Clarity Tiles) */}
       <section aria-label={lang === 'en' ? 'Quick Platform Access' : 'Acces Rapid Platformă'}>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
           <button
             id="hero-badge-misiuni"
             type="button"
             onClick={scrollToMissions}
-            className="group flex items-center justify-between gap-2 p-3 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-teal-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[60px]"
+            className="group flex items-center justify-between gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-teal-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[56px]"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300 shrink-0">
                 <BookOpen className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -1489,7 +1491,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 </div>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-teal-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-teal-300 group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
 
           <button
@@ -1499,22 +1501,22 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               sounds.playClick();
               onOpenArcade?.();
             }}
-            className="group flex items-center justify-between gap-2 p-3 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-indigo-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[60px]"
+            className="group flex items-center justify-between gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-indigo-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[56px]"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
                 <Gamepad2 className="w-4 h-4" />
               </div>
               <div className="min-w-0">
                 <div className="text-xs sm:text-sm font-extrabold text-white truncate">
-                  {lang === 'en' ? 'Arcade (30)' : 'Arcade (30)'}
+                  {lang === 'en' ? 'Arcade (31)' : 'Arcade (31)'}
                 </div>
                 <div className="text-[11px] text-slate-400 truncate">
                   {lang === 'en' ? 'ICT mini-games' : 'Jocuri educative'}
                 </div>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-indigo-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-indigo-300 group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
 
           <button
@@ -1524,10 +1526,10 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               sounds.playClick();
               onOpenDuel?.();
             }}
-            className="group flex items-center justify-between gap-2 p-3 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-rose-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[60px]"
+            className="group flex items-center justify-between gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-rose-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[56px]"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-300 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-300 shrink-0">
                 <Swords className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -1537,7 +1539,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 </div>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-rose-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-rose-300 group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
 
           <button
@@ -1548,10 +1550,10 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               const target = document.getElementById('sectiune-clasamente');
               if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="group flex items-center justify-between gap-2 p-3 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[60px]"
+            className="group flex items-center justify-between gap-1.5 sm:gap-2 p-2.5 sm:p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all cursor-pointer touch-manipulation active:scale-[0.98] text-left min-h-[56px]"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
                 <Trophy className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -1563,7 +1565,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 </div>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
         </div>
       </section>
@@ -1572,15 +1574,15 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       <section
         id="comutator-clasa"
         aria-label={lang === 'en' ? 'Select Grade Level' : 'Selector Clasă Gimnaziu'}
-        className="scroll-mt-20 bg-slate-950/75 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl"
+        className="scroll-mt-20 bg-slate-950/75 border border-slate-800 rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-xl"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5 px-0.5">
-          <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-3 px-0.5">
+          <h2 className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
             <School className="w-4 h-4 text-teal-400 shrink-0" />
             <span>
               {lang === 'en'
                 ? 'Select Academic Grade Level (Official Art Klett Curriculum)'
-                : 'Alege Clasa • Programa Oficială Art Klett'}
+                : 'Alege Clasa · Programa Oficială Art Klett'}
             </span>
           </h2>
           <span className="text-[11px] font-mono text-slate-400">
@@ -1588,33 +1590,36 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
           {/* Grade 5 Tab */}
           <button
             type="button"
             onClick={() => handleSelectGrade('grade5')}
-            className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
+            className={`p-2.5 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
               selectedGrade === 'grade5'
                 ? 'bg-teal-950/45 border-teal-400 shadow-lg shadow-teal-950/50'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-lg shrink-0">
+            <div className="flex items-start justify-between gap-1.5 mb-0 sm:mb-1.5">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-base sm:text-lg shrink-0">
                   🏫
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-black font-heading text-white truncate">
+                  <h3 className="text-[13px] xs:text-sm sm:text-base font-black font-heading text-white leading-tight">
                     {lang === 'en' ? '5th Grade' : 'Clasa a V-a'}
                   </h3>
-                  <div className="text-[11px] font-mono font-bold text-teal-400 tabular-nums">
-                    {grade5DoneCount > 0 ? `${grade5DoneCount}/10 ${lang === 'en' ? 'done' : 'gata'}` : lang === 'en' ? '10 Missions' : '10 Misiuni'}
+                  <div className="text-[11px] font-mono font-bold text-teal-400 tabular-nums flex items-center gap-1">
+                    <span>{grade5DoneCount > 0 ? `${grade5DoneCount}/10 ${lang === 'en' ? 'done' : 'gata'}` : lang === 'en' ? '10 Missions' : '10 Misiuni'}</span>
+                    {selectedGrade === 'grade5' && (
+                      <span className="sm:hidden text-[10px] text-teal-200 font-bold">· ✓</span>
+                    )}
                   </div>
                 </div>
               </div>
               {selectedGrade === 'grade5' && (
-                <span className="px-2 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/50 text-[10px] font-mono font-bold text-teal-200 shrink-0">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/50 text-[10px] font-mono font-bold text-teal-200 shrink-0">
                   {lang === 'en' ? 'Active' : 'Activă'}
                 </span>
               )}
@@ -1630,28 +1635,31 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           <button
             type="button"
             onClick={() => handleSelectGrade('grade6')}
-            className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
+            className={`p-2.5 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
               selectedGrade === 'grade6'
                 ? 'bg-orange-950/40 border-orange-400 shadow-lg shadow-orange-950/50'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-lg shrink-0">
+            <div className="flex items-start justify-between gap-1.5 mb-0 sm:mb-1.5">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-base sm:text-lg shrink-0">
                   🚀
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-black font-heading text-white truncate">
+                  <h3 className="text-[13px] xs:text-sm sm:text-base font-black font-heading text-white leading-tight">
                     {lang === 'en' ? '6th Grade' : 'Clasa a VI-a'}
                   </h3>
-                  <div className="text-[11px] font-mono font-bold text-orange-400 tabular-nums">
-                    {grade6DoneCount > 0 ? `${grade6DoneCount}/8 ${lang === 'en' ? 'done' : 'gata'}` : lang === 'en' ? '8 Missions' : '8 Misiuni'}
+                  <div className="text-[11px] font-mono font-bold text-orange-400 tabular-nums flex items-center gap-1">
+                    <span>{grade6DoneCount > 0 ? `${grade6DoneCount}/8 ${lang === 'en' ? 'done' : 'gata'}` : lang === 'en' ? '8 Missions' : '8 Misiuni'}</span>
+                    {selectedGrade === 'grade6' && (
+                      <span className="sm:hidden text-[10px] text-orange-200 font-bold">· ✓</span>
+                    )}
                   </div>
                 </div>
               </div>
               {selectedGrade === 'grade6' && (
-                <span className="px-2 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/50 text-[10px] font-mono font-bold text-orange-200 shrink-0">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/50 text-[10px] font-mono font-bold text-orange-200 shrink-0">
                   {lang === 'en' ? 'Active' : 'Activă'}
                 </span>
               )}
@@ -1667,28 +1675,31 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           <button
             type="button"
             onClick={() => handleSelectGrade('grade7')}
-            className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
+            className={`p-2.5 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
               selectedGrade === 'grade7'
                 ? 'bg-cyan-950/40 border-cyan-400 shadow-lg shadow-cyan-950/50'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-lg shrink-0">
+            <div className="flex items-start justify-between gap-1.5 mb-0 sm:mb-1.5">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-base sm:text-lg shrink-0">
                   🔬
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-black font-heading text-white truncate">
+                  <h3 className="text-[13px] xs:text-sm sm:text-base font-black font-heading text-white leading-tight">
                     {lang === 'en' ? '7th Grade' : 'Clasa a VII-a'}
                   </h3>
-                  <div className="text-[11px] font-mono font-bold text-cyan-400 tabular-nums">
-                    {lang === 'en' ? '12 Missions' : '12 Misiuni'}
+                  <div className="text-[11px] font-mono font-bold text-cyan-400 tabular-nums flex items-center gap-1">
+                    <span>{lang === 'en' ? '12 Missions' : '12 Misiuni'}</span>
+                    {selectedGrade === 'grade7' && (
+                      <span className="sm:hidden text-[10px] text-cyan-200 font-bold">· ✓</span>
+                    )}
                   </div>
                 </div>
               </div>
               {selectedGrade === 'grade7' && (
-                <span className="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-mono font-bold text-cyan-200 shrink-0">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-mono font-bold text-cyan-200 shrink-0">
                   {lang === 'en' ? 'Active' : 'Activă'}
                 </span>
               )}
@@ -1704,28 +1715,31 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           <button
             type="button"
             onClick={() => handleSelectGrade('grade8')}
-            className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
+            className={`p-2.5 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.98] ${
               selectedGrade === 'grade8'
                 ? 'bg-emerald-950/40 border-emerald-400 shadow-lg shadow-emerald-950/50'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300'
             }`}
           >
-            <div className="flex items-start justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-lg shrink-0">
+            <div className="flex items-start justify-between gap-1.5 mb-0 sm:mb-1.5">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-base sm:text-lg shrink-0">
                   🎓
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-black font-heading text-white truncate">
+                  <h3 className="text-[13px] xs:text-sm sm:text-base font-black font-heading text-white leading-tight">
                     {lang === 'en' ? '8th Grade' : 'Clasa a VIII-a'}
                   </h3>
-                  <div className="text-[11px] font-mono font-bold text-emerald-400 tabular-nums">
-                    {lang === 'en' ? '14 Missions' : '14 Misiuni'}
+                  <div className="text-[11px] font-mono font-bold text-emerald-400 tabular-nums flex items-center gap-1">
+                    <span>{lang === 'en' ? '14 Missions' : '14 Misiuni'}</span>
+                    {selectedGrade === 'grade8' && (
+                      <span className="sm:hidden text-[10px] text-emerald-200 font-bold">· ✓</span>
+                    )}
                   </div>
                 </div>
               </div>
               {selectedGrade === 'grade8' && (
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-mono font-bold text-emerald-200 shrink-0">
+                <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-mono font-bold text-emerald-200 shrink-0">
                   {lang === 'en' ? 'Active' : 'Activă'}
                 </span>
               )}
@@ -1824,8 +1838,8 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           </div>
 
           {/* 4 Major Units Curriculum Overview Matrix */}
-          <div className="bg-slate-950/75 border border-slate-800 rounded-2xl p-4 sm:p-5">
-            <div className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+          <div className="bg-slate-950/75 border border-slate-800 rounded-2xl p-3 sm:p-5">
+            <div className="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider mb-2.5 sm:mb-3 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {lang === 'en'
@@ -1834,7 +1848,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 text-xs">
               <div className="p-3 rounded-xl bg-slate-900/90 border border-orange-500/30">
                 <div className="flex items-center gap-2 font-bold text-white mb-1">
                   <span>📽️</span>
@@ -2024,33 +2038,33 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
         </Suspense>
       )}
 
-      {/* 5. INTERACTIVE LABS HUB: ARCADE (30), DUEL 1v1, CYBER CITY & CODE SANDBOX */}
-      <section aria-label={lang === 'en' ? 'Interactive Labs & Competitions' : 'Laboratoare Practice & Jocuri'} className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Card 1: Arcade Lab (30 Mini-Games) */}
-          <div className="group rounded-2xl bg-slate-950/80 border border-indigo-500/35 p-5 flex flex-col justify-between gap-4 shadow-lg">
+      {/* 5. INTERACTIVE LABS HUB: ARCADE (31), DUEL 1v1, CYBER CITY & CODE SANDBOX */}
+      <section aria-label={lang === 'en' ? 'Interactive Labs & Competitions' : 'Laboratoare Practice & Jocuri'} className="flex flex-col gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          {/* Card 1: Arcade Lab (31 Mini-Games) */}
+          <div className="group rounded-2xl bg-slate-950/80 border border-indigo-500/35 p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-lg">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
                   <Gamepad2 className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-                    {lang === 'en' ? 'Digital Skills Arcade · 30 Games' : 'Laborator Arcade · 30 Mini-Jocuri'}
+                    {lang === 'en' ? 'Digital Skills Arcade · 31 Games' : 'Laborator Arcade · 31 Mini-Jocuri'}
                   </div>
                   <h3 className="text-base font-black text-white font-heading">
-                    {lang === 'en' ? 'PageCraft, Roblox & Minecraft Redstone' : 'PageCraft, Roblox & Minecraft Redstone'}
+                    {lang === 'en' ? 'AI Swarm Survivors, GTA 6 & Minecraft' : 'AI Swarm Survivors, GTA 6 & Minecraft'}
                   </h3>
                 </div>
               </div>
               <ShowcaseCanvasPreview
                 variant="arcade"
-                label={lang === 'en' ? '30 Playable Games' : '30 Jocuri Live'}
+                label={lang === 'en' ? '31 Playable Games' : '31 Jocuri Live'}
               />
               <p className="text-xs text-slate-300 leading-relaxed">
                 {lang === 'en'
-                  ? 'Master document layout in PageCraft, compete in Roblox Blox Clicker, build Minecraft Redstone circuits & Voxel PCs, sprint in Cyber Dino, and sort files in Tetris drop!'
-                  : 'Machetează ziare în PageCraft, concurează în Roblox Blox Clicker, construiește calculatoare Voxel 3D, circuite Redstone în stil Minecraft și aleargă în Cyber Dino!'}
+                  ? 'Survive rogue AI waves in AI Swarm Survivors, roam GTA 6 Vice Leonida, master PageCraft, build Minecraft Redstone circuits & Voxel PCs, and sort files!'
+                  : 'Supraviețuiește roiului AI în AI Swarm Survivors, explorează Vice Leonida (GTA 6), construiește circuite Redstone Minecraft & PC-uri Voxel și sortează fișiere!'}
               </p>
             </div>
             <button
@@ -2062,19 +2076,19 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               className="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[42px]"
             >
               <Gamepad2 className="w-4 h-4 shrink-0" />
-              <span>{lang === 'en' ? 'Open Arcade (30 Games)' : 'Deschide Jocuri Arcade (30)'}</span>
+              <span>{lang === 'en' ? 'Open Arcade (31 Games)' : 'Deschide Jocuri Arcade (31)'}</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
 
           {/* Card 2: Duel Arena 1v1 */}
-          <div className="group rounded-2xl bg-slate-950/80 border border-rose-500/35 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div className="group rounded-2xl bg-slate-950/80 border border-rose-500/35 p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-lg">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-300 shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-300 shrink-0">
                   <Swords className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-400">
                     {lang === 'en' ? 'Multiplayer 1v1 · Cloud Realtime' : 'Duel 1v1 în Direct · Cloud Realtime'}
                   </div>
@@ -2108,13 +2122,13 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
           </div>
 
           {/* Card 3: Cyber City Builder */}
-          <div className="group rounded-2xl bg-slate-950/80 border border-cyan-500/35 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div className="group rounded-2xl bg-slate-950/80 border border-cyan-500/35 p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-lg">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-400">
                     {lang === 'en' ? 'Metropolis Simulator · ByteCoins' : 'Simulator Urban TIC · ByteCoins'}
                   </div>
@@ -2151,9 +2165,9 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
         {/* Live Browser Code Sandbox Lab Section (C++, Python 3, HTML5) */}
         <div
           aria-labelledby="catalog-sandbox-heading"
-          className="bg-slate-950/75 border border-emerald-500/35 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg"
+          className="bg-slate-950/75 border border-emerald-500/35 rounded-2xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4 shadow-lg"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
             <div className="space-y-1">
               <h2 id="catalog-sandbox-heading" className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 font-heading">
                 <Terminal className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
@@ -2169,16 +2183,16 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   : 'Scrie, rulează și verifică instantaneu cod C++ (Code::Blocks), Python 3 și HTML5/CSS cu teste automate și recompense ByteCoins.'}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   sounds.playClick();
                   onOpenSandbox?.('cpp', undefined, 'trace');
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] sm:text-xs font-bold transition-colors min-h-[40px] cursor-pointer text-center leading-tight sm:whitespace-nowrap"
               >
-                <span>{lang === 'en' ? 'C++ Visual Debugger' : 'Debug Vizual C++ (Trace RAM)'}</span>
+                <span>{lang === 'en' ? 'C++ Debugger' : 'Debug C++ (RAM)'}</span>
               </button>
               <button
                 type="button"
@@ -2186,9 +2200,9 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   sounds.playClick();
                   onOpenSandbox?.('cpp', undefined, 'sql');
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] sm:text-xs font-bold transition-colors min-h-[40px] cursor-pointer text-center leading-tight sm:whitespace-nowrap"
               >
-                <Database className="w-3.5 h-3.5" aria-hidden="true" />
+                <Database className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{lang === 'en' ? 'SQL DB Lab' : 'Simulator SQL'}</span>
               </button>
               <button
@@ -2197,9 +2211,9 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   sounds.playClick();
                   onOpenSandbox?.('cpp', undefined, 'excel');
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-[11px] sm:text-xs font-bold transition-colors min-h-[40px] cursor-pointer text-center leading-tight sm:whitespace-nowrap"
               >
-                <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <Table2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{lang === 'en' ? 'Excel Lab' : 'Simulator Excel'}</span>
               </button>
               <button
@@ -2208,10 +2222,10 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   sounds.playClick();
                   onOpenSandbox?.('cpp', undefined, 'olympiad');
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-colors min-h-[40px] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-[11px] sm:text-xs font-bold transition-colors min-h-[40px] cursor-pointer text-center leading-tight sm:whitespace-nowrap"
               >
-                <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{lang === 'en' ? 'ICT Olympiad (12)' : 'Arena Olimpiada TIC (12)'}</span>
+                <Trophy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Olympiad (12)' : 'Olimpiada TIC (12)'}</span>
               </button>
               <a
                 href={lang === 'en' ? '/sandbox/en/' : '/sandbox/'}
@@ -2222,16 +2236,16 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     onOpenSandbox('cpp', undefined, 'editor');
                   }
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 shadow-sm min-h-[40px] whitespace-nowrap"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 shadow-sm min-h-[40px] sm:whitespace-nowrap"
               >
-                <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{lang === 'en' ? 'Open Code Sandbox' : 'Deschide Sandbox Cod'}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
             {[
               {
                 langKey: 'cpp' as const,
@@ -2301,7 +2315,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   sounds.playClick();
                   onOpenSandbox?.(item.langKey, undefined, item.tabKey);
                 }}
-                className="group text-left rounded-xl p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/50 transition-colors flex flex-col justify-between gap-2.5 cursor-pointer min-h-[120px]"
+                className="group text-left rounded-xl p-3 sm:p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/50 transition-colors flex flex-col justify-between gap-2 cursor-pointer min-h-[108px] sm:min-h-[120px]"
               >
                 <div className="space-y-1">
                   <h3 className="text-sm font-bold text-white group-hover:text-emerald-200 transition-colors">
@@ -2329,7 +2343,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       {/* 6A. VICE LEONIDA OPEN-WORLD (GTA 6 TECH UNIVERSE) */}
       <section
         aria-labelledby="catalog-leonida-heading"
-        className="bg-gradient-to-br from-slate-950 via-fuchsia-950/25 to-slate-950 border border-fuchsia-500/35 rounded-2xl p-5 sm:p-6 shadow-lg space-y-4"
+        className="bg-gradient-to-br from-slate-950 via-fuchsia-950/25 to-slate-950 border border-fuchsia-500/35 rounded-2xl p-3.5 sm:p-6 shadow-lg space-y-3.5 sm:space-y-4"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-7 space-y-1.5">
@@ -2358,17 +2372,17 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               variant="leonida"
               label={lang === 'en' ? '6 Open-World Regions' : '6 Regiuni Open-World'}
             />
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
                   sounds.playClick();
                   onOpenLeonida?.(true);
                 }}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-rose-500 hover:from-fuchsia-500 hover:to-rose-400 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+                className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-rose-500 hover:from-fuchsia-500 hover:to-rose-400 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
               >
                 <span>{lang === 'en' ? 'Play Open-World 2D' : 'Joacă Open-World 2D'}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
               <a
                 href={lang === 'en' ? '/leonida/en/' : '/leonida/'}
@@ -2379,7 +2393,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     onOpenLeonida(false);
                   }
                 }}
-                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-fuchsia-500/40 text-fuchsia-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+                className="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-fuchsia-500/40 text-fuchsia-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
               >
                 <span>{lang === 'en' ? 'Explore Leonida Atlas' : 'Vezi Atlasul Leonida'}</span>
               </a>
@@ -2389,8 +2403,8 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       </section>
 
       {/* 6A-2. FLAGSHIP INTERACTIVE CS LABS (AI & DEEPFAKE + ALGORITHMS & CPU) */}
-      <section aria-labelledby="catalog-ailab-heading" className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-        <div className="bg-slate-950 border border-cyan-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-lg">
+      <section aria-labelledby="catalog-ailab-heading" className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-4 items-stretch">
+        <div className="bg-slate-950 border border-cyan-500/35 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-lg">
           <div className="space-y-1.5">
             <div className="text-[11px] font-mono text-cyan-300 font-semibold">
               {lang === 'en'
@@ -2411,17 +2425,17 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 : 'Vezi cum împart LLM-urile textul în tokeni, testează halucinațiile la Temperatură Softmax, investighează 6 cazuri Deepfake (+ByteCoins) și construiește prompturi C.R.I.F.'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenAiLab?.();
               }}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
             >
-              <span>{lang === 'en' ? 'Open AI & Deepfake Lab' : 'Deschide Laboratorul AI'}</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{lang === 'en' ? 'Open AI Lab' : 'Deschide Lab AI'}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
             <a
               href={lang === 'en' ? '/laborator-ai/en/' : '/laborator-ai/'}
@@ -2432,14 +2446,14 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   onOpenAiLab();
                 }
               }}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
             >
               <span>{lang === 'en' ? 'Guide & FAQ' : 'Ghid & FAQ'}</span>
             </a>
           </div>
         </div>
 
-        <div className="bg-slate-950 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-lg">
+        <div className="bg-slate-950 border border-emerald-500/35 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-lg">
           <div className="space-y-1.5">
             <div className="text-[11px] font-mono text-emerald-300 font-semibold">
               {lang === 'en'
@@ -2460,17 +2474,17 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 : 'Animează Bubble Sort, Selection, Insertion & Căutare Binară sincronizate cu C++, comută biți 8-bit & culori RGB, execută cicluri CPU Von Neumann și porți logice.'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 sounds.playClick();
                 onOpenAlgoLab?.();
               }}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
             >
-              <span>{lang === 'en' ? 'Open Algorithms & CPU Lab' : 'Deschide Lab Algoritmi & CPU'}</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{lang === 'en' ? 'Open Algorithms Lab' : 'Deschide Lab Algoritmi'}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
             <a
               href={lang === 'en' ? '/laborator-algoritmi/en/' : '/laborator-algoritmi/'}
@@ -2481,7 +2495,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                   onOpenAlgoLab();
                 }
               }}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap shrink-0 min-h-[40px]"
             >
               <span>{lang === 'en' ? 'CPU & Sorting Guide' : 'Ghid CPU & Sortări'}</span>
             </a>
@@ -2492,7 +2506,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       {/* 6B. PRINTABLE & INTERACTIVE WORKSHEETS & GRADED EXAMS HUB */}
       <section
         aria-labelledby="catalog-worksheets-heading"
-        className="bg-slate-950/75 border border-emerald-500/35 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg"
+        className="bg-slate-950/75 border border-emerald-500/35 rounded-2xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4 shadow-lg"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
           <div className="space-y-1">
@@ -2519,14 +2533,14 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 onOpenWorksheets(null);
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 self-start sm:self-center min-h-[40px] whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shrink-0 min-h-[40px] sm:whitespace-nowrap"
           >
             <span>{lang === 'en' ? `Open All ${CATALOG_COUNTS.worksheets} Sheets` : `Deschide Toate cele ${CATALOG_COUNTS.worksheets} Fișe`}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {FEATURED_WORKSHEET_PREVIEWS.map((ws) => {
             const loc = lang === 'en' ? ws.en : ws.ro;
             const gradeTxt = lang === 'en' ? ws.gradeEn : ws.gradeRo;
@@ -2543,7 +2557,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     onOpenWorksheets(loc.slug);
                   }
                 }}
-                className="group rounded-xl p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/50 transition-colors flex flex-col justify-between gap-2.5"
+                className="group rounded-xl p-3 sm:p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-400/50 transition-colors flex flex-col justify-between gap-2"
               >
                 <div className="space-y-1">
                   <div className="text-[11px] font-mono text-emerald-300 font-semibold">
@@ -2569,7 +2583,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       {/* 7. STUDY GUIDES (BLOG) & BILINGUAL GLOSSARY */}
       <section
         aria-labelledby="catalog-blog-guides-heading"
-        className="bg-slate-950/75 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4"
+        className="bg-slate-950/75 border border-slate-800 rounded-2xl p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
           <div className="space-y-1">
@@ -2596,14 +2610,14 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 onOpenBlog(null);
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-xs font-bold transition-colors shrink-0 self-start sm:self-center min-h-[40px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-xs font-bold transition-colors shrink-0 min-h-[40px] sm:whitespace-nowrap"
           >
             <span>{lang === 'en' ? `All ${CATALOG_COUNTS.blog} Guides` : `Vezi toate cele ${CATALOG_COUNTS.blog} ghiduri`}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           {FEATURED_BLOG_PREVIEWS.map((article) => {
             const c = lang === 'en' ? article.en : article.ro;
             const gradeLabel = lang === 'en' ? article.gradeTagEn : article.gradeTagRo;
@@ -2619,7 +2633,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     onOpenBlog(c.slug);
                   }
                 }}
-                className="group rounded-xl p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-teal-400/50 transition-colors flex flex-col justify-between gap-2.5"
+                className="group rounded-xl p-3 sm:p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-teal-400/50 transition-colors flex flex-col justify-between gap-2"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-300">
@@ -2644,7 +2658,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
 
       <section
         aria-label={lang === 'en' ? 'Bilingual ICT & Coding Glossary' : 'Glosar Bilingv Informatică & TIC'}
-        className="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 sm:p-6 space-y-4"
+        className="rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
           <div className="space-y-1">
@@ -2671,18 +2685,18 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 onOpenGlossary(null);
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition-colors shrink-0 self-start sm:self-center min-h-[40px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition-colors shrink-0 min-h-[40px] sm:whitespace-nowrap"
           >
             <span>
               {lang === 'en'
                 ? `Open Full Glossary (${CATALOG_COUNTS.glossary} terms)`
-                : `Deschide Glosarul Complet (${CATALOG_COUNTS.glossary} termeni)`}
+                : `Deschide Glosarul (${CATALOG_COUNTS.glossary} termeni)`}
             </span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           {FEATURED_GLOSSARY_PREVIEWS.map((termItem) => {
             const loc = lang === 'en' ? termItem.en : termItem.ro;
             const gradeLabel = lang === 'en' ? termItem.gradeTagEn : termItem.gradeTagRo;
@@ -2698,7 +2712,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                     onOpenGlossary(loc.slug);
                   }
                 }}
-                className="group rounded-xl p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-cyan-400/50 transition-colors flex flex-col justify-between gap-2"
+                className="group rounded-xl p-3 sm:p-4 bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-cyan-400/50 transition-colors flex flex-col justify-between gap-2"
               >
                 <div className="space-y-1">
                   <div className="text-[11px] font-mono font-semibold text-cyan-300">{gradeLabel}</div>
@@ -2718,13 +2732,13 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
       </section>
 
       {/* 8. 100% FREE VS PRIVATE ACADEMIES COMPARISON */}
-      <div className="bg-gradient-to-r from-slate-950 via-emerald-950/35 to-slate-950 border border-emerald-500/35 rounded-2xl p-5 sm:p-6 shadow-lg">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0">
+      <div className="bg-gradient-to-r from-slate-950 via-emerald-950/35 to-slate-950 border border-emerald-500/35 rounded-2xl p-3.5 sm:p-6 shadow-lg">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3.5 sm:gap-4">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                 <span className="font-bold uppercase tracking-wider text-emerald-400">
                   {lang === 'en' ? 'Free Education vs Paid Academies' : '100% Gratuit vs Școli Private'}
@@ -2741,15 +2755,15 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </h3>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
                 {lang === 'en'
-                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 30 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
-                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 30 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
+                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 31 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
+                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 31 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
               </p>
             </div>
           </div>
 
           <a
             href="/comparatie-scoli-private/"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98] min-h-[42px]"
+            className="w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98] min-h-[42px]"
             title="Vezi de ce ArkyEdu este 100% gratuit și cum se compară cu școlile private"
           >
             <span>{lang === 'en' ? 'See Full Comparison' : 'Vezi Comparația Detaliată'}</span>
