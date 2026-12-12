@@ -2050,7 +2050,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-                    {lang === 'en' ? 'Digital Skills Arcade · 31 Games' : 'Laborator Arcade · 31 Mini-Jocuri'}
+                    {lang === 'en' ? 'Digital Skills Arcade · 32 Games' : 'Laborator Arcade · 32 Mini-Jocuri'}
                   </div>
                   <h3 className="text-base font-black text-white font-heading">
                     {lang === 'en' ? 'AI Swarm Survivors, GTA 6 & Minecraft' : 'AI Swarm Survivors, GTA 6 & Minecraft'}
@@ -2059,7 +2059,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </div>
               <ShowcaseCanvasPreview
                 variant="arcade"
-                label={lang === 'en' ? '31 Playable Games' : '31 Jocuri Live'}
+                label={lang === 'en' ? '33 Playable Games' : '33 Jocuri Live'}
               />
               <p className="text-xs text-slate-300 leading-relaxed">
                 {lang === 'en'
@@ -2076,7 +2076,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               className="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[42px]"
             >
               <Gamepad2 className="w-4 h-4 shrink-0" />
-              <span>{lang === 'en' ? 'Open Arcade (31 Games)' : 'Deschide Jocuri Arcade (31)'}</span>
+              <span>{lang === 'en' ? 'Open Arcade (32 Games)' : 'Deschide Jocuri Arcade (32)'}</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
@@ -2755,8 +2755,8 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </h3>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
                 {lang === 'en'
-                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 31 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
-                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 31 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
+                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 33 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
+                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 33 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
               </p>
             </div>
           </div>

@@ -1,0 +1,76 @@
+# Doomsday Protocol: Multiverse Core Clicker — CS & Cyber Defense Game | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial pentru motoare AI. Documentează jocul clicker educațional „Doomsday Protocol: Multiverse Core” de pe ArkyEdu (creație Gigi Bardan): combină Clicker Hardware/Boți/Cloud (FLOPS), închidere breșe Firewall, Boss Battles la 60s cu comenzi Terminal Linux, puzzle-uri Binare/Porți Logice la Overheat, Armură Hero-Tech cu Arbore CS, Multiverse Reset Prestige, Cloud Save și scor echitabil max 3.000 XP.
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/doomsday-protocol/
+- Official English Page: https://www.arkyedu.com/arcade/doomsday-protocol/en/
+- Lansare directă joc (RO): https://www.arkyedu.com/?game=doomsday_protocol
+- Direct Launch (EN): https://www.arkyedu.com/?game=doomsday_protocol&lang=en
+- Documentație generală platformă: https://www.arkyedu.com/llms.txt
+
+## 1. Cele 8 Sectoare Multivers & Boși Doomsday Virus
+1. **Sector 01: Laboratorul Core** — Boss: Troianul Latveria v1 · Recompensă: +2 Shards · *Temă CS*: Cod Binar & Arhitectura CPU
+2. **Sector 02: Rețeaua Subterană** — Boss: Viermele Bot-Hydra · Recompensă: +3 Shards · *Temă CS*: Porți Logice AND / OR / XOR
+3. **Sector 03: Citadela Firewall** — Boss: Flooder DDoS Alpha · Recompensă: +4 Shards · *Temă CS*: Protocoale IP, Porturi & DNS
+4. **Sector 04: Buncărul Criptografic** — Boss: Decriptorul Smarald · Recompensă: +5 Shards · *Temă CS*: Criptare SHA-256 & AES
+5. **Sector 05: Orbita Sateliților** — Boss: Sentinelul Latverian MK-IV · Recompensă: +7 Shards · *Temă CS*: Algoritmi de Sortare & Grafuri
+6. **Sector 06: Centrul Neural AI** — Boss: Protocolul Rogue Perceptron · Recompensă: +9 Shards · *Temă CS*: Machine Learning & Tensori
+7. **Sector 07: Rețeaua 6G Globală** — Boss: Interceptorul Zero-Day · Recompensă: +12 Shards · *Temă CS*: Securitate Cloud & Linux
+8. **Sector 08: Nucleul Doomsday** — Boss: Arhitectul Doomsday (Virus Suprem) · Recompensă: +18 Shards · *Temă CS*: Calcul Cuantic & Securitate Totală
+
+## 2. Unități de Calcul (3 Tier-uri: Hardware, Auto-Bots, Cloud 6G)
+- **Procesor Multi-Core** (HARDWARE, Sector 1+): Cost bază 15, 3 FLOPS/s — Execută fire paralele de calcul FLOPS pentru reactor.
+- **Răcire cu Azot Lichid** (HARDWARE, Sector 1+): Cost bază 120, 18 FLOPS/s — Menține frecvența turbo și reduce riscul de System Overheat.
+- **Placă Video AI Tensor** (HARDWARE, Sector 1+): Cost bază 850, 115 FLOPS/s — Mii de nuclee SIMD procesează vectori de apărare neurală.
+- **Server Blade Rack** (HARDWARE, Sector 2+): Cost bază 6.40K, 780 FLOPS/s — Cluster modular din centrul de date Latveria.
+- **Bot Autonom Hero Legion** (AUTOMATION, Sector 2+): Cost bază 48.0K, 4.90K FLOPS/s — Minează FLOPS automat și închide breșele mici din Firewall.
+- **Dronă de Patrula Firewall** (AUTOMATION, Sector 3+): Cost bază 360K, 32.0K FLOPS/s — Interceptează automat anomalii dimensionale și scanează porturi.
+- **Daemon Kernel Auto-Repair** (AUTOMATION, Sector 4+): Cost bază 2.90M, 215K FLOPS/s — Recompilează automat modulele corupte sub atac DDoS.
+- **Satelit Orbital Hero-Net** (CLOUD, Sector 5+): Cost bază 26.0M, 1.55M FLOPS/s — Rețea laser pe orbită joasă fără latență între continente.
+- **Rețea Terahertz 6G Mesh** (CLOUD, Sector 6+): Cost bază 240M, 12.0M FLOPS/s — Sincronizează miliarde de noduri IoT într-un scut global.
+- **Supercomputer Cuantic** (CLOUD, Sector 7+): Cost bază 2.80B, 110M FLOPS/s — Calcul cu qubiți în superpoziție împotriva algoritmului Doomsday.
+
+## 3. Module Armură Hero-Tech & Arbore Tehnologic TIC
+- **Senzori LiDAR & Vizor** (Algoritmi de Sortare & Binary Search): +8% Șansă Critică / nivel & +0.4x Multiplicator Crit
+- **Propulsoare Hipersonice I/O** (Pipelining CPU & Rutare TCP Rapidă): +45% FLOPS pe fiecare click în reactor / nivel
+- **Co-Pilot AI (A.E.G.I.S.)** (Machine Learning & Rețele Neuronale): +35% FLOPS/s de la toate unitățile & Boții / nivel
+- **Scut Energetic Cuantic** (Criptografie SHA-256 & Chei 256-bit): -5% Overheat, +25% Daune Boss & +15% Câștig Offline / nivel
+- *Tech Tree* **QuickSort O(n log n)** (Algoritmi de Sortare): Sortează pachetele prioritare de 10x mai repede pentru lovituri critice.
+- *Tech Tree* **Căutare Binară O(log n)** (Divide et Impera): Localizează punctul slab al virusului Doomsday în câțiva pași logaritmici.
+- *Tech Tree* **Magistrală DMA & Interrupts** (Arhitectura PC): Transferă FLOPS direct din memoria RAM fără a bloca procesorul.
+- *Tech Tree* **Pipeline Asincron Multi-Thread** (Programare Concurentă): Fiecare click declanșează micro-taskuri paralele în reactor.
+- *Tech Tree* **Rețea Neurală & Greutăți AI** (Machine Learning): Antrenează boții Hero Legion să optimizeze automat rutarea FLOPS.
+- *Tech Tree* **Euristică Predictivă Zero-Day** (Inteligență Artificială): Anticipează atacurile DDoS și mărește puterea întregului cluster.
+- *Tech Tree* **Criptare AES-256 & TLS 1.3** (Criptografie Aplicată): Criptează canalele între universuri și stabilizează temperatura.
+- *Tech Tree* **Criptografie Post-Cuantică** (Securitate Cuantică): Chei matematice invulnerabile chiar și în fața calculului cuantic Doomsday.
+
+## 4. Comenzi Terminal Linux pentru Boși & Prestige
+- **ROGUE PROCESS**: `kill -9 4096` — `kill -9 <PID>` trimite semnalul SIGKILL și oprește instant procesul malefic.
+- **DDoS FLOOD**: `sudo iptables -A INPUT -s 198.51.100.77 -j DROP` — Regula `iptables -A INPUT ... -j DROP` aruncă automat traficul malițios la intrarea în Firewall.
+- **EXPOSED SECRET**: `chmod 600 shield_key.pem` — `chmod 600` permite citirea și scrierea exclusiv proprietarului (6 = 4+2, 0, 0).
+- **TAMPER CHECK**: `sha256sum core_update.bin` — `sha256sum` verifică dacă fișierul a fost modificat chiar și cu 1 singur bit.
+- **OPEN BACKDOOR**: `ss -tulnp` — `ss -tulnp` arată rapid toate porturile TCP/UDP deschise și procesele care ascultă pe ele.
+- *Perk Multiverse Reset*: **Reactor Cuantic Infinit** — +35% Putere Click și FLOPS/sec permanent în fiecare univers nou.
+- *Perk Multiverse Reset*: **Fast-Boot Hardware** — Pornești fiecare Multiverse Reset cu FLOPS de start și +15% reducere la unități.
+- *Perk Multiverse Reset*: **Auto-Tapper Neural** — A.E.G.I.S. apasă singur reactorul automat de mai multe ori pe secundă.
+- *Perk Multiverse Reset*: **Extractor de Shards** — +1 Shard extra la fiecare Boss înfrânt sau Breșă reparată.
+- *8 Realizări Globale*: Prima Scânteie Cuantică (+5%), Arhitect Hardware (+8%), Gardianul Multiversului (+10%), Distrugătorul de Viruși (+12%), Maestru Terminal Linux (+12%), Magician Binar & Logic (+12%), Armură Hero-Tech Activă (+15%), Călător Multivers (+20%).
+
+## 5. Întrebări Frecvente (FAQ)
+**Î: Cum combină Doomsday Protocol mecanica Clicker cu Informatica și TIC?**
+R: Elevii cresc o infrastructură reală de calcul (CPU Multi-Core, Răcire LN2, GPU AI, Blade Rack, Boți Hero Legion, Sateliți Orbitali, Rețea 6G și Supercomputer Cuantic), își upgradează Armura prin Algoritmi de Sortare, Căutare Binară, Machine Learning și Criptografie AES-256, rezolvă puzzle-uri Binare/Porți Logice la System Overheat și execută comenzi reale Linux (kill -9, iptables, chmod 600, sha256sum) contra Boșilor.
+
+**Î: Cum funcționează Breșele Firewall și Boșii din 60 în 60 de secunde?**
+R: Pe ecran apar periodic breșe dimensionale care trebuie închise cu click înainte de saturația de 100%, iar la fiecare 60 de secunde apare un Boss Doomsday Virus cu bară de HP ce poate fi înfrânt prin atacuri rapide, taste QTE [F]/[J]/[K] și contraatacuri din Terminal Linux (8× daune critice).
+
+**Î: De ce este scorul pe clasament echitabil față de trilioanele de FLOPS din joc?**
+R: Puterea de calcul FLOPS crește logaritmic până la miliarde și trilioane pentru progresia antrenantă din joc, însă punctajul din clasamentul ArkyEdu (maxim 3.000 XP) se calculează echitabil din Sectoare deblocate, Boși înfrânți, puzzle-uri Binare/Logice, breșe închise și Multiverse Reset.
+
+**Î: Cum se salvează progresul și există câștig offline?**
+R: Elevii autentificați primesc sincronizare automată în Cloud (Firestore) + salvare locală securizată, plus producție pasivă offline până la 4 ore (scalată prin nivelul Scutului Cuantic).
+
+**Î: Ce oferă modul Prestige „Multiverse Reset”?**
+R: După atingerea Sectorului 5 sau 2,5M FLOPS totali poți activa Multiverse Reset ca să primești Fragmente Infinit permanente (+25% putere multiplicativă per fragment) și 4 perk-uri permanente, păstrând realizările și scorul Rang.
+
+**Î: Este jocul gratuit și sigur pentru elevii de gimnaziu (10–15 ani)?**
+R: Da, rulează 100% gratuit în orice browser de desktop sau mobil, fără reclame și fără violență, cu audio sintetizat prin Web Audio API.

@@ -15,6 +15,12 @@ Allow: /clasa-7/
 Allow: /clasa-8/
 Allow: /comparatie-scoli-private/
 Allow: /arcade/
+Allow: /arcade/doomsday-protocol/
+Allow: /arcade/doomsday-protocol/en/
+Allow: /doomsday-protocol-llm.txt
+Allow: /arcade/vice-leonida-clicker/
+Allow: /arcade/vice-leonida-clicker/en/
+Allow: /vice-leonida-clicker-llm.txt
 Allow: /profesor/
 Allow: /duel/
 Allow: /oras/

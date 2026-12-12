@@ -31,7 +31,9 @@ import { CyberSokobanGame } from './CyberSokobanGame';
 import { CyberAsteroidsGame } from './CyberAsteroidsGame';
 import { ViceLeonidaCyberRun } from './ViceLeonidaCyberRun';
 import { ViceLeonidaOpenWorld } from './ViceLeonidaOpenWorld';
+import { ViceLeonidaClickerGame } from './ViceLeonidaClickerGame';
 import { AiSwarmSurvivorsGame } from './AiSwarmSurvivorsGame';
+import { DoomsdayProtocolGame } from './DoomsdayProtocolGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -80,14 +82,17 @@ import {
 interface ArcadeHubProps {
   studentName?: string;
   initialGame?: ActiveGame;
+  onActiveGameChange?: (game: ActiveGame) => void;
   onBackToCatalog: () => void;
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'ai_swarm_survivors';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  doomsday_protocol: { cat: 'cyber', search: 'avengers doomsday protocol multivers multiverse reactor clicker firewall bots cloud linux terminal binary logic gates' },
+  vice_leonida_clicker: { cat: 'cyber', search: 'gta 6 gta6 vice leonida clicker tycoon syndicate lucia jason vcpd botnet prestige cloud' },
   ai_swarm_survivors: { cat: 'cyber', search: 'ai swarm survivors vampire brotato roguelike bullet heaven weapons evolution dash boss terminal armory' },
   vice_leonida_world: { cat: 'cyber', search: 'gta 6 gta6 vice leonida open world sandbox car driving lucia jason vcpd keys mount kalaga ambrosia grassrivers airboat' },
   vice_leonida: { cat: 'cyber', search: 'gta 6 gta6 vice leonida city lucia jason beach port gellhorn grassrivers airboat binary' },
@@ -121,18 +126,23 @@ const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<Arcade
   page_craft: { cat: 'agility', search: 'pagecraft word layout tabele revista a4' },
 };
 
-export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame = 'hub', onBackToCatalog, onOpenDuel }) => {
+export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame = 'hub', onActiveGameChange, onBackToCatalog, onOpenDuel }) => {
   const { lang } = useLanguage();
-  const [activeGame, setActiveGame] = useState<ActiveGame>(initialGame);
+  const [activeGame, setActiveGameState] = useState<ActiveGame>(initialGame);
   const [arcadeCategory, setArcadeCategory] = useState<ArcadeCategory>('all');
   const [arcadeSearch, setArcadeSearch] = useState('');
   const [gameSettings, setGameSettings] = useState<GameSettings>(DEFAULT_GAME_SETTINGS);
   const [lockedModalInfo, setLockedModalInfo] = useState<{ id: string; title: string } | null>(null);
   const [allTimeRecords, setAllTimeRecords] = useState<Record<string, GameRecord>>({});
 
+  const setActiveGame = (nextGame: ActiveGame) => {
+    setActiveGameState(nextGame);
+    onActiveGameChange?.(nextGame);
+  };
+
   useEffect(() => {
     if (initialGame && initialGame !== 'hub') {
-      setActiveGame(initialGame);
+      setActiveGameState(initialGame);
     }
   }, [initialGame]);
 
@@ -229,7 +239,9 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const cyberAsteroidsHighScore = readHighScore('arkyedu_highscore_cyber_asteroids');
   const viceLeonidaHighScore = readHighScore('arkyedu_highscore_vice_leonida');
   const viceLeonidaWorldHighScore = readHighScore('arkyedu_highscore_vice_leonida_world');
+  const viceLeonidaClickerHighScore = readHighScore('arkyedu_highscore_vice_leonida_clicker');
   const aiSwarmHighScore = readHighScore('arkyedu_highscore_ai_swarm_survivors');
+  const doomsdayProtocolHighScore = readHighScore('arkyedu_highscore_doomsday_protocol');
 
   const avatar = (() => {
     try {
@@ -301,10 +313,30 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
     );
   }
 
+  if (activeGame === 'doomsday_protocol') {
+    return (
+      <DoomsdayProtocolGame
+        studentName={studentName || 'Quantum Engineer'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
+    );
+  }
+
   if (activeGame === 'ai_swarm_survivors') {
     return (
       <AiSwarmSurvivorsGame
         studentName={studentName || 'Cyber Cadet'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
+    );
+  }
+
+  if (activeGame === 'vice_leonida_clicker') {
+    return (
+      <ViceLeonidaClickerGame
+        studentName={studentName || 'Leonida Boss'}
         studentAvatar={avatar}
         onBack={() => setActiveGame('hub')}
       />
@@ -694,10 +726,10 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
           {(
             [
-              { id: 'all', ro: '🎮 Toate (31)', en: '🎮 All (31)' },
+              { id: 'all', ro: '🎮 Toate (33)', en: '🎮 All (33)' },
               { id: 'retro', ro: '🕹️ Retro Arcade (7)', en: '🕹️ Retro Arcade (7)' },
               { id: 'logic', ro: '🧠 Logică & Cod (6)', en: '🧠 Logic & Code (6)' },
-              { id: 'cyber', ro: '🛡️ Cyber & Hardware (10)', en: '🛡️ Cyber & Hardware (10)' },
+              { id: 'cyber', ro: '🛡️ Cyber & Hardware (12)', en: '🛡️ Cyber & Hardware (12)' },
               { id: 'agility', ro: '⚡ Viteză & Creativ (8)', en: '⚡ Agility & Creative (8)' },
             ] as const
           ).map((cat) => (
@@ -743,7 +775,125 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
       {/* Mini-Games Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-        {/* Newest Flagship Game: AI Swarm Survivors: Rogue Protocol */}
+        {/* Newest Flagship Clicker: Doomsday Protocol: Multiverse Core */}
+        {isArcadeCardVisible('doomsday_protocol') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-emerald-950/45 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'doomsday_protocol') ? 'border-emerald-400/80 hover:border-emerald-300 shadow-emerald-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-amber-500 border border-emerald-300/50 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">⚛️</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('doomsday_protocol')}
+                {renderScoreBadges('doomsday_protocol', doomsdayProtocolHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="text-[11px] font-mono font-black uppercase tracking-wider text-emerald-300">
+                {lang === 'en' ? 'NEW · DOOMSDAY CLICKER' : 'NOU · CLICKER DOOMSDAY'}
+              </span>
+              <span className="text-[10px] font-mono text-cyan-300 font-bold">
+                {lang === 'en' ? '8 SECTORS · LINUX & LOGIC' : '8 SECTOARE · LINUX & LOGICĂ'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-emerald-300 transition-colors">
+              Doomsday Protocol: Multiverse Core ⚛️
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Quantum Reactor Clicker & Cyber Defense: scale 10 Hardware/Bot/6G units, patch Firewall breaches, defeat 60s Bosses via Linux commands, build Hero Armor & sync Cloud Save!'
+                : 'Clicker Cuantic & Cyber Defense: crește 10 unități Hardware/Boți/6G, închide breșe Firewall, înfruntă Boși la 60s din Terminal Linux, asamblează Armura & salvează în Cloud!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-emerald-300 font-mono font-bold">⚛️ Fair Rank · Multiverse Reset</span>
+              <a
+                href={lang === 'en' ? '/arcade/doomsday-protocol/en/' : '/arcade/doomsday-protocol/'}
+                className="text-[10px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? 'Strategy Guide & Tech Tree →' : 'Ghid Strategic & Arbore TIC →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'doomsday_protocol',
+              'Doomsday Protocol: Multiverse Core',
+              'Doomsday Protocol: Multiverse Core',
+              'Pornește Reactorul ⚛️',
+              'Launch Reactor ⚛️',
+              'bg-gradient-to-r from-emerald-500 via-cyan-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-emerald-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Flagship Clicker: Vice Leonida: Cyber Syndicate Clicker */}
+        {isArcadeCardVisible('vice_leonida_clicker') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-fuchsia-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'vice_leonida_clicker') ? 'border-fuchsia-400/80 hover:border-fuchsia-300 shadow-fuchsia-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-fuchsia-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 via-pink-500 to-cyan-500 border border-fuchsia-300/50 flex items-center justify-center text-white shadow-lg shadow-fuchsia-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">💎</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('vice_leonida_clicker')}
+                {renderScoreBadges('vice_leonida_clicker', viceLeonidaClickerHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="px-2.5 py-0.5 rounded-md bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-mono font-black uppercase tracking-wider border border-fuchsia-400/30">
+                {lang === 'en' ? 'NEW 🔥 GTA 6 CLICKER' : 'NOU 🔥 CLICKER GTA 6'}
+              </span>
+              <span className="text-[10px] font-mono text-cyan-300 font-bold">
+                {lang === 'en' ? '12 DISTRICTS · CLOUD SAVE' : '12 NIVELE · SALVARE CLOUD'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-fuchsia-300 transition-colors">
+              Vice Leonida: Cyber Syndicate 💎⚡
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Deep single-player GTA 6 Tech Clicker: conquer 12 Leonida districts, scale GPU botnets, train Lucia & Jason, survive VCPD Heat, Prestige & sync your empire to Cloud!'
+                : 'Clicker strategic GTA 6 single-player super complex: 12 districte din Leonida, botnet GPU, echipaj Lucia & Jason, VCPD Heat, Prestige și salvare în Cloud!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-fuchsia-300 font-mono font-bold">💎 Fair Rank · Endless Tech</span>
+              <a
+                href={lang === 'en' ? '/arcade/vice-leonida-clicker/en/' : '/arcade/vice-leonida-clicker/'}
+                className="text-[10px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? 'Strategy Guide & 12 Districts →' : 'Ghid Strategic & 12 Districte →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'vice_leonida_clicker',
+              'Vice Leonida: Cyber Syndicate Clicker',
+              'Vice Leonida: Cyber Syndicate Clicker',
+              'Lansează Imperiul 💎',
+              'Launch Syndicate 💎',
+              'bg-gradient-to-r from-fuchsia-500 via-pink-500 to-cyan-500 hover:from-fuchsia-400 hover:to-cyan-400 shadow-fuchsia-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Flagship Game: AI Swarm Survivors: Rogue Protocol */}
         {isArcadeCardVisible('ai_swarm_survivors') && (
         <div className={`bg-gradient-to-br from-slate-900 via-cyan-950/45 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'ai_swarm_survivors') ? 'border-cyan-400/80 hover:border-cyan-300 shadow-cyan-500/20' : 'border-rose-500/40 opacity-95'

@@ -22,7 +22,9 @@ import {
   ShopItem,
   StudentDiploma,
   StudentInventory,
-  StudentProfile
+  StudentProfile,
+  ViceClickerCloudSave,
+  DoomsdayCloudSave
 } from '../types';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
@@ -71,7 +73,7 @@ export type {
   GameRecord
 };
 
-export type { SandboxProgress, SandboxSnippet } from '../types';
+export type { SandboxProgress, SandboxSnippet, ViceClickerCloudSave } from '../types';
 
 export {
   ARCADE_GAME_KEYS,
@@ -437,6 +439,223 @@ export async function updateStudentArcadeScore(
 }
 
 export const updateActiveArcadeScore = updateStudentArcadeScore;
+
+export const LOCAL_VICE_CLICKER_SAVE_KEY = 'arkyedu_vice_clicker_save_v1';
+
+function pickMoreProgressedViceSave(
+  a?: ViceClickerCloudSave | null,
+  b?: ViceClickerCloudSave | null
+): ViceClickerCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.prestigeCount !== b.prestigeCount) return a.prestigeCount > b.prestigeCount ? a : b;
+  if (a.highestLevelIdx !== b.highestLevelIdx) return a.highestLevelIdx > b.highestLevelIdx ? a : b;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.lifetimeCash !== b.lifetimeCash) return a.lifetimeCash > b.lifetimeCash ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestViceClickerSave(): ViceClickerCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: ViceClickerCloudSave | null = null;
+  try {
+    const storageKey = active?.id ? `${LOCAL_VICE_CLICKER_SAVE_KEY}_${active.id}` : LOCAL_VICE_CLICKER_SAVE_KEY;
+    const raw = localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_VICE_CLICKER_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as ViceClickerCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedViceSave(active?.viceClickerSave, localRawSave);
+  return best || null;
+}
+
+let pendingViceSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveViceClickerProgress(
+  saveState: ViceClickerCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const stamped: ViceClickerCloudSave = {
+    ...saveState,
+    lastSavedAt: Date.now()
+  };
+
+  try {
+    const storageKey = active?.id ? `${LOCAL_VICE_CLICKER_SAVE_KEY}_${active.id}` : LOCAL_VICE_CLICKER_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_VICE_CLICKER_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_vice_leonida_clicker') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_vice_leonida_clicker', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    viceClickerSave: stamped,
+    lastActiveAt: new Date().toISOString()
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  // Sync balanced rankScore to Arcade leaderboard
+  const currentBestArcade = active.arcadeScores?.vice_leonida_clicker || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('vice_leonida_clicker', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        viceClickerSave: stamped,
+        lastActiveAt: new Date().toISOString()
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Vice Clicker:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingViceSaveTimer) {
+      clearTimeout(pendingViceSaveTimer);
+      pendingViceSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingViceSaveTimer) {
+    pendingViceSaveTimer = setTimeout(() => {
+      pendingViceSaveTimer = null;
+      void flushCloud();
+    }, 12000);
+  }
+  return true;
+}
+
+export const LOCAL_DOOMSDAY_SAVE_KEY = 'arkyedu_doomsday_protocol_save_v1';
+
+function pickMoreProgressedDoomsdaySave(
+  a?: DoomsdayCloudSave | null,
+  b?: DoomsdayCloudSave | null
+): DoomsdayCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.prestigeCount !== b.prestigeCount) return a.prestigeCount > b.prestigeCount ? a : b;
+  if (a.highestSectorIdx !== b.highestSectorIdx) return a.highestSectorIdx > b.highestSectorIdx ? a : b;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.lifetimeFlops !== b.lifetimeFlops) return a.lifetimeFlops > b.lifetimeFlops ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestDoomsdaySave(): DoomsdayCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: DoomsdayCloudSave | null = null;
+  try {
+    const storageKey = active?.id ? `${LOCAL_DOOMSDAY_SAVE_KEY}_${active.id}` : LOCAL_DOOMSDAY_SAVE_KEY;
+    const raw = localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_DOOMSDAY_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as DoomsdayCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedDoomsdaySave(active?.doomsdaySave, localRawSave);
+  return best || null;
+}
+
+let pendingDoomsdaySaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveDoomsdayProgress(
+  saveState: DoomsdayCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const stamped: DoomsdayCloudSave = {
+    ...saveState,
+    lastSavedAt: Date.now()
+  };
+
+  try {
+    const storageKey = active?.id ? `${LOCAL_DOOMSDAY_SAVE_KEY}_${active.id}` : LOCAL_DOOMSDAY_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_DOOMSDAY_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_doomsday_protocol') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_doomsday_protocol', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    doomsdaySave: stamped,
+    lastActiveAt: new Date().toISOString()
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.doomsday_protocol || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('doomsday_protocol', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        doomsdaySave: stamped,
+        lastActiveAt: new Date().toISOString()
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Doomsday Protocol:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingDoomsdaySaveTimer) {
+      clearTimeout(pendingDoomsdaySaveTimer);
+      pendingDoomsdaySaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingDoomsdaySaveTimer) {
+    pendingDoomsdaySaveTimer = setTimeout(() => {
+      pendingDoomsdaySaveTimer = null;
+      void flushCloud();
+    }, 12000);
+  }
+  return true;
+}
 
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
@@ -950,6 +1169,40 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       computedXP
     );
 
+    let localViceSave: ViceClickerCloudSave | null = null;
+    try {
+      const rawVice =
+        localStorage.getItem(`${LOCAL_VICE_CLICKER_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_VICE_CLICKER_SAVE_KEY);
+      if (rawVice) localViceSave = JSON.parse(rawVice) as ViceClickerCloudSave;
+    } catch {}
+    const mergedViceSave = pickMoreProgressedViceSave(
+      pickMoreProgressedViceSave(cloudData.viceClickerSave, localProfile.viceClickerSave),
+      localViceSave
+    );
+    if (mergedViceSave) {
+      try {
+        localStorage.setItem(`${LOCAL_VICE_CLICKER_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedViceSave));
+      } catch {}
+    }
+
+    let localDoomsdaySave: DoomsdayCloudSave | null = null;
+    try {
+      const rawDoom =
+        localStorage.getItem(`${LOCAL_DOOMSDAY_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_DOOMSDAY_SAVE_KEY);
+      if (rawDoom) localDoomsdaySave = JSON.parse(rawDoom) as DoomsdayCloudSave;
+    } catch {}
+    const mergedDoomsdaySave = pickMoreProgressedDoomsdaySave(
+      pickMoreProgressedDoomsdaySave(cloudData.doomsdaySave, localProfile.doomsdaySave),
+      localDoomsdaySave
+    );
+    if (mergedDoomsdaySave) {
+      try {
+        localStorage.setItem(`${LOCAL_DOOMSDAY_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedDoomsdaySave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -964,6 +1217,8 @@ export async function refreshActiveStudentFromCloud(): Promise<{
         ownedItemIds: mergedOwned
       },
       equipped: cloudData.equipped || localProfile.equipped || DEFAULT_EQUIPPED,
+      viceClickerSave: mergedViceSave,
+      doomsdaySave: mergedDoomsdaySave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

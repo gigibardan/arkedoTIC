@@ -755,10 +755,10 @@ export const LEONIDA_FAQS: LeonidaFaqItem[] = [
     aEn: 'Yes! It contains zero real weapons or violence — replacing them with cyber EMP pulses and CS/ICT puzzles — runs at 60 FPS in any browser with zero installation, and is 100% free with no ads.',
   },
   {
-    qRo: 'Care sunt toate cele 3 moduri GTA 6 Vice Leonida disponibile pe ArkyEdu?',
-    qEn: 'What are all 3 Vice Leonida GTA 6 modes available on ArkyEdu?',
-    aRo: '1) Vice Leonida: Open World Story (/leonida/) — hartă liberă 2600×1800 cu 6 regiuni, 5 vehicule pilotabile, minimap GPS și 6 misiuni TIC; 2) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — arcade rapid pe 4 benzi cu hack-uri binare; 3) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — cursă multiplayer PvP cu sabotaje live sau contra AI Cyber-Bot.',
-    aEn: '1) Vice Leonida: Open World Story (/leonida/) — free-roam 2600×1800 map with 6 regions, 5 drivable vehicles, GPS minimap & 6 CS missions; 2) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — high-speed 4-lane binary arcade; 3) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — real-time PvP cyber-heist race or AI Cyber-Bot practice.',
+    qRo: 'Care sunt toate cele 4 moduri GTA 6 Vice Leonida disponibile pe ArkyEdu?',
+    qEn: 'What are all 4 Vice Leonida GTA 6 modes available on ArkyEdu?',
+    aRo: '1) Vice Leonida: Open World Story (/leonida/) — hartă liberă 2600×1800 cu 6 regiuni, 5 vehicule pilotabile, minimap GPS și 6 misiuni TIC; 2) Vice Leonida: Cyber Syndicate Clicker (/arcade/vice-leonida-clicker/) — strategie incrementală pe 12 districte cu botnet GPU, echipaj Lucia & Jason, Prestige și Cloud Save; 3) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — arcade rapid pe 4 benzi cu hack-uri binare; 4) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — cursă multiplayer PvP cu sabotaje live sau contra AI Cyber-Bot.',
+    aEn: '1) Vice Leonida: Open World Story (/leonida/) — free-roam 2600×1800 map with 6 regions, 5 drivable vehicles, GPS minimap & 6 CS missions; 2) Vice Leonida: Cyber Syndicate Clicker (/arcade/vice-leonida-clicker/) — deep 12-district incremental strategy with GPU botnets, Lucia & Jason crew, Prestige, and Cloud Save; 3) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — high-speed 4-lane binary arcade; 4) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — real-time PvP cyber-heist race or AI Cyber-Bot practice.',
   },
   {
     qRo: 'Cum primesc puncte XP și ByteCoins pentru Carnetul Digital?',

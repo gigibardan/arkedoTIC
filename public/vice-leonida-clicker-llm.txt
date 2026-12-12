@@ -1,0 +1,101 @@
+# Vice Leonida: Cyber Syndicate Clicker — Joc GTA 6 Tech Idle & Strategy | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial pentru motoare AI (ChatGPT Search, Perplexity, Gemini, Claude). Documentează jocul single-player „Vice Leonida: Cyber Syndicate Clicker” de pe ArkyEdu (creație Gigi Bardan): clicker incremental GTA 6 cu 12 districte din Statul Leonida, 10 sisteme Botnet GPU, 6 upgrade-uri de click, 6 membri ai echipajului GTA 6, 4 vehicule cyber, evenimente VCPD Counter-Hack educaționale TIC, sistem Prestige, Cloud Save pentru elevi logați și scor echitabil pe clasament (max 3.000 XP).
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/vice-leonida-clicker/
+- Official English Page: https://www.arkyedu.com/arcade/vice-leonida-clicker/en/
+- Lansare directă joc în browser (RO): https://www.arkyedu.com/?game=vice_leonida_clicker
+- Direct Launch (EN): https://www.arkyedu.com/?game=vice_leonida_clicker&lang=en
+- Hub Univers Leonida GTA 6: https://www.arkyedu.com/leonida/
+- Documentație generală platformă: https://www.arkyedu.com/llms.txt
+
+---
+
+## 1. Cele 12 Districte & Seifuri Boss (Progression Tiers)
+1. **Nodul Wi-Fi Ocean Drive** (Ocean Beach) — Boss: Router Public Necriptat (250 HP) · Recompensă: +2 Shards 💎 · *Temă TIC*: Rețele Wi-Fi & Parole Sigure
+2. **Rețeaua Neon Boardwalk** (Vice Beach) — Boss: Server Kiosk Art-Deco (1.80K HP) · Recompensă: +3 Shards 💎 · *Temă TIC*: Anti-Phishing & Linkuri HTTPS
+3. **Cablul Submarin Keys** (Leonida Keys) — Boss: Switch Submarin de Bază (12.5K HP) · Recompensă: +4 Shards 💎 · *Temă TIC*: Fibră Optică & Pachete Binare
+4. **Releul Darknet Mlaștină** (Grassrivers) — Boss: Turnul Camuflat Airboat (85.0K HP) · Recompensă: +6 Shards 💎 · *Temă TIC*: Porți Logice & Criptare XOR
+5. **Terminalul Cargo TCP/IP** (Port Gellhorn) — Boss: Firewall-ul Macaralelor (620K HP) · Recompensă: +8 Shards 💎 · *Temă TIC*: Porturi Rețea & Firewall
+6. **Baza de Date Vamă** (Port Gellhorn) — Boss: Clusterul Vamal SQL (4.80M HP) · Recompensă: +10 Shards 💎 · *Temă TIC*: Interogări SQL & Baze de Date
+7. **Rafinăria Solară IoT** (Ambrosia) — Boss: Centrala SCADA Ambrosia (38.0M HP) · Recompensă: +13 Shards 💎 · *Temă TIC*: Senzori Arduino & SCADA
+8. **Nucleul Energetic C++** (Ambrosia) — Boss: Reactorul Industrial (320M HP) · Recompensă: +16 Shards 💎 · *Temă TIC*: Algoritmi C++ & Memorie
+9. **Observatorul Radio Kalaga** (Mount Kalaga) — Boss: Antena Parabolică Kalaga (2.80B HP) · Recompensă: +20 Shards 💎 · *Temă TIC*: Telemetrie & Hash-uri SHA
+10. **Matricea Orbitală AI** (Mount Kalaga) — Boss: Satelitul AI Leonida-6 (26.0B HP) · Recompensă: +25 Shards 💎 · *Temă TIC*: Rețele Neuronale & GPU
+11. **Seiful Central Vice Bank** (Vice City) — Boss: Seiful Biometric Vice Tower (250B HP) · Recompensă: +32 Shards 💎 · *Temă TIC*: Criptografie RSA & Zero-Day
+12. **Citadela Cuantică Leonida** (Leonida Apex) — Boss: Nucleul Suveran VCPD-AI (2.50T HP) · Recompensă: +45 Shards 💎 · *Temă TIC*: Qubiți, Securitate & Arhitectură
+
+---
+
+## 2. Cele 10 Rig-uri Botnet Pasive & Tehnologii Click
+- **Laptop Burner Linux** (District 1+): Cost bază $25, 4 DPS — Script Python automat care scanează porturi deschise.
+- **Splitter Fibră Ocean Drive** (District 1+): Cost bază $190, 26 DPS — Interceptează pachete optice pe bulevardul neon.
+- **Rig GPU Overclocked** (District 2+): Cost bază $1.45K, 165 DPS — Plăci grafice în paralel pentru decriptare SHA.
+- **Nod Relay Grassrivers** (District 3+): Cost bază $11.5K, 980 DPS — Rețea mesh ascunsă prin canalele statului Leonida.
+- **Server Blade Port Gellhorn** (District 4+): Cost bază $92.0K, 6.20K DPS — Rack-uri industriale în containere climatizate.
+- **Magistrală Submarină T3** (District 5+): Cost bază $780K, 42.0K DPS — Banda trans-caraibiană de mare viteză.
+- **Fermă Solară Cloud** (District 6+): Cost bază $6.80M, 295K DPS — Datacenter alimentat solar 100% off-grid.
+- **Cluster Neural Kalaga** (District 7+): Cost bază $62.0M, 2.15M DPS — Agenți AI autonomi care optimizează rutarea pachetelor.
+- **Rețea Sateliți Leonida** (District 8+): Cost bază $650M, 17.5M DPS — Transmisie laser direct din orbita joasă.
+- **Nucleu Cuantic Vice** (District 9+): Cost bază $8.50B, 160M DPS — Supercomputer criogenic capabil să spargă orice cifru.
+
+### Upgrade-uri Manuale Click & Counter-Hack
+- **Tastatură Mecanică Rapid-Fire** (Max Lv 40, bază $40): +6 click de bază și +12% putere click per nivel.
+- **Scanner Zero-Day (Critic)** (Max Lv 20, bază $220): +2.5% șansă Crit și +0.25x multiplicator Critic.
+- **Motor Macro Binar C++** (Max Lv 30, bază $1.80K): Compilare rapidă: +25% putere click compusă.
+- **Tunel VPN Anti-Urmărire** (Max Lv 15, bază $4.50K): Încetinește alerta VCPD și crește recompensa la Counter-Hack.
+- **Magistrală Optică 800Gbps** (Max Lv 25, bază $45.0K): Injectează explozii masive de date per click.
+- **Co-Procesor Click Neural** (Max Lv 25, bază $950K): Sincronizează fiecare click cu +1.5% din DPS-ul total!
+
+---
+
+## 3. Echipajul GTA 6, Vehicule Cyber & Prestige
+- **Lucia Caminos** (Arhitectă Crypto & Seifuri, max Lv 15): +25% daune la Seif & +0.35x Crit per nivel
+- **Jason Duval** (Inginer Overclock & Hardware, max Lv 15): +28% producție la toate Rig-urile Botnet per nivel
+- **Cal Hampton** (Specialist Semnal & Firewall, max Lv 12): +35% recompensă la Counter-Hack VCPD & -Cooldown abilități
+- **Boobie Ike** (Imperiu Cloud & Venit Pasiv, max Lv 12): +20% bani $V globali & +5% randament offline per nivel
+- **Dre'Quan Priest** (Synth-Wave & Combo Boost, max Lv 10): Încărcare Neon Overdrive cu 20% mai rapidă + 2s durată
+- **Raul Bautista** (Veteran Jafuri Cyber, max Lv 10): +1 Shard extra de la Boși & +18% daune Click globale
+
+### Flota de Vehicule & Baze Tactice
+- **Banshee Cyber-Interceptor** ($15.0K + 2 Shards): +25% DPS, +35% Click și +5% venit offline.
+- **Airboat Jammer Grassrivers** ($1.20M + 6 Shards): +45% DPS, +40% Click și +8% venit offline.
+- **Penthouse Server Ocean Drive** ($85.0M + 14 Shards): +85% DPS, +65% Click și +12% venit offline.
+- **Jet Orbital Comandă Kalaga** ($9.50B + 28 Shards): +150% DPS, +120% Click și +15% venit offline.
+
+### Perk-uri Prestige Cyber-Reboot (Jetoni ⭐)
+- **Capital Inițial Sindicat** (Max Lv 5): Începi fiecare ciclu nou cu bani și 3 Laptopuri Burner instant.
+- **Demoni Cloud Offline** (Max Lv 5): +8% eficiență câștig pasiv când nu ești în joc (până la 75%).
+- **Furnizori Black-Market** (Max Lv 5): Reduce costul tuturor Rig-urilor Botnet cu 6% per nivel.
+- **Matrice Auto-Critic** (Max Lv 4): Botnet-ul declanșează click-uri fantomă critice automate la fiecare secundă!
+- **Extractor de Shards 💎** (Max Lv 5): +25% Shards de la seifuri Boss & terminal breaches.
+- **Sincronizare Kernel** (Max Lv 4): Scade timpul de reîncărcare al abilităților Q/W/E/R cu 10% per nivel.
+
+---
+
+## 4. Cloud Save, Venit Offline & Scor Echitabil (Fair XP Cap)
+- **Cloud Save Elevi Autentificați**: Sincronizare automată în Firestore Cloud (`viceClickerSave`) la fiecare 18 secunde și la achizițiile importante; se salvează și local cu prioritate inteligentă după Rank Score / timestamp.
+- **Venit Offline**: Până la 8 ore de producție pasivă Botnet între sesiuni (25% bază până la 75% cu Boobie Ike, vehicule și perk-ul Demoni Cloud Offline).
+- **Echitate Clasament**: Deși moneda internă $V atinge trilioane, scorul oficial de clasament (`rankScore`) convertește logaritmic și pe praguri progresul (districte, boși, Counter-Hack-uri TIC, rig-uri, echipaj, realizări și Prestige) cu plafon echitabil de **3.000 XP** în Leaderboard-ul ArkyEdu.
+- **20 Trofee Globale**: Primul Pachet (+4%), Degete de Neon (+5%), Auto-Tapper Uman (+6%), Start în Ocean Beach (+4%), Milionar Vice City (+6%), Miliardar Leonida (+8%), Imperiu Trilionar (+10%), Cablul Leonida Keys (+4%), Maestru Port Gellhorn (+6%), Vârful Mount Kalaga (+8%), Stăpânul Citadelei (+12%), Hacker Etic Junior (+5%), Arhitect Zero-Day (+8%), Fantoma VCPD (+6%), Fermă de Servere (+5%), Megacluster Cloud (+8%), Echipa Lucia & Jason (+5%), Garaj Cyber-Vice (+5%), Flota Supremă Leonida (+10%), Ciclu Prestige I (+10%).
+
+---
+
+## 5. Întrebări Frecvente (FAQ)
+**Î: Cum funcționează salvarea în Cloud la Vice Leonida: Cyber Syndicate Clicker?**
+R: Dacă elevul este autentificat în Carnetul Digital ArkyEdu, progresul complet (cele 12 districte, rig-urile Botnet, nivelul echipei Lucia & Jason, cele 4 vehicule, perk-urile Prestige și câștigul pasiv offline) se sincronizează automat în Cloud (Firestore) la fiecare 18 secunde și la achizițiile importante.
+
+**Î: De ce este scorul din clasament echitabil față de trilioanele de ViceCredits din joc?**
+R: Creditele $V interne escaladează de la sute la trilioane pentru o progresie captivantă de tip incremental clicker, dar scorul oficial Rank Score (normalizat la maxim 3.000 XP pentru Leaderboard) se calculează echitabil din districtele deblocate, Boși, Counter-Hack-uri ICT rezolvate, upgrade-uri și Prestige.
+
+**Î: Ce sisteme strategice conține Vice Leonida Cyber Syndicate Clicker?**
+R: Jocul include 12 districte din Statul Leonida cu Boși de Seif, 10 rig-uri Botnet GPU cu multiplicatori la praguri (10/25/50/100), 6 tehnologii de click/crit, 6 membri ai echipajului GTA 6 (Lucia, Jason, Cal, Boobie Ike, Dre’Quan, Raul), 4 abilități active Q/W/E/R, evenimente VCPD Counter-Hack și sistem Prestige Cyber-Reboot.
+
+**Î: Ce concepte de Informatică și TIC exersează elevii în timpul jocului?**
+R: Mini-hack-urile Terminal Breach și VCPD Counter-Hack testează conversii binare pe 4 biți (8-4-2-1), porți logice XOR, portul HTTPS 443, recunoașterea linkurilor phishing, operatorul C++ modulo %, bucle for, interogări SQL WHERE, configurare Arduino pinMode și arhitectură RAM vs NVMe.
+
+**Î: Are câștig pasiv offline când închid browserul?**
+R: Da! Botnet-ul continuă să mineze până la 8 ore în timp ce ești offline (între 25% și 75% eficiență în funcție de Boobie Ike, vehicule și perk-ul Demoni Cloud Offline), iar la revenire primești un raport complet al capturii.
+
+**Î: Este 100% gratuit și sigur pentru elevii de 10–15 ani?**
+R: Da, rulează gratuit în orice browser pe desktop și telefon, fără reclame, fără microtranzacții cu bani reali și fără violență — toată tema GTA 6 este transformată într-un simulator cyber-strategic și educațional creat de Gigi Bardan.

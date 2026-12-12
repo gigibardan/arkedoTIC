@@ -160,7 +160,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Developed independently by <strong className="text-white">Gigi Bardan</strong>, ArkyEdu brings
                 together the national curriculum for Grades 5 through 8 with hands-on browser simulators: C++
                 memory tracing, live SQL and Excel engines, Arduino IoT smart-city circuits, AI literacy &amp;
-                deepfake forensics, 16 printable A4 worksheets with official 1–10 rubrics, and 31 educational arcade
+                deepfake forensics, 16 printable A4 worksheets with official 1–10 rubrics, and 32 educational arcade
                 games.
               </>
             ) : (
@@ -168,7 +168,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Construit independent de <strong className="text-white">Gigi Bardan</strong>, proiectul îmbină
                 integral programa școlară pentru clasele V–VIII cu simulatoare practice direct în browser: Debugger
                 C++ cu memorie vizuală, motoare interactive SQL și Excel, circuite Arduino Smart City, laborator de
-                alfabetizare AI și detecție Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 31 de jocuri educative.
+                alfabetizare AI și detecție Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 32 de jocuri educative.
               </>
             )}
           </p>

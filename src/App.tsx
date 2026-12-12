@@ -134,6 +134,8 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('doomsday-protocol')) return 'doomsday_protocol';
+  if (window.location.pathname.includes('vice-leonida-clicker')) return 'vice_leonida_clicker';
   if (window.location.pathname.includes('vice-leonida')) return 'vice_leonida';
   return null;
 }
@@ -251,6 +253,7 @@ function GameContent() {
       else if (next === 'glossary') setGlossarySlug(parseGlossarySlugFromUrl());
       else if (next === 'fise') setWorksheetSlug(parseWorksheetSlugFromUrl());
       else if (next === 'sandbox') setSandboxTab(parseSandboxTabFromUrl());
+      else if (next === 'arcade') setInitialArcadeGame(parseArcadeGameFromUrl());
       const path = window.location.pathname;
       if (next !== 'catalog' || path === '/' || path === '/en' || path === '/en/') {
         setView(next);
@@ -507,7 +510,11 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'ai_swarm_survivors'
+                  initialArcadeGame === 'doomsday_protocol'
+                    ? 'doomsday_protocol'
+                    : initialArcadeGame === 'vice_leonida_clicker'
+                    ? 'vice_leonida_clicker'
+                    : initialArcadeGame === 'ai_swarm_survivors'
                     ? 'ai_swarm_survivors'
                     : initialArcadeGame === 'vice_leonida_world'
                     ? 'vice_leonida_world'
@@ -517,6 +524,19 @@ function GameContent() {
                     ? 'detective'
                     : undefined
                 }
+                onActiveGameChange={(nextGame) => {
+                  const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
+                  setInitialArcadeGame(cleanGame);
+                  if (cleanGame === 'doomsday_protocol') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/doomsday-protocol/en/' : '/arcade/doomsday-protocol/');
+                  } else if (cleanGame === 'vice_leonida_clicker') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/vice-leonida-clicker/en/' : '/arcade/vice-leonida-clicker/');
+                  } else if (cleanGame === 'vice_leonida') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/vice-leonida-gta6/en/' : '/arcade/vice-leonida-gta6/');
+                  } else if (!cleanGame) {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/en/' : '/arcade/');
+                  }
+                }}
                 onBackToCatalog={() => navigateToView('catalog')}
                 onOpenDuel={() => navigateToView('duel')}
               />
@@ -624,13 +644,18 @@ function GameContent() {
                 studentName={studentName}
                 initialLaunchWorld={leonidaAutoLaunch}
                 onBackToCatalog={() => navigateToView('catalog')}
+                onOpenSyndicateClicker={() => {
+                  setInitialArcadeGame('vice_leonida_clicker');
+                  window.history.pushState({}, '', lang === 'en' ? '/arcade/vice-leonida-clicker/en/' : '/arcade/vice-leonida-clicker/');
+                  setView('arcade');
+                }}
                 onOpenCyberRunner={() => {
                   setInitialArcadeGame('vice_leonida');
-                  window.history.pushState({}, '', '/arcade?game=vice_leonida');
+                  window.history.pushState({}, '', lang === 'en' ? '/arcade/vice-leonida-gta6/en/' : '/arcade/vice-leonida-gta6/');
                   setView('arcade');
                 }}
                 onOpenLeonidaDuel={() => {
-                  window.history.pushState({}, '', '/duel?mode=vice_leonida_duel');
+                  window.history.pushState({}, '', lang === 'en' ? '/duel/vice-leonida-1v1/en/' : '/duel/vice-leonida-1v1/');
                   setView('duel');
                 }}
                 onSelectMission={handleSelectMission}

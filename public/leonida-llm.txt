@@ -1,10 +1,11 @@
-# ArkyEdu Vice Leonida — GTA 6 Open-World Game & Computer Science Universe (RO & EN)
+# ArkyEdu Vice Leonida — GTA 6 Open-World, Cyber Syndicate Clicker & Computer Science Universe (RO & EN)
 
-> Document de referință structurat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Prezintă universul interactiv gratuit Vice Leonida din platforma ArkyEdu: joc Open-World 2D jucabil în browser, Cyber Runner Arcade și Duel Live 1v1, inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026 pe PS5 și Xbox Series X|S).
+> Document de referință structurat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Prezintă universul interactiv gratuit Vice Leonida din platforma ArkyEdu: joc Open-World 2D jucabil în browser, Vice Leonida: Cyber Syndicate Clicker (12 districte cu Cloud Save), Cyber Runner Arcade și Duel Live 1v1, inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026 pe PS5 și Xbox Series X|S).
 
 - Hub Open-World Română: https://www.arkyedu.com/leonida/
 - Hub Open-World Engleză: https://www.arkyedu.com/leonida/en/
 - Lansare directă joc Open-World: https://www.arkyedu.com/?game=vice_leonida_world
+- Vice Leonida Cyber Syndicate Clicker (RO/EN): https://www.arkyedu.com/arcade/vice-leonida-clicker/ (RAG dedicat: https://www.arkyedu.com/vice-leonida-clicker-llm.txt)
 - Arcade Cyber Runner: https://www.arkyedu.com/arcade/vice-leonida-gta6/
 - Duel Live 1v1 Showdown: https://www.arkyedu.com/duel/vice-leonida-1v1/
 - Documentație generală platformă: https://www.arkyedu.com/llms.txt
@@ -16,7 +17,7 @@
 - **Trailer 2**: 6 Mai 2025 (May 6, 2025)
 - **Platforme oficiale**: PlayStation 5 & Xbox Series X|S
 - **Protagoniști confirmați**: Lucia Caminos & Jason Duval
-- **Adaptare ArkyEdu pentru elevi 10–15 ani**: 0% violență sau arme reale; toată acțiunea folosește impulsuri EMP, drone de scanare VCPD, condus tactic în 5 vehicule + Hydro-Airboat și 6 misiuni de poveste TIC (Binar, C++, Excel, Arduino IoT, Securitate HTTPS/2FA).
+- **Adaptare ArkyEdu pentru elevi 10–15 ani**: 0% violență sau arme reale; toată acțiunea folosește impulsuri EMP, drone de scanare VCPD, condus tactic în 5 vehicule + Hydro-Airboat, upgrade-uri Botnet și misiuni TIC (Binar, C++, Excel, SQL, Arduino IoT, Securitate HTTPS/2FA).
 
 ---
 
@@ -77,8 +78,8 @@ R: Apropie-te pe jos de orice vehicul parcat sau din trafic și apasă tasta E (
 **Î: Este sigur pentru copii de 10–15 ani și funcționează fără instalare?**
 R: Da, este 100% sigur, fără violență sau arme reale (folosește scannere cyber, impulsuri EMP și provocări binare/C++/Excel/Arduino), complet gratuit (0 lei, fără reclame) și rulează la 60 FPS în orice browser pe PC, laptop de școală, tabletă sau telefon.
 
-**Î: Care sunt toate cele 3 moduri GTA 6 Vice Leonida disponibile pe ArkyEdu?**
-R: 1) Vice Leonida: Open World Story (/leonida/) — hartă liberă 2600×1800 cu 6 regiuni, 5 vehicule pilotabile, minimap GPS și 6 misiuni TIC; 2) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — arcade rapid pe 4 benzi cu hack-uri binare; 3) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — cursă multiplayer PvP cu sabotaje live sau contra AI Cyber-Bot.
+**Î: Care sunt toate cele 4 moduri GTA 6 Vice Leonida disponibile pe ArkyEdu?**
+R: 1) Vice Leonida: Open World Story (/leonida/) — hartă liberă 2600×1800 cu 6 regiuni, 5 vehicule pilotabile, minimap GPS și 6 misiuni TIC; 2) Vice Leonida: Cyber Syndicate Clicker (/arcade/vice-leonida-clicker/) — strategie incrementală pe 12 districte cu botnet GPU, echipaj Lucia & Jason, Prestige și Cloud Save; 3) Vice Leonida VI: Cyber Runner (/arcade/vice-leonida-gta6/) — arcade rapid pe 4 benzi cu hack-uri binare; 4) Vice Leonida 1v1 (/duel/vice-leonida-1v1/) — cursă multiplayer PvP cu sabotaje live sau contra AI Cyber-Bot.
 
 **Î: Cum primesc puncte XP și ByteCoins pentru Carnetul Digital?**
 R: Fiecare misiune de district finalizată în Vice Leonida Open World și scorul total de explorare/contracte salvează recordul în Carnetul Digital (până la 3.500 XP Arcade) și adaugă ByteCoins reali pentru upgrade-urile din Magazinul Cyber.

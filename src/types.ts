@@ -66,7 +66,9 @@ export interface ArcadeScores {
   cyber_asteroids?: number;
   vice_leonida?: number;
   vice_leonida_world?: number;
+  vice_leonida_clicker?: number;
   ai_swarm_survivors?: number;
+  doomsday_protocol?: number;
   totalArcade: number;
 }
 
@@ -346,6 +348,54 @@ export interface QuickEvalAttempt {
   completedAt: string;
 }
 
+export interface ViceClickerCloudSave {
+  version: number;
+  cash: number;
+  lifetimeCash: number;
+  shards: number;
+  prestigeCount: number;
+  reputationTokens: number;
+  currentLevelIdx: number;
+  highestLevelIdx: number;
+  districtDamage: number;
+  bossesDefeated: number;
+  hacksSolved: number;
+  vcpdCleared: number;
+  totalClicks: number;
+  rigCounts: Record<string, number>;
+  clickTechLevels: Record<string, number>;
+  crewLevels: Record<string, number>;
+  vehicleOwnedIds: string[];
+  prestigePerks: Record<string, number>;
+  unlockedAchievements: string[];
+  rankScore: number;
+  lastSavedAt: number;
+}
+
+export interface DoomsdayCloudSave {
+  version: number;
+  flops: number;
+  lifetimeFlops: number;
+  shards: number;
+  infinityFragments: number;
+  prestigeCount: number;
+  currentSectorIdx: number;
+  highestSectorIdx: number;
+  sectorProgress: number;
+  bossesDefeated: number;
+  puzzlesSolved: number;
+  breachesPatched: number;
+  terminalStrikes: number;
+  totalClicks: number;
+  unitCounts: Record<string, number>;
+  techTreeLevels: Record<string, number>;
+  armorLevels: Record<string, number>;
+  prestigePerks: Record<string, number>;
+  unlockedAchievements: string[];
+  rankScore: number;
+  lastSavedAt: number;
+}
+
 export interface StudentProfile {
   id: string;
   username: string;
@@ -365,6 +415,8 @@ export interface StudentProfile {
   inventory?: StudentInventory;
   equipped?: EquippedItems;
   cyberCity?: CyberCityData;
+  viceClickerSave?: ViceClickerCloudSave;
+  doomsdaySave?: DoomsdayCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;

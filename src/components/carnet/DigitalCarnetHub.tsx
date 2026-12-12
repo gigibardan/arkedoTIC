@@ -360,7 +360,9 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       cyber_asteroids: 'arkyedu_highscore_cyber_asteroids',
       vice_leonida: 'arkyedu_highscore_vice_leonida',
       vice_leonida_world: 'arkyedu_highscore_vice_leonida_world',
+      vice_leonida_clicker: 'arkyedu_highscore_vice_leonida_clicker',
       ai_swarm_survivors: 'arkyedu_highscore_ai_swarm_survivors',
+      doomsday_protocol: 'arkyedu_highscore_doomsday_protocol',
     };
     for (const [k, lsKey] of Object.entries(localKeyMap)) {
       if (!lsKey) continue;

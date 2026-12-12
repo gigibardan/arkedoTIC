@@ -40,6 +40,7 @@ interface LeonidaUniverseHubProps {
   onBackToCatalog: () => void;
   onOpenCyberRunner: () => void;
   onOpenLeonidaDuel: () => void;
+  onOpenSyndicateClicker?: () => void;
   onSelectMission: (missionId: AllMissionId) => void;
   initialLaunchWorld?: boolean;
 }
@@ -58,6 +59,7 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
   onBackToCatalog,
   onOpenCyberRunner,
   onOpenLeonidaDuel,
+  onOpenSyndicateClicker,
   onSelectMission,
   initialLaunchWorld = false,
 }) => {
@@ -124,8 +126,8 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
                 {isEn
-                  ? 'Explore all 6 official State of Leonida districts inspired by Grand Theft Auto VI (launched Nov 19, 2026) across 3 playable browser experiences: 2D Open-World Sandbox with Lucia Caminos & Jason Duval, Cyber Runner Arcade, and 1v1 Live PvP Showdown.'
-                  : 'Explorează toate cele 6 regiuni din Statul Leonida inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026) în 3 moduri jucabile gratuit direct în browser: Sandbox Open-World 2D cu Lucia Caminos & Jason Duval, Cyber Runner Arcade și Duel Live 1v1.'}
+                  ? 'Explore all 6 official State of Leonida districts inspired by Grand Theft Auto VI (launched Nov 19, 2026) across 4 playable browser experiences: 2D Open-World Sandbox with Lucia Caminos & Jason Duval, Cyber Syndicate Clicker (12 Districts + Cloud Save), Cyber Runner Arcade, and 1v1 Live PvP Showdown.'
+                  : 'Explorează toate cele 6 regiuni din Statul Leonida inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026) în 4 moduri jucabile gratuit direct în browser: Sandbox Open-World 2D cu Lucia Caminos & Jason Duval, Cyber Syndicate Clicker (12 Nivele + Cloud), Cyber Runner Arcade și Duel Live 1v1.'}
               </p>
             </div>
 
@@ -142,6 +144,20 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
                 <Play className="w-4 h-4 fill-white shrink-0" />
                 <span>{isEn ? 'Play 2D Open-World Now' : 'Joacă Open-World 2D Acum'}</span>
               </button>
+
+              {onOpenSyndicateClicker && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    onOpenSyndicateClicker();
+                  }}
+                  className="col-span-2 sm:col-span-1 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 hover:bg-slate-800 text-fuchsia-200 border border-fuchsia-500/40 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Sparkles className="w-4 h-4 text-fuchsia-400 shrink-0" />
+                  <span>{isEn ? 'Syndicate Clicker' : 'Syndicate Clicker'}</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -216,12 +232,12 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h2 id="leonida-modes-heading" className="text-xl sm:text-2xl font-black text-white font-heading">
-              {isEn ? '3 Playable GTA 6 Tech Experiences' : 'Cele 3 Experiențe Jucabile GTA 6 Tech'}
+              {isEn ? '4 Playable GTA 6 Tech Experiences' : 'Cele 4 Experiențe Jucabile GTA 6 Tech'}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
               {isEn
-                ? 'Choose between free-roam Open-World exploration, high-speed lane arcade, or head-to-head multiplayer.'
-                : 'Alege între explorarea liberă Open-World, cursa rapidă arcade sau duelul competitiv 1v1 contra colegilor și AI.'}
+                ? 'Choose between free-roam Open-World exploration, deep 12-district Clicker tycoon, high-speed lane arcade, or head-to-head multiplayer.'
+                : 'Alege între explorarea liberă Open-World, imperiul clicker pe 12 districte, cursa rapidă arcade sau duelul competitiv 1v1.'}
             </p>
           </div>
           <span className="text-xs font-mono text-slate-400 tabular-nums">
@@ -229,7 +245,7 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <article className="bg-slate-900/90 border-2 border-fuchsia-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-xl">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs font-mono">
@@ -318,6 +334,42 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
             >
               <Swords className="w-4 h-4" />
               <span>{isEn ? 'Enter 1v1 Arena' : 'Intră în Arena 1v1'}</span>
+            </button>
+          </article>
+
+          <article className="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-amber-300 font-bold">
+                  {isEn ? 'MODE 04 · STRATEGY CLICKER' : 'MOD 04 · STRATEGY CLICKER'}
+                </span>
+                <span className="text-emerald-300 tabular-nums">12 Levels · Cloud</span>
+              </div>
+              <h3 className="text-lg font-black text-white font-heading">
+                Vice Leonida: Cyber Syndicate Clicker
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isEn
+                  ? 'Conquer 12 Leonida districts, scale 10 GPU botnets, train 6 GTA 6 crew allies, trigger Cyber-Reboot Prestige, and save your empire in Cloud with a fair 3,000 XP rank.'
+                  : 'Cucerește 12 districte din Leonida, extinde 10 rig-uri Botnet GPU, recrutează 6 aliați GTA 6, activează Prestige și salvează progresul în Cloud cu XP echitabil (max 3.000 XP).'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                if (onOpenSyndicateClicker) {
+                  onOpenSyndicateClicker();
+                } else {
+                  window.location.href = isEn
+                    ? '/?game=vice_leonida_clicker&lang=en'
+                    : '/?game=vice_leonida_clicker';
+                }
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-fuchsia-600 hover:from-amber-400 hover:to-fuchsia-500 text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>{isEn ? 'Launch Syndicate Clicker' : 'Pornește Syndicate Clicker'}</span>
             </button>
           </article>
         </div>
@@ -687,14 +739,30 @@ export const LeonidaUniverseHub: React.FC<LeonidaUniverseHubProps> = ({
                 : 'Fără reclame, fără arme reale, 100% gratuit pe calculatoare școlare, laptopuri și telefoane.'}
             </span>
           </div>
-          <a
-            href="/leonida-llm.txt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-mono text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
-          >
-            leonida-llm.txt (RAG Index)
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={isEn ? '/arcade/vice-leonida-clicker/en/' : '/arcade/vice-leonida-clicker/'}
+              className="text-xs font-mono text-fuchsia-300 hover:text-fuchsia-200 underline underline-offset-2"
+            >
+              {isEn ? 'Syndicate Clicker Guide' : 'Ghid Syndicate Clicker'}
+            </a>
+            <a
+              href="/vice-leonida-clicker-llm.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2"
+            >
+              vice-leonida-clicker-llm.txt
+            </a>
+            <a
+              href="/leonida-llm.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-mono text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
+            >
+              leonida-llm.txt (RAG Index)
+            </a>
+          </div>
         </div>
       </section>
     </div>

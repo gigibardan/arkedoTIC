@@ -169,6 +169,34 @@
   query = { lang = "en" }
 
 [[redirects]]
+  from = "/arcade/doomsday-protocol/"
+  to = "/arcade/doomsday-protocol/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/doomsday-protocol"
+  to = "/arcade/doomsday-protocol/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/vice-leonida-clicker/"
+  to = "/arcade/vice-leonida-clicker/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/vice-leonida-clicker"
+  to = "/arcade/vice-leonida-clicker/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
   from = "/duel/"
   to = "/duel/en/"
   status = 301
@@ -493,6 +521,20 @@
 
 [[headers]]
   for = "/leonida-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/doomsday-protocol-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/vice-leonida-clicker-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

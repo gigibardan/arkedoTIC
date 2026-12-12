@@ -155,8 +155,8 @@ export async function updateDynamicSeo(
     : 'ArkyEdu – Educație TIC, Coding & Robotică Copii (V–VIII)';
 
   let description = isEn
-    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 31 arcade games & 21+ 1v1 duels.'
-    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 31 jocuri arcade și 21+ dueluri 1v1.';
+    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 33 arcade games & 21+ 1v1 duels.'
+    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 33 jocuri arcade și 21+ dueluri 1v1.';
 
   let canonicalUrl = isEn ? `${BASE_URL}/en/` : `${BASE_URL}/`;
   let hreflangRoUrl: string | null = `${BASE_URL}/`;
@@ -248,7 +248,183 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'vice_leonida') {
+    if (arcadeGame === 'doomsday_protocol') {
+      title = isEn
+        ? 'Doomsday Protocol: Multiverse Compute Clicker | ArkyEdu'
+        : 'Doomsday Protocol: Joc Clicker Multivers & Cyber | ArkyEdu';
+      description = isEn
+        ? 'Play Doomsday Protocol free in browser! Scale Quantum Compute FLOPS, patch Multiverse Firewall breaches, fight 60s Bosses via Linux commands & unlock Cloud Save.'
+        : 'Joacă gratuit Doomsday Protocol! Crește puterea FLOPS, închide breșe Firewall, înfruntă Boși Doomsday cu comenzi Linux & puzzle Binar, cu Armură & Cloud Save!';
+      hreflangRoUrl = `${BASE_URL}/arcade/doomsday-protocol/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/doomsday-protocol/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Doomsday Protocol: Multiverse Core Clicker',
+            alternateName: [
+              'Doomsday Protocol Clicker',
+              'Multiverse Compute & Cyber Defense Clicker ArkyEdu',
+              'Avengers Doomsday Inspired CS Clicker',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-doomsday-protocol.jpg`,
+            genre: ['Clicker', 'Idle Strategy', 'Educational', 'Cyber Defense'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Doomsday Protocol: Multiverse Core', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Doomsday Protocol combine clicker strategy with Computer Science?'
+                  : 'Cum combină Doomsday Protocol jocul clicker cu informatica și TIC?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Students scale Hardware, Autonomous Bots & 6G Cloud FLOPS, upgrade Armor via Sorting, Binary Search, Machine Learning & Cryptography, solve 4/5-bit Binary & Boolean Logic Overheats, and execute real Linux Terminal commands against 60s Bosses.'
+                    : 'Elevii construiesc unități Hardware/Boți/Cloud, modernizează Armura prin Algoritmi de Sortare, Căutare Binară, Machine Learning și Criptografie, rezolvă puzzle-uri Binare & Porți Logice la Overheat și rulează comenzi Linux pe Boși.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'Is Leaderboard XP fair compared to trillions of in-game FLOPS?'
+                  : 'De ce este scorul pe clasament echitabil față de trilioanele de FLOPS din joc?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'In-game FLOPS grow rapidly into billions and trillions for exciting progression, while global Rank XP scales logarithmically across Sectors, Bosses, Logic Puzzles, Terminal Strikes, and Multiverse Resets up to a fair 3,000 XP cap.'
+                    : 'Puterea FLOPS crește la miliarde și trilioane în interiorul jocului pentru adrenalină, însă punctajul din clasamentul ArkyEdu are plafon echitabil de 3.000 XP calculat din Sectoare, Boși, Puzzle-uri și Prestige.',
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'vice_leonida_clicker') {
+      title = isEn
+        ? 'Vice Leonida Clicker: GTA 6 Cyber Syndicate Game | ArkyEdu'
+        : 'Vice Leonida Clicker: Joc GTA 6 Cyber Syndicate | ArkyEdu';
+      description = isEn
+        ? 'Play Vice Leonida: Cyber Syndicate Clicker free in browser! Conquer 12 GTA 6 districts with Lucia & Jason, GPU botnets, VCPD Heat, Prestige & fair Cloud Save.'
+        : 'Joacă gratuit Vice Leonida: Cyber Syndicate Clicker! Cucerește 12 districte GTA 6 cu Lucia & Jason, botnet GPU, VCPD Heat, Prestige, Cloud Save & XP echitabil.';
+      hreflangRoUrl = `${BASE_URL}/arcade/vice-leonida-clicker/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/vice-leonida-clicker/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Vice Leonida: Cyber Syndicate Clicker',
+            alternateName: [
+              'Vice Leonida Clicker GTA 6',
+              'GTA 6 Cyber Syndicate Clicker ArkyEdu',
+              'Vice Leonida Idle Tech Tycoon',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-vice-leonida-clicker.jpg`,
+            genre: ['Clicker', 'Incremental Strategy', 'Educational', 'Cyberpunk Tycoon'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            character: [
+              { '@type': 'Person', name: 'Lucia Caminos' },
+              { '@type': 'Person', name: 'Jason Duval' },
+              { '@type': 'Person', name: 'Cal Hampton' },
+              { '@type': 'Person', name: 'Boobie Ike' },
+              { '@type': 'Person', name: "Dre'Quan Priest" },
+              { '@type': 'Person', name: 'Raul Bautista' },
+            ],
+            gameLocation: {
+              '@type': 'Place',
+              name: 'State of Leonida (Ocean Beach, Vice Beach, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga, Vice City, Leonida Quantum Citadel)',
+            },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Vice Leonida: Cyber Syndicate Clicker', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Cloud Save work in Vice Leonida: Cyber Syndicate Clicker?'
+                  : 'Cum funcționează salvarea în Cloud în Vice Leonida: Cyber Syndicate Clicker?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'When signed into a student account, your 12-district progress, botnet rigs, crew levels, vehicles, Prestige perks, and offline earnings sync automatically to Firestore Cloud every 18 seconds and on major purchases.'
+                    : 'Dacă ești conectat cu contul de elev, progresul pe cele 12 districte, rig-urile Botnet, echipajul Lucia & Jason, vehiculele, perk-urile Prestige și câștigul offline se salvează automat în Firestore Cloud.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'Why is the leaderboard XP capped fairly compared to in-game ViceCredits?'
+                  : 'De ce este echitabil scorul din clasament față de milioanele de ViceCredits din joc?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'In-game ViceCredits scale into trillions for addictive clicker progression, while ArkyEdu Rank XP uses a balanced milestone score capped at 3,000 XP so clicker players compete fairly alongside all 33 Arcade games.'
+                    : 'Creditele $V din joc urcă până la trilioane pentru o progresie captivantă, însă XP-ul oficial pentru clasament este calculat logaritmic din districte, boși, hack-uri ICT și Prestige (maxim 3.000 XP) ca să fie 100% echitabil.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'What ICT and coding skills do students practice while playing?'
+                  : 'Ce noțiuni de TIC și programare exersează elevii în timp ce se joacă?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Breaking VCPD Cyber-Heat raids and Terminal Breaches teaches 4-bit binary conversion, XOR logic gates, HTTPS port 443, anti-phishing URL detection, C++ modulo & loops, SQL WHERE filters, Arduino pinMode, and RAM vs NVMe storage.'
+                    : 'Evenimentele VCPD Counter-Hack și Terminal Breaches antrenează conversii binare pe 4 biți, porți logice XOR, portul HTTPS 443, detecția linkurilor phishing, C++ modulo/bucle, interogări SQL WHERE, Arduino și hardware RAM/SSD.',
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'vice_leonida') {
       title = isEn
         ? 'Vice Leonida VI: Cyber Runner – GTA 6 Tech Arcade Game | ArkyEdu'
         : 'Vice Leonida VI: Cyber Runner – Joc Arcade GTA 6 TIC | ArkyEdu';
@@ -305,11 +481,11 @@ export async function updateDynamicSeo(
       };
     } else {
       title = isEn
-        ? 'ICT Educational Arcade: 31 Retro, Open-World & Roguelike Games | ArkyEdu'
-        : 'Arcade TIC: 31 Jocuri Educative, Open-World & Roguelike | ArkyEdu';
+        ? 'ICT Educational Arcade: 33 Retro, Open-World & Clicker Games | ArkyEdu'
+        : 'Arcade TIC: 33 Jocuri Educative, Open-World & Clicker | ArkyEdu';
       description = isEn
-        ? 'Play 31 free educational retro, roguelike & open-world games: AI Swarm Survivors, Vice Leonida Open-World (GTA 6), Cyber Pac-Man, Arkanoid, Frogger & PC Builder.'
-        : '31 mini-jocuri arcade gratuite pentru educație digitală: AI Swarm Survivors Roguelike, Vice Leonida Open-World (GTA 6), Pac-Man, Arkanoid, Frogger & PC Builder.';
+        ? 'Play 33 free educational retro, clicker, roguelike & open-world games: Doomsday Protocol, Vice Leonida Syndicate Clicker, AI Swarm Survivors, Pac-Man & PC Builder.'
+        : '33 mini-jocuri arcade gratuite pentru educație digitală: Doomsday Protocol Multiverse Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.';
       hreflangRoUrl = `${BASE_URL}/arcade/`;
       hreflangEnUrl = `${BASE_URL}/arcade/en/`;
       hreflangXDefaultUrl = hreflangRoUrl;
@@ -801,9 +977,13 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'leonida' ||
-    (view === 'arcade' && arcadeGame === 'vice_leonida') ||
-    (view === 'duel' && duelMode === 'vice_leonida_duel')
+    view === 'arcade' && arcadeGame === 'doomsday_protocol'
+      ? `${BASE_URL}/assets/og-doomsday-protocol.jpg`
+      : view === 'arcade' && arcadeGame === 'vice_leonida_clicker'
+      ? `${BASE_URL}/assets/og-vice-leonida-clicker.jpg`
+      : view === 'leonida' ||
+        (view === 'arcade' && arcadeGame === 'vice_leonida') ||
+        (view === 'duel' && duelMode === 'vice_leonida_duel')
       ? `${BASE_URL}/assets/leonida-hero.jpg`
       : view === 'ailab'
       ? `${BASE_URL}/assets/ai-lab-hero.jpg`

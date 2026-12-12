@@ -204,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-amber-300 text-slate-300 transition-colors flex items-center gap-2 text-left w-full group py-1 cursor-pointer"
                 >
                   <Gamepad2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>{lang === 'en' ? 'Arcade Hub (31 Games)' : 'Sala Arcade (31 Mini-jocuri)'}</span>
+                  <span>{lang === 'en' ? 'Arcade Hub (32 Games)' : 'Sala Arcade (32 Mini-jocuri)'}</span>
                 </button>
               </li>
               <li>

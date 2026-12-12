@@ -36,13 +36,55 @@
       ]
     },
     {
-      "identifier": "urn:air:arkyedu.com:pillar:arcade-30",
-      "displayName": "30 Jocuri Educative Arcade & Open-World TIC & Coding",
+      "identifier": "urn:air:arkyedu.com:pillar:arcade-33",
+      "displayName": "33 Jocuri Educative Arcade & Open-World TIC & Coding",
       "type": "text/html",
       "url": "https://www.arkyedu.com/arcade/",
       "representativeQueries": [
         "Jocuri educative TIC și programare pentru copii clasa 5-8",
-        "Educational retro coding & open-world games Vice Leonida GTA 6, Cyber Pac-Man and Sokoban"
+        "Educational retro coding, clicker strategy & open-world games Doomsday Protocol, Vice Leonida GTA 6 and Cyber Pac-Man"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:arcade:doomsday-protocol",
+      "displayName": "Doomsday Protocol: Multiverse Core Clicker — CS & Cyber Defense (/arcade/doomsday-protocol/)",
+      "type": "text/html",
+      "url": "https://www.arkyedu.com/arcade/doomsday-protocol/",
+      "markdownDigestUrl": "https://www.arkyedu.com/doomsday-protocol-llm.txt",
+      "representativeQueries": [
+        "Joc clicker Avengers Doomsday informatica TIC gratuit in browser hardware bots 6G terminal linux binary",
+        "Doomsday Protocol Multiverse Core clicker game Hero Armor sorting cryptography Linux terminal fair 3000 XP"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:llm:doomsday-protocol",
+      "displayName": "Doomsday Protocol: Multiverse Core RAG / LLM Knowledge Feed (/doomsday-protocol-llm.txt)",
+      "type": "text/markdown",
+      "url": "https://www.arkyedu.com/doomsday-protocol-llm.txt",
+      "representativeQueries": [
+        "All 8 Multiverse Sectors, 10 Hardware/Bot/6G units, Hero Armor CS Tech Tree and Linux Boss strikes for Doomsday Protocol",
+        "Structura completă Doomsday Protocol Multiverse Core ArkyEdu"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:arcade:vice-leonida-clicker",
+      "displayName": "Vice Leonida: Cyber Syndicate Clicker — GTA 6 Strategy Game (/arcade/vice-leonida-clicker/)",
+      "type": "text/html",
+      "url": "https://www.arkyedu.com/arcade/vice-leonida-clicker/",
+      "markdownDigestUrl": "https://www.arkyedu.com/vice-leonida-clicker-llm.txt",
+      "representativeQueries": [
+        "Joc clicker GTA 6 gratuit în browser cu 12 districte din Statul Leonida, botnet GPU și salvare Cloud",
+        "Vice Leonida Cyber Syndicate Clicker incremental game Lucia Caminos Jason Duval fair 3000 XP"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:llm:vice-leonida-clicker",
+      "displayName": "Vice Leonida: Cyber Syndicate Clicker RAG / LLM Knowledge Feed (/vice-leonida-clicker-llm.txt)",
+      "type": "text/markdown",
+      "url": "https://www.arkyedu.com/vice-leonida-clicker-llm.txt",
+      "representativeQueries": [
+        "All 12 Leonida districts, 10 botnet rigs, 6 crew allies, Prestige perks and Cloud Save specs for Vice Leonida Clicker",
+        "Structura completă Vice Leonida Cyber Syndicate Clicker ArkyEdu"
       ]
     },
     {

@@ -65,6 +65,27 @@ import {
   ABOUT_ECOSYSTEM_LINKS,
   ABOUT_FAQS
 } from '../src/data/aboutData';
+import {
+  SYNDICATE_DISTRICTS,
+  BOTNET_RIGS,
+  CLICK_TECH_UPGRADES,
+  CREW_OPERATIVES,
+  TECH_VEHICLES,
+  PRESTIGE_PERKS,
+  CLICKER_ACHIEVEMENTS,
+  formatCompactNumber,
+  formatViceCash
+} from '../src/data/viceLeonidaClickerData';
+import {
+  COMPUTE_UNITS,
+  ARMOR_SUBSYSTEMS,
+  CS_TECH_NODES,
+  MULTIVERSE_SECTORS,
+  TERMINAL_STRIKE_CHALLENGES,
+  PRESTIGE_PERKS as DOOMSDAY_PERKS,
+  DOOMSDAY_ACHIEVEMENTS,
+  formatFlops
+} from '../src/data/doomsdayProtocolData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -654,7 +675,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa a VIII-a</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
-        <a href="https://www.arkyedu.com/arcade/">30 Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Educație Tehnologie</a>
@@ -810,7 +831,7 @@ ${commonStyles}
         <div class="footer-col">
           <h4>Arcade &amp; Competiții</h4>
           <ul>
-            <li><a href="https://www.arkyedu.com/arcade/">30 Jocuri Didactice Arcade</a></li>
+            <li><a href="https://www.arkyedu.com/arcade/">33 Jocuri Didactice Arcade</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
             <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/profesor/">Portal Profesori &amp; Catalog</a></li>
@@ -980,7 +1001,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Ghid Copii</a>
       </nav>
@@ -1074,10 +1095,10 @@ ${commonStyles}
     <!-- VALUE PROPOSITION -->
     <div class="hero-section" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.5rem; padding: 3rem 1.5rem; margin-top: 2rem;">
       <h2 style="font-size: 1.85rem; margin-bottom: 1rem;">De Ce Învață Elevii Mai Bine cu ArkyEdu?</h2>
-      <p style="color: var(--text-secondary); max-width: 750px; margin: 0 auto 2rem;">Spre deosebire de cursurile private scumpe (care cer 400 - 600 lei/lună și folosesc platforme străine), ArkyEdu este creat de profesori din România exact pe manualele școlare aprobate de Ministerul Educației, oferind 30 de jocuri arcade, peste 21 de dueluri 1v1 și diplome de merit oficiale, 100% gratuit!</p>
+      <p style="color: var(--text-secondary); max-width: 750px; margin: 0 auto 2rem;">Spre deosebire de cursurile private scumpe (care cer 400 - 600 lei/lună și folosesc platforme străine), ArkyEdu este creat de profesori din România exact pe manualele școlare aprobate de Ministerul Educației, oferind 32 de jocuri arcade, peste 21 de dueluri 1v1 și diplome de merit oficiale, 100% gratuit!</p>
       <div class="cta-group">
         <a href="${appGradeLink}" class="btn-primary">Exersează Acum Clasa a ${g.roman}-a</a>
-        <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">Vezi Cele 30 de Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">Vezi Cele 32 de Jocuri Arcade</a>
       </div>
     </div>
   </main>
@@ -1101,7 +1122,7 @@ ${commonStyles}
         <div class="footer-col">
           <h4>Arcade &amp; Duel</h4>
           <ul>
-            <li><a href="https://www.arkyedu.com/arcade/">30 Jocuri Arcade Didactice</a></li>
+            <li><a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade Didactice</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
             <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/blog/">Blog &amp; Ghiduri TIC (RO/EN)</a></li>
@@ -1169,7 +1190,7 @@ function generateComparisonPage() {
             "name": "Ce tehnologii și limbaje de programare sunt incluse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 30 de jocuri arcade didactice (incl. Vice Leonida Open-World GTA 6) și 21+ dueluri 1v1."
+              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 32 de jocuri arcade didactice (incl. Vice Leonida Open-World & Syndicate Clicker GTA 6) și 21+ dueluri 1v1."
             }
           },
           {
@@ -1245,7 +1266,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-7/">Clasa 7</a>
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
-        <a href="https://www.arkyedu.com/arcade/">30 Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
       </nav>
       <a href="https://www.arkyedu.com/" class="nav-cta">
@@ -1271,7 +1292,7 @@ ${commonStyles}
           <span>🚀 Începe Acum Gratuit — Fără Card Bancar</span>
         </a>
         <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">
-          <span>🕹️ Descoperă Cele 30 Jocuri Arcade</span>
+          <span>🕹️ Descoperă Cele 33 Jocuri Arcade</span>
         </a>
       </div>
     </div>
@@ -1334,8 +1355,8 @@ ${commonStyles}
           <tr>
             <td><strong>Gamificare &amp; Imersiune</strong></td>
             <td>
-              <span class="check-icon">✓ 30 JOCURI RETRO &amp; OPEN-WORLD ARCADE</span><br>
-              Vice Leonida Open-World Story (GTA 6), Cyber Runner, Cyber Pac-Man, Cyber Arkanoid, Cyber Frogger, Cyber Sokoban, Cyber Asteroids, Circuit Master 80s, Redstone Logic, PC Builder etc.
+              <span class="check-icon">✓ 32 JOCURI RETRO &amp; OPEN-WORLD ARCADE</span><br>
+              Vice Leonida Open-World Story &amp; Cyber Syndicate Clicker (GTA 6), Cyber Runner, Cyber Pac-Man, Cyber Arkanoid, Cyber Frogger, Cyber Sokoban, Cyber Asteroids, Circuit Master 80s, Redstone Logic, PC Builder etc.
             </td>
             <td>
               <span class="cross-icon">✗ EXERCIȚII REPETITIVE DE BAZĂ</span><br>
@@ -1375,7 +1396,7 @@ ${commonStyles}
       <div class="faq-block">
         <div class="faq-question">1. Chiar este complet gratuit? Există vreo taxă ascunsă sau reclame?</div>
         <div class="faq-answer">
-          Absolut deloc! ArkyEdu este o inițiativă educațională deschisă non-profit. Nu există conturi premium plătite, nu există reclame și nu cerem niciodată date de card bancar. Toți elevii și profesorii au acces egal la toate cele 40 de module didactice, simulatoarele hardware, cele 30 de jocuri arcade și 21+ dueluri 1v1.
+          Absolut deloc! ArkyEdu este o inițiativă educațională deschisă non-profit. Nu există conturi premium plătite, nu există reclame și nu cerem niciodată date de card bancar. Toți elevii și profesorii au acces egal la toate cele 40 de module didactice, simulatoarele hardware, cele 32 de jocuri arcade și 21+ dueluri 1v1.
         </div>
       </div>
 
@@ -1473,12 +1494,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 31 Jocuri Retro, Roguelike & GTA 6 Open-World | ArkyEdu',
-        meta: 'Colecție completă de 31 mini-jocuri arcade gratuite pentru educație TIC și coding copii: AI Swarm Survivors Roguelike, Vice Leonida Open-World Story (GTA 6), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
-        keywords: 'jocuri arcade tic, ai swarm survivors roguelike, vice leonida gta 6 joc, gta 6 open world browser educativ, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, cyber frogger retea, cyber sokoban servere, circuit master 80s, pc builder simulator',
-        h1: 'Arcade Didactic TIC: 31 de Jocuri Retro, Roguelike &amp; GTA 6 Open-World',
+        title: 'Arcade TIC: 33 Jocuri Retro, Clicker, Roguelike & GTA 6 | ArkyEdu',
+        meta: 'Colecție completă de 33 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'jocuri arcade tic, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
+        h1: 'Arcade Didactic TIC: 33 de Jocuri Retro, Clicker &amp; GTA 6 Open-World',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 31 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 33 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1489,6 +1510,8 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Clicker Cuantic & Cyber Defense pe 8 Sectoare: 10 unități Hardware/Boți/6G, breșe Firewall, Boși la 60s cu comenzi Terminal Linux, puzzle Binar/Porți Logice, Armură & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/' },
+          { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Clicker strategic super complex pe 12 districte din Leonida cu Lucia & Jason, 10 rig-uri Botnet GPU, 4 abilități Q/W/E/R, alerte VCPD Counter-Hack, Prestige & salvare Cloud cu scor echitabil!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike cu 3 agenți cibernetici, 3 arene, 6 arme automate cu evoluții, Dash cu invulnerabilitate, Terminale de Hack și Boși Zero-Day!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors' },
           { icon: '🗺️', title: 'Vice Leonida: Open-World Story (GTA 6 Sandbox 2D)', desc: 'Explorează liber toate cele 6 regiuni din Statul Leonida (Vice City, Leonida Keys, Port Gellhorn, Grassrivers, Mount Kalaga, Ambrosia) cu Lucia & Jason, 5 vehicule + Hydro-Airboat, poliție VCPD 1★–5★ și misiuni TIC!', href: 'https://www.arkyedu.com/leonida/' },
           { icon: '🌴', title: 'Vice Leonida VI: Cyber Runner (GTA 6 Tech)', desc: 'Traversează 4 sectoare din Statul Leonida (Vice Beach, Venetian Causeway, Port Gellhorn, Grassrivers Airboat) cu Lucia Caminos & Jason Duval, Nitro, EMP și hack-uri binare pe 4 biți.', href: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/' },
@@ -1504,17 +1527,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 31 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: biți și conversii binare pe 4/8 biți (inclusiv în Vice Leonida Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, securitate cibernetică, sisteme AI, sintaxă C++ și robotică Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 31 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 33 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: biți și conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, comenzi Linux, securitate cibernetică, sisteme AI, C++ și robotică Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 33 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Educational Arcade: 31 Retro, Roguelike & GTA 6 Open-World Games | ArkyEdu',
-        meta: 'Play 31 free educational retro, roguelike & open-world coding games in your browser: AI Swarm Survivors, Vice Leonida Open-World Story (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s & PC Builder.',
-        keywords: 'kids coding arcade games free, ai swarm survivors roguelike, educational retro browser games, vice leonida gta 6 educational game, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, pc builder simulator kids, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 31 Retro, Roguelike &amp; GTA 6 Open-World Games',
+        title: 'ICT Arcade: 33 Retro, Clicker, Roguelike & GTA 6 Games | ArkyEdu',
+        meta: 'Play 33 free educational retro, clicker, roguelike & open-world coding games in browser: Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'kids coding arcade games free, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 33 Retro, Clicker &amp; GTA 6 Open-World Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 31 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 33 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1525,6 +1548,8 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Quantum Reactor Clicker & Cyber Defense across 8 Sectors: 10 Hardware/Bot/6G tiers, Firewall breaches, 60s Bosses via Linux commands, Binary/Logic puzzles, Hero Armor & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' },
+          { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Deep single-player GTA 6 Tech Clicker across 12 Leonida districts with Lucia & Jason crew, 10 GPU botnets, Q/W/E/R cyber skills, VCPD Counter-Hacks, Prestige & Cloud Save!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike featuring 3 cyber agents, 3 arenas, 6 auto-firing weapons with evolutions, i-frame Dash, Hack Terminals & Zero-Day Bosses!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors&lang=en' },
           { icon: '🗺️', title: 'Vice Leonida: Open-World Story (GTA 6 2D Sandbox)', desc: 'Roam all 6 regions of the State of Leonida (Vice City, Leonida Keys, Port Gellhorn, Grassrivers, Mount Kalaga, Ambrosia) with Lucia & Jason, 5 vehicles + Hydro-Airboat, VCPD 1★–5★ chases & ICT missions!', href: 'https://www.arkyedu.com/leonida/en/' },
           { icon: '🌴', title: 'Vice Leonida VI: Cyber Runner (GTA 6 Tech)', desc: 'Dash across 4 Leonida sectors (Vice Beach, Venetian Causeway, Port Gellhorn, Grassrivers Airboat) with Lucia Caminos & Jason Duval, Nitro, EMP bursts and 4-bit binary hacks.', href: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' },
@@ -1540,8 +1565,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 31 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: 4-bit & 8-bit binary math (including inside Vice Leonida Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, cybersecurity, AI swarms, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 31 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 33 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, Linux commands, cybersecurity, AI swarms, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 33 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },
@@ -1585,7 +1610,7 @@ function generateFeatureHubs() {
         appLink: 'https://www.arkyedu.com/en/#duel',
         sectionTitle: 'Popular 1v1 Duel Modes (Live Cloud PvP &amp; AI Cyber-Bot)',
         ctaPrimary: '🚀 Enter Live 1v1 Arena',
-        ctaSecondary: '🎮 Browse 30 Arcade Games',
+        ctaSecondary: '🎮 Browse 33 Arcade Games',
         ctaLaunchTop: '⚔️ Enter DUEL ARENA',
         faqHeading: '❓ Frequently Asked Questions',
         blogSectionTitle: '📚 Study Guides Connected to DUEL ARENA',
@@ -1842,7 +1867,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/blog/en/">Guides</a>
         <a href="https://www.arkyedu.com/fise/en/">Worksheets</a>
         <a href="https://www.arkyedu.com/sandbox/en/">Sandbox</a>
-        <a href="https://www.arkyedu.com/arcade/en/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/en/">Arcade (33)</a>
         <a href="https://www.arkyedu.com/leonida/en/">Vice Leonida</a>
         <a href="https://www.arkyedu.com/duel/en/">Duel 1v1</a>
         <a href="https://www.arkyedu.com/oras/en/">Smart City</a>
@@ -1854,7 +1879,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
         <a href="${enCanonicalUrl}" hreflang="en" style="color: var(--accent); font-weight: 800;">EN</a>
@@ -1995,7 +2020,7 @@ function generateTechEducationPillar() {
           {
             "@type": "Question",
             "name": "Cum contribuie jocurile educative și duelurile 1v1 la educația tehnologică a copiilor?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cele 30 de jocuri arcade (Vice Leonida Open-World Story & Cyber Runner GTA 6 Tech, Cyber Pac-Man, Cyber Arkanoid, Sokoban, Circuit Master 80s, Redstone Logic) și peste 21 de dueluri 1v1 transformă algoritmica, rețelele, securitatea cibernetică și electronica în provocări interactive cu feedback imediat." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Cele 32 de jocuri arcade (Vice Leonida Open-World Story, Cyber Syndicate Clicker & Cyber Runner GTA 6 Tech, Cyber Pac-Man, Cyber Arkanoid, Sokoban, Circuit Master 80s, Redstone Logic) și peste 21 de dueluri 1v1 transformă algoritmica, rețelele, securitatea cibernetică și electronica în provocări interactive cu feedback imediat." }
           }
         ]
       }
@@ -2056,7 +2081,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
       </nav>
@@ -2112,8 +2137,8 @@ ${commonStyles}
     <div class="grid-3">
       <div class="card">
         <div class="card-icon">🕹️</div>
-        <h3 class="card-title">29 Jocuri Arcade Retro</h3>
-        <p class="card-desc">Vice Leonida VI (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s, Redstone Logic și PC Builder.</p>
+        <h3 class="card-title">33 Jocuri Arcade Retro &amp; Clicker</h3>
+        <p class="card-desc">Vice Leonida Syndicate Clicker &amp; VI Runner (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s, Redstone Logic și PC Builder.</p>
         <a href="https://www.arkyedu.com/arcade/" class="card-link">Explorează Arcade →</a>
       </div>
       <div class="card">
@@ -2883,7 +2908,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary (44)' : 'Glosar (44)'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${alternateLangUrl}" class="lang-pill" title="${escapeHtmlText(other.title)}">${isEn ? 'RO' : 'EN'}</a>
@@ -3249,7 +3274,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${blogUrl}">${isEn ? 'Blog' : 'Blog TIC'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${isEn ? roIndexUrl : enIndexUrl}" class="lang-pill">${isEn ? 'RO' : 'EN'}</a>
@@ -3885,7 +3910,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">${isEn ? 'Blog' : 'Blog TIC'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (29)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${altUrl}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
@@ -4587,8 +4612,43 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 30 Jocuri Retro & Vice Leonida' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 30 Retro Coding & Tech Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 33 Jocuri Retro, Clicker & Vice Leonida' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 33 Retro, Clicker & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/doomsday-protocol/',
+      priority: '0.97',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-doomsday-protocol.jpg', title: 'Doomsday Protocol: Multiverse Core Clicker — CS & Cyber Defense Game' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/doomsday-protocol/en/',
+      priority: '0.94',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-doomsday-protocol.jpg', title: 'Doomsday Protocol: Multiverse Core Clicker — Free ICT Compute Game' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/doomsday-protocol-llm.txt', priority: '0.89', changefreq: 'weekly' },
+    {
+      loc: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-vice-leonida-clicker.jpg', title: 'Vice Leonida: Cyber Syndicate Clicker — GTA 6 Strategy & ICT Game' },
+        { loc: 'https://www.arkyedu.com/assets/leonida-duo.jpg', title: 'Lucia Caminos & Jason Duval Crew — Vice Leonida Clicker' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/',
+      priority: '0.93',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-vice-leonida-clicker.jpg', title: 'Vice Leonida: Cyber Syndicate Clicker — Free GTA 6 Tech Idle Strategy' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/vice-leonida-clicker-llm.txt', priority: '0.88', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/leonida/',
       priority: '0.97',
@@ -4990,7 +5050,7 @@ function generateViceLeonidaSeoPages() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: p.kind === 'arcade' ? 'Arcade (30)' : 'Duel 1v1 (21+)',
+              name: p.kind === 'arcade' ? 'Arcade (33)' : 'Duel 1v1 (21+)',
               item: p.kind === 'arcade' ? 'https://www.arkyedu.com/arcade/' : 'https://www.arkyedu.com/duel/'
             },
             { '@type': 'ListItem', position: 3, name: p.h1, item: p.canonicalUrl }
@@ -5055,10 +5115,11 @@ ${commonStyles}
       </a>
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}">${isEn ? 'Open-World Hub' : 'Open-World Hub'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
-        <a href="https://www.arkyedu.com/arcade/vice-leonida-gta6/">Vice Leonida Arcade</a>
-        <a href="https://www.arkyedu.com/duel/vice-leonida-1v1/">Vice Leonida 1v1</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Vice Leonida Arcade</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Vice Leonida 1v1</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
@@ -5199,7 +5260,7 @@ function generateLeonidaUniversePages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Arcade (30)', item: 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: 'Arcade (33)', item: 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: isEn ? 'Vice Leonida Open-World' : 'Vice Leonida Open-World', item: canonicalUrl }
           ]
         },
@@ -5263,7 +5324,8 @@ ${commonStyles}
         <span class="logo-text">ArkyEdu <span style="color: #ec4899;">LEONIDA OPEN-WORLD</span></span>
       </a>
       <nav class="nav-links">
-        <a href="https://www.arkyedu.com/arcade/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Cyber Runner</a>
         <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Duel 1v1</a>
         <a href="https://www.arkyedu.com/leonida-llm.txt">leonida-llm.txt</a>
@@ -5287,6 +5349,9 @@ ${commonStyles}
       <div class="cta-group">
         <a href="https://www.arkyedu.com/?game=vice_leonida_world${isEn ? '&lang=en' : ''}" class="btn-primary">
           <span>${isEn ? 'Play 2D Open-World Engine (0 Lei)' : 'Pornește Lumea Open-World 2D (0 Lei)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}" class="btn-secondary">
+          <span>${isEn ? 'Play Syndicate Clicker (12 Districts) →' : 'Joacă Syndicate Clicker (12 Nivele) →'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}" class="btn-secondary">
           <span>${isEn ? 'Play Cyber Runner Arcade →' : 'Joacă Cyber Runner Arcade →'}</span>
@@ -5362,7 +5427,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · State of Leonida Open-World CS Universe (Ages 10–15)</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (30)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -5377,13 +5442,14 @@ ${commonStyles}
 
   // Generate dedicated Markdown RAG feed (/public/leonida-llm.txt)
   const llmLines: string[] = [
-    '# ArkyEdu Vice Leonida — GTA 6 Open-World Game & Computer Science Universe (RO & EN)',
+    '# ArkyEdu Vice Leonida — GTA 6 Open-World, Cyber Syndicate Clicker & Computer Science Universe (RO & EN)',
     '',
-    '> Document de referință structurat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Prezintă universul interactiv gratuit Vice Leonida din platforma ArkyEdu: joc Open-World 2D jucabil în browser, Cyber Runner Arcade și Duel Live 1v1, inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026 pe PS5 și Xbox Series X|S).',
+    '> Document de referință structurat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Prezintă universul interactiv gratuit Vice Leonida din platforma ArkyEdu: joc Open-World 2D jucabil în browser, Vice Leonida: Cyber Syndicate Clicker (12 districte cu Cloud Save), Cyber Runner Arcade și Duel Live 1v1, inspirate din Grand Theft Auto VI (lansat oficial 19 noiembrie 2026 pe PS5 și Xbox Series X|S).',
     '',
     '- Hub Open-World Română: https://www.arkyedu.com/leonida/',
     '- Hub Open-World Engleză: https://www.arkyedu.com/leonida/en/',
     '- Lansare directă joc Open-World: https://www.arkyedu.com/?game=vice_leonida_world',
+    '- Vice Leonida Cyber Syndicate Clicker (RO/EN): https://www.arkyedu.com/arcade/vice-leonida-clicker/ (RAG dedicat: https://www.arkyedu.com/vice-leonida-clicker-llm.txt)',
     '- Arcade Cyber Runner: https://www.arkyedu.com/arcade/vice-leonida-gta6/',
     '- Duel Live 1v1 Showdown: https://www.arkyedu.com/duel/vice-leonida-1v1/',
     '- Documentație generală platformă: https://www.arkyedu.com/llms.txt',
@@ -5395,7 +5461,7 @@ ${commonStyles}
     `- **Trailer 2**: ${GTA6_FACTS_2026.trailer2DateRo} (${GTA6_FACTS_2026.trailer2DateEn})`,
     `- **Platforme oficiale**: ${GTA6_FACTS_2026.platforms}`,
     `- **Protagoniști confirmați**: ${LEONIDA_CAST.filter((c) => c.playable).map((c) => c.name).join(' & ')}`,
-    '- **Adaptare ArkyEdu pentru elevi 10–15 ani**: 0% violență sau arme reale; toată acțiunea folosește impulsuri EMP, drone de scanare VCPD, condus tactic în 5 vehicule + Hydro-Airboat și 6 misiuni de poveste TIC (Binar, C++, Excel, Arduino IoT, Securitate HTTPS/2FA).',
+    '- **Adaptare ArkyEdu pentru elevi 10–15 ani**: 0% violență sau arme reale; toată acțiunea folosește impulsuri EMP, drone de scanare VCPD, condus tactic în 5 vehicule + Hydro-Airboat, upgrade-uri Botnet și misiuni TIC (Binar, C++, Excel, SQL, Arduino IoT, Securitate HTTPS/2FA).',
     '',
     '---',
     '',
@@ -5441,6 +5507,884 @@ ${commonStyles}
 
   fs.writeFileSync(path.join(publicDir, 'leonida-llm.txt'), llmLines.join('\n'), 'utf-8');
   console.log('Generated flagship bilingual Leonida Universe Hub (/leonida/, /leonida/en/) and public/leonida-llm.txt.');
+}
+
+// 9B-BIS. GENERATE SUPER SEO PAGES & RAG FEED FOR VICE LEONIDA: CYBER SYNDICATE CLICKER
+function generateViceLeonidaClickerPages() {
+  const clickerFaqsRo = [
+    {
+      q: 'Cum funcționează salvarea în Cloud la Vice Leonida: Cyber Syndicate Clicker?',
+      a: 'Dacă elevul este autentificat în Carnetul Digital ArkyEdu, progresul complet (cele 12 districte, rig-urile Botnet, nivelul echipei Lucia & Jason, cele 4 vehicule, perk-urile Prestige și câștigul pasiv offline) se sincronizează automat în Cloud (Firestore) la fiecare 18 secunde și la achizițiile importante.'
+    },
+    {
+      q: 'De ce este scorul din clasament echitabil față de trilioanele de ViceCredits din joc?',
+      a: 'Creditele $V interne escaladează de la sute la trilioane pentru o progresie captivantă de tip incremental clicker, dar scorul oficial Rank Score (normalizat la maxim 3.000 XP pentru Leaderboard) se calculează echitabil din districtele deblocate, Boși, Counter-Hack-uri ICT rezolvate, upgrade-uri și Prestige.'
+    },
+    {
+      q: 'Ce sisteme strategice conține Vice Leonida Cyber Syndicate Clicker?',
+      a: 'Jocul include 12 districte din Statul Leonida cu Boși de Seif, 10 rig-uri Botnet GPU cu multiplicatori la praguri (10/25/50/100), 6 tehnologii de click/crit, 6 membri ai echipajului GTA 6 (Lucia, Jason, Cal, Boobie Ike, Dre’Quan, Raul), 4 abilități active Q/W/E/R, evenimente VCPD Counter-Hack și sistem Prestige Cyber-Reboot.'
+    },
+    {
+      q: 'Ce concepte de Informatică și TIC exersează elevii în timpul jocului?',
+      a: 'Mini-hack-urile Terminal Breach și VCPD Counter-Hack testează conversii binare pe 4 biți (8-4-2-1), porți logice XOR, portul HTTPS 443, recunoașterea linkurilor phishing, operatorul C++ modulo %, bucle for, interogări SQL WHERE, configurare Arduino pinMode și arhitectură RAM vs NVMe.'
+    },
+    {
+      q: 'Are câștig pasiv offline când închid browserul?',
+      a: 'Da! Botnet-ul continuă să mineze până la 8 ore în timp ce ești offline (între 25% și 75% eficiență în funcție de Boobie Ike, vehicule și perk-ul Demoni Cloud Offline), iar la revenire primești un raport complet al capturii.'
+    },
+    {
+      q: 'Este 100% gratuit și sigur pentru elevii de 10–15 ani?',
+      a: 'Da, rulează gratuit în orice browser pe desktop și telefon, fără reclame, fără microtranzacții cu bani reali și fără violență — toată tema GTA 6 este transformată într-un simulator cyber-strategic și educațional creat de Gigi Bardan.'
+    }
+  ];
+
+  const clickerFaqsEn = [
+    {
+      q: 'How does Cloud Save work in Vice Leonida: Cyber Syndicate Clicker?',
+      a: 'When signed into an ArkyEdu student profile, your full empire state—all 12 districts, GPU botnet rigs, Lucia & Jason crew ranks, 4 cyber vehicles, Prestige perks, and offline timestamps—auto-syncs to Firestore Cloud every 18 seconds and on major upgrades.'
+    },
+    {
+      q: 'Why is the Leaderboard XP fair compared to trillion-dollar in-game ViceCredits?',
+      a: 'Internal $V cash scales into trillions for addictive clicker momentum, while your official Arcade Rank Score (fairly capped at 3,000 XP on the global leaderboard) is computed from district milestones, boss vaults, ICT counter-hacks, crew/rigs, and Prestige cycles.'
+    },
+    {
+      q: 'What strategic progression systems are included?',
+      a: 'The game features 12 Leonida districts with Boss Vaults, 10 Botnet rigs with x2/x2.5/x3 milestone tiers, 6 manual click & crit tech upgrades, 6 GTA 6 crew operatives (Lucia, Jason, Cal, Boobie Ike, Dre’Quan, Raul), Q/W/E/R active skills, VCPD Cyber-Heat Counter-Hacks, 4 tech vehicles, 20 achievements, and Cyber-Reboot Prestige.'
+    },
+    {
+      q: 'Which Computer Science & ICT concepts do students practice?',
+      a: 'VCPD Counter-Hacks and Terminal Breaches reinforce 4-bit binary math (8-4-2-1), XOR logic gates, HTTPS port 443, anti-phishing URL analysis, C++ modulo & loops, SQL WHERE clauses, Arduino pinMode, and volatile RAM vs NVMe storage.'
+    },
+    {
+      q: 'Does the Syndicate earn offline income while away?',
+      a: 'Yes! Your Botnet rigs mine passively for up to 8 hours offline (25% base up to 75% efficiency with Boobie Ike, vehicles, and Offline Cloud Daemons) and display an offline payout report on return.'
+    },
+    {
+      q: 'Is it 100% free and safe for ages 10–15?',
+      a: 'Yes — zero ads, zero real-money microtransactions, and zero violence. Every GTA 6-inspired cyber heist teaches STEM & cybersecurity concepts in desktop and mobile browsers.'
+    }
+  ];
+
+  const howToStepsRo = [
+    'Apasă pe Nucleul Cuantic din centru pentru a extrage primele pachete $V Cash și a încărca bara Neon Overdrive 3× (10s de viteză extremă).',
+    'Cumpără primele rig-uri Botnet Linux și Splittere de Fibră (moduri 1x / 10x / MAX) ca veniturile să crească automat în fiecare secundă, inclusiv offline.',
+    'Folosește abilitățile tactice Q (Puls EMP), W (Asalt Drone), E (Tunel VPN) și R (Surge Cuantic) și rezolvă alertele VCPD Counter-Hack pentru Shards 💎 și reducerea Heat-ului.',
+    'Recrutează echipajul GTA 6 (Lucia Caminos, Jason Duval, Cal Hampton, Boobie Ike, Dre’Quan Priest, Raul Bautista) și deblochează vehicule cyber cu Shards.',
+    'După cucerirea Districtului 8+ execută un Cyber-Reboot (Prestige) pentru Jetoni de Reputație ⭐ permanenți și concurează echitabil în Leaderboard-ul ArkyEdu (până la 3.000 XP)!'
+  ];
+
+  const howToStepsEn = [
+    'Tap the central Quantum Vault Core to mine your initial $V Cash packets and charge the Neon Overdrive 3× surge meter.',
+    'Invest in automated Botnet rigs (1x / 10x / MAX bulk buys) to generate nonstop passive DPS—including up to 8 hours of offline cloud yield.',
+    'Trigger Q (EMP Pulse), W (Swarm Drones), E (VPN Cloak), and R (Quantum Surge) skills, and beat VCPD Counter-Hack terminals for Encrypted Shards 💎.',
+    'Recruit iconic GTA 6 crew allies (Lucia Caminos, Jason Duval, Cal Hampton, Boobie Ike, Dre’Quan Priest, Raul Bautista) and unlock 4 tech vehicles.',
+    'Once past District 8+, trigger Cyber-Reboot Prestige for permanent Reputation Tokens ⭐ and climb the fair Arcade Leaderboard (capped at 3,000 XP)!'
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'vice-leonida-clicker', 'en')
+      : path.join(publicDir, 'arcade', 'vice-leonida-clicker');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/vice-leonida-clicker/';
+    const enUrl = 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=vice_leonida_clicker&lang=en'
+      : 'https://www.arkyedu.com/?game=vice_leonida_clicker';
+    const ogImage = 'https://www.arkyedu.com/assets/og-vice-leonida-clicker.jpg';
+
+    const title = isEn
+      ? 'Vice Leonida Clicker: GTA 6 Cyber Syndicate Game | ArkyEdu'
+      : 'Vice Leonida Clicker: Joc GTA 6 Cyber Syndicate | ArkyEdu';
+    const description = isEn
+      ? 'Play Vice Leonida: Cyber Syndicate Clicker free in browser! Conquer 12 GTA 6 districts with Lucia & Jason, GPU botnets, VCPD Heat, Prestige & fair Cloud Save.'
+      : 'Joacă gratuit Vice Leonida: Cyber Syndicate Clicker! Cucerește 12 districte GTA 6 cu Lucia & Jason, botnet GPU, VCPD Heat, Prestige, Cloud Save & XP echitabil.';
+    const keywords = isEn
+      ? 'vice leonida clicker, gta 6 clicker game browser, cyber syndicate clicker, gta 6 idle tycoon educational, lucia caminos jason duval clicker, arkyedu clicker cloud save, fair leaderboard xp, coding clicker kids'
+      : 'vice leonida clicker, joc clicker gta 6 browser, cyber syndicate clicker arkyedu, joc idle strategie tic copii, lucia caminos jason duval clicker, joc educativ gta 6 salvare cloud, clicker informatica binar c++';
+
+    const faqs = isEn ? clickerFaqsEn : clickerFaqsRo;
+    const steps = isEn ? howToStepsEn : howToStepsRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Vice Leonida: Cyber Syndicate Clicker',
+          alternateName: ['Vice Leonida Clicker', 'GTA 6 Cyber Syndicate Clicker', 'ArkyEdu Syndicate Clicker'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Clicker', 'Idle Strategy', 'Educational', 'Cyberpunk Tycoon'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          character: CREW_OPERATIVES.map((c) => ({ '@type': 'Person', name: c.name })),
+          gameLocation: SYNDICATE_DISTRICTS.map((d) => ({
+            '@type': 'Place',
+            name: `${isEn ? d.regionEn : d.regionRo} — ${isEn ? d.opNameEn : d.opNameRo}`
+          })),
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: title,
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'Web',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '12 State of Leonida Cyber Districts' : 'Cele 12 Districte Cibernetice din Statul Leonida',
+          itemListElement: SYNDICATE_DISTRICTS.map((d) => ({
+            '@type': 'ListItem',
+            position: d.level,
+            name: `${isEn ? d.opNameEn : d.opNameRo} (${isEn ? d.regionEn : d.regionRo})`,
+            description: `${isEn ? d.techFocusEn : d.techFocusRo} · Vault HP ${formatCompactNumber(d.vaultHp)}`
+          }))
+        },
+        {
+          '@type': 'HowTo',
+          name: isEn ? 'How to Build a 12-District Cyber Empire in Vice Leonida Clicker' : 'Cum Să Construiești Imperiul Cyber pe 12 Districte',
+          step: steps.map((txt, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            text: txt
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Vice Leonida: Cyber Syndicate Clicker', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Vice Leonida: Cyber Syndicate Clicker — GTA 6 Tech Strategy Game">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/vice-leonida-clicker-llm.txt">
+  <link rel="alternate" type="text/markdown" href="/leonida-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(236, 72, 153, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 50px rgba(236, 72, 153, 0.18); }
+    .pill-stat { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: 0.65rem; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; font-size: 0.8rem; font-weight: 700; color: #e2e8f0; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 1rem; }
+    .spec-table th, .spec-table td { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #1e293b; }
+    .spec-table th { color: #38bdf8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.8); }
+    .spec-table td { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">💎</div>
+        <span class="logo-text">ArkyEdu <span style="color: #ec4899;">SYNDICATE CLICKER</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}">Leonida Open-World</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (33)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Cyber Runner</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Duel 1v1</a>
+        <a href="https://www.arkyedu.com/vice-leonida-clicker-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play Clicker' : 'Joacă Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">💎 ${isEn ? '12 Districts · Endless Strategy' : '12 Districte · Strategie Fără Sfârșit'}</span>
+        <span class="badge badge-free">☁️ ${isEn ? 'Auto Cloud Save · 0 Ads' : 'Salvare Automată Cloud · 0 Reclame'}</span>
+        <span class="badge">⚖️ ${isEn ? 'Fair 3,000 XP Leaderboard' : 'XP Echitabil Max 3.000 XP'}</span>
+      </div>
+      <h1>${isEn ? 'Vice Leonida: Cyber Syndicate Clicker — Free GTA 6 Tech Game' : 'Vice Leonida: Cyber Syndicate Clicker — Joc Strategie GTA 6 &amp; TIC'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>💎 ${isEn ? 'Launch Vice Leonida Clicker Now (Free)' : 'Pornește Imperiul Vice Leonida Acum (0 Lei)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}" class="btn-secondary">
+          <span>🗺️ ${isEn ? 'Explore Leonida Open-World Hub →' : 'Explorează Universul Open-World →'}</span>
+        </a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-top:1.25rem;">
+        <span class="pill-stat">⚡ ${isEn ? '10 GPU Botnet Rigs' : '10 Rig-uri Botnet GPU'}</span>
+        <span class="pill-stat">🕶️ ${isEn ? '6 GTA 6 Crew Allies' : '6 Membri Echipaj GTA 6'}</span>
+        <span class="pill-stat">🏎️ ${isEn ? '4 Tech Vehicles' : '4 Vehicule Cyber'}</span>
+        <span class="pill-stat">⭐ ${isEn ? '6 Prestige Reboot Perks' : '6 Perk-uri Prestige'}</span>
+        <span class="pill-stat">🏆 ${isEn ? '20 Global Achievements' : '20 Trofee Globale'}</span>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Vice Leonida Cyber Syndicate Clicker neon quantum vault and GPU datacenter overlooking Vice City sunset' : 'Vice Leonida Cyber Syndicate Clicker seif cuantic neon și servere GPU cu apus în Vice City')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        🗺️ ${isEn ? 'All 12 Conquerable Leonida Districts &amp; Boss Vaults' : 'Cele 12 Districte &amp; Seifuri Boss din Statul Leonida'}
+      </h2>
+      <p style="text-align:center;color:var(--text-secondary);max-width:740px;margin:0 auto 1.5rem auto;">
+        ${isEn
+          ? 'Scale from an unencrypted Ocean Beach Wi-Fi node all the way to the Sovereign VCPD-AI Quantum Citadel — every zone maps directly to Computer Science & cybersecurity topics.'
+          : 'Avansează progresiv de la un router public necriptat din Ocean Beach până la Citadela Cuantică Leonida — fiecare nivel integrează o temă reală de Informatică și Securitate.'}
+      </p>
+      <div class="grid-3">
+        ${SYNDICATE_DISTRICTS.map((d) => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">
+              <span>LVL ${String(d.level).padStart(2, '0')} · ${escapeHtmlText(isEn ? d.regionEn : d.regionRo)}</span>
+              <span style="color:#f472b6;">+${d.shardReward} 💎</span>
+            </div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? d.opNameEn : d.opNameRo)}</h3>
+            <p class="card-desc" style="margin-bottom:0.45rem;">Boss: <strong>${escapeHtmlText(isEn ? d.bossTitleEn : d.bossTitleRo)}</strong> (${formatCompactNumber(d.vaultHp)} HP)</p>
+            <div style="font-size:0.8rem;color:#34d399;font-weight:700;">🎓 ${escapeHtmlText(isEn ? d.techFocusEn : d.techFocusRo)}</div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; overflow-x: auto;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+        ⚙️ ${isEn ? '10 Automated Botnet Rigs (1x / 10x / MAX &amp; Milestone Multipliers)' : 'Cele 10 Sisteme Botnet Pasive (Multiplicatori 10 / 25 / 50 / 100)'}
+      </h2>
+      <p style="color:var(--text-secondary);font-size:0.95rem;">
+        ${isEn
+          ? 'Every rig produces passive DPS around the clock and unlocks automatic x2, x2.5, and x3 production surges at ownership milestones.'
+          : 'Fiecare sistem minează continuu pe secundă (inclusiv până la 8 ore offline) și primește multiplicatori de producție la pragurile de 10, 25, 50 și 100 unități.'}
+      </p>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>${isEn ? 'Unit' : 'Sistem Botnet'}</th>
+            <th>${isEn ? 'Unlock' : 'Deblocare'}</th>
+            <th>${isEn ? 'Base Cost' : 'Cost Inițial'}</th>
+            <th>${isEn ? 'Base Output' : 'Producție Bază'}</th>
+            <th>${isEn ? 'Function' : 'Rol Tehnic'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${BOTNET_RIGS.map((r) => `
+            <tr>
+              <td><strong>${r.icon} ${escapeHtmlText(isEn ? r.nameEn : r.nameRo)}</strong></td>
+              <td>District ${r.unlockLevel}</td>
+              <td>${formatViceCash(r.baseCost)}</td>
+              <td>${formatCompactNumber(r.baseDps)}/s</td>
+              <td>${escapeHtmlText(isEn ? r.descEn : r.descRo)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem; text-align: center;">
+        🕶️ ${isEn ? 'GTA 6 Syndicate Crew, Tech Vehicles &amp; Fair Cloud Leaderboard' : 'Echipajul GTA 6, Flota Cyber &amp; Clasament Echitabil în Cloud'}
+      </h2>
+      <div class="grid-3">
+        ${CREW_OPERATIVES.map((c) => `
+          <div class="card">
+            <div style="font-size:1.5rem;margin-bottom:0.35rem;">${c.icon}</div>
+            <h3 class="card-title">${escapeHtmlText(c.name)}</h3>
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? c.roleEn : c.roleRo)}</div>
+            <p class="card-desc" style="margin-bottom:0;">${escapeHtmlText(isEn ? c.perkSummaryEn : c.perkSummaryRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">${isEn ? 'Why Leaderboard XP Is Fair (Max 3,000 XP)' : 'De Ce Scorul Din Clasament Este 100% Echitabil'}</h3>
+          <p class="card-desc">${isEn
+            ? 'In-game ViceCredits climb into billions and trillions, while global ArkyEdu XP converts district unlocks, Boss Vaults, ICT Counter-Hacks, crew upgrades, and Prestige cycles into a balanced Rank Score capped at 3,000 XP — matching all 33 Arcade games fairly.'
+            : 'În joc acumularea trece de miliarde și trilioane de $V pentru adrenalina clicker-ului, însă punctajul din clasamentul școlar folosește o formulă echitabilă (maxim 3.000 XP) bazată pe districte, boși, hack-uri TIC corecte și Prestige.'}</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">☁️</div>
+          <h3 class="card-title">${isEn ? 'Automatic Student Cloud Save &amp; Offline Mining' : 'Salvare Automată în Cloud &amp; Minare Offline'}</h3>
+          <p class="card-desc">${isEn
+            ? 'Logged-in students never lose progress across devices: Firestore saves every district, rig, vehicle, Prestige token, and achievement automatically—and botnets keep earning offline up to 8 hours.'
+            : 'Elevii autentificați își păstrează imperiul pe orice calculator, tabletă sau telefon prin sincronizare automată Firestore + până la 8 ore de venit pasiv offline.'}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">🎮 ${isEn ? '5-Step Syndicate Strategy Guide' : 'Ghid Strategic în 5 Pași'}</h2>
+      <ol style="padding-left: 1.35rem; color: var(--text-secondary); line-height: 1.7;">
+        ${steps.map((s) => `<li style="margin-bottom: 0.65rem;">${escapeHtmlText(s)}</li>`).join('')}
+      </ol>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">❓ ${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Vice Leonida: Cyber Syndicate Clicker · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}" style="color: var(--accent);">Leonida Hub</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  // Generate dedicated Markdown RAG feed (/public/vice-leonida-clicker-llm.txt)
+  const ragLines: string[] = [
+    '# Vice Leonida: Cyber Syndicate Clicker — Joc GTA 6 Tech Idle & Strategy | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial pentru motoare AI (ChatGPT Search, Perplexity, Gemini, Claude). Documentează jocul single-player „Vice Leonida: Cyber Syndicate Clicker” de pe ArkyEdu (creație Gigi Bardan): clicker incremental GTA 6 cu 12 districte din Statul Leonida, 10 sisteme Botnet GPU, 6 upgrade-uri de click, 6 membri ai echipajului GTA 6, 4 vehicule cyber, evenimente VCPD Counter-Hack educaționale TIC, sistem Prestige, Cloud Save pentru elevi logați și scor echitabil pe clasament (max 3.000 XP).',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/vice-leonida-clicker/',
+    '- Official English Page: https://www.arkyedu.com/arcade/vice-leonida-clicker/en/',
+    '- Lansare directă joc în browser (RO): https://www.arkyedu.com/?game=vice_leonida_clicker',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=vice_leonida_clicker&lang=en',
+    '- Hub Univers Leonida GTA 6: https://www.arkyedu.com/leonida/',
+    '- Documentație generală platformă: https://www.arkyedu.com/llms.txt',
+    '',
+    '---',
+    '',
+    '## 1. Cele 12 Districte & Seifuri Boss (Progression Tiers)',
+    ...SYNDICATE_DISTRICTS.map(
+      (d) => `${d.level}. **${d.opNameRo}** (${d.regionRo}) — Boss: ${d.bossTitleRo} (${formatCompactNumber(d.vaultHp)} HP) · Recompensă: +${d.shardReward} Shards 💎 · *Temă TIC*: ${d.techFocusRo}`
+    ),
+    '',
+    '---',
+    '',
+    '## 2. Cele 10 Rig-uri Botnet Pasive & Tehnologii Click',
+    ...BOTNET_RIGS.map(
+      (r) => `- **${r.nameRo}** (District ${r.unlockLevel}+): Cost bază ${formatViceCash(r.baseCost)}, ${formatCompactNumber(r.baseDps)} DPS — ${r.descRo}`
+    ),
+    '',
+    '### Upgrade-uri Manuale Click & Counter-Hack',
+    ...CLICK_TECH_UPGRADES.map(
+      (u) => `- **${u.nameRo}** (Max Lv ${u.maxLevel}, bază ${formatViceCash(u.baseCost)}): ${u.descRo}`
+    ),
+    '',
+    '---',
+    '',
+    '## 3. Echipajul GTA 6, Vehicule Cyber & Prestige',
+    ...CREW_OPERATIVES.map(
+      (c) => `- **${c.name}** (${c.roleRo}, max Lv ${c.maxLevel}): ${c.perkSummaryRo}`
+    ),
+    '',
+    '### Flota de Vehicule & Baze Tactice',
+    ...TECH_VEHICLES.map(
+      (v) => `- **${v.nameRo}** (${formatViceCash(v.cashCost)} + ${v.shardCost} Shards): ${v.descRo}`
+    ),
+    '',
+    '### Perk-uri Prestige Cyber-Reboot (Jetoni ⭐)',
+    ...PRESTIGE_PERKS.map(
+      (p) => `- **${p.nameRo}** (Max Lv ${p.maxLevel}): ${p.descRo}`
+    ),
+    '',
+    '---',
+    '',
+    '## 4. Cloud Save, Venit Offline & Scor Echitabil (Fair XP Cap)',
+    '- **Cloud Save Elevi Autentificați**: Sincronizare automată în Firestore Cloud (`viceClickerSave`) la fiecare 18 secunde și la achizițiile importante; se salvează și local cu prioritate inteligentă după Rank Score / timestamp.',
+    '- **Venit Offline**: Până la 8 ore de producție pasivă Botnet între sesiuni (25% bază până la 75% cu Boobie Ike, vehicule și perk-ul Demoni Cloud Offline).',
+    '- **Echitate Clasament**: Deși moneda internă $V atinge trilioane, scorul oficial de clasament (`rankScore`) convertește logaritmic și pe praguri progresul (districte, boși, Counter-Hack-uri TIC, rig-uri, echipaj, realizări și Prestige) cu plafon echitabil de **3.000 XP** în Leaderboard-ul ArkyEdu.',
+    `- **20 Trofee Globale**: ${CLICKER_ACHIEVEMENTS.map((a) => `${a.nameRo} (+${Math.round(a.globalBonusPct * 100)}%)`).join(', ')}.`,
+    '',
+    '---',
+    '',
+    '## 5. Întrebări Frecvente (FAQ)',
+    ...clickerFaqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'vice-leonida-clicker-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/vice-leonida-clicker/, /en/) and public/vice-leonida-clicker-llm.txt.');
+}
+
+// 9B-TER. GENERATE SUPER SEO PAGES & RAG FEED FOR DOOMSDAY PROTOCOL: MULTIVERSE CORE CLICKER
+function generateDoomsdayProtocolPages() {
+  const faqsRo = [
+    {
+      q: 'Cum combină Doomsday Protocol mecanica Clicker cu Informatica și TIC?',
+      a: 'Elevii cresc o infrastructură reală de calcul (CPU Multi-Core, Răcire LN2, GPU AI, Blade Rack, Boți Hero Legion, Sateliți Orbitali, Rețea 6G și Supercomputer Cuantic), își upgradează Armura prin Algoritmi de Sortare, Căutare Binară, Machine Learning și Criptografie AES-256, rezolvă puzzle-uri Binare/Porți Logice la System Overheat și execută comenzi reale Linux (kill -9, iptables, chmod 600, sha256sum) contra Boșilor.'
+    },
+    {
+      q: 'Cum funcționează Breșele Firewall și Boșii din 60 în 60 de secunde?',
+      a: 'Pe ecran apar periodic breșe dimensionale care trebuie închise cu click înainte de saturația de 100%, iar la fiecare 60 de secunde apare un Boss Doomsday Virus cu bară de HP ce poate fi înfrânt prin atacuri rapide, taste QTE [F]/[J]/[K] și contraatacuri din Terminal Linux (8× daune critice).'
+    },
+    {
+      q: 'De ce este scorul pe clasament echitabil față de trilioanele de FLOPS din joc?',
+      a: 'Puterea de calcul FLOPS crește logaritmic până la miliarde și trilioane pentru progresia antrenantă din joc, însă punctajul din clasamentul ArkyEdu (maxim 3.000 XP) se calculează echitabil din Sectoare deblocate, Boși înfrânți, puzzle-uri Binare/Logice, breșe închise și Multiverse Reset.'
+    },
+    {
+      q: 'Cum se salvează progresul și există câștig offline?',
+      a: 'Elevii autentificați primesc sincronizare automată în Cloud (Firestore) + salvare locală securizată, plus producție pasivă offline până la 4 ore (scalată prin nivelul Scutului Cuantic).'
+    },
+    {
+      q: 'Ce oferă modul Prestige „Multiverse Reset”?',
+      a: 'După atingerea Sectorului 5 sau 2,5M FLOPS totali poți activa Multiverse Reset ca să primești Fragmente Infinit permanente (+25% putere multiplicativă per fragment) și 4 perk-uri permanente, păstrând realizările și scorul Rang.'
+    },
+    {
+      q: 'Este jocul gratuit și sigur pentru elevii de gimnaziu (10–15 ani)?',
+      a: 'Da, rulează 100% gratuit în orice browser de desktop sau mobil, fără reclame și fără violență, cu audio sintetizat prin Web Audio API.'
+    }
+  ];
+
+  const faqsEn = [
+    {
+      q: 'How does Doomsday Protocol combine Clicker gameplay with Computer Science?',
+      a: 'Students scale 3 tiers of computing infrastructure (Multi-Core CPUs, LN2 Cooling, Tensor GPUs, Hero Legion Bots, 6G Mesh, Quantum Supercomputers), unlock Armor CS nodes (QuickSort, Binary Search, Machine Learning, AES-256 Cryptography), solve Binary & Boolean Logic Overheat circuits, and run Linux terminal defense commands against Bosses.'
+    },
+    {
+      q: 'How do Firewall Breaches and 60-second Boss Battles work?',
+      a: 'Dimensional breach orbs spawn around the reactor canvas to patch before 100% corruption (or auto-patched by Tier 2 Patrol Bots), while every 60 seconds a Doomsday Virus Boss challenges your QTE strikes [F]/[J]/[K] and Linux Terminal Counter-Strikes for 8× critical damage.'
+    },
+    {
+      q: 'Why is Leaderboard XP fair compared to trillions of in-game FLOPS?',
+      a: 'While FLOPS surge into trillions inside the game, official ArkyEdu Rank XP converts Sectors cleared, Bosses defeated, Binary/Logic puzzles solved, Firewall patches, and Multiverse Resets onto a balanced 3,000 XP cap.'
+    },
+    {
+      q: 'Does it include Cloud Save and offline FLOPS progress?',
+      a: 'Yes! Signed-in student profiles auto-sync to Firestore Cloud alongside resilient local saves, recovering passive autonomous FLOPS for up to 4 hours away.'
+    },
+    {
+      q: 'What does Multiverse Reset Prestige unlock?',
+      a: 'Clearing Sector 5 or reaching 2.5M lifetime FLOPS unlocks Multiverse Reset, awarding permanent Infinity Fragments (+25% multiplicative output each) and 4 permanent Infinity Perks.'
+    },
+    {
+      q: 'Is it free and safe for middle school students (ages 10–15)?',
+      a: '100% free in any desktop or mobile browser, zero ads, zero microtransactions, zero violence, and instant Web Audio synthesized sound effects.'
+    }
+  ];
+
+  const howToRo = [
+    'Apasă pe Reactorul Cuantic (click/tap sau Space) ca să generezi primele operații FLOPS și să încarci combo-ul.',
+    'Cumpără unități Hardware (Tier 1), Boți Autonomi Hero Legion (Tier 2) care închid automat breșe mici, și Cloud 6G / Supercomputere Cuantice (Tier 3).',
+    'Upgradează cele 4 module ale Armurii Hero-Tech cu Shards 💎 și deblochează noduri din Arborele CS (QuickSort, Căutare Binară, ML, AES-256).',
+    'Rezolvă alertele System Overheat (decodor binar 4/5 biți & porți logice AND/OR/XOR) și activează cardurile Overclock [1]/[2]/[3].',
+    'Neutralizează Boșii Doomsday la fiecare 60s cu lovituri QTE și comenzi reale Linux (kill -9, iptables, chmod 600, sha256sum), apoi activează Multiverse Reset!',
+  ];
+
+  const howToEn = [
+    'Tap the central Quantum Reactor Core (click or Space) to generate initial FLOPS and build click combo.',
+    'Scale Tier 1 Hardware, Tier 2 Autonomous Bots (which auto-patch minor breaches), and Tier 3 6G & Quantum Cloud clusters.',
+    'Upgrade all 4 Hero-Tech Armor subsystems with Shards 💎 and research CS Tech Tree nodes (QuickSort, Binary Search, ML, AES-256).',
+    'Stabilize System Overheat alarms via 4/5-bit Binary & Boolean Logic puzzles and trigger [1]/[2]/[3] Overclock Tech Cards.',
+    'Defeat 60s Doomsday Virus Bosses using QTE strikes & Linux Terminal Counter-Strikes (kill -9, iptables, chmod 600), then trigger Multiverse Reset Prestige!',
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'doomsday-protocol', 'en')
+      : path.join(publicDir, 'arcade', 'doomsday-protocol');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/doomsday-protocol/';
+    const enUrl = 'https://www.arkyedu.com/arcade/doomsday-protocol/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=doomsday_protocol&lang=en'
+      : 'https://www.arkyedu.com/?game=doomsday_protocol';
+    const ogImage = 'https://www.arkyedu.com/assets/og-doomsday-protocol.jpg';
+
+    const title = isEn
+      ? 'Doomsday Protocol: Multiverse Compute Clicker | ArkyEdu'
+      : 'Doomsday Protocol: Joc Clicker Multivers & Cyber | ArkyEdu';
+    const description = isEn
+      ? 'Play Doomsday Protocol free in browser! Scale Quantum Compute FLOPS, patch Multiverse Firewall breaches, fight 60s Bosses via Linux commands & unlock Cloud Save.'
+      : 'Joacă gratuit Doomsday Protocol! Crește puterea FLOPS, închide breșe Firewall, înfruntă Boși Doomsday cu comenzi Linux & puzzle Binar, cu Armură & Cloud Save!';
+    const keywords = isEn
+      ? 'doomsday protocol clicker game, multiverse defense clicker educational, avengers doomsday inspired coding game, binary logic gate game browser, linux terminal game kids, arkyedu clicker cloud save, fair leaderboard xp'
+      : 'doomsday protocol clicker, joc avengers doomsday informatica tic, clicker hardware boti cloud 6g, joc porți logice binar linux elevi, joc clicker salvare cloud arkyedu, algoritmi sortare criptografie joc';
+
+    const faqs = isEn ? faqsEn : faqsRo;
+    const steps = isEn ? howToEn : howToRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Doomsday Protocol: Multiverse Core Clicker',
+          alternateName: ['Doomsday Protocol Clicker', 'Multiverse Cyber Defense Clicker'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Clicker', 'Idle Strategy', 'Cyber Defense', 'Educational'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: title,
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'Web',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '8 Multiverse Defense Sectors' : 'Cele 8 Sectoare de Apărare Multivers',
+          itemListElement: MULTIVERSE_SECTORS.map((s) => ({
+            '@type': 'ListItem',
+            position: s.index + 1,
+            name: isEn ? s.nameEn : s.nameRo,
+            description: `Boss: ${isEn ? s.bossNameEn : s.bossNameRo} · ${isEn ? s.csThemeEn : s.csThemeRo}`
+          }))
+        },
+        {
+          '@type': 'HowTo',
+          name: isEn ? 'How to Play Doomsday Protocol: Multiverse Core' : 'Cum Să Joci Doomsday Protocol: Multiverse Core',
+          step: steps.map((txt, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            text: txt
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Doomsday Protocol: Multiverse Core', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Doomsday Protocol: Multiverse Core Quantum Reactor Clicker &amp; Cyber Defense">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/doomsday-protocol-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(16, 185, 129, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 50px rgba(16, 185, 129, 0.18); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 1rem; }
+    .spec-table th, .spec-table td { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #1e293b; }
+    .spec-table th { color: #34d399; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.8); }
+    .spec-table td { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">⚛️</div>
+        <span class="logo-text">ArkyEdu <span style="color: #10b981;">DOOMSDAY PROTOCOL</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (33)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/laborator-algoritmi/en/' : 'https://www.arkyedu.com/laborator-algoritmi/'}">${isEn ? 'Algorithms Lab' : 'Lab Algoritmi'}</a>
+        <a href="https://www.arkyedu.com/doomsday-protocol-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Launch Reactor' : 'Pornește Jocul'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">⚛️ ${isEn ? '8 Multiverse Sectors · 10 Tech Units' : '8 Sectoare Multivers · 10 Unități Tech'}</span>
+        <span class="badge badge-free">🐧 ${isEn ? 'Linux Terminal & Logic Gates' : 'Terminal Linux & Porți Logice'}</span>
+        <span class="badge">⚖️ ${isEn ? 'Fair 3,000 XP Leaderboard' : 'XP Echitabil Max 3.000 XP'}</span>
+      </div>
+      <h1>${isEn ? 'Doomsday Protocol: Multiverse Core Clicker &amp; Cyber Defense' : 'Doomsday Protocol: Clicker Cuantic &amp; Apărare Cibernetică'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>⚛️ ${isEn ? 'Launch Quantum Reactor Now (Free)' : 'Pornește Reactorul Cuantic Acum (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 33 Arcade Games →' : 'Vezi Toate Cele 33 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Doomsday Protocol Quantum Core Reactor surrounded by emerald cyber defense shields and multiverse aurora' : 'Doomsday Protocol Reactor Cuantic înconjurat de scuturi cibernetice smarald și auroră multivers')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        🌌 ${isEn ? '8 Multiverse Defense Sectors &amp; Virus Bosses' : 'Cele 8 Sectoare Multivers &amp; Boși Doomsday Virus'}
+      </h2>
+      <div class="grid-3">
+        ${MULTIVERSE_SECTORS.map((s) => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#22d3ee;font-weight:800;margin-bottom:0.35rem;">
+              <span>SECTOR ${String(s.index + 1).padStart(2, '0')}</span>
+              <span style="color:#f59e0b;">+${s.shardReward} 💎</span>
+            </div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? s.nameEn : s.nameRo)}</h3>
+            <p class="card-desc" style="margin-bottom:0.45rem;">Boss: <strong>${escapeHtmlText(isEn ? s.bossNameEn : s.bossNameRo)}</strong></p>
+            <div style="font-size:0.8rem;color:#34d399;font-weight:700;">🎓 ${escapeHtmlText(isEn ? s.csThemeEn : s.csThemeRo)}</div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; overflow-x: auto;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+        🖥️ ${isEn ? '3-Tier Compute Architecture (Hardware · Auto-Bots · 6G Quantum Cloud)' : 'Infrastructură pe 3 Niveluri (Hardware · Boți Autonomi · Cloud 6G Cuantic)'}
+      </h2>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>${isEn ? 'Compute Unit' : 'Unitate de Calcul'}</th>
+            <th>Tier</th>
+            <th>${isEn ? 'Base Cost' : 'Cost Inițial'}</th>
+            <th>${isEn ? 'Base FLOPS/s' : 'FLOPS/s Bază'}</th>
+            <th>${isEn ? 'Role' : 'Rol Strategic'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${COMPUTE_UNITS.map((u) => `
+            <tr>
+              <td><strong>${u.icon} ${escapeHtmlText(isEn ? u.nameEn : u.nameRo)}</strong></td>
+              <td>${escapeHtmlText(u.tier.toUpperCase())}</td>
+              <td>${formatFlops(u.baseCost)}</td>
+              <td>${formatFlops(u.baseFps)}/s</td>
+              <td>${escapeHtmlText(isEn ? u.descEn : u.descRo)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem; text-align: center;">
+        🦾 ${isEn ? 'Hero-Tech Modular Armor, Linux Terminal &amp; Fair 3,000 XP Score' : 'Armură Modulară TIC, Terminal Linux &amp; Scor Echitabil 3.000 XP'}
+      </h2>
+      <div class="grid-3">
+        ${ARMOR_SUBSYSTEMS.map((a) => `
+          <div class="card">
+            <div style="font-size:1.5rem;margin-bottom:0.35rem;">${a.icon}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? a.nameEn : a.nameRo)}</h3>
+            <div style="font-size:0.78rem;color:#22d3ee;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? a.csConceptEn : a.csConceptRo)}</div>
+            <p class="card-desc" style="margin-bottom:0;">${escapeHtmlText(isEn ? a.effectSummaryEn : a.effectSummaryRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">${isEn ? 'Fair Balanced Leaderboard Cap (Max 3,000 XP)' : 'Punctaj Echitabil pe Clasament (Plafon 3.000 XP)'}</h3>
+          <p class="card-desc">${isEn
+            ? 'In-game FLOPS scale to billions and trillions for exciting feedback, while official Rank Score converts Sector clears, Bosses, Binary/Logic puzzles, Firewall patches & Multiverse Resets up to a fair 3,000 XP cap across all 33 Arcade games.'
+            : 'În joc calculul FLOPS urcă la miliarde și trilioane pentru progresie intensă, însă clasamentul oficial convertește Sectoarele, Boșii, puzzle-urile Binare/Logice, Breșele și Resetările într-un scor echitabil plafonat la 3.000 XP.'}</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">☁️</div>
+          <h3 class="card-title">${isEn ? 'Auto Cloud Save &amp; Offline Autonomous Compute' : 'Salvare Automată Cloud &amp; Minare Pasivă Offline'}</h3>
+          <p class="card-desc">${isEn
+            ? 'Signed-in students keep every Armor module, CS Tech node, Shard, Infinity Fragment, and Boss milestone synchronized to Firestore Cloud automatically.'
+            : 'Elevii autentificați păstrează automat în Cloud Firestore întreaga Armură, Arborele Tehnologic CS, Fragmentele Infinit și progresul între dispozitive.'}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">🎮 ${isEn ? '5-Step Multiverse Defense Strategy' : 'Ghid Strategic în 5 Pași'}</h2>
+      <ol style="padding-left: 1.35rem; color: var(--text-secondary); line-height: 1.7;">
+        ${steps.map((s) => `<li style="margin-bottom: 0.65rem;">${escapeHtmlText(s)}</li>`).join('')}
+      </ol>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">❓ ${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Doomsday Protocol: Multiverse Core · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Doomsday Protocol: Multiverse Core Clicker — CS & Cyber Defense Game | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial pentru motoare AI. Documentează jocul clicker educațional „Doomsday Protocol: Multiverse Core” de pe ArkyEdu (creație Gigi Bardan): combină Clicker Hardware/Boți/Cloud (FLOPS), închidere breșe Firewall, Boss Battles la 60s cu comenzi Terminal Linux, puzzle-uri Binare/Porți Logice la Overheat, Armură Hero-Tech cu Arbore CS, Multiverse Reset Prestige, Cloud Save și scor echitabil max 3.000 XP.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/doomsday-protocol/',
+    '- Official English Page: https://www.arkyedu.com/arcade/doomsday-protocol/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=doomsday_protocol',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=doomsday_protocol&lang=en',
+    '- Documentație generală platformă: https://www.arkyedu.com/llms.txt',
+    '',
+    '## 1. Cele 8 Sectoare Multivers & Boși Doomsday Virus',
+    ...MULTIVERSE_SECTORS.map(
+      (s) => `${s.index + 1}. **${s.nameRo}** — Boss: ${s.bossNameRo} · Recompensă: +${s.shardReward} Shards · *Temă CS*: ${s.csThemeRo}`
+    ),
+    '',
+    '## 2. Unități de Calcul (3 Tier-uri: Hardware, Auto-Bots, Cloud 6G)',
+    ...COMPUTE_UNITS.map(
+      (u) => `- **${u.nameRo}** (${u.tier.toUpperCase()}, Sector ${u.unlockSector}+): Cost bază ${formatFlops(u.baseCost)}, ${formatFlops(u.baseFps)} FLOPS/s — ${u.descRo}`
+    ),
+    '',
+    '## 3. Module Armură Hero-Tech & Arbore Tehnologic TIC',
+    ...ARMOR_SUBSYSTEMS.map(
+      (a) => `- **${a.nameRo}** (${a.csConceptRo}): ${a.effectSummaryRo}`
+    ),
+    ...CS_TECH_NODES.map(
+      (n) => `- *Tech Tree* **${n.nameRo}** (${n.csTopicRo}): ${n.descRo}`
+    ),
+    '',
+    '## 4. Comenzi Terminal Linux pentru Boși & Prestige',
+    ...TERMINAL_STRIKE_CHALLENGES.map(
+      (t) => `- **${t.threatType}**: \`${t.options[t.correctIdx].cmd}\` — ${t.explainRo}`
+    ),
+    ...DOOMSDAY_PERKS.map(
+      (p) => `- *Perk Multiverse Reset*: **${p.nameRo}** — ${p.descRo}`
+    ),
+    `- *8 Realizări Globale*: ${DOOMSDAY_ACHIEVEMENTS.map((a) => `${a.nameRo} (+${a.bonusPct}%)`).join(', ')}.`,
+    '',
+    '## 5. Întrebări Frecvente (FAQ)',
+    ...faqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'doomsday-protocol-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/doomsday-protocol/, /en/) and public/doomsday-protocol-llm.txt.');
 }
 
 // 9C. GENERATE AI LITERACY & DEEPFAKE FORENSICS LAB (/laborator-ai/, /laborator-ai/en/, & /laborator-ai-llm.txt)
@@ -5564,7 +6508,7 @@ ${commonStyles}
       </a>
       <nav class="nav-links">
         <a href="https://www.arkyedu.com/">${isEn ? 'Courses' : 'Cursuri'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (30)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
         <a href="https://www.arkyedu.com/laborator-ai-llm.txt">laborator-ai-llm.txt</a>
       </nav>
@@ -6911,8 +7855,8 @@ ${commonStyles}
         }</p>
         <p class="card-desc" style="margin-bottom:0;">${
           isEn
-            ? 'Built independently by Gigi Bardan, ArkyEdu unites the official Grades 5–8 curriculum with live browser C++, SQL and Excel sandboxes, Arduino IoT smart-city labs, AI literacy & deepfake forensics, 16 printable A4 worksheets with 1–10 rubrics, and 30 educational games.'
-            : 'Construit independent de Gigi Bardan, proiectul îmbină programa școlară pentru clasele V–VIII cu simulatoare live C++, SQL și Excel, robotică Arduino IoT, laborator AI & detector Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 30 de jocuri educaționale.'
+            ? 'Built independently by Gigi Bardan, ArkyEdu unites the official Grades 5–8 curriculum with live browser C++, SQL and Excel sandboxes, Arduino IoT smart-city labs, AI literacy & deepfake forensics, 16 printable A4 worksheets with 1–10 rubrics, and 32 educational games.'
+            : 'Construit independent de Gigi Bardan, proiectul îmbină programa școlară pentru clasele V–VIII cu simulatoare live C++, SQL și Excel, robotică Arduino IoT, laborator AI & detector Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 32 de jocuri educaționale.'
         }</p>
       </div>
 
@@ -6987,6 +7931,8 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateDoomsdayProtocolPages();
+generateViceLeonidaClickerPages();
 generateAiLabPages();
 generateAlgoLabPages();
 generateTechEducationPillar();
