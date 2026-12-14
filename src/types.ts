@@ -69,6 +69,7 @@ export interface ArcadeScores {
   vice_leonida_clicker?: number;
   ai_swarm_survivors?: number;
   doomsday_protocol?: number;
+  nexus_defense_td?: number;
   totalArcade: number;
 }
 
@@ -396,6 +397,18 @@ export interface DoomsdayCloudSave {
   lastSavedAt: number;
 }
 
+export interface NexusDefenseCloudSave {
+  version: number;
+  highestWaveByMap: Record<string, number>;
+  clearedMapIds: string[];
+  totalEnemiesPurged: number;
+  bossesDefeated: number;
+  tacticalQuizzesSolved: number;
+  bestEndlessWave: number;
+  rankScore: number;
+  lastSavedAt: number;
+}
+
 export interface StudentProfile {
   id: string;
   username: string;
@@ -417,6 +430,7 @@ export interface StudentProfile {
   cyberCity?: CyberCityData;
   viceClickerSave?: ViceClickerCloudSave;
   doomsdaySave?: DoomsdayCloudSave;
+  nexusDefenseSave?: NexusDefenseCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;

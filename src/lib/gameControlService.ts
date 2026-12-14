@@ -398,6 +398,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Multiverse Clicker V-VIII',
   },
   {
+    id: 'nexus_defense_td',
+    titleRo: 'Nexus Defense TD: Cyber Tower Defense 🗼⚡',
+    titleEn: 'Nexus Defense TD: Cyber Tower Defense 🗼⚡',
+    category: 'Tower Defense, Rețele & Securitate',
+    categoryEn: 'Tower Defense, Networks & Cyber',
+    iconName: 'ShieldAlert',
+    descRo: 'Plasează și upgradează 5 turele cibernetice (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) pe 3 hărți + Mod Endless împotriva Troienilor, Ransomware și Boșilor DDoS.',
+    descEn: 'Build and upgrade 5 cyber turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) across 3 maps + Endless Mode vs Trojans, Ransomware & DDoS Bosses.',
+    gradeBadge: 'Tower Defense V-VIII',
+  },
+  {
     id: 'ai_swarm_survivors',
     titleRo: 'AI Swarm Survivors: Rogue Protocol 🤖⚡',
     titleEn: 'AI Swarm Survivors: Rogue Protocol 🤖⚡',

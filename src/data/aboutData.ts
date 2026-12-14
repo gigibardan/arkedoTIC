@@ -65,7 +65,7 @@ export const ABOUT_STATS: AboutStat[] = [
   { value: '40+', labelRo: 'Module curriculare V–VIII', labelEn: 'Curriculum modules (Grades 5–8)' },
   { value: '42', labelRo: 'Ghiduri bilingve RO & EN', labelEn: 'Bilingual RO & EN study guides' },
   { value: '16', labelRo: 'Fișe & teste cu barem 1–10', labelEn: 'Graded worksheets & rubrics' },
-  { value: '30', labelRo: 'Jocuri arcade & 21+ dueluri 1v1', labelEn: 'Arcade games & 21+ 1v1 duels' },
+  { value: '34', labelRo: 'Jocuri arcade & 21+ dueluri 1v1', labelEn: 'Arcade games & 21+ 1v1 duels' },
   { value: '0 Lei', labelRo: 'Gratuit pentru elevi și școli', labelEn: 'Forever free for students & schools' },
 ];
 

@@ -169,6 +169,20 @@
   query = { lang = "en" }
 
 [[redirects]]
+  from = "/arcade/nexus-defense-td/"
+  to = "/arcade/nexus-defense-td/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/nexus-defense-td"
+  to = "/arcade/nexus-defense-td/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
   from = "/arcade/doomsday-protocol/"
   to = "/arcade/doomsday-protocol/en/"
   status = 301
@@ -521,6 +535,13 @@
 
 [[headers]]
   for = "/leonida-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/nexus-defense-td-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

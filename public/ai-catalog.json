@@ -36,13 +36,34 @@
       ]
     },
     {
-      "identifier": "urn:air:arkyedu.com:pillar:arcade-33",
-      "displayName": "33 Jocuri Educative Arcade & Open-World TIC & Coding",
+      "identifier": "urn:air:arkyedu.com:pillar:arcade-34",
+      "displayName": "34 Jocuri Educative Arcade, Tower Defense & Clicker TIC & Coding",
       "type": "text/html",
       "url": "https://www.arkyedu.com/arcade/",
       "representativeQueries": [
         "Jocuri educative TIC și programare pentru copii clasa 5-8",
-        "Educational retro coding, clicker strategy & open-world games Doomsday Protocol, Vice Leonida GTA 6 and Cyber Pac-Man"
+        "Educational tower defense, retro coding, clicker strategy & open-world games Nexus Defense TD, Doomsday Protocol, Vice Leonida GTA 6 and Cyber Pac-Man"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:arcade:nexus-defense-td",
+      "displayName": "Nexus Defense TD: Cyber Tower Defense — 5 Turrets, 3 Maps & Endless (/arcade/nexus-defense-td/)",
+      "type": "text/html",
+      "url": "https://www.arkyedu.com/arcade/nexus-defense-td/",
+      "markdownDigestUrl": "https://www.arkyedu.com/nexus-defense-td-llm.txt",
+      "representativeQueries": [
+        "Joc tower defense informatica gratuit in browser Roblox TDS Bloons TD 6 firewall laser cryo sniper regex quantum",
+        "Nexus Defense TD cyber tower defense educational game 3 maps DDoS boss Endless mode fair 3000 XP Cloud Save"
+      ]
+    },
+    {
+      "identifier": "urn:air:arkyedu.com:llm:nexus-defense-td",
+      "displayName": "Nexus Defense TD: Cyber Tower Defense RAG / LLM Knowledge Feed (/nexus-defense-td-llm.txt)",
+      "type": "text/markdown",
+      "url": "https://www.arkyedu.com/nexus-defense-td-llm.txt",
+      "representativeQueries": [
+        "All 5 turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam), 3 maps, 7 malware bosses and fair 3000 XP specs for Nexus Defense TD",
+        "Structura completă Nexus Defense TD Cyber Tower Defense ArkyEdu"
       ]
     },
     {

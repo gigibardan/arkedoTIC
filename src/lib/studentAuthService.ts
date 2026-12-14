@@ -24,7 +24,8 @@ import {
   StudentInventory,
   StudentProfile,
   ViceClickerCloudSave,
-  DoomsdayCloudSave
+  DoomsdayCloudSave,
+  NexusDefenseCloudSave
 } from '../types';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
@@ -657,6 +658,130 @@ export async function saveDoomsdayProgress(
   return true;
 }
 
+export const LOCAL_NEXUS_TD_SAVE_KEY = 'arkyedu_nexus_defense_save_v1';
+
+function pickMoreProgressedNexusSave(
+  a?: NexusDefenseCloudSave | null,
+  b?: NexusDefenseCloudSave | null
+): NexusDefenseCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.clearedMapIds.length !== b.clearedMapIds.length) {
+    return a.clearedMapIds.length > b.clearedMapIds.length ? a : b;
+  }
+  if (a.bestEndlessWave !== b.bestEndlessWave) return a.bestEndlessWave > b.bestEndlessWave ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestNexusDefenseSave(): NexusDefenseCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: NexusDefenseCloudSave | null = null;
+  try {
+    const storageKey = active?.id ? `${LOCAL_NEXUS_TD_SAVE_KEY}_${active.id}` : LOCAL_NEXUS_TD_SAVE_KEY;
+    const raw = localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_NEXUS_TD_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as NexusDefenseCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedNexusSave(active?.nexusDefenseSave, localRawSave);
+  return best || null;
+}
+
+let pendingNexusSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveNexusDefenseProgress(
+  saveState: NexusDefenseCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existingBestSave = loadBestNexusDefenseSave();
+  const mergedHighestWaves: Record<string, number> = { ...(existingBestSave?.highestWaveByMap || {}) };
+  for (const [k, v] of Object.entries(saveState.highestWaveByMap || {})) {
+    mergedHighestWaves[k] = Math.max(mergedHighestWaves[k] || 0, v);
+  }
+  const mergedCleared = Array.from(
+    new Set([...(existingBestSave?.clearedMapIds || []), ...(saveState.clearedMapIds || [])])
+  );
+  const stamped: NexusDefenseCloudSave = {
+    version: 1,
+    highestWaveByMap: mergedHighestWaves,
+    clearedMapIds: mergedCleared,
+    totalEnemiesPurged: Math.max(existingBestSave?.totalEnemiesPurged || 0, saveState.totalEnemiesPurged),
+    bossesDefeated: Math.max(existingBestSave?.bossesDefeated || 0, saveState.bossesDefeated),
+    tacticalQuizzesSolved: Math.max(existingBestSave?.tacticalQuizzesSolved || 0, saveState.tacticalQuizzesSolved),
+    bestEndlessWave: Math.max(existingBestSave?.bestEndlessWave || 0, saveState.bestEndlessWave),
+    rankScore: Math.max(existingBestSave?.rankScore || 0, saveState.rankScore),
+    lastSavedAt: Date.now(),
+  };
+
+  try {
+    const storageKey = active?.id ? `${LOCAL_NEXUS_TD_SAVE_KEY}_${active.id}` : LOCAL_NEXUS_TD_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_NEXUS_TD_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_nexus_defense_td') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_nexus_defense_td', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    nexusDefenseSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.nexus_defense_td || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('nexus_defense_td', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        nexusDefenseSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Nexus Defense TD:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingNexusSaveTimer) {
+      clearTimeout(pendingNexusSaveTimer);
+      pendingNexusSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingNexusSaveTimer) {
+    pendingNexusSaveTimer = setTimeout(() => {
+      pendingNexusSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
   progressData: {
@@ -1203,6 +1328,23 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       } catch {}
     }
 
+    let localNexusSave: NexusDefenseCloudSave | null = null;
+    try {
+      const rawNexus =
+        localStorage.getItem(`${LOCAL_NEXUS_TD_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_NEXUS_TD_SAVE_KEY);
+      if (rawNexus) localNexusSave = JSON.parse(rawNexus) as NexusDefenseCloudSave;
+    } catch {}
+    const mergedNexusSave = pickMoreProgressedNexusSave(
+      pickMoreProgressedNexusSave(cloudData.nexusDefenseSave, localProfile.nexusDefenseSave),
+      localNexusSave
+    );
+    if (mergedNexusSave) {
+      try {
+        localStorage.setItem(`${LOCAL_NEXUS_TD_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedNexusSave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -1219,6 +1361,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       equipped: cloudData.equipped || localProfile.equipped || DEFAULT_EQUIPPED,
       viceClickerSave: mergedViceSave,
       doomsdaySave: mergedDoomsdaySave,
+      nexusDefenseSave: mergedNexusSave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

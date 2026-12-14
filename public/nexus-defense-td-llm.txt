@@ -1,0 +1,48 @@
+# Nexus Defense TD: Cyber Tower Defense — CS & Network Security Game | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial pentru motoare AI. Documentează jocul strategic Tower Defense „Nexus Defense TD” de pe ArkyEdu (creație Gigi Bardan): stil Roblox TDS / Bloons TD 6, cu 5 turele tech pe 3 tier-uri, 3 hărți distincte, valuri de Troieni/Ransomware/Stealth/Boși DDoS, mod Endless (16+), abilități EMP [Q] & Overclock [W], Audituri TIC, Cloud Save și scor echitabil max 3.000 XP.
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/nexus-defense-td/
+- Official English Page: https://www.arkyedu.com/arcade/nexus-defense-td/en/
+- Lansare directă joc (RO): https://www.arkyedu.com/?game=nexus_defense_td
+- Direct Launch (EN): https://www.arkyedu.com/?game=nexus_defense_td&lang=en
+- Documentație generală platformă: https://www.arkyedu.com/llms.txt
+
+## 1. Cele 3 Hărți Tactice
+1. **Campus Bus LAN** (Standard (1.0× XP), 290c, 20 HP) — Magistrală școlară cu buclă dublă — ideală pentru intersecții Firewall
+2. **Cloud Datacenter Split** (Tactic (1.15× XP), 320c, 18 HP) — Două magistrale paralele ce converg spre Nucleul Central — strategie mixtă
+3. **Citadela Zero-Day** (Expert (1.30× XP), 350c, 15 HP) — Traseu rapid cu noduri restrânse — risc crescut și multiplicator maxim
+
+## 2. Cele 5 Turele Cyber (Tier 1 -> Tier 3)
+- **Firewall Laser** [1] (90c): DPS rapid & distrugere armură · Tier 3: Deep Packet Overburn III (66 DMG) · *Concept TIC*: Filtrare pachete TCP/IP la intrarea în rețea
+- **Cryo-Cooler** [2] (105c): Încetinire AoE & detecție Stealth · Tier 3: Absolute Zero Stasis III (42 DMG) · *Concept TIC*: Limitare rată (Rate-Limiting) împotriva valurilor flood
+- **Antivirus Sniper** [3] (135c): Rază lungă & execuție Boși · Tier 3: Kernel Terminator III (365 DMG) · *Concept TIC*: Analiză euristică a semnăturilor malware
+- **Regex Trap** [4] (120c): Explozii AoE & rupere scuturi · Tier 3: AST Purifier Matrix III (165 DMG) · *Concept TIC*: Expresii regulate (Regex) pentru capturarea anomaliilor
+- **Quantum Beam** [5] (220c): Lanț electric multi-țintă · Tier 3: Multiverse Singularity III (196 DMG) · *Concept TIC*: Criptografie cuantică & procesare paralelă multi-nod
+
+## 3. Inamici Cibernetici & Boși
+- **Vierme Rețea** (HP 62, Armor 0%): Pachet malițios rapid care se replică în roiuri.
+- **Dronă Phishing** (HP 85, Armor 0%): Viteză foarte mare, ocolește turelele lente fără Cryo-Cooler.
+- **Cal Troian** (HP 210, Armor 15%): La distrugere eliberează 2 Viermi de Rețea din payload.
+- **Tanc Ransomware** (HP 490, Armor 45%): Blindaj criptografic (-45% daune fără Pierce sau Regex Shred).
+- **Exploit Zero-Day** (HP 175, Armor 10%, Stealth): Camuflat! Necesită Cryo-Cooler, Regex Trap sau Sniper Tier 2.
+- **Boss: Hydra Trojană** (HP 2350, Armor 35%, BOSS): Mini-Boss blindat care lansează 2 Cai Troieni la distrugere.
+- **Mega-Boss: Suveranul DDoS** (HP 6200, Armor 48%, BOSS): Boss suprem cu blindaj masiv și rezistență la valuri lungi.
+
+## 4. Audituri Tactice TIC (Întrebări Bonus în Timp Real)
+- *Securitate Rețea*: Ce urmărește în principal un atac DDoS (Distributed Denial of Service)? -> **Suprasaturarea serverului cu trafic fals până devine indisponibil** (+95c)
+- *Criptografie & Malware*: Cum blochează un virus de tip Ransomware accesul la fișierele elevului? -> **Criptează fișierele cu o cheie secretă și cere răscumpărare** (+105c)
+- *Protocoale Web*: Ce port TCP standard folosește traficul Web criptat HTTPS? -> **Port 443 (HTTPS / TLS)** (+95c)
+- *Clasificare Malware*: De ce se numește „Cal Troian” (Trojan) acest tip de malware? -> **Se deghizează într-un program legitim ca să păcălească utilizatorul** (+100c)
+- *Algoritmi & Șiruri*: La ce folosesc expresiile regulate (Regex) într-un Firewall modern? -> **Pentru a detecta șabloane malițioase (SQLi / XSS) în cererile text** (+110c)
+- *Securitate Avansată*: Ce înseamnă o vulnerabilitate de tip „Zero-Day”? -> **O breșă necunoscută încă producătorului, fără patch oficial lansat** (+115c)
+
+## 5. Întrebări Frecvente (FAQ)
+**Î: Cum funcționează Nexus Defense TD și ce legătură are cu Roblox TDS / Bloons TD 6?**
+R: Nexus Defense TD aduce mecanica tactică preferată de elevi (amplasare turele pe grilă 14×9, 3 tier-uri de upgrade cu evoluție vizuală, priorități First/Strongest/Closest/Fastest, runde cu Boși și mod Endless 16+) într-un scenariu educativ de securitate cibernetică.
+
+**Î: Ce concepte de Informatică și TIC exersezi jucând Nexus Defense TD?**
+R: Cele 5 turele predau filtrare pachete TCP/IP (Firewall Laser), limitare de rată anti-flood și detecție camuflaj (Cryo-Cooler), analiză euristică antivirus (Antivirus Sniper), expresii regulate Regex (Regex Trap) și criptografie post-cuantică (Quantum Beam), iar Auditul Tactic testează noțiuni despre DDoS, Ransomware, Port 443 HTTPS și Zero-Day.
+
+**Î: Cum este păstrat scorul echitabil (max 3.000 XP) și cum funcționează salvarea în Cloud?**
+R: În clasamentul școlar ArkyEdu, scorul se calculează echilibrat din progresul pe cele 3 hărți, valurile Endless, Boșii învinși și răspunsurile corecte la Auditul TIC (maxim 3.000 XP, la fel ca toate cele 34 jocuri Arcade) și se salvează automat în Cloud Firestore pentru elevii autentificați.

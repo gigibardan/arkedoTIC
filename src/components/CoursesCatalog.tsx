@@ -2059,7 +2059,7 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </div>
               <ShowcaseCanvasPreview
                 variant="arcade"
-                label={lang === 'en' ? '33 Playable Games' : '33 Jocuri Live'}
+                label={lang === 'en' ? '34 Playable Games' : '34 Jocuri Live'}
               />
               <p className="text-xs text-slate-300 leading-relaxed">
                 {lang === 'en'
@@ -2755,8 +2755,8 @@ export const CoursesCatalog: React.FC<CoursesCatalogProps> = ({
               </h3>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
                 {lang === 'en'
-                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 33 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
-                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 33 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
+                  ? 'Get complete curriculum-aligned ICT education for Grades 5-8 with C++, Arduino IoT, 34 Arcade Games, 1v1 Live Duels, and official diplomas — completely free, 24/7!'
+                  : 'Educație digitală de înaltă performanță pentru clasele 5-8 conform programei oficiale a Ministerului Educației (OMEN 3393/2017 & OM 5420/2024), C++, Arduino IoT, 34 jocuri arcade și diplome oficiale — 100% gratuit, non-profit!'}
               </p>
             </div>
           </div>

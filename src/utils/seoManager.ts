@@ -155,8 +155,8 @@ export async function updateDynamicSeo(
     : 'ArkyEdu – Educație TIC, Coding & Robotică Copii (V–VIII)';
 
   let description = isEn
-    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 33 arcade games & 21+ 1v1 duels.'
-    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 33 jocuri arcade și 21+ dueluri 1v1.';
+    ? '100% free interactive ICT, C++, Scratch, Excel & Arduino IoT learning platform for students aged 10-15, featuring 40 lessons, 34 arcade games & 21+ 1v1 duels.'
+    : 'Platformă 100% gratuită de educație TIC, programare C++/Scratch, Excel și robotică Arduino pentru copii (clasele V–VIII), 34 jocuri arcade și 21+ dueluri 1v1.';
 
   let canonicalUrl = isEn ? `${BASE_URL}/en/` : `${BASE_URL}/`;
   let hreflangRoUrl: string | null = `${BASE_URL}/`;
@@ -248,7 +248,83 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'doomsday_protocol') {
+    if (arcadeGame === 'nexus_defense_td') {
+      title = isEn
+        ? 'Nexus Defense TD: Cyber Tower Defense Game | ArkyEdu'
+        : 'Nexus Defense TD: Joc Tower Defense Cyber & TIC | ArkyEdu';
+      description = isEn
+        ? 'Play Nexus Defense TD free in browser! Build 5 cyber turrets (Firewall, Cryo, Sniper, Regex, Quantum), stop Trojan & DDoS Bosses across 3 maps & Endless!'
+        : 'Joacă gratuit Nexus Defense TD! Construiește 5 turele cyber (Laser, Cryo, Sniper, Regex, Quantum), oprește Troieni & Boși DDoS pe 3 hărți și Endless!';
+      hreflangRoUrl = `${BASE_URL}/arcade/nexus-defense-td/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/nexus-defense-td/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Nexus Defense TD: Cyber Tower Defense',
+            alternateName: [
+              'Nexus Defense TD',
+              'Cyber Tower Defense ArkyEdu',
+              'Roblox TDS Educational Browser Tower Defense',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-nexus-defense-td.jpg`,
+            genre: ['Tower Defense', 'Strategy', 'Educational', 'Cyber Defense'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Nexus Defense TD', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Nexus Defense TD teach cybersecurity and Computer Science?'
+                  : 'Cum predă Nexus Defense TD securitatea cibernetică și informatica?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Players deploy 5 upgradable turrets representing real CS defense layers (Firewall Laser TCP/IP filtering, Cryo Rate-Limiting & Stealth Reveal, Antivirus Heuristic Sniper, Regex Pattern Trap, and Post-Quantum Beam) against Worms, Trojans, Ransomware Tanks, and DDoS Bosses across 3 maps + Endless waves.'
+                    : 'Elevii amplasează și modernizează 5 turele inspirate din securitatea rețelelor (Firewall Laser, Cryo-Cooler anti-flood și detecție Stealth, Antivirus Sniper, Regex Trap și Quantum Beam) împotriva Viermilor, Troienilor, Tancurilor Ransomware și Boșilor DDoS pe 3 hărți și mod Endless.'
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Cloud Save & the fair 3,000 XP cap work?'
+                  : 'Cum funcționează salvarea Cloud și plafonul echitabil de 3.000 XP?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Wave records, cleared maps, Endless waves, defeated Bosses, and Tactical Audit quizzes save automatically to Firestore when signed in, and Rank XP scales fairly across mastery milestones up to a 3,000 XP cap matching all 34 Arcade games.'
+                    : 'Recordurile pe valuri, cele 3 hărți cucerite, valurile Endless, Boșii învinși și auditurile TIC se salvează în Firestore Cloud, iar scorul de clasament este echitabil și plafonat la 3.000 XP față de toate cele 34 jocuri Arcade.'
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'doomsday_protocol') {
       title = isEn
         ? 'Doomsday Protocol: Multiverse Compute Clicker | ArkyEdu'
         : 'Doomsday Protocol: Joc Clicker Multivers & Cyber | ArkyEdu';
@@ -289,7 +365,7 @@ export async function updateDynamicSeo(
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
               { '@type': 'ListItem', position: 3, name: 'Doomsday Protocol: Multiverse Core', item: canonicalUrl },
             ],
           },
@@ -377,7 +453,7 @@ export async function updateDynamicSeo(
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
               { '@type': 'ListItem', position: 3, name: 'Vice Leonida: Cyber Syndicate Clicker', item: canonicalUrl },
             ],
           },
@@ -404,7 +480,7 @@ export async function updateDynamicSeo(
                 acceptedAnswer: {
                   '@type': 'Answer',
                   text: isEn
-                    ? 'In-game ViceCredits scale into trillions for addictive clicker progression, while ArkyEdu Rank XP uses a balanced milestone score capped at 3,000 XP so clicker players compete fairly alongside all 33 Arcade games.'
+                    ? 'In-game ViceCredits scale into trillions for addictive clicker progression, while ArkyEdu Rank XP uses a balanced milestone score capped at 3,000 XP so clicker players compete fairly alongside all 34 Arcade games.'
                     : 'Creditele $V din joc urcă până la trilioane pentru o progresie captivantă, însă XP-ul oficial pentru clasament este calculat logaritmic din districte, boși, hack-uri ICT și Prestige (maxim 3.000 XP) ca să fie 100% echitabil.',
                 },
               },
@@ -481,11 +557,11 @@ export async function updateDynamicSeo(
       };
     } else {
       title = isEn
-        ? 'ICT Educational Arcade: 33 Retro, Open-World & Clicker Games | ArkyEdu'
-        : 'Arcade TIC: 33 Jocuri Educative, Open-World & Clicker | ArkyEdu';
+        ? 'ICT Educational Arcade: 34 Retro, TD & Clicker Games | ArkyEdu'
+        : 'Arcade TIC: 34 Jocuri Educative, Tower Defense & Clicker | ArkyEdu';
       description = isEn
-        ? 'Play 33 free educational retro, clicker, roguelike & open-world games: Doomsday Protocol, Vice Leonida Syndicate Clicker, AI Swarm Survivors, Pac-Man & PC Builder.'
-        : '33 mini-jocuri arcade gratuite pentru educație digitală: Doomsday Protocol Multiverse Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.';
+        ? 'Play 34 free educational tower defense, clicker, roguelike & open-world games: Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker & Pac-Man.'
+        : '34 mini-jocuri arcade gratuite pentru educație digitală: Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6) & PC Builder.';
       hreflangRoUrl = `${BASE_URL}/arcade/`;
       hreflangEnUrl = `${BASE_URL}/arcade/en/`;
       hreflangXDefaultUrl = hreflangRoUrl;
@@ -977,7 +1053,9 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'arcade' && arcadeGame === 'doomsday_protocol'
+    view === 'arcade' && arcadeGame === 'nexus_defense_td'
+      ? `${BASE_URL}/assets/og-nexus-defense-td.jpg`
+      : view === 'arcade' && arcadeGame === 'doomsday_protocol'
       ? `${BASE_URL}/assets/og-doomsday-protocol.jpg`
       : view === 'arcade' && arcadeGame === 'vice_leonida_clicker'
       ? `${BASE_URL}/assets/og-vice-leonida-clicker.jpg`

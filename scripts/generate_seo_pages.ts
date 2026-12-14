@@ -86,6 +86,12 @@ import {
   DOOMSDAY_ACHIEVEMENTS,
   formatFlops
 } from '../src/data/doomsdayProtocolData';
+import {
+  TOWER_DEFS,
+  ENEMY_DEFS,
+  TD_MAPS,
+  TACTICAL_AUDIT_QUESTIONS
+} from '../src/data/nexusDefenseData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -675,7 +681,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa a VIII-a</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
-        <a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/">34 Jocuri Arcade</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Educație Tehnologie</a>
@@ -831,7 +837,7 @@ ${commonStyles}
         <div class="footer-col">
           <h4>Arcade &amp; Competiții</h4>
           <ul>
-            <li><a href="https://www.arkyedu.com/arcade/">33 Jocuri Didactice Arcade</a></li>
+            <li><a href="https://www.arkyedu.com/arcade/">34 Jocuri Didactice Arcade</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
             <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/profesor/">Portal Profesori &amp; Catalog</a></li>
@@ -1001,7 +1007,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Ghid Copii</a>
       </nav>
@@ -1095,10 +1101,10 @@ ${commonStyles}
     <!-- VALUE PROPOSITION -->
     <div class="hero-section" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.5rem; padding: 3rem 1.5rem; margin-top: 2rem;">
       <h2 style="font-size: 1.85rem; margin-bottom: 1rem;">De Ce Învață Elevii Mai Bine cu ArkyEdu?</h2>
-      <p style="color: var(--text-secondary); max-width: 750px; margin: 0 auto 2rem;">Spre deosebire de cursurile private scumpe (care cer 400 - 600 lei/lună și folosesc platforme străine), ArkyEdu este creat de profesori din România exact pe manualele școlare aprobate de Ministerul Educației, oferind 32 de jocuri arcade, peste 21 de dueluri 1v1 și diplome de merit oficiale, 100% gratuit!</p>
+      <p style="color: var(--text-secondary); max-width: 750px; margin: 0 auto 2rem;">Spre deosebire de cursurile private scumpe (care cer 400 - 600 lei/lună și folosesc platforme străine), ArkyEdu este creat de profesori din România exact pe manualele școlare aprobate de Ministerul Educației, oferind 34 de jocuri arcade, peste 21 de dueluri 1v1 și diplome de merit oficiale, 100% gratuit!</p>
       <div class="cta-group">
         <a href="${appGradeLink}" class="btn-primary">Exersează Acum Clasa a ${g.roman}-a</a>
-        <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">Vezi Cele 32 de Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">Vezi Cele 34 de Jocuri Arcade</a>
       </div>
     </div>
   </main>
@@ -1122,7 +1128,7 @@ ${commonStyles}
         <div class="footer-col">
           <h4>Arcade &amp; Duel</h4>
           <ul>
-            <li><a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade Didactice</a></li>
+            <li><a href="https://www.arkyedu.com/arcade/">34 Jocuri Arcade Didactice</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
             <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/blog/">Blog &amp; Ghiduri TIC (RO/EN)</a></li>
@@ -1190,7 +1196,7 @@ function generateComparisonPage() {
             "name": "Ce tehnologii și limbaje de programare sunt incluse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 32 de jocuri arcade didactice (incl. Vice Leonida Open-World & Syndicate Clicker GTA 6) și 21+ dueluri 1v1."
+              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 34 de jocuri arcade didactice (incl. Nexus Defense TD, Doomsday Protocol & Vice Leonida GTA 6) și 21+ dueluri 1v1."
             }
           },
           {
@@ -1266,7 +1272,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-7/">Clasa 7</a>
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
-        <a href="https://www.arkyedu.com/arcade/">33 Jocuri Arcade</a>
+        <a href="https://www.arkyedu.com/arcade/">34 Jocuri Arcade</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
       </nav>
       <a href="https://www.arkyedu.com/" class="nav-cta">
@@ -1292,7 +1298,7 @@ ${commonStyles}
           <span>🚀 Începe Acum Gratuit — Fără Card Bancar</span>
         </a>
         <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">
-          <span>🕹️ Descoperă Cele 33 Jocuri Arcade</span>
+          <span>🕹️ Descoperă Cele 34 Jocuri Arcade</span>
         </a>
       </div>
     </div>
@@ -1494,12 +1500,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 33 Jocuri Retro, Clicker, Roguelike & GTA 6 | ArkyEdu',
-        meta: 'Colecție completă de 33 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'jocuri arcade tic, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
-        h1: 'Arcade Didactic TIC: 33 de Jocuri Retro, Clicker &amp; GTA 6 Open-World',
+        title: 'Arcade TIC: 34 Jocuri TD, Clicker, Retro & GTA 6 | ArkyEdu',
+        meta: 'Colecție completă de 34 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'jocuri arcade tic, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
+        h1: 'Arcade Didactic TIC: 34 de Jocuri Tower Defense, Clicker &amp; Retro',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 33 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 34 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1510,6 +1516,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Așază și upgradează 5 turele tech (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) pe 3 hărți și mod Endless (16+) contra Troieni, Ransomware & Boși DDoS, cu Audit TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Clicker Cuantic & Cyber Defense pe 8 Sectoare: 10 unități Hardware/Boți/6G, breșe Firewall, Boși la 60s cu comenzi Terminal Linux, puzzle Binar/Porți Logice, Armură & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Clicker strategic super complex pe 12 districte din Leonida cu Lucia & Jason, 10 rig-uri Botnet GPU, 4 abilități Q/W/E/R, alerte VCPD Counter-Hack, Prestige & salvare Cloud cu scor echitabil!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike cu 3 agenți cibernetici, 3 arene, 6 arme automate cu evoluții, Dash cu invulnerabilitate, Terminale de Hack și Boși Zero-Day!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors' },
@@ -1527,17 +1534,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 33 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: biți și conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, comenzi Linux, securitate cibernetică, sisteme AI, C++ și robotică Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 33 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 34 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: apărare cibernetică & Regex în Nexus Defense TD, biți și conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, comenzi Linux, sisteme AI, C++ și robotică Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 34 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Arcade: 33 Retro, Clicker, Roguelike & GTA 6 Games | ArkyEdu',
-        meta: 'Play 33 free educational retro, clicker, roguelike & open-world coding games in browser: Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'kids coding arcade games free, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 33 Retro, Clicker &amp; GTA 6 Open-World Games',
+        title: 'ICT Arcade: 34 Retro, TD, Clicker & GTA 6 Games | ArkyEdu',
+        meta: 'Play 34 free educational tower defense, retro, clicker & open-world coding games in browser: Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'kids coding arcade games free, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 34 Tower Defense, Clicker &amp; Retro Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 33 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 34 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1548,6 +1555,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Deploy & upgrade 5 cyber turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) across 3 maps & Endless Mode (Waves 16+) vs Trojans, Ransomware & DDoS Bosses!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Quantum Reactor Clicker & Cyber Defense across 8 Sectors: 10 Hardware/Bot/6G tiers, Firewall breaches, 60s Bosses via Linux commands, Binary/Logic puzzles, Hero Armor & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Deep single-player GTA 6 Tech Clicker across 12 Leonida districts with Lucia & Jason crew, 10 GPU botnets, Q/W/E/R cyber skills, VCPD Counter-Hacks, Prestige & Cloud Save!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike featuring 3 cyber agents, 3 arenas, 6 auto-firing weapons with evolutions, i-frame Dash, Hack Terminals & Zero-Day Bosses!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors&lang=en' },
@@ -1565,8 +1573,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 33 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, Linux commands, cybersecurity, AI swarms, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 33 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 34 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: cybersecurity & Regex defense in Nexus Defense TD, 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, Linux commands, AI swarms, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 34 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },
@@ -1867,7 +1875,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/blog/en/">Guides</a>
         <a href="https://www.arkyedu.com/fise/en/">Worksheets</a>
         <a href="https://www.arkyedu.com/sandbox/en/">Sandbox</a>
-        <a href="https://www.arkyedu.com/arcade/en/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/en/">Arcade (34)</a>
         <a href="https://www.arkyedu.com/leonida/en/">Vice Leonida</a>
         <a href="https://www.arkyedu.com/duel/en/">Duel 1v1</a>
         <a href="https://www.arkyedu.com/oras/en/">Smart City</a>
@@ -1879,7 +1887,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
         <a href="${enCanonicalUrl}" hreflang="en" style="color: var(--accent); font-weight: 800;">EN</a>
@@ -2020,7 +2028,7 @@ function generateTechEducationPillar() {
           {
             "@type": "Question",
             "name": "Cum contribuie jocurile educative și duelurile 1v1 la educația tehnologică a copiilor?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cele 32 de jocuri arcade (Vice Leonida Open-World Story, Cyber Syndicate Clicker & Cyber Runner GTA 6 Tech, Cyber Pac-Man, Cyber Arkanoid, Sokoban, Circuit Master 80s, Redstone Logic) și peste 21 de dueluri 1v1 transformă algoritmica, rețelele, securitatea cibernetică și electronica în provocări interactive cu feedback imediat." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Cele 34 de jocuri arcade (Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Open-World Story, Cyber Syndicate Clicker & Cyber Runner GTA 6 Tech, Cyber Pac-Man, Cyber Arkanoid, Sokoban, Circuit Master 80s, Redstone Logic) și peste 21 de dueluri 1v1 transformă algoritmica, rețelele, securitatea cibernetică și electronica în provocări interactive cu feedback imediat." }
           }
         ]
       }
@@ -2081,7 +2089,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
       </nav>
@@ -2137,8 +2145,8 @@ ${commonStyles}
     <div class="grid-3">
       <div class="card">
         <div class="card-icon">🕹️</div>
-        <h3 class="card-title">33 Jocuri Arcade Retro &amp; Clicker</h3>
-        <p class="card-desc">Vice Leonida Syndicate Clicker &amp; VI Runner (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s, Redstone Logic și PC Builder.</p>
+        <h3 class="card-title">34 Jocuri Arcade Retro, TD &amp; Clicker</h3>
+        <p class="card-desc">Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Syndicate Clicker &amp; VI Runner (GTA 6 Tech), Cyber Pac-Man, Cyber Arkanoid, Frogger, Sokoban, Circuit Master 80s și PC Builder.</p>
         <a href="https://www.arkyedu.com/arcade/" class="card-link">Explorează Arcade →</a>
       </div>
       <div class="card">
@@ -2908,7 +2916,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary (44)' : 'Glosar (44)'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${alternateLangUrl}" class="lang-pill" title="${escapeHtmlText(other.title)}">${isEn ? 'RO' : 'EN'}</a>
@@ -3274,7 +3282,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${blogUrl}">${isEn ? 'Blog' : 'Blog TIC'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${isEn ? roIndexUrl : enIndexUrl}" class="lang-pill">${isEn ? 'RO' : 'EN'}</a>
@@ -3910,7 +3918,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">${isEn ? 'Blog' : 'Blog TIC'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${altUrl}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
@@ -4612,8 +4620,25 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 33 Jocuri Retro, Clicker & Vice Leonida' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 33 Retro, Clicker & Coding Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 34 Jocuri Tower Defense, Clicker & Retro' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 34 Tower Defense, Clicker & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/nexus-defense-td/',
+      priority: '0.97',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-nexus-defense-td.jpg', title: 'Nexus Defense TD: Cyber Tower Defense — 5 Turrets, 3 Maps & Endless' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/',
+      priority: '0.94',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-nexus-defense-td.jpg', title: 'Nexus Defense TD: Cyber Tower Defense — Free ICT Strategy Game' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/nexus-defense-td-llm.txt', priority: '0.89', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/arcade/doomsday-protocol/',
       priority: '0.97',
@@ -5050,7 +5075,7 @@ function generateViceLeonidaSeoPages() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: p.kind === 'arcade' ? 'Arcade (33)' : 'Duel 1v1 (21+)',
+              name: p.kind === 'arcade' ? 'Arcade (34)' : 'Duel 1v1 (21+)',
               item: p.kind === 'arcade' ? 'https://www.arkyedu.com/arcade/' : 'https://www.arkyedu.com/duel/'
             },
             { '@type': 'ListItem', position: 3, name: p.h1, item: p.canonicalUrl }
@@ -5115,7 +5140,7 @@ ${commonStyles}
       </a>
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}">${isEn ? 'Open-World Hub' : 'Open-World Hub'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Vice Leonida Arcade</a>
@@ -5260,7 +5285,7 @@ function generateLeonidaUniversePages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Arcade (33)', item: 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: 'Arcade (34)', item: 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: isEn ? 'Vice Leonida Open-World' : 'Vice Leonida Open-World', item: canonicalUrl }
           ]
         },
@@ -5324,7 +5349,7 @@ ${commonStyles}
         <span class="logo-text">ArkyEdu <span style="color: #ec4899;">LEONIDA OPEN-WORLD</span></span>
       </a>
       <nav class="nav-links">
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Cyber Runner</a>
         <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Duel 1v1</a>
@@ -5427,7 +5452,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · State of Leonida Open-World CS Universe (Ages 10–15)</div>
-        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (34)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -5667,7 +5692,7 @@ function generateViceLeonidaClickerPages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: 'Vice Leonida: Cyber Syndicate Clicker', item: canonicalUrl }
           ]
         },
@@ -5739,7 +5764,7 @@ ${commonStyles}
       </a>
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}">Leonida Open-World</a>
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (33)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (34)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Cyber Runner</a>
         <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Duel 1v1</a>
         <a href="https://www.arkyedu.com/vice-leonida-clicker-llm.txt">LLM Index</a>
@@ -5856,7 +5881,7 @@ ${commonStyles}
           <div class="card-icon">⚖️</div>
           <h3 class="card-title">${isEn ? 'Why Leaderboard XP Is Fair (Max 3,000 XP)' : 'De Ce Scorul Din Clasament Este 100% Echitabil'}</h3>
           <p class="card-desc">${isEn
-            ? 'In-game ViceCredits climb into billions and trillions, while global ArkyEdu XP converts district unlocks, Boss Vaults, ICT Counter-Hacks, crew upgrades, and Prestige cycles into a balanced Rank Score capped at 3,000 XP — matching all 33 Arcade games fairly.'
+            ? 'In-game ViceCredits climb into billions and trillions, while global ArkyEdu XP converts district unlocks, Boss Vaults, ICT Counter-Hacks, crew upgrades, and Prestige cycles into a balanced Rank Score capped at 3,000 XP — matching all 34 Arcade games fairly.'
             : 'În joc acumularea trece de miliarde și trilioane de $V pentru adrenalina clicker-ului, însă punctajul din clasamentul școlar folosește o formulă echitabilă (maxim 3.000 XP) bazată pe districte, boși, hack-uri TIC corecte și Prestige.'}</p>
         </div>
         <div class="card">
@@ -5891,7 +5916,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Vice Leonida: Cyber Syndicate Clicker · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}" style="color: var(--accent);">Leonida Hub</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (34)</a> · <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}" style="color: var(--accent);">Leonida Hub</a></div>
       </div>
     </div>
   </footer>
@@ -6124,7 +6149,7 @@ function generateDoomsdayProtocolPages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (33 Games)' : 'Arcade (33 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: 'Doomsday Protocol: Multiverse Core', item: canonicalUrl }
           ]
         },
@@ -6193,7 +6218,7 @@ ${commonStyles}
         <span class="logo-text">ArkyEdu <span style="color: #10b981;">DOOMSDAY PROTOCOL</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (33)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (34)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/laborator-algoritmi/en/' : 'https://www.arkyedu.com/laborator-algoritmi/'}">${isEn ? 'Algorithms Lab' : 'Lab Algoritmi'}</a>
         <a href="https://www.arkyedu.com/doomsday-protocol-llm.txt">LLM Index</a>
@@ -6221,7 +6246,7 @@ ${commonStyles}
           <span>⚛️ ${isEn ? 'Launch Quantum Reactor Now (Free)' : 'Pornește Reactorul Cuantic Acum (Gratuit)'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
-          <span>🎮 ${isEn ? 'Browse All 33 Arcade Games →' : 'Vezi Toate Cele 33 Jocuri Arcade →'}</span>
+          <span>🎮 ${isEn ? 'Browse All 34 Arcade Games →' : 'Vezi Toate Cele 34 Jocuri Arcade →'}</span>
         </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Doomsday Protocol Quantum Core Reactor surrounded by emerald cyber defense shields and multiverse aurora' : 'Doomsday Protocol Reactor Cuantic înconjurat de scuturi cibernetice smarald și auroră multivers')}" class="hero-cover" loading="eager">
@@ -6293,7 +6318,7 @@ ${commonStyles}
           <div class="card-icon">⚖️</div>
           <h3 class="card-title">${isEn ? 'Fair Balanced Leaderboard Cap (Max 3,000 XP)' : 'Punctaj Echitabil pe Clasament (Plafon 3.000 XP)'}</h3>
           <p class="card-desc">${isEn
-            ? 'In-game FLOPS scale to billions and trillions for exciting feedback, while official Rank Score converts Sector clears, Bosses, Binary/Logic puzzles, Firewall patches & Multiverse Resets up to a fair 3,000 XP cap across all 33 Arcade games.'
+            ? 'In-game FLOPS scale to billions and trillions for exciting feedback, while official Rank Score converts Sector clears, Bosses, Binary/Logic puzzles, Firewall patches & Multiverse Resets up to a fair 3,000 XP cap across all 34 Arcade games.'
             : 'În joc calculul FLOPS urcă la miliarde și trilioane pentru progresie intensă, însă clasamentul oficial convertește Sectoarele, Boșii, puzzle-urile Binare/Logice, Breșele și Resetările într-un scor echitabil plafonat la 3.000 XP.'}</p>
         </div>
         <div class="card">
@@ -6328,7 +6353,7 @@ ${commonStyles}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Doomsday Protocol: Multiverse Core · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (33)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (34)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>
   </footer>
@@ -6385,6 +6410,383 @@ ${commonStyles}
 
   fs.writeFileSync(path.join(publicDir, 'doomsday-protocol-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/doomsday-protocol/, /en/) and public/doomsday-protocol-llm.txt.');
+}
+
+// 9B-TER. GENERATE NEXUS DEFENSE TD: CYBER TOWER DEFENSE (/arcade/nexus-defense-td/, /en/, & /nexus-defense-td-llm.txt)
+function generateNexusDefenseTdPages() {
+  const faqsRo = [
+    {
+      q: 'Cum funcționează Nexus Defense TD și ce legătură are cu Roblox TDS / Bloons TD 6?',
+      a: 'Nexus Defense TD aduce mecanica tactică preferată de elevi (amplasare turele pe grilă 14×9, 3 tier-uri de upgrade cu evoluție vizuală, priorități First/Strongest/Closest/Fastest, runde cu Boși și mod Endless 16+) într-un scenariu educativ de securitate cibernetică.'
+    },
+    {
+      q: 'Ce concepte de Informatică și TIC exersezi jucând Nexus Defense TD?',
+      a: 'Cele 5 turele predau filtrare pachete TCP/IP (Firewall Laser), limitare de rată anti-flood și detecție camuflaj (Cryo-Cooler), analiză euristică antivirus (Antivirus Sniper), expresii regulate Regex (Regex Trap) și criptografie post-cuantică (Quantum Beam), iar Auditul Tactic testează noțiuni despre DDoS, Ransomware, Port 443 HTTPS și Zero-Day.'
+    },
+    {
+      q: 'Cum este păstrat scorul echitabil (max 3.000 XP) și cum funcționează salvarea în Cloud?',
+      a: 'În clasamentul școlar ArkyEdu, scorul se calculează echilibrat din progresul pe cele 3 hărți, valurile Endless, Boșii învinși și răspunsurile corecte la Auditul TIC (maxim 3.000 XP, la fel ca toate cele 34 jocuri Arcade) și se salvează automat în Cloud Firestore pentru elevii autentificați.'
+    }
+  ];
+
+  const faqsEn = [
+    {
+      q: 'How does Nexus Defense TD play compared to Roblox TDS or Bloons TD 6?',
+      a: 'Nexus Defense TD delivers fast browser Tower Defense gameplay on a 14×9 tactical grid: 5 turrets with 3 upgrade tiers, target priority selectors (First, Strongest, Closest, Fastest), active Commander skills (EMP & Overclock), Boss rounds on Waves 5/10/15, and infinite Endless Waves (16+).'
+    },
+    {
+      q: 'What Computer Science and Cybersecurity skills do students practice?',
+      a: 'Each turret represents a real defense layer—TCP/IP Packet Filtering (Firewall Laser), Rate-Limiting & Stealth Detection (Cryo-Cooler), Heuristic Scanning (Antivirus Sniper), Regex Payload Sanitization (Regex Trap), and Post-Quantum Routing (Quantum Beam)—paired with quick CS Tactical Audits.'
+    },
+    {
+      q: 'How does Cloud Save and the fair 3,000 XP leaderboard cap work?',
+      a: 'High scores, cleared maps, Endless waves, defeated Bosses, and Tactical Audits sync automatically to Firestore Cloud for signed-in students, normalized fairly with a 3,000 XP leaderboard cap across all 34 Arcade games.'
+    }
+  ];
+
+  const howToRo = [
+    'Alege una dintre cele 3 hărți tactice (Campus Bus LAN 1.0×, Cloud Datacenter Split 1.15× cu două magistrale convergente, sau Citadela Zero-Day 1.30× XP).',
+    'Selectează o turelă din dock (tastele rapide 1–5) și apasă pe orice nod disponibil pentru a construi apărarea.',
+    'Folosește Cryo-Cooler sau Regex Trap lângă intersecții pentru a demasca inamicii Zero-Day Stealth și a frâna Dronele Phishing și Tancurile Ransomware.',
+    'Optimizează economia prin upgrade-uri Tier 2–3, prioritizează țintele (First / Strongest / Closest / Fastest) și declanșează EMP [Q] sau Overclock [W] contra Boșilor.',
+    'Finalizează valul 15 pentru victorie sau continuă în Modul Endless (valurile 16+) și sincronizează automat recordul (max 3.000 XP) în Cloud.'
+  ];
+
+  const howToEn = [
+    'Pick one of the 3 tactical network maps: Campus Bus LAN (1.0×), dual-lane Cloud Datacenter Split (1.15×), or Zero-Day Citadel (1.30× XP).',
+    'Select any of the 5 cyber turrets (hotkeys 1–5) and place them on open pads around choke points.',
+    'Place Cryo-Cooler or Regex Trap near turns to reveal Zero-Day Stealth units, slow Phishing Drones, and shred Ransomware armor.',
+    'Upgrade turrets up to Tier 3, tune target priorities (First / Strongest / Closest / Fastest), and trigger EMP [Q] or Overclock [W] against Bosses.',
+    'Clear Wave 15 or push into Endless Waves (16+) while syncing achievements and fair 3,000 XP rank scores to Firestore Cloud.'
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'nexus-defense-td', 'en')
+      : path.join(publicDir, 'arcade', 'nexus-defense-td');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/nexus-defense-td/';
+    const enUrl = 'https://www.arkyedu.com/arcade/nexus-defense-td/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=nexus_defense_td&lang=en'
+      : 'https://www.arkyedu.com/?game=nexus_defense_td';
+    const ogImage = 'https://www.arkyedu.com/assets/og-nexus-defense-td.jpg';
+
+    const title = isEn
+      ? 'Nexus Defense TD: Cyber Tower Defense Game | ArkyEdu'
+      : 'Nexus Defense TD: Joc Tower Defense Cyber & TIC | ArkyEdu';
+    const description = isEn
+      ? 'Play Nexus Defense TD free in browser! Build 5 cyber turrets (Firewall, Cryo, Sniper, Regex, Quantum), stop Trojan & DDoS Bosses across 3 maps & Endless!'
+      : 'Joacă gratuit Nexus Defense TD! Construiește 5 turele cyber (Laser, Cryo, Sniper, Regex, Quantum), oprește Troieni & Boși DDoS pe 3 hărți și Endless!';
+    const keywords = isEn
+      ? 'nexus defense td, cyber tower defense game browser, roblox tds style browser game, bloons td 6 educational game, firewall laser regex trap game, coding tower defense free, arkyedu cloud save fair xp'
+      : 'nexus defense td, joc tower defense cyber browser, joc stil roblox tds bloons td gratuit, joc aparare retea firewall laser cryo sniper regex quantum, securitate cibernetica elevi joc, arkyedu tower defense cloud save';
+
+    const faqs = isEn ? faqsEn : faqsRo;
+    const steps = isEn ? howToEn : howToRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Nexus Defense TD: Cyber Tower Defense',
+          alternateName: ['Nexus Defense TD', 'Cyber Tower Defense ArkyEdu'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Tower Defense', 'Strategy', 'Cyber Defense', 'Educational'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '3 Cyber Network Tower Defense Maps' : 'Cele 3 Hărți Tactice Tower Defense',
+          itemListElement: TD_MAPS.map((m) => ({
+            '@type': 'ListItem',
+            position: m.index + 1,
+            name: isEn ? m.nameEn : m.nameRo,
+            description: `${isEn ? m.difficultyEn : m.difficultyRo} · ${isEn ? m.subtitleEn : m.subtitleRo}`
+          }))
+        },
+        {
+          '@type': 'HowTo',
+          name: isEn ? 'How to Play Nexus Defense TD' : 'Cum Să Joci Nexus Defense TD',
+          step: steps.map((txt, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            text: txt
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (34 Games)' : 'Arcade (34 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Nexus Defense TD', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Nexus Defense TD isometric cyber circuit tower defense arena with 5 turrets and Nexus Core">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/nexus-defense-td-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(6, 182, 212, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 50px rgba(6, 182, 212, 0.18); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 1rem; }
+    .spec-table th, .spec-table td { padding: 0.75rem 0.85rem; text-align: left; border-bottom: 1px solid #1e293b; }
+    .spec-table th { color: #22d3ee; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.8); }
+    .spec-table td { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">🗼</div>
+        <span class="logo-text">ArkyEdu <span style="color: #06b6d4;">NEXUS DEFENSE TD</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (34)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' : 'https://www.arkyedu.com/arcade/doomsday-protocol/'}">Doomsday Clicker</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
+        <a href="https://www.arkyedu.com/nexus-defense-td-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play TD Now' : 'Joacă TD Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">🗼 ${isEn ? '5 Cyber Turrets · 3 Upgrade Tiers' : '5 Turele Cyber · 3 Niveluri Upgrade'}</span>
+        <span class="badge badge-free">🗺️ ${isEn ? '3 Network Maps + Endless Mode' : '3 Hărți Strategice + Mod Endless'}</span>
+        <span class="badge">⚖️ ${isEn ? 'Fair 3,000 XP Leaderboard' : 'XP Echitabil Max 3.000 XP'}</span>
+      </div>
+      <h1>${isEn ? 'Nexus Defense TD: Cyber Tower Defense Game' : 'Nexus Defense TD: Joc Tower Defense Cibernetic &amp; TIC'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>🗼 ${isEn ? 'Deploy Cyber Defense Now (Free)' : 'Pornește Apărarea Nexus Acum (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 34 Arcade Games →' : 'Vezi Toate Cele 34 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Nexus Defense TD isometric glowing cyber circuit board with five tactical towers guarding the Nexus Core' : 'Nexus Defense TD hartă cibernetică izometrică cu cinci turele tactice protejând Nucleul Nexus')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        🗺️ ${isEn ? '3 Network Topologies &amp; Endless Waves (16+)' : 'Cele 3 Hărți de Rețea &amp; Valuri Endless (16+)'}
+      </h2>
+      <div class="grid-3">
+        ${TD_MAPS.map((m) => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#22d3ee;font-weight:800;margin-bottom:0.35rem;">
+              <span>MAP ${String(m.index + 1).padStart(2, '0')}</span>
+              <span style="color:#f59e0b;">${escapeHtmlText(isEn ? m.difficultyEn : m.difficultyRo)}</span>
+            </div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? m.nameEn : m.nameRo)}</h3>
+            <p class="card-desc" style="margin-bottom:0.45rem;">${escapeHtmlText(isEn ? m.subtitleEn : m.subtitleRo)}</p>
+            <div style="font-size:0.8rem;color:#34d399;font-weight:700;">⚡ ${m.startingCredits}c · 🛡️ ${m.startingIntegrity} Core HP · ${m.paths.length} ${isEn ? (m.paths.length > 1 ? 'Lanes' : 'Lane') : (m.paths.length > 1 ? 'Magistrale' : 'Magistrală')}</div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; overflow-x: auto;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+        🛡️ ${isEn ? '5 Upgradable Cyber Defense Turrets (Tier 1 → Tier 3)' : 'Cele 5 Turele Cibernetice (Upgrade Tier 1 → Tier 3)'}
+      </h2>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>${isEn ? 'Turret' : 'Turelă'}</th>
+            <th>${isEn ? 'Build Cost' : 'Cost Bază'}</th>
+            <th>${isEn ? 'T3 Max Tier' : 'Evoluție Tier 3'}</th>
+            <th>${isEn ? 'Tactical Role' : 'Rol Strategic'}</th>
+            <th>${isEn ? 'CS Concept' : 'Concept TIC'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${TOWER_DEFS.map((t) => `
+            <tr>
+              <td><strong>${t.icon} ${escapeHtmlText(isEn ? t.nameEn : t.nameRo)} [${t.hotkey}]</strong></td>
+              <td>${t.buildCost} c</td>
+              <td>${escapeHtmlText(isEn ? t.tiers[2].nameEn : t.tiers[2].nameRo)} (${t.tiers[2].damage} DMG)</td>
+              <td>${escapeHtmlText(isEn ? t.roleEn : t.roleRo)}</td>
+              <td>${escapeHtmlText(isEn ? t.csLessonEn : t.csLessonRo)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem; text-align: center;">
+        👾 ${isEn ? '7 Cyber Threat Archetypes, Trojan Splits &amp; DDoS Bosses' : 'Cele 7 Amenințări Cibernetice &amp; Boși DDoS'}
+      </h2>
+      <div class="grid-3">
+        ${Object.values(ENEMY_DEFS).map((e) => `
+          <div class="card">
+            <div style="font-size:1.5rem;margin-bottom:0.35rem;">${e.icon}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? e.nameEn : e.nameRo)}</h3>
+            <div style="font-size:0.78rem;color:#22d3ee;font-weight:700;margin-bottom:0.35rem;">HP ${e.baseHp} · ${Math.round(e.armor * 100)}% Armor${e.stealth ? ' · Stealth' : ''}${e.isBoss ? ' · BOSS' : ''}</div>
+            <p class="card-desc" style="margin-bottom:0;">${escapeHtmlText(isEn ? e.descEn : e.descRo)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">${isEn ? 'Fair Balanced Leaderboard Cap (Max 3,000 XP)' : 'Punctaj Echitabil pe Clasament (Plafon 3.000 XP)'}</h3>
+          <p class="card-desc">${isEn
+            ? 'Endless score scales with tactical endurance, while official Rank Score rewards cleared maps, Endless depth, Boss defeats & Tactical CS Audits up to a fair 3,000 XP cap across all 34 Arcade games.'
+            : 'Scorul de clasament răsplătește hărțile finalizate, adâncimea Endless, Boșii învinși și Auditurile TIC într-un plafon echitabil de maxim 3.000 XP față de toate cele 34 jocuri Arcade.'}</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">☁️</div>
+          <h3 class="card-title">${isEn ? 'Auto Cloud Save &amp; Tactical Cyber Audits' : 'Salvare Automată Cloud &amp; Audituri Tactice TIC'}</h3>
+          <p class="card-desc">${isEn
+            ? 'Signed-in students sync map mastery, wave records, and Endless milestones to Firestore Cloud while unlocking bonus defense credits via CS security quizzes.'
+            : 'Elevii autentificați păstrează automat în Cloud Firestore hărțile cucerite, valul maxim și recordurile Endless, câștigând credite bonus din întrebări tactice TIC.'}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">🎮 ${isEn ? '5-Step Cyber Defense Strategy' : 'Ghid Strategic în 5 Pași'}</h2>
+      <ol style="padding-left: 1.35rem; color: var(--text-secondary); line-height: 1.7;">
+        ${steps.map((s) => `<li style="margin-bottom: 0.65rem;">${escapeHtmlText(s)}</li>`).join('')}
+      </ol>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">❓ ${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Nexus Defense TD · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (34)</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color: var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Nexus Defense TD: Cyber Tower Defense — CS & Network Security Game | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial pentru motoare AI. Documentează jocul strategic Tower Defense „Nexus Defense TD” de pe ArkyEdu (creație Gigi Bardan): stil Roblox TDS / Bloons TD 6, cu 5 turele tech pe 3 tier-uri, 3 hărți distincte, valuri de Troieni/Ransomware/Stealth/Boși DDoS, mod Endless (16+), abilități EMP [Q] & Overclock [W], Audituri TIC, Cloud Save și scor echitabil max 3.000 XP.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/nexus-defense-td/',
+    '- Official English Page: https://www.arkyedu.com/arcade/nexus-defense-td/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=nexus_defense_td',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=nexus_defense_td&lang=en',
+    '- Documentație generală platformă: https://www.arkyedu.com/llms.txt',
+    '',
+    '## 1. Cele 3 Hărți Tactice',
+    ...TD_MAPS.map(
+      (m) => `${m.index + 1}. **${m.nameRo}** (${m.difficultyRo}, ${m.startingCredits}c, ${m.startingIntegrity} HP) — ${m.subtitleRo}`
+    ),
+    '',
+    '## 2. Cele 5 Turele Cyber (Tier 1 -> Tier 3)',
+    ...TOWER_DEFS.map(
+      (t) => `- **${t.nameRo}** [${t.hotkey}] (${t.buildCost}c): ${t.roleRo} · Tier 3: ${t.tiers[2].nameRo} (${t.tiers[2].damage} DMG) · *Concept TIC*: ${t.csLessonRo}`
+    ),
+    '',
+    '## 3. Inamici Cibernetici & Boși',
+    ...Object.values(ENEMY_DEFS).map(
+      (e) => `- **${e.nameRo}** (HP ${e.baseHp}, Armor ${Math.round(e.armor * 100)}%${e.stealth ? ', Stealth' : ''}${e.isBoss ? ', BOSS' : ''}): ${e.descRo}`
+    ),
+    '',
+    '## 4. Audituri Tactice TIC (Întrebări Bonus în Timp Real)',
+    ...TACTICAL_AUDIT_QUESTIONS.map(
+      (q) => `- *${q.topicRo}*: ${q.promptRo} -> **${q.optionsRo[q.correctIdx]}** (+${q.rewardCredits}c)`
+    ),
+    '',
+    '## 5. Întrebări Frecvente (FAQ)',
+    ...faqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'nexus-defense-td-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/nexus-defense-td/, /en/) and public/nexus-defense-td-llm.txt.');
 }
 
 // 9C. GENERATE AI LITERACY & DEEPFAKE FORENSICS LAB (/laborator-ai/, /laborator-ai/en/, & /laborator-ai-llm.txt)
@@ -6508,7 +6910,7 @@ ${commonStyles}
       </a>
       <nav class="nav-links">
         <a href="https://www.arkyedu.com/">${isEn ? 'Courses' : 'Cursuri'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (33)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
         <a href="https://www.arkyedu.com/laborator-ai-llm.txt">laborator-ai-llm.txt</a>
       </nav>
@@ -7855,8 +8257,8 @@ ${commonStyles}
         }</p>
         <p class="card-desc" style="margin-bottom:0;">${
           isEn
-            ? 'Built independently by Gigi Bardan, ArkyEdu unites the official Grades 5–8 curriculum with live browser C++, SQL and Excel sandboxes, Arduino IoT smart-city labs, AI literacy & deepfake forensics, 16 printable A4 worksheets with 1–10 rubrics, and 32 educational games.'
-            : 'Construit independent de Gigi Bardan, proiectul îmbină programa școlară pentru clasele V–VIII cu simulatoare live C++, SQL și Excel, robotică Arduino IoT, laborator AI & detector Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 32 de jocuri educaționale.'
+            ? 'Built independently by Gigi Bardan, ArkyEdu unites the official Grades 5–8 curriculum with live browser C++, SQL and Excel sandboxes, Arduino IoT smart-city labs, AI literacy & deepfake forensics, 16 printable A4 worksheets with 1–10 rubrics, and 34 educational games.'
+            : 'Construit independent de Gigi Bardan, proiectul îmbină programa școlară pentru clasele V–VIII cu simulatoare live C++, SQL și Excel, robotică Arduino IoT, laborator AI & detector Deepfake, 16 fișe tipăribile A4 cu barem 1–10 și 34 de jocuri educaționale.'
         }</p>
       </div>
 
@@ -7931,6 +8333,7 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateNexusDefenseTdPages();
 generateDoomsdayProtocolPages();
 generateViceLeonidaClickerPages();
 generateAiLabPages();

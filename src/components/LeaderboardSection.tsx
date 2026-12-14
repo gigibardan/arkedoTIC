@@ -175,8 +175,8 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
               {lang === 'en' 
-                ? 'Scores update dynamically across lab sessions. Compete in 33 Arcade Mini-Games & Mastery Lessons!'
-                : 'Salvat în Cloud între ore. Competiție la cele 33 de Jocuri Arcade și Misiunile din Manual!'}
+                ? 'Scores update dynamically across lab sessions. Compete in 34 Arcade Mini-Games & Mastery Lessons!'
+                : 'Salvat în Cloud între ore. Competiție la cele 34 de Jocuri Arcade și Misiunile din Manual!'}
             </p>
           </div>
 
@@ -721,6 +721,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                   <span className="text-slate-400">⚛️ Doomsday Protocol</span>
                   <span className="font-mono font-bold text-emerald-400">
                     {selectedStudentForDetails.arcadeScores?.doomsday_protocol || 0} pts
+                  </span>
+                </div>
+
+                {/* 20. Nexus Defense TD */}
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <span className="text-slate-400">🗼 Nexus Defense TD</span>
+                  <span className="font-mono font-bold text-cyan-400">
+                    {selectedStudentForDetails.arcadeScores?.nexus_defense_td || 0} pts
                   </span>
                 </div>
               </div>

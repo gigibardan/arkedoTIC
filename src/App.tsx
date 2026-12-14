@@ -134,6 +134,7 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('nexus-defense-td')) return 'nexus_defense_td';
   if (window.location.pathname.includes('doomsday-protocol')) return 'doomsday_protocol';
   if (window.location.pathname.includes('vice-leonida-clicker')) return 'vice_leonida_clicker';
   if (window.location.pathname.includes('vice-leonida')) return 'vice_leonida';
@@ -510,7 +511,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'doomsday_protocol'
+                  initialArcadeGame === 'nexus_defense_td'
+                    ? 'nexus_defense_td'
+                    : initialArcadeGame === 'doomsday_protocol'
                     ? 'doomsday_protocol'
                     : initialArcadeGame === 'vice_leonida_clicker'
                     ? 'vice_leonida_clicker'
@@ -527,7 +530,9 @@ function GameContent() {
                 onActiveGameChange={(nextGame) => {
                   const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
                   setInitialArcadeGame(cleanGame);
-                  if (cleanGame === 'doomsday_protocol') {
+                  if (cleanGame === 'nexus_defense_td') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/nexus-defense-td/en/' : '/arcade/nexus-defense-td/');
+                  } else if (cleanGame === 'doomsday_protocol') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/doomsday-protocol/en/' : '/arcade/doomsday-protocol/');
                   } else if (cleanGame === 'vice_leonida_clicker') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/vice-leonida-clicker/en/' : '/arcade/vice-leonida-clicker/');

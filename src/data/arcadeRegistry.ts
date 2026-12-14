@@ -31,6 +31,22 @@ export interface ArcadeGameRegistryEntry {
 
 export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
+    scoreKey: 'nexus_defense_td',
+    controlId: 'nexus_defense_td',
+    localStorageKey: 'arkyedu_highscore_nexus_defense_td',
+    icon: '🗼',
+    nameRo: 'Nexus Defense TD: Tower Defense',
+    nameEn: 'Nexus Defense TD: Cyber Towers',
+    teacherNameRo: 'Nexus Defense TD (3 Hărți & Endless)',
+    teacherNameEn: 'Nexus Defense TD (3 Maps & Endless)',
+    badgeRo: 'NOU 🔥',
+    badgeEn: 'NEW 🔥',
+    category: 'cyber',
+    xpCap: 3000,
+    normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
+    suspiciousThreshold: 12000,
+  },
+  {
     scoreKey: 'doomsday_protocol',
     controlId: 'doomsday_protocol',
     localStorageKey: 'arkyedu_highscore_doomsday_protocol',

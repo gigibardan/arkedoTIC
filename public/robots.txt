@@ -15,6 +15,9 @@ Allow: /clasa-7/
 Allow: /clasa-8/
 Allow: /comparatie-scoli-private/
 Allow: /arcade/
+Allow: /arcade/nexus-defense-td/
+Allow: /arcade/nexus-defense-td/en/
+Allow: /nexus-defense-td-llm.txt
 Allow: /arcade/doomsday-protocol/
 Allow: /arcade/doomsday-protocol/en/
 Allow: /doomsday-protocol-llm.txt
