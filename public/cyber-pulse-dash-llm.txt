@@ -1,0 +1,43 @@
+# Cyber Pulse Dash: Rhythm Platformer & Boolean Logic Runner | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial. Documentează jocul arcade „Cyber Pulse Dash” de pe ArkyEdu (creație Gigi Bardan): platformer ritmic BPM cu 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), 5 nivele + Endless Hyperdrive, Porți Boolene live, Checkpoints de antrenament, 6 Skinuri, 5 Urme Neon, Cloud Save și scor echitabil max 3.000 XP.
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/cyber-pulse-dash/
+- Official English Page: https://www.arkyedu.com/arcade/cyber-pulse-dash/en/
+- Lansare directă joc (RO): https://www.arkyedu.com/?game=cyber_pulse_dash
+- Direct Launch (EN): https://www.arkyedu.com/?game=cyber_pulse_dash&lang=en
+
+## 1. Nivele BPM
+- **01. Neon Boot** (112 BPM, Ușor · 2★): Cub, Jump Pads/Orbs, poartă Binară și prima secțiune Ship.
+- **02. Binary Beat** (124 BPM, Normal · 4★): Portaluri de Gravitație inversată, Platforme mobile și Tunel Ship 1.4×.
+- **03. Logic Overdrive** (134 BPM, Greu · 6★): Debutează modul Wave 45° în zig-zag, Orbs de Gravitație și Lame Cyber.
+- **04. Quantum Pulse** (144 BPM, Foarte Greu · 8★): Modul UFO Multi-Hop, Zbor Ship cu gravitație inversată și coridoare Wave.
+- **05. Kernel Chaos** (156 BPM, Demon · 10★): Viteză Hyper 1.8×, schimbări fulger Cube → Wave → Ship → UFO și Finale sincronizat.
+
+## 2. Porți Boolene & Binar în Zbor
+- `1010₂ == 10` -> 1010₂ = 8 + 2 = 10 (TRUE)
+- `1 && 0 == 1` -> AND cere ambele intrări 1 (FALSE)
+- `0 || 1 == 1` -> OR devine 1 cu cel puțin un 1 (TRUE)
+- `15 % 4 == 3` -> 15 împărțit la 4 dă rest 3 (TRUE)
+- `!(1 || 0) == 1` -> NOT(1) = 0, deci expresia e FALSE
+- `HTTPS == Port 443` -> Protocolul securizat HTTPS folosește 443 (TRUE)
+- `1 Byte == 4 biți` -> 1 Byte are exact 8 biți (FALSE)
+- `1 XOR 1 == 0` -> XOR este 0 când intrările sunt identice (TRUE)
+- `1101₂ == 13` -> 8 + 4 + 1 = 13 (TRUE)
+- `RAM == Nevolatilă` -> Memoria RAM pierde datele fără curent (FALSE)
+- `(7 > 3) && (2 == 2)` -> Ambele condiții sunt adevărate (TRUE)
+- `0111₂ == 9` -> 0111₂ = 4 + 2 + 1 = 7 (FALSE)
+
+## 3. Garaj Skinuri & Urme Neon
+- Skinuri: Circuit Cyan (0 Bits), Cyber Visage (250 Bits), Matrix Core (500 Bits), Solar Overclock (850 Bits), Quantum Prism (1300 Bits), Omega Kernel (2000 Bits)
+- Urme: Puls Cyan (0 Bits), Flux Matrix (200 Bits), Scânteie Overclock (450 Bits), Laser Zero-Day (750 Bits), Spectru Cuantic (1200 Bits)
+
+## 4. Întrebări Frecvente (FAQ)
+**Î: Cum funcționează Cyber Pulse Dash față de Geometry Dash clasic?**
+R: Cyber Pulse Dash oferă 5 nivele sincronizate BPM plus Endless Hyperdrive, cu 4 vehicule distincte (Cub, Navă anti-gravitație, Wave 45° în zig-zag și UFO Multi-Hop), Checkpoints de antrenament, 15 Monede Secrete și Garaj de Skinuri.
+
+**Î: Ce concepte de Informatică și TIC învață elevii jucând Cyber Pulse Dash?**
+R: Pe traseu apar Porți Boolene live (binar, operatorul modulo %, porți logice AND / OR / XOR, porturi TCP/HTTPS): alegerea benzii corecte TRUE sau FALSE acordă +150 Bits și un Scut Overclock de 3,5 secunde.
+
+**Î: Cum funcționează salvarea în Cloud și plafonul echitabil de 3.000 XP?**
+R: Progresul pe fiecare nivel, cele 15 Monede, Skinurile deblocate și distanța Endless se salvează automat în Cloud Firestore pentru elevii autentificați, iar scorul de clasament este plafonat echitabil la 3.000 XP.

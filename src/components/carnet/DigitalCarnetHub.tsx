@@ -364,6 +364,8 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       ai_swarm_survivors: 'arkyedu_highscore_ai_swarm_survivors',
       doomsday_protocol: 'arkyedu_highscore_doomsday_protocol',
       nexus_defense_td: 'arkyedu_highscore_nexus_defense_td',
+      cyber_pulse_dash: 'arkyedu_highscore_cyber_pulse_dash',
+      cyber_dash_beat_wave: 'arkyedu_highscore_cyber_dash_beat_wave',
     };
     for (const [k, lsKey] of Object.entries(localKeyMap)) {
       if (!lsKey) continue;

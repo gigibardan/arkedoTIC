@@ -25,7 +25,9 @@ import {
   StudentProfile,
   ViceClickerCloudSave,
   DoomsdayCloudSave,
-  NexusDefenseCloudSave
+  NexusDefenseCloudSave,
+  CyberPulseDashCloudSave,
+  CyberDashBeatWaveCloudSave
 } from '../types';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
@@ -782,6 +784,303 @@ export async function saveNexusDefenseProgress(
   return true;
 }
 
+export const LOCAL_CYBER_PULSE_DASH_SAVE_KEY = 'arkyedu_cyber_pulse_dash_save_v1';
+
+function pickMoreProgressedCyberPulseDashSave(
+  a?: CyberPulseDashCloudSave | null,
+  b?: CyberPulseDashCloudSave | null
+): CyberPulseDashCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.clearedLevelIds.length !== b.clearedLevelIds.length) {
+    return a.clearedLevelIds.length > b.clearedLevelIds.length ? a : b;
+  }
+  if (a.bestEndlessMeters !== b.bestEndlessMeters) return a.bestEndlessMeters > b.bestEndlessMeters ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestCyberPulseDashSave(): CyberPulseDashCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: CyberPulseDashCloudSave | null = null;
+  try {
+    const storageKey = active?.id ? `${LOCAL_CYBER_PULSE_DASH_SAVE_KEY}_${active.id}` : LOCAL_CYBER_PULSE_DASH_SAVE_KEY;
+    const raw = localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_CYBER_PULSE_DASH_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as CyberPulseDashCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedCyberPulseDashSave(active?.cyberPulseDashSave, localRawSave);
+  return best || null;
+}
+
+let pendingDashSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveCyberPulseDashProgress(
+  saveState: CyberPulseDashCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existingBestSave = loadBestCyberPulseDashSave();
+  const mergedBestPercent: Record<string, number> = { ...(existingBestSave?.bestPercentByLevel || {}) };
+  for (const [k, v] of Object.entries(saveState.bestPercentByLevel || {})) {
+    mergedBestPercent[k] = Math.max(mergedBestPercent[k] || 0, v);
+  }
+  const mergedCoins: Record<string, number[]> = { ...(existingBestSave?.coinsByLevel || {}) };
+  for (const [k, arr] of Object.entries(saveState.coinsByLevel || {})) {
+    mergedCoins[k] = Array.from(new Set([...(mergedCoins[k] || []), ...(arr || [])]));
+  }
+  const mergedCleared = Array.from(
+    new Set([...(existingBestSave?.clearedLevelIds || []), ...(saveState.clearedLevelIds || [])])
+  );
+  const mergedSkins = Array.from(
+    new Set([...(existingBestSave?.unlockedSkins || ['circuit_cyan']), ...(saveState.unlockedSkins || ['circuit_cyan'])])
+  );
+  const mergedTrails = Array.from(
+    new Set([...(existingBestSave?.unlockedTrails || ['cyan_pulse']), ...(saveState.unlockedTrails || ['cyan_pulse'])])
+  );
+
+  const stamped: CyberPulseDashCloudSave = {
+    version: 1,
+    bestPercentByLevel: mergedBestPercent,
+    clearedLevelIds: mergedCleared,
+    coinsByLevel: mergedCoins,
+    totalAttempts: Math.max(existingBestSave?.totalAttempts || 0, saveState.totalAttempts),
+    totalJumps: Math.max(existingBestSave?.totalJumps || 0, saveState.totalJumps),
+    boolGatesSolved: Math.max(existingBestSave?.boolGatesSolved || 0, saveState.boolGatesSolved),
+    bestEndlessMeters: Math.max(existingBestSave?.bestEndlessMeters || 0, saveState.bestEndlessMeters),
+    bits: Math.max(existingBestSave?.bits || 0, saveState.bits),
+    unlockedSkins: mergedSkins,
+    unlockedTrails: mergedTrails,
+    equippedSkin: saveState.equippedSkin || existingBestSave?.equippedSkin || 'circuit_cyan',
+    equippedTrail: saveState.equippedTrail || existingBestSave?.equippedTrail || 'cyan_pulse',
+    rankScore: Math.max(existingBestSave?.rankScore || 0, saveState.rankScore),
+    lastSavedAt: Date.now(),
+  };
+
+  try {
+    const storageKey = active?.id ? `${LOCAL_CYBER_PULSE_DASH_SAVE_KEY}_${active.id}` : LOCAL_CYBER_PULSE_DASH_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_CYBER_PULSE_DASH_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_cyber_pulse_dash') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_cyber_pulse_dash', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    cyberPulseDashSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.cyber_pulse_dash || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('cyber_pulse_dash', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        cyberPulseDashSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Cyber Pulse Dash:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingDashSaveTimer) {
+      clearTimeout(pendingDashSaveTimer);
+      pendingDashSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingDashSaveTimer) {
+    pendingDashSaveTimer = setTimeout(() => {
+      pendingDashSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
+export const LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY = 'arkyedu_cyber_dash_beat_wave_save_v1';
+
+function pickMoreProgressedBeatWaveSave(
+  a?: CyberDashBeatWaveCloudSave | null,
+  b?: CyberDashBeatWaveCloudSave | null
+): CyberDashBeatWaveCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.clearedStageIds.length !== b.clearedStageIds.length) {
+    return a.clearedStageIds.length > b.clearedStageIds.length ? a : b;
+  }
+  if (a.bestEndlessMeters !== b.bestEndlessMeters) return a.bestEndlessMeters > b.bestEndlessMeters ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestCyberDashBeatWaveSave(): CyberDashBeatWaveCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: CyberDashBeatWaveCloudSave | null = null;
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY}_${active.id}`
+      : LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY;
+    const raw = localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as CyberDashBeatWaveCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedBeatWaveSave(active?.cyberDashBeatWaveSave, localRawSave);
+  return best || null;
+}
+
+let pendingBeatWaveSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveCyberDashBeatWaveProgress(
+  saveState: CyberDashBeatWaveCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existingBestSave = loadBestCyberDashBeatWaveSave();
+  const mergedBestPct: Record<string, number> = { ...(existingBestSave?.bestPercentByStage || {}) };
+  for (const [k, v] of Object.entries(saveState.bestPercentByStage || {})) {
+    mergedBestPct[k] = Math.max(mergedBestPct[k] || 0, v);
+  }
+  const mergedStars: Record<string, number[]> = { ...(existingBestSave?.starsByStage || {}) };
+  for (const [k, arr] of Object.entries(saveState.starsByStage || {})) {
+    mergedStars[k] = Array.from(new Set([...(mergedStars[k] || []), ...(arr || [])]));
+  }
+  const mergedCleared = Array.from(
+    new Set([...(existingBestSave?.clearedStageIds || []), ...(saveState.clearedStageIds || [])])
+  );
+  const mergedObbyCleared = Array.from(
+    new Set([...(existingBestSave?.obbyClearedStageIds || []), ...(saveState.obbyClearedStageIds || [])])
+  );
+  const mergedChassis = Array.from(
+    new Set([...(existingBestSave?.unlockedChassis || ['beat_cyan']), ...(saveState.unlockedChassis || ['beat_cyan'])])
+  );
+  const mergedTrails = Array.from(
+    new Set([...(existingBestSave?.unlockedTrails || ['wave_cyan']), ...(saveState.unlockedTrails || ['wave_cyan'])])
+  );
+  const mergedSynths = Array.from(
+    new Set([...(existingBestSave?.unlockedSynths || ['chiptune_8bit']), ...(saveState.unlockedSynths || ['chiptune_8bit'])])
+  );
+
+  const stamped: CyberDashBeatWaveCloudSave = {
+    version: 1,
+    bestPercentByStage: mergedBestPct,
+    clearedStageIds: mergedCleared,
+    obbyClearedStageIds: mergedObbyCleared,
+    starsByStage: mergedStars,
+    totalAttempts: Math.max(existingBestSave?.totalAttempts || 0, saveState.totalAttempts),
+    totalTaps: Math.max(existingBestSave?.totalTaps || 0, saveState.totalTaps),
+    onBeatHits: Math.max(existingBestSave?.onBeatHits || 0, saveState.onBeatHits),
+    bestCombo: Math.max(existingBestSave?.bestCombo || 0, saveState.bestCombo),
+    vaultQuizzesSolved: Math.max(existingBestSave?.vaultQuizzesSolved || 0, saveState.vaultQuizzesSolved),
+    bestEndlessMeters: Math.max(existingBestSave?.bestEndlessMeters || 0, saveState.bestEndlessMeters),
+    shards: Math.max(existingBestSave?.shards || 0, saveState.shards),
+    unlockedChassis: mergedChassis,
+    unlockedTrails: mergedTrails,
+    unlockedSynths: mergedSynths,
+    equippedChassis: saveState.equippedChassis || existingBestSave?.equippedChassis || 'beat_cyan',
+    equippedTrail: saveState.equippedTrail || existingBestSave?.equippedTrail || 'wave_cyan',
+    equippedSynth: saveState.equippedSynth || existingBestSave?.equippedSynth || 'chiptune_8bit',
+    rankScore: Math.max(existingBestSave?.rankScore || 0, saveState.rankScore),
+    lastSavedAt: Date.now(),
+  };
+
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY}_${active.id}`
+      : LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_cyber_dash_beat_wave') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_cyber_dash_beat_wave', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    cyberDashBeatWaveSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.cyber_dash_beat_wave || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('cyber_dash_beat_wave', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        cyberDashBeatWaveSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Cyber Dash Beat Wave:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingBeatWaveSaveTimer) {
+      clearTimeout(pendingBeatWaveSaveTimer);
+      pendingBeatWaveSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingBeatWaveSaveTimer) {
+    pendingBeatWaveSaveTimer = setTimeout(() => {
+      pendingBeatWaveSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
   progressData: {
@@ -1345,6 +1644,40 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       } catch {}
     }
 
+    let localDashSave: CyberPulseDashCloudSave | null = null;
+    try {
+      const rawDash =
+        localStorage.getItem(`${LOCAL_CYBER_PULSE_DASH_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_CYBER_PULSE_DASH_SAVE_KEY);
+      if (rawDash) localDashSave = JSON.parse(rawDash) as CyberPulseDashCloudSave;
+    } catch {}
+    const mergedDashSave = pickMoreProgressedCyberPulseDashSave(
+      pickMoreProgressedCyberPulseDashSave(cloudData.cyberPulseDashSave, localProfile.cyberPulseDashSave),
+      localDashSave
+    );
+    if (mergedDashSave) {
+      try {
+        localStorage.setItem(`${LOCAL_CYBER_PULSE_DASH_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedDashSave));
+      } catch {}
+    }
+
+    let localBeatWaveSave: CyberDashBeatWaveCloudSave | null = null;
+    try {
+      const rawBw =
+        localStorage.getItem(`${LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY);
+      if (rawBw) localBeatWaveSave = JSON.parse(rawBw) as CyberDashBeatWaveCloudSave;
+    } catch {}
+    const mergedBeatWaveSave = pickMoreProgressedBeatWaveSave(
+      pickMoreProgressedBeatWaveSave(cloudData.cyberDashBeatWaveSave, localProfile.cyberDashBeatWaveSave),
+      localBeatWaveSave
+    );
+    if (mergedBeatWaveSave) {
+      try {
+        localStorage.setItem(`${LOCAL_CYBER_DASH_BEAT_WAVE_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedBeatWaveSave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -1362,6 +1695,8 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       viceClickerSave: mergedViceSave,
       doomsdaySave: mergedDoomsdaySave,
       nexusDefenseSave: mergedNexusSave,
+      cyberPulseDashSave: mergedDashSave,
+      cyberDashBeatWaveSave: mergedBeatWaveSave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

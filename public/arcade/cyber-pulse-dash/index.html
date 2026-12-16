@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Pulse Dash: Joc Ritm &amp; Porți Boolene | ArkyEdu</title>
+  <meta name="description" content="Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints &amp; Cloud Save!">
+  <meta name="keywords" content="cyber pulse dash, joc stil geometry dash browser gratuit, joc ritm informatica copii, cub nava wave ufo porti boolene, arkyedu arcade cloud save">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/arcade/cyber-pulse-dash/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/arcade/cyber-pulse-dash/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/arcade/cyber-pulse-dash/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/arcade/cyber-pulse-dash/">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cyber Pulse Dash: Joc Ritm &amp; Porți Boolene | ArkyEdu">
+  <meta property="og:description" content="Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints &amp; Cloud Save!">
+  <meta property="og:url" content="https://www.arkyedu.com/arcade/cyber-pulse-dash/">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg">
+  <meta property="og:image:alt" content="Cyber Pulse Dash neon rhythm platformer with cyber cube and Boolean logic gates">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cyber Pulse Dash: Joc Ritm &amp; Porți Boolene | ArkyEdu">
+  <meta name="twitter:description" content="Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints &amp; Cloud Save!">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/cyber-pulse-dash-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(56, 189, 248, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://www.arkyedu.com/arcade/cyber-pulse-dash/#game",
+      "name": "Cyber Pulse Dash: Rhythm & Boolean Logic Runner",
+      "alternateName": [
+        "Cyber Pulse Dash",
+        "Geometry Dash Educational ArkyEdu"
+      ],
+      "description": "Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints & Cloud Save!",
+      "url": "https://www.arkyedu.com/arcade/cyber-pulse-dash/",
+      "image": "https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg",
+      "genre": [
+        "Rhythm",
+        "Platformer",
+        "Arcade",
+        "Educational"
+      ],
+      "playMode": "SinglePlayer",
+      "gamePlatform": [
+        "Web Browser",
+        "Desktop",
+        "Mobile"
+      ],
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "inLanguage": "ro",
+      "author": {
+        "@type": "Person",
+        "name": "Gigi Bardan",
+        "url": "https://www.arkyedu.com/despre/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RON"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Cele 5 Nivele Ritmice Cyber Pulse Dash",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "01. Neon Boot",
+          "description": "112 BPM · Ușor · 2★ · Cub, Jump Pads/Orbs, poartă Binară și prima secțiune Ship."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "02. Binary Beat",
+          "description": "124 BPM · Normal · 4★ · Portaluri de Gravitație inversată, Platforme mobile și Tunel Ship 1.4×."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "03. Logic Overdrive",
+          "description": "134 BPM · Greu · 6★ · Debutează modul Wave 45° în zig-zag, Orbs de Gravitație și Lame Cyber."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "04. Quantum Pulse",
+          "description": "144 BPM · Foarte Greu · 8★ · Modul UFO Multi-Hop, Zbor Ship cu gravitație inversată și coridoare Wave."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "05. Kernel Chaos",
+          "description": "156 BPM · Demon · 10★ · Viteză Hyper 1.8×, schimbări fulger Cube → Wave → Ship → UFO și Finale sincronizat."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arcade (35 Jocuri)",
+          "item": "https://www.arkyedu.com/arcade/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cyber Pulse Dash",
+          "item": "https://www.arkyedu.com/arcade/cyber-pulse-dash/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cum funcționează Cyber Pulse Dash față de Geometry Dash clasic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cyber Pulse Dash oferă 5 nivele sincronizate BPM plus Endless Hyperdrive, cu 4 vehicule distincte (Cub, Navă anti-gravitație, Wave 45° în zig-zag și UFO Multi-Hop), Checkpoints de antrenament, 15 Monede Secrete și Garaj de Skinuri."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce concepte de Informatică și TIC învață elevii jucând Cyber Pulse Dash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pe traseu apar Porți Boolene live (binar, operatorul modulo %, porți logice AND / OR / XOR, porturi TCP/HTTPS): alegerea benzii corecte TRUE sau FALSE acordă +150 Bits și un Scut Overclock de 3,5 secunde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum funcționează salvarea în Cloud și plafonul echitabil de 3.000 XP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Progresul pe fiecare nivel, cele 15 Monede, Skinurile deblocate și distanța Endless se salvează automat în Cloud Firestore pentru elevii autentificați, iar scorul de clasament este plafonat echitabil la 3.000 XP."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">ArkyEdu <span style="color: #38bdf8;">CYBER PULSE DASH</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.arkyedu.com/arcade/">Arcade (35)</a>
+        <a href="https://www.arkyedu.com/arcade/nexus-defense-td/">Nexus Defense TD</a>
+        <a href="https://www.arkyedu.com/arcade/doomsday-protocol/">Doomsday Clicker</a>
+        <a href="https://www.arkyedu.com/cyber-pulse-dash-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/arcade/cyber-pulse-dash/en/" hreflang="en" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">EN</a>
+        <a href="https://www.arkyedu.com/?game=cyber_pulse_dash" class="nav-cta">
+          <span>Joacă Acum</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>Cyber Pulse Dash: Ritm Geometry &amp; Porți Boolene</h1>
+      <p class="lead-text">Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints &amp; Cloud Save!</p>
+      <div class="cta-group">
+        <a href="https://www.arkyedu.com/?game=cyber_pulse_dash" class="btn-primary">
+          <span>⚡ Pornește Cyber Pulse Dash (Gratuit)</span>
+        </a>
+        <a href="https://www.arkyedu.com/arcade/" class="btn-secondary">
+          <span>🎮 Vezi Toate Cele 35 Jocuri Arcade →</span>
+        </a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg" alt="Cyber Pulse Dash ilustrație platformer ritmic" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        Cele 5 Nivele BPM &amp; Mod Endless Hyperdrive
+      </h2>
+      <div class="grid-3">
+        
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">112 BPM · Ușor · 2★</div>
+            <h3 class="card-title">01. Neon Boot</h3>
+            <p class="card-desc">Cub, Jump Pads/Orbs, poartă Binară și prima secțiune Ship.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">124 BPM · Normal · 4★</div>
+            <h3 class="card-title">02. Binary Beat</h3>
+            <p class="card-desc">Portaluri de Gravitație inversată, Platforme mobile și Tunel Ship 1.4×.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">134 BPM · Greu · 6★</div>
+            <h3 class="card-title">03. Logic Overdrive</h3>
+            <p class="card-desc">Debutează modul Wave 45° în zig-zag, Orbs de Gravitație și Lame Cyber.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">144 BPM · Foarte Greu · 8★</div>
+            <h3 class="card-title">04. Quantum Pulse</h3>
+            <p class="card-desc">Modul UFO Multi-Hop, Zbor Ship cu gravitație inversată și coridoare Wave.</p>
+          </article>
+        
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">156 BPM · Demon · 10★</div>
+            <h3 class="card-title">05. Kernel Chaos</h3>
+            <p class="card-desc">Viteză Hyper 1.8×, schimbări fulger Cube → Wave → Ship → UFO și Finale sincronizat.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">Întrebări Frecvente</h2>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">Cum funcționează Cyber Pulse Dash față de Geometry Dash clasic?</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">Cyber Pulse Dash oferă 5 nivele sincronizate BPM plus Endless Hyperdrive, cu 4 vehicule distincte (Cub, Navă anti-gravitație, Wave 45° în zig-zag și UFO Multi-Hop), Checkpoints de antrenament, 15 Monede Secrete și Garaj de Skinuri.</p>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">Ce concepte de Informatică și TIC învață elevii jucând Cyber Pulse Dash?</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">Pe traseu apar Porți Boolene live (binar, operatorul modulo %, porți logice AND / OR / XOR, porturi TCP/HTTPS): alegerea benzii corecte TRUE sau FALSE acordă +150 Bits și un Scut Overclock de 3,5 secunde.</p>
+        </div>
+      
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">Cum funcționează salvarea în Cloud și plafonul echitabil de 3.000 XP?</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">Progresul pe fiecare nivel, cele 15 Monede, Skinurile deblocate și distanța Endless se salvează automat în Cloud Firestore pentru elevii autentificați, iar scorul de clasament este plafonat echitabil la 3.000 XP.</p>
+        </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Cyber Pulse Dash · Powered by <a href="https://www.arkyedu.com/despre/" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> · <a href="https://www.arkyedu.com/arcade/" style="color: var(--accent);">Arcade (35)</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -35,6 +35,8 @@ import { ViceLeonidaClickerGame } from './ViceLeonidaClickerGame';
 import { AiSwarmSurvivorsGame } from './AiSwarmSurvivorsGame';
 import { DoomsdayProtocolGame } from './DoomsdayProtocolGame';
 import { NexusDefenseTDGame } from './NexusDefenseTDGame';
+import { CyberPulseDashGame } from './CyberPulseDashGame';
+import { CyberDashBeatWaveGame } from './CyberDashBeatWaveGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -88,10 +90,12 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  cyber_dash_beat_wave: { cat: 'agility', search: 'cyber dash beat wave geometry dash roblox obby rhythm gravity flip cube ship wave ball ufo web audio practice endless' },
+  cyber_pulse_dash: { cat: 'agility', search: 'cyber pulse dash geometry dash rhythm music cube ship wave ufo boolean logic gates practice endless skins' },
   nexus_defense_td: { cat: 'cyber', search: 'nexus defense td tower defense roblox tds bloons firewall laser cryo cooler antivirus sniper regex trap quantum beam endless trojans ransomware ddos' },
   doomsday_protocol: { cat: 'cyber', search: 'avengers doomsday protocol multivers multiverse reactor clicker firewall bots cloud linux terminal binary logic gates' },
   vice_leonida_clicker: { cat: 'cyber', search: 'gta 6 gta6 vice leonida clicker tycoon syndicate lucia jason vcpd botnet prestige cloud' },
@@ -245,6 +249,8 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const aiSwarmHighScore = readHighScore('arkyedu_highscore_ai_swarm_survivors');
   const doomsdayProtocolHighScore = readHighScore('arkyedu_highscore_doomsday_protocol');
   const nexusDefenseHighScore = readHighScore('arkyedu_highscore_nexus_defense_td');
+  const cyberPulseDashHighScore = readHighScore('arkyedu_highscore_cyber_pulse_dash');
+  const cyberDashBeatWaveHighScore = readHighScore('arkyedu_highscore_cyber_dash_beat_wave');
 
   const avatar = (() => {
     try {
@@ -313,6 +319,26 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'cyber_dash_beat_wave') {
+    return (
+      <CyberDashBeatWaveGame
+        studentName={studentName || 'Beat Runner'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
+    );
+  }
+
+  if (activeGame === 'cyber_pulse_dash') {
+    return (
+      <CyberPulseDashGame
+        studentName={studentName || 'Pulse Runner'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -739,11 +765,11 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
           {(
             [
-              { id: 'all', ro: '🎮 Toate (34)', en: '🎮 All (34)' },
+              { id: 'all', ro: '🎮 Toate (36)', en: '🎮 All (36)' },
               { id: 'retro', ro: '🕹️ Retro Arcade (7)', en: '🕹️ Retro Arcade (7)' },
               { id: 'logic', ro: '🧠 Logică & Cod (6)', en: '🧠 Logic & Code (6)' },
               { id: 'cyber', ro: '🛡️ Cyber & Hardware (13)', en: '🛡️ Cyber & Hardware (13)' },
-              { id: 'agility', ro: '⚡ Viteză & Creativ (8)', en: '⚡ Agility & Creative (8)' },
+              { id: 'agility', ro: '⚡ Viteză & Ritm (10)', en: '⚡ Agility & Rhythm (10)' },
             ] as const
           ).map((cat) => (
             <button
@@ -788,6 +814,126 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
       {/* Mini-Games Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+        {/* Newest Flagship Rhythm & Gravity Obby: Cyber Dash: Beat Wave */}
+        {isArcadeCardVisible('cyber_dash_beat_wave') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-cyan-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'cyber_dash_beat_wave') ? 'border-cyan-400/80 hover:border-cyan-300 shadow-cyan-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-500 border border-cyan-300/50 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">🌊</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('cyber_dash_beat_wave')}
+                {renderScoreBadges('cyber_dash_beat_wave', cyberDashBeatWaveHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono">
+              <span className="font-black text-cyan-300">
+                {lang === 'en' ? 'NEW · RHYTHM & OBBY' : 'NOU · RITM & OBBY'}
+              </span>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-amber-300 font-bold">
+                {lang === 'en' ? '6 Stages & Endless' : '6 Nivele & Endless'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-cyan-300 transition-colors">
+              Cyber Dash: Beat Wave 🌊
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'One-tap Geometry Dash × Roblox Obby runner synced to Web Audio beats: morph Cube, Ship, Wave 45°, Ball & UFO with gravity flips, laser towers, Practice Mode & Garage!'
+                : 'Gameplay ultra-rapid stil Geometry Dash × Roblox Obby sincronizat pe beat Web Audio: Cub, Navă, Wave 45°, Ball & UFO, gravitație inversă, lasere Obby & Practice Mode!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-cyan-300 font-mono font-bold">Cloud Save · Max 3.000 XP</span>
+              <a
+                href={lang === 'en' ? '/arcade/cyber-dash-beat-wave/en/' : '/arcade/cyber-dash-beat-wave/'}
+                className="text-[10px] font-mono text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? 'Stages & Synth Guide →' : 'Ghid Nivele & Beat Wave →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'cyber_dash_beat_wave',
+              'Cyber Dash: Beat Wave',
+              'Cyber Dash: Beat Wave',
+              'Pornește Beat Wave 🌊',
+              'Play Beat Wave 🌊',
+              'bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 shadow-cyan-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Newest Flagship Rhythm Platformer: Cyber Pulse Dash */}
+        {isArcadeCardVisible('cyber_pulse_dash') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-indigo-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'cyber_pulse_dash') ? 'border-cyan-400/80 hover:border-cyan-300 shadow-cyan-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-rose-500 border border-cyan-300/50 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">⚡</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('cyber_pulse_dash')}
+                {renderScoreBadges('cyber_pulse_dash', cyberPulseDashHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono">
+              <span className="font-black text-cyan-300">
+                {lang === 'en' ? 'NEW · RHYTHM DASH' : 'NOU · RITM & LOGICĂ'}
+              </span>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-amber-300 font-bold">
+                {lang === 'en' ? '5 Tracks & Endless' : '5 Nivele & Endless'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-cyan-300 transition-colors">
+              Cyber Pulse Dash ⚡
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'BPM-synced Geometry Dash style runner: morph Cube, Ship, 45° Wave & UFO, solve Boolean gates mid-flight, practice with checkpoints & unlock Skins!'
+                : 'Platformer ritmic stil Geometry Dash: schimbă Cub, Navă, Wave 45° & UFO, alege Porți Boolene în zbor, Checkpoints de antrenament & Garaj de Skinuri!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-cyan-300 font-mono font-bold">Cloud Save · Max 3.000 XP</span>
+              <a
+                href={lang === 'en' ? '/arcade/cyber-pulse-dash/en/' : '/arcade/cyber-pulse-dash/'}
+                className="text-[10px] font-mono text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? 'Tracks & Physics Guide →' : 'Ghid Nivele & Vehicule →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'cyber_pulse_dash',
+              'Cyber Pulse Dash',
+              'Cyber Pulse Dash',
+              'Intră în Ritm ⚡',
+              'Play Rhythm Dash ⚡',
+              'bg-gradient-to-r from-cyan-500 via-indigo-500 to-rose-500 hover:from-cyan-400 hover:to-rose-400 shadow-cyan-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
         {/* Newest Flagship Tower Defense: Nexus Defense TD */}
         {isArcadeCardVisible('nexus_defense_td') && (
         <div className={`bg-gradient-to-br from-slate-900 via-cyan-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${

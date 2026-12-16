@@ -1,0 +1,43 @@
+# Cyber Dash: Beat Wave — Rhythm & Gravity Dash (Geometry Dash × Roblox Obby) | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial. Documentează jocul arcade „Cyber Dash: Beat Wave” de pe ArkyEdu (creație Gigi Bardan): gameplay ultra-rapid cu un singur buton/tap sincronizat pe beat sintetizat în Web Audio, 6 nivele progresive + Endless Obby, 5 vehicule (Cube, Ship, Wave 45°, Gravity Ball, UFO), portaluri de gravitație inversă, platforme glitch Roblox Obby, Practice Mode, Garaj cu 3 pachete Synth, Cloud Save și scor echitabil max 3.000 XP.
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/cyber-dash-beat-wave/
+- Official English Page: https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/
+- Lansare directă joc (RO): https://www.arkyedu.com/?game=cyber_dash_beat_wave
+- Direct Launch (EN): https://www.arkyedu.com/?game=cyber_dash_beat_wave&lang=en
+
+## 1. Nivele Progresive BPM (116–160 BPM)
+- **Stage 1: Neon Obby Boot** (116 BPM, Ușor, 3★): Cub sincronizat pe beat, Jump Pads, Checkpoints Obby și introducere în modul Navă.
+- **Stage 2: Gravity Sector** (124 BPM, Normal, 4★): Portale de gravitație inversă, orburi gravitaționale și coridor cu lasere mobile.
+- **Stage 3: Beat Wave 45°** (134 BPM, Greu, 5★): Tuneluri diagonale 45° în modul Wave, Dash Orbs și portaluri de viteză 1.4x.
+- **Stage 4: Spider & Ball Matrix** (142 BPM, Avansat, 6★): Schimb instant podea/tavan cu Gravity Ball, poduri Roblox Glitch și zbor UFO.
+- **Stage 5: Roblox Laser Obby** (150 BPM, Expert, 7★): Turnul cu lasere oscilante, platforme intermitente și tranziții rapide Wave/Ball/UFO.
+- **Stage 6: Beat Wave Hypercore** (160 BPM, Demon, 9★): Testul suprem la 160 BPM cu drop 1.8x Hyperdrive și toate cele 5 vehicule.
+
+## 2. Garaj Șasiuri, Urme Neon & Pachete Audio Synth
+- Șasiuri: Beat Cyan Core (0 Shards), Obby Runner (220 Shards), Volt Matrix 45 (480 Shards), Cobalt Gravity (800 Shards), Solar Overclock (1250 Shards), Hypercore Prism (1900 Shards)
+- Urme: Undă Cyan (0 Shards), Laser Obby Verde (180 Shards), Egalizator Solar (420 Shards), Puls Zero-Day (780 Shards), Spectru Cuantic (1300 Shards)
+- Synth Audio: Chiptune 8-Bit Arcade (0 Shards), Synthwave Neon (350 Shards), Hypercore Sub-Bass (750 Shards)
+
+## 3. Beat CS Vault (Întrebări TIC)
+- [Acustică Digitală & Ritm] Un track de 120 BPM are câte bătăi pe secundă (Hz de tact)? -> 120 BPM împărțit la 60 de secunde = exact 2 bătăi pe secundă.
+- [Sistem Binar] Ce valoare zecimală are numărul binar 10101₂? -> 10101₂ = 16 + 0 + 4 + 0 + 1 = 21.
+- [Audio Digital] Care este frecvența standard de eșantionare audio (CD / Web Audio)? -> 44.1 kHz (44.100 Hz) acoperă spectrul auditiv uman până la ~20 kHz (Teorema Nyquist).
+- [Porți Logice] Ce rezultat produce expresia logică (1 XOR 0) && !(0)? -> 1 XOR 0 = 1 și !(0) = 1, iar 1 && 1 = 1 (TRUE).
+- [Grafică & Jocuri 2D] La 60 FPS, cât timp maxim (delta-time) are un cadru să se randeze? -> 1000 ms / 60 cadre = ~16.67 milisecunde pe cadru.
+- [Algoritmi & Eficiență] Care complexitate este mai rapidă pentru căutarea într-un vector sortat de 1.000.000 de scoruri? -> Căutarea binară O(log n) găsește scorul în cel mult ~20 de comparații!
+- [C++ & Aritmetică] Ce face expresia step % 4 == 0 în bucla sintetizatorului de ritm? -> Operatorul modulo (%) verifică dacă pasul curent este multiplu de 4 (bătaia principală).
+- [Fizică în Jocuri] Ce se schimbă matematic când atingi un Portal de Gravitație Inversă? -> Inversarea semnului accelerației gravitaționale pe axa Y atrage jucătorul spre tavan.
+- [Grafică Digitală RGB] Ce culoare neon reprezintă codul hexadecimal #22d3ee (folosit la modul Cube)? -> Roșu mic (22), Verde mare (d3) și Albastru maxim (ee) dau Cyan electric.
+- [Rețele & Securitate] Ce protocol asigură salvarea criptată a scorurilor între browser și Cloud? -> HTTPS cu criptare TLS protejează datele și autentificarea elevilor.
+
+## 4. Întrebări Frecvente (FAQ)
+**Î: Cum combină Cyber Dash: Beat Wave stilul Geometry Dash cu Roblox Obby?**
+R: Jocul combină gameplay-ul ultra-rapid cu un singur tap sincronizat pe beat sintetizat în Web Audio (Cub, Navă, Wave 45°, Gravity Ball și UFO) cu platforme glitch Roblox Obby, lasere oscilante, steaguri checkpoint pe traseu și Practice Mode.
+
+**Î: Ce pachete audio, skin-uri și provocări TIC oferă jocul?**
+R: Include 6 nivele progresive (116–160 BPM) plus Endless Obby, 3 pachete audio Web Audio (Chiptune 8-Bit, Neon Synthwave, Hypercore Sub-Bass), 6 skin-uri de șasiu, 5 urme neon și secțiunea Quiz TIC Beat Vault (+120 Shards/răspuns).
+
+**Î: Cum este păstrat punctajul echitabil și cum funcționează salvarea în Cloud?**
+R: Progresul pe nivele, monedele Star, distanța Endless și quiz-urile TIC se salvează automat în Cloud Firestore și local, iar contribuția maximă pe clasamentul ArkyEdu este plafonată echitabil la 3.000 XP.

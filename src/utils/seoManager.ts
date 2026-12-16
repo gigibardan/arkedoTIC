@@ -248,7 +248,159 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'nexus_defense_td') {
+    if (arcadeGame === 'cyber_dash_beat_wave') {
+      title = isEn
+        ? 'Cyber Dash: Beat Wave — Geometry × Obby Rhythm | ArkyEdu'
+        : 'Cyber Dash: Beat Wave — Joc Ritm & Obby | ArkyEdu';
+      description = isEn
+        ? 'Play Cyber Dash: Beat Wave free! Web Audio BPM rhythm platformer (Geometry Dash × Roblox Obby): 6 stages + Endless, Cube/Ship/Wave/Ball/UFO, Gravity Portals & Cloud Save.'
+        : 'Joacă Cyber Dash: Beat Wave gratuit! Ritm Geometry Dash × Roblox Obby pe beat Web Audio: 6 nivele + Endless, 5 vehicule (Cub, Navă, Wave, Ball, UFO) & Cloud Save!';
+      hreflangRoUrl = `${BASE_URL}/arcade/cyber-dash-beat-wave/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/cyber-dash-beat-wave/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Cyber Dash: Beat Wave (Rhythm & Gravity Dash)',
+            alternateName: [
+              'Cyber Dash Beat Wave',
+              'Geometry Dash Roblox Obby Educational Game',
+              'Joc Ritm Web Audio Informatica ArkyEdu',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-cyber-dash-beat-wave.jpg`,
+            genre: ['Rhythm', 'Platformer', 'Educational', 'Arcade'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (36 Games)' : 'Arcade (36 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Cyber Dash: Beat Wave combine Geometry Dash and Roblox Obby?'
+                  : 'Cum combină Cyber Dash: Beat Wave mecanica Geometry Dash cu Roblox Obby?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Cyber Dash: Beat Wave delivers one-tap BPM rhythm runs across Cube, Ship, 45° Wave, Gravity Ball, and UFO while weaving in Roblox Obby disappearing glitch tiles, sweeping lasers, stage checkpoint flags, and Practice Mode.'
+                    : 'Cyber Dash: Beat Wave îmbină ritmul cu un singur tap din Geometry Dash (Cub, Navă, Wave 45°, Ball gravitațional și UFO) cu platformele glitch Roblox Obby, lasere oscilante, steaguri de checkpoint și Practice Mode.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'Is leaderboard XP capped fairly with Cloud Save?'
+                  : 'Este punctajul plafonat echitabil și salvat în Cloud?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Yes. Stage completions, Star Coins, Endless meters, Beat Vault CS quizzes, and On-Beat combos sync to Firestore Cloud and cap cleanly at 3,000 XP max.'
+                    : 'Da! Progresul pe cele 6 nivele, monedele Star, distanța Endless, quiz-urile TIC și combinațiile pe beat se salvează în Cloud Firestore și au plafon echitabil de 3.000 XP.',
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'cyber_pulse_dash') {
+      title = isEn
+        ? 'Cyber Pulse Dash: Geometry Rhythm & Logic Game | ArkyEdu'
+        : 'Cyber Pulse Dash: Joc Ritm & Porți Boolene | ArkyEdu';
+      description = isEn
+        ? 'Play Cyber Pulse Dash free in browser! 5 BPM-synced rhythm levels + Endless Hyperdrive, 4 morphing vehicles (Cube, Ship, Wave, UFO), Boolean Gates & Cloud Save.'
+        : 'Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints & Cloud Save!';
+      hreflangRoUrl = `${BASE_URL}/arcade/cyber-pulse-dash/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/cyber-pulse-dash/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner',
+            alternateName: [
+              'Cyber Pulse Dash',
+              'Geometry Dash Educational Browser Game ArkyEdu',
+              'Joc Ritm Informatica ArkyEdu',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-cyber-pulse-dash.jpg`,
+            genre: ['Rhythm', 'Platformer', 'Educational', 'Arcade'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (36 Games)' : 'Arcade (36 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Cyber Pulse Dash', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Cyber Pulse Dash combine Geometry Dash rhythm play with Computer Science?'
+                  : 'Cum combină Cyber Pulse Dash ritmul Geometry Dash cu Informatica și TIC?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Students race across 5 BPM-synced levels and Endless Hyperdrive morphing between Cube, Anti-Gravity Ship, 45° Wave, and UFO while picking TRUE/FALSE lanes at live Boolean & Binary gates to earn Overclock Shields and bonus Bits.'
+                    : 'Elevii parcurg 5 nivele sincronizate BPM plus Endless Hyperdrive schimbând între Cub, Navă anti-gravitație, Wave 45° și UFO, alegând în zbor porțile TRUE/FALSE (binar și porți logice AND/OR/XOR) pentru Scuturi Overclock și Bits.'
+                },
+              },
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How do Practice Checkpoints and the fair 3,000 XP leaderboard cap work?'
+                  : 'Cum funcționează Checkpoints de antrenament și plafonul echitabil de 3.000 XP?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Practice Mode lets players drop manual or automatic Emerald Checkpoints to master hard segments, while Normal Mode completions, 15 Secret Coins, Boolean Gates, and Endless distance sync to Firestore Cloud capped fairly at 3,000 XP.'
+                    : 'Modul Antrenament permite plasarea de Checkpoints pentru exersarea secțiunilor grele, iar completările în Modul Normal, cele 15 Monede Secrete, Porțile Boolene și distanța Endless se salvează în Cloud Firestore într-un plafon echitabil de 3.000 XP.'
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'nexus_defense_td') {
       title = isEn
         ? 'Nexus Defense TD: Cyber Tower Defense Game | ArkyEdu'
         : 'Nexus Defense TD: Joc Tower Defense Cyber & TIC | ArkyEdu';
@@ -1053,7 +1205,11 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'arcade' && arcadeGame === 'nexus_defense_td'
+    view === 'arcade' && arcadeGame === 'cyber_dash_beat_wave'
+      ? `${BASE_URL}/assets/og-cyber-dash-beat-wave.jpg`
+      : view === 'arcade' && arcadeGame === 'cyber_pulse_dash'
+      ? `${BASE_URL}/assets/og-cyber-pulse-dash.jpg`
+      : view === 'arcade' && arcadeGame === 'nexus_defense_td'
       ? `${BASE_URL}/assets/og-nexus-defense-td.jpg`
       : view === 'arcade' && arcadeGame === 'doomsday_protocol'
       ? `${BASE_URL}/assets/og-doomsday-protocol.jpg`

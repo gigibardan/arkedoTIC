@@ -166,6 +166,8 @@ export const TeacherStudentManagement: React.FC = () => {
       (arc.vice_leonida_clicker && arc.vice_leonida_clicker > 12000) ||
       (arc.doomsday_protocol && arc.doomsday_protocol > 12000) ||
       (arc.nexus_defense_td && arc.nexus_defense_td > 12000) ||
+      (arc.cyber_pulse_dash && arc.cyber_pulse_dash > 12000) ||
+      (arc.cyber_dash_beat_wave && arc.cyber_dash_beat_wave > 12000) ||
       (s.totalXP > 10000 && (!s.lessonsProgress || Object.keys(s.lessonsProgress).length === 0))
     );
   });

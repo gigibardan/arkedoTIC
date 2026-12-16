@@ -169,6 +169,34 @@
   query = { lang = "en" }
 
 [[redirects]]
+  from = "/arcade/cyber-dash-beat-wave/"
+  to = "/arcade/cyber-dash-beat-wave/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/cyber-dash-beat-wave"
+  to = "/arcade/cyber-dash-beat-wave/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/cyber-pulse-dash/"
+  to = "/arcade/cyber-pulse-dash/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/cyber-pulse-dash"
+  to = "/arcade/cyber-pulse-dash/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
   from = "/arcade/nexus-defense-td/"
   to = "/arcade/nexus-defense-td/en/"
   status = 301
@@ -535,6 +563,20 @@
 
 [[headers]]
   for = "/leonida-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/cyber-dash-beat-wave-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/cyber-pulse-dash-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

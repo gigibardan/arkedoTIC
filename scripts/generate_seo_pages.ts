@@ -92,6 +92,19 @@ import {
   TD_MAPS,
   TACTICAL_AUDIT_QUESTIONS
 } from '../src/data/nexusDefenseData';
+import {
+  DASH_LEVELS,
+  DASH_SKINS,
+  DASH_TRAILS,
+  DASH_BOOL_CHALLENGES
+} from '../src/data/cyberPulseDashData';
+import {
+  BEAT_WAVE_STAGES,
+  BEAT_WAVE_CHASSIS,
+  BEAT_WAVE_TRAILS,
+  BEAT_WAVE_SYNTH_PACKS,
+  BEAT_WAVE_QUIZ_PROMPTS
+} from '../src/data/cyberDashBeatWaveData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1500,12 +1513,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 34 Jocuri TD, Clicker, Retro & GTA 6 | ArkyEdu',
-        meta: 'Colecție completă de 34 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'jocuri arcade tic, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
-        h1: 'Arcade Didactic TIC: 34 de Jocuri Tower Defense, Clicker &amp; Retro',
+        title: 'Arcade TIC: 36 Jocuri Ritm, TD, Clicker & Retro | ArkyEdu',
+        meta: 'Colecție completă de 36 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Cyber Dash: Beat Wave (Geometry × Roblox Obby), Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'jocuri arcade tic, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry dash, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
+        h1: 'Arcade Didactic TIC: 36 de Jocuri Ritm, TD, Clicker &amp; Retro',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 34 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 36 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1516,6 +1529,8 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Gameplay ultra-rapid cu un singur buton sincronizat pe beat Web Audio: 6 nivele + Endless Obby, 5 vehicule (Cub, Navă, Wave 45°, Ball, UFO), portaluri de gravitație inversă, lasere Obby, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/' },
+          { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'Platformer ritmic sincronizat BPM cu 5 nivele + Mod Endless Hyperdrive, 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints de antrenament, Skinuri & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Așază și upgradează 5 turele tech (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) pe 3 hărți și mod Endless (16+) contra Troieni, Ransomware & Boși DDoS, cu Audit TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Clicker Cuantic & Cyber Defense pe 8 Sectoare: 10 unități Hardware/Boți/6G, breșe Firewall, Boși la 60s cu comenzi Terminal Linux, puzzle Binar/Porți Logice, Armură & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Clicker strategic super complex pe 12 districte din Leonida cu Lucia & Jason, 10 rig-uri Botnet GPU, 4 abilități Q/W/E/R, alerte VCPD Counter-Hack, Prestige & salvare Cloud cu scor echitabil!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/' },
@@ -1534,17 +1549,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 34 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: apărare cibernetică & Regex în Nexus Defense TD, biți și conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, porți logice, componente PC, comenzi Linux, sisteme AI, C++ și robotică Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 34 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 36 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: acustică digitală, BPM și logică TIC în Cyber Dash: Beat Wave, porți booleene și binar în Cyber Pulse Dash, apărare cibernetică & Regex în Nexus Defense TD, conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, componente PC, comenzi Linux, sisteme AI, C++ și robotică Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 36 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Arcade: 34 Retro, TD, Clicker & GTA 6 Games | ArkyEdu',
-        meta: 'Play 34 free educational tower defense, retro, clicker & open-world coding games in browser: Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'kids coding arcade games free, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 34 Tower Defense, Clicker &amp; Retro Games',
+        title: 'ICT Arcade: 36 Rhythm, TD, Clicker & Retro Games | ArkyEdu',
+        meta: 'Play 36 free educational rhythm, tower defense, retro, clicker & open-world coding games in browser: Cyber Dash: Beat Wave, Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
+        keywords: 'kids coding arcade games free, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 36 Rhythm, TD, Clicker &amp; Retro Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 34 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 36 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1555,6 +1570,8 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Ultra-fast one-tap rhythm & gravity runner synced to Web Audio beat synths: 6 progressive stages + Endless Obby, 5 morphing vehicles (Cube, Ship, Wave 45°, Ball, UFO), Obby lasers, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
+          { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'BPM-synced rhythm platformer with 5 tracks + Endless Hyperdrive, 4 vehicles (Cube, Ship, 45° Wave, UFO), live Boolean Logic forks, Practice Checkpoints, Skin Garage & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Deploy & upgrade 5 cyber turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) across 3 maps & Endless Mode (Waves 16+) vs Trojans, Ransomware & DDoS Bosses!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Quantum Reactor Clicker & Cyber Defense across 8 Sectors: 10 Hardware/Bot/6G tiers, Firewall breaches, 60s Bosses via Linux commands, Binary/Logic puzzles, Hero Armor & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Deep single-player GTA 6 Tech Clicker across 12 Leonida districts with Lucia & Jason crew, 10 GPU botnets, Q/W/E/R cyber skills, VCPD Counter-Hacks, Prestige & Cloud Save!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' },
@@ -1573,8 +1590,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 34 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: cybersecurity & Regex defense in Nexus Defense TD, 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, Boolean logic gates, PC hardware, Linux commands, AI swarms, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 34 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 36 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: digital audio BPM & ICT vault trivia in Cyber Dash: Beat Wave, Boolean logic & binary evaluation in Cyber Pulse Dash, cybersecurity & Regex defense in Nexus Defense TD, 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, PC hardware, Linux commands, AI swarms, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 36 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },
@@ -4620,8 +4637,42 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 34 Jocuri Tower Defense, Clicker & Retro' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 34 Tower Defense, Clicker & Coding Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 36 Jocuri Ritm, TD, Clicker & Retro' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 36 Rhythm, TD, Clicker & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/',
+      priority: '0.98',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-cyber-dash-beat-wave.jpg', title: 'Cyber Dash: Beat Wave — Geometry Dash × Roblox Obby Rhythm Runner' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/',
+      priority: '0.95',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-cyber-dash-beat-wave.jpg', title: 'Cyber Dash: Beat Wave — Web Audio Rhythm & Gravity Game' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt', priority: '0.90', changefreq: 'weekly' },
+    {
+      loc: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/',
+      priority: '0.97',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg', title: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner — 5 Tracks & Endless' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/',
+      priority: '0.94',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg', title: 'Cyber Pulse Dash: Geometry Rhythm & CS Game — Free Online' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/cyber-pulse-dash-llm.txt', priority: '0.89', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/arcade/nexus-defense-td/',
       priority: '0.97',
@@ -6410,6 +6461,521 @@ ${commonStyles}
 
   fs.writeFileSync(path.join(publicDir, 'doomsday-protocol-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/doomsday-protocol/, /en/) and public/doomsday-protocol-llm.txt.');
+}
+
+// 9B-PENTA. GENERATE CYBER DASH: BEAT WAVE (/arcade/cyber-dash-beat-wave/, /en/, & /cyber-dash-beat-wave-llm.txt)
+function generateCyberDashBeatWavePages() {
+  const faqsRo = [
+    {
+      q: 'Cum combină Cyber Dash: Beat Wave stilul Geometry Dash cu Roblox Obby?',
+      a: 'Jocul combină gameplay-ul ultra-rapid cu un singur tap sincronizat pe beat sintetizat în Web Audio (Cub, Navă, Wave 45°, Gravity Ball și UFO) cu platforme glitch Roblox Obby, lasere oscilante, steaguri checkpoint pe traseu și Practice Mode.'
+    },
+    {
+      q: 'Ce pachete audio, skin-uri și provocări TIC oferă jocul?',
+      a: 'Include 6 nivele progresive (116–160 BPM) plus Endless Obby, 3 pachete audio Web Audio (Chiptune 8-Bit, Neon Synthwave, Hypercore Sub-Bass), 6 skin-uri de șasiu, 5 urme neon și secțiunea Quiz TIC Beat Vault (+120 Shards/răspuns).'
+    },
+    {
+      q: 'Cum este păstrat punctajul echitabil și cum funcționează salvarea în Cloud?',
+      a: 'Progresul pe nivele, monedele Star, distanța Endless și quiz-urile TIC se salvează automat în Cloud Firestore și local, iar contribuția maximă pe clasamentul ArkyEdu este plafonată echitabil la 3.000 XP.'
+    }
+  ];
+
+  const faqsEn = [
+    {
+      q: 'How does Cyber Dash: Beat Wave blend Geometry Dash with Roblox Obby?',
+      a: 'It pairs ultra-fast one-tap Web Audio BPM rhythm runs (Cube, Ship, 45° Wave, Gravity Ball, UFO) with Roblox Obby disappearing glitch tiles, sweeping laser beams, Obby checkpoint flags, and Practice Mode.'
+    },
+    {
+      q: 'What Web Audio synth packs, skins, and CS trivia features are included?',
+      a: 'Players tackle 6 progressive stages (116–160 BPM) plus Endless Obby, customize 6 chassis skins, 5 ribbon trails, 3 synthesized Web Audio soundpacks, and earn Shards in the Beat CS Vault.'
+    },
+    {
+      q: 'How do Cloud Save and the fair 3,000 XP cap work?',
+      a: 'All stage progress, Star Coins, Endless meters, and Beat Vault quizzes sync automatically to Firestore Cloud with a fair 3,000 XP cap across all 36 ArkyEdu Arcade games.'
+    }
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'cyber-dash-beat-wave', 'en')
+      : path.join(publicDir, 'arcade', 'cyber-dash-beat-wave');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/';
+    const enUrl = 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=cyber_dash_beat_wave&lang=en'
+      : 'https://www.arkyedu.com/?game=cyber_dash_beat_wave';
+    const ogImage = 'https://www.arkyedu.com/assets/og-cyber-dash-beat-wave.jpg';
+
+    const title = isEn
+      ? 'Cyber Dash: Beat Wave — Geometry × Obby Rhythm | ArkyEdu'
+      : 'Cyber Dash: Beat Wave — Joc Ritm & Obby | ArkyEdu';
+    const description = isEn
+      ? 'Play Cyber Dash: Beat Wave free! Web Audio BPM rhythm platformer (Geometry Dash × Roblox Obby): 6 stages + Endless, Cube/Ship/Wave/Ball/UFO, Gravity Portals & Cloud Save.'
+      : 'Joacă Cyber Dash: Beat Wave gratuit! Ritm Geometry Dash × Roblox Obby pe beat Web Audio: 6 nivele + Endless, 5 vehicule (Cub, Navă, Wave, Ball, UFO) & Cloud Save!';
+    const keywords = isEn
+      ? 'cyber dash beat wave, geometry dash roblox obby browser game, rhythm gravity dash free, cube ship wave ball ufo web audio game, practice mode obby game, arkyedu arcade'
+      : 'cyber dash beat wave, joc geometry dash roblox obby gratuit browser, joc ritm gravitate inversa web audio, cub nava wave ball ufo practice mode, arkyedu arcade cloud save';
+
+    const faqs = isEn ? faqsEn : faqsRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Cyber Dash: Beat Wave (Rhythm & Gravity Dash)',
+          alternateName: ['Cyber Dash Beat Wave', 'Geometry Dash Roblox Obby ArkyEdu'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Rhythm', 'Platformer', 'Arcade', 'Educational'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '6 Cyber Dash: Beat Wave Progressive Stages' : 'Cele 6 Nivele Progresive Cyber Dash: Beat Wave',
+          itemListElement: BEAT_WAVE_STAGES.map((lvl) => ({
+            '@type': 'ListItem',
+            position: lvl.index + 1,
+            name: isEn ? lvl.nameEn : lvl.nameRo,
+            description: `${lvl.bpm} BPM · ${isEn ? lvl.difficultyEn : lvl.difficultyRo} · ${isEn ? lvl.subtitleEn : lvl.subtitleRo}`
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (36 Games)' : 'Arcade (36 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Cyber Dash Beat Wave glowing neon cube and wave racing through gravity portals and laser obstacles">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/cyber-dash-beat-wave-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(34, 211, 238, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">🌊</div>
+        <span class="logo-text">ArkyEdu <span style="color: #22d3ee;">BEAT WAVE</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (36)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' : 'https://www.arkyedu.com/arcade/cyber-pulse-dash/'}">Cyber Pulse Dash</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' : 'https://www.arkyedu.com/arcade/nexus-defense-td/'}">Nexus Defense TD</a>
+        <a href="https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play Beat Wave' : 'Joacă Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? 'Cyber Dash: Beat Wave — Geometry Dash × Roblox Obby' : 'Cyber Dash: Beat Wave — Ritm &amp; Gravitație Inversă'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>🌊 ${isEn ? 'Launch Cyber Dash: Beat Wave (Free)' : 'Pornește Cyber Dash: Beat Wave (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 36 Arcade Games →' : 'Vezi Toate Cele 36 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Cyber Dash Beat Wave rhythm platformer artwork' : 'Cyber Dash Beat Wave ilustrație platformer ritmic și Obby')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        ${isEn ? '6 Progressive Beat Stages &amp; Endless Obby' : 'Cele 6 Nivele Progresive &amp; Mod Endless Obby'}
+      </h2>
+      <div class="grid-3">
+        ${BEAT_WAVE_STAGES.map((lvl) => `
+          <article class="card">
+            <div style="font-size:0.78rem;color:#22d3ee;font-weight:800;margin-bottom:0.35rem;">${lvl.bpm} BPM · ${escapeHtmlText(isEn ? lvl.difficultyEn : lvl.difficultyRo)} · ${lvl.stars}★</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? lvl.nameEn : lvl.nameRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? lvl.subtitleEn : lvl.subtitleRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Cyber Dash: Beat Wave · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (36)</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Cyber Dash: Beat Wave — Rhythm & Gravity Dash (Geometry Dash × Roblox Obby) | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial. Documentează jocul arcade „Cyber Dash: Beat Wave” de pe ArkyEdu (creație Gigi Bardan): gameplay ultra-rapid cu un singur buton/tap sincronizat pe beat sintetizat în Web Audio, 6 nivele progresive + Endless Obby, 5 vehicule (Cube, Ship, Wave 45°, Gravity Ball, UFO), portaluri de gravitație inversă, platforme glitch Roblox Obby, Practice Mode, Garaj cu 3 pachete Synth, Cloud Save și scor echitabil max 3.000 XP.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/cyber-dash-beat-wave/',
+    '- Official English Page: https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=cyber_dash_beat_wave',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=cyber_dash_beat_wave&lang=en',
+    '',
+    '## 1. Nivele Progresive BPM (116–160 BPM)',
+    ...BEAT_WAVE_STAGES.map((l) => `- **${l.nameRo}** (${l.bpm} BPM, ${l.difficultyRo}, ${l.stars}★): ${l.subtitleRo}`),
+    '',
+    '## 2. Garaj Șasiuri, Urme Neon & Pachete Audio Synth',
+    `- Șasiuri: ${BEAT_WAVE_CHASSIS.map((c) => `${c.nameRo} (${c.costShards} Shards)`).join(', ')}`,
+    `- Urme: ${BEAT_WAVE_TRAILS.map((t) => `${t.nameRo} (${t.costShards} Shards)`).join(', ')}`,
+    `- Synth Audio: ${BEAT_WAVE_SYNTH_PACKS.map((s) => `${s.nameRo} (${s.costShards} Shards)`).join(', ')}`,
+    '',
+    '## 3. Beat CS Vault (Întrebări TIC)',
+    ...BEAT_WAVE_QUIZ_PROMPTS.map((q) => `- [${q.topicRo}] ${q.questionRo} -> ${q.explainRo}`),
+    '',
+    '## 4. Întrebări Frecvente (FAQ)',
+    ...faqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'cyber-dash-beat-wave-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/cyber-dash-beat-wave/, /en/) and public/cyber-dash-beat-wave-llm.txt.');
+}
+
+// 9B-QUAT. GENERATE CYBER PULSE DASH: RHYTHM & BOOLEAN LOGIC RUNNER (/arcade/cyber-pulse-dash/, /en/, & /cyber-pulse-dash-llm.txt)
+function generateCyberPulseDashPages() {
+  const faqsRo = [
+    {
+      q: 'Cum funcționează Cyber Pulse Dash față de Geometry Dash clasic?',
+      a: 'Cyber Pulse Dash oferă 5 nivele sincronizate BPM plus Endless Hyperdrive, cu 4 vehicule distincte (Cub, Navă anti-gravitație, Wave 45° în zig-zag și UFO Multi-Hop), Checkpoints de antrenament, 15 Monede Secrete și Garaj de Skinuri.'
+    },
+    {
+      q: 'Ce concepte de Informatică și TIC învață elevii jucând Cyber Pulse Dash?',
+      a: 'Pe traseu apar Porți Boolene live (binar, operatorul modulo %, porți logice AND / OR / XOR, porturi TCP/HTTPS): alegerea benzii corecte TRUE sau FALSE acordă +150 Bits și un Scut Overclock de 3,5 secunde.'
+    },
+    {
+      q: 'Cum funcționează salvarea în Cloud și plafonul echitabil de 3.000 XP?',
+      a: 'Progresul pe fiecare nivel, cele 15 Monede, Skinurile deblocate și distanța Endless se salvează automat în Cloud Firestore pentru elevii autentificați, iar scorul de clasament este plafonat echitabil la 3.000 XP.'
+    }
+  ];
+
+  const faqsEn = [
+    {
+      q: 'How does Cyber Pulse Dash play compared to classic Geometry Dash?',
+      a: 'Cyber Pulse Dash delivers 5 BPM-synced levels plus procedural Endless Hyperdrive across 4 physics modes (Cube, Anti-Gravity Ship, 45° Wave, and Multi-Hop UFO), Practice Checkpoints, 15 Secret Data Coins, and an unlockable Skin Garage.'
+    },
+    {
+      q: 'What Computer Science concepts do students practice mid-run?',
+      a: 'Live Boolean Logic & Binary Gate forks appear directly in the track: flying through the correct TRUE or FALSE lane awards +150 Bits and a 3.5-second Overclock Shield without punishing curiosity unfairly.'
+    },
+    {
+      q: 'How does Cloud Save and the fair 3,000 XP cap work?',
+      a: 'Level completions, Secret Coins, Skins, Trails, and Endless distance automatically sync to Firestore Cloud with a fair 3,000 XP leaderboard cap across all 35 Arcade games.'
+    }
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'cyber-pulse-dash', 'en')
+      : path.join(publicDir, 'arcade', 'cyber-pulse-dash');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/cyber-pulse-dash/';
+    const enUrl = 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=cyber_pulse_dash&lang=en'
+      : 'https://www.arkyedu.com/?game=cyber_pulse_dash';
+    const ogImage = 'https://www.arkyedu.com/assets/og-cyber-pulse-dash.jpg';
+
+    const title = isEn
+      ? 'Cyber Pulse Dash: Geometry Rhythm & Logic Game | ArkyEdu'
+      : 'Cyber Pulse Dash: Joc Ritm & Porți Boolene | ArkyEdu';
+    const description = isEn
+      ? 'Play Cyber Pulse Dash free in browser! 5 BPM-synced rhythm levels + Endless Hyperdrive, 4 morphing vehicles (Cube, Ship, Wave, UFO), Boolean Gates & Cloud Save.'
+      : 'Joacă gratuit Cyber Pulse Dash! 5 nivele sincronizate BPM + Endless, 4 vehicule (Cub, Navă, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints & Cloud Save!';
+    const keywords = isEn
+      ? 'cyber pulse dash, geometry dash browser game free, rhythm platformer coding kids, cube ship wave ufo physics game, boolean logic gate game, arkyedu arcade'
+      : 'cyber pulse dash, joc stil geometry dash browser gratuit, joc ritm informatica copii, cub nava wave ufo porti boolene, arkyedu arcade cloud save';
+
+    const faqs = isEn ? faqsEn : faqsRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner',
+          alternateName: ['Cyber Pulse Dash', 'Geometry Dash Educational ArkyEdu'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Rhythm', 'Platformer', 'Arcade', 'Educational'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '5 Cyber Pulse Dash Rhythm Levels' : 'Cele 5 Nivele Ritmice Cyber Pulse Dash',
+          itemListElement: DASH_LEVELS.map((lvl) => ({
+            '@type': 'ListItem',
+            position: lvl.index + 1,
+            name: isEn ? lvl.nameEn : lvl.nameRo,
+            description: `${lvl.bpm} BPM · ${isEn ? lvl.difficultyEn : lvl.difficultyRo} · ${isEn ? lvl.subtitleEn : lvl.subtitleRo}`
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (35 Games)' : 'Arcade (35 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Cyber Pulse Dash', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Cyber Pulse Dash neon rhythm platformer with cyber cube and Boolean logic gates">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/cyber-pulse-dash-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(56, 189, 248, 0.35); margin-top: 1.5rem; aspect-ratio: 16/9; object-fit: cover; }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">ArkyEdu <span style="color: #38bdf8;">CYBER PULSE DASH</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (35)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' : 'https://www.arkyedu.com/arcade/nexus-defense-td/'}">Nexus Defense TD</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' : 'https://www.arkyedu.com/arcade/doomsday-protocol/'}">Doomsday Clicker</a>
+        <a href="https://www.arkyedu.com/cyber-pulse-dash-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play Dash Now' : 'Joacă Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? 'Cyber Pulse Dash: Geometry Rhythm &amp; Boolean Logic' : 'Cyber Pulse Dash: Ritm Geometry &amp; Porți Boolene'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>⚡ ${isEn ? 'Launch Cyber Pulse Dash (Free)' : 'Pornește Cyber Pulse Dash (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 35 Arcade Games →' : 'Vezi Toate Cele 35 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Cyber Pulse Dash rhythm platformer artwork' : 'Cyber Pulse Dash ilustrație platformer ritmic')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        ${isEn ? '5 Beat-Synced Levels &amp; Endless Hyperdrive' : 'Cele 5 Nivele BPM &amp; Mod Endless Hyperdrive'}
+      </h2>
+      <div class="grid-3">
+        ${DASH_LEVELS.map((lvl) => `
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">${lvl.bpm} BPM · ${escapeHtmlText(isEn ? lvl.difficultyEn : lvl.difficultyRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? lvl.nameEn : lvl.nameRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? lvl.subtitleEn : lvl.subtitleRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Cyber Pulse Dash · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (35)</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Cyber Pulse Dash: Rhythm Platformer & Boolean Logic Runner | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial. Documentează jocul arcade „Cyber Pulse Dash” de pe ArkyEdu (creație Gigi Bardan): platformer ritmic BPM cu 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), 5 nivele + Endless Hyperdrive, Porți Boolene live, Checkpoints de antrenament, 6 Skinuri, 5 Urme Neon, Cloud Save și scor echitabil max 3.000 XP.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/cyber-pulse-dash/',
+    '- Official English Page: https://www.arkyedu.com/arcade/cyber-pulse-dash/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=cyber_pulse_dash',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=cyber_pulse_dash&lang=en',
+    '',
+    '## 1. Nivele BPM',
+    ...DASH_LEVELS.map((l) => `- **${l.nameRo}** (${l.bpm} BPM, ${l.difficultyRo}): ${l.subtitleRo}`),
+    '',
+    '## 2. Porți Boolene & Binar în Zbor',
+    ...DASH_BOOL_CHALLENGES.map((q) => `- \`${q.expr}\` -> ${q.explainRo}`),
+    '',
+    '## 3. Garaj Skinuri & Urme Neon',
+    `- Skinuri: ${DASH_SKINS.map((s) => `${s.nameRo} (${s.costBits} Bits)`).join(', ')}`,
+    `- Urme: ${DASH_TRAILS.map((t) => `${t.nameRo} (${t.costBits} Bits)`).join(', ')}`,
+    '',
+    '## 4. Întrebări Frecvente (FAQ)',
+    ...faqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'cyber-pulse-dash-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/cyber-pulse-dash/, /en/) and public/cyber-pulse-dash-llm.txt.');
 }
 
 // 9B-TER. GENERATE NEXUS DEFENSE TD: CYBER TOWER DEFENSE (/arcade/nexus-defense-td/, /en/, & /nexus-defense-td-llm.txt)
@@ -8333,6 +8899,8 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateCyberDashBeatWavePages();
+generateCyberPulseDashPages();
 generateNexusDefenseTdPages();
 generateDoomsdayProtocolPages();
 generateViceLeonidaClickerPages();

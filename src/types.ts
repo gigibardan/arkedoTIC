@@ -70,6 +70,8 @@ export interface ArcadeScores {
   ai_swarm_survivors?: number;
   doomsday_protocol?: number;
   nexus_defense_td?: number;
+  cyber_pulse_dash?: number;
+  cyber_dash_beat_wave?: number;
   totalArcade: number;
 }
 
@@ -409,6 +411,47 @@ export interface NexusDefenseCloudSave {
   lastSavedAt: number;
 }
 
+export interface CyberPulseDashCloudSave {
+  version: number;
+  bestPercentByLevel: Record<string, number>;
+  clearedLevelIds: string[];
+  coinsByLevel: Record<string, number[]>;
+  totalAttempts: number;
+  totalJumps: number;
+  boolGatesSolved: number;
+  bestEndlessMeters: number;
+  bits: number;
+  unlockedSkins: string[];
+  unlockedTrails: string[];
+  equippedSkin: string;
+  equippedTrail: string;
+  rankScore: number;
+  lastSavedAt: number;
+}
+
+export interface CyberDashBeatWaveCloudSave {
+  version: number;
+  bestPercentByStage: Record<string, number>;
+  clearedStageIds: string[];
+  obbyClearedStageIds: string[];
+  starsByStage: Record<string, number[]>;
+  totalAttempts: number;
+  totalTaps: number;
+  onBeatHits: number;
+  bestCombo: number;
+  vaultQuizzesSolved: number;
+  bestEndlessMeters: number;
+  shards: number;
+  unlockedChassis: string[];
+  unlockedTrails: string[];
+  unlockedSynths: string[];
+  equippedChassis: string;
+  equippedTrail: string;
+  equippedSynth: string;
+  rankScore: number;
+  lastSavedAt: number;
+}
+
 export interface StudentProfile {
   id: string;
   username: string;
@@ -431,6 +474,8 @@ export interface StudentProfile {
   viceClickerSave?: ViceClickerCloudSave;
   doomsdaySave?: DoomsdayCloudSave;
   nexusDefenseSave?: NexusDefenseCloudSave;
+  cyberPulseDashSave?: CyberPulseDashCloudSave;
+  cyberDashBeatWaveSave?: CyberDashBeatWaveCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;
