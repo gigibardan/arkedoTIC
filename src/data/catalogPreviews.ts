@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 42,
+  blog: 44,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,40 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio",
+    "gradeTagRo": "Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS",
+    "gradeTagEn": "Grades 6–8 & Creators · Vibe Coding & 60 FPS Game Dev",
+    "ro": {
+      "slug": "vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio",
+      "categoryLabel": "Game Dev & Algoritmi",
+      "breadcrumbLabel": "Vibe Coding & Jocuri 60 FPS",
+      "metaDescription": "Ce este Vibe Coding și cum creezi un joc tip Geometry Dash sau Roblox Obby cu AI: bucla 60 FPS cu Delta Time, coliziuni AABB, sintetizator Web Audio BPM și Regex."
+    },
+    "en": {
+      "slug": "vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio",
+      "categoryLabel": "Game Dev & Algorithms",
+      "breadcrumbLabel": "Vibe Coding & 60 FPS Games",
+      "metaDescription": "Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM & Tower Defense math."
+    }
+  },
+  {
+    "id": "avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ",
+    "gradeTagRo": "Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming",
+    "gradeTagEn": "Grades 6–8 & High School · Graphs, Crypto & Gaming",
+    "ro": {
+      "slug": "avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ",
+      "categoryLabel": "AI, Grafuri & Cyber",
+      "breadcrumbLabel": "Avengers: Doomsday & CS",
+      "metaDescription": "Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS."
+    },
+    "en": {
+      "slug": "avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming",
+      "categoryLabel": "AI, Graphs & Cyber",
+      "breadcrumbLabel": "Avengers: Doomsday & CS",
+      "metaDescription": "Explore how Avengers: Doomsday (Dec 2026) & Battleworld connect to real Computer Science: O(log n) Binary Search, 2D Raycasting, HTTPS 443, XOR & DDoS defense."
+    }
+  },
   {
     "id": "cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr",
     "gradeTagRo": "Clasele V–VIII & Părinți · Recuperare Cont",
@@ -139,40 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "Parents & Teachers",
       "breadcrumbLabel": "CS Olympiad & HS Prep Roadmap",
       "metaDescription": "Structured study plan for Grades 5–8 coding olympiads and top CS high school tracks: competitive C++ vs practical ICT olympiad, 3-hour weekly routine, contest strategy, and free browser labs."
-    }
-  },
-  {
-    "id": "git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages",
-    "gradeTagRo": "Clasele VII–VIII · Git & GitHub",
-    "gradeTagEn": "Grades 7–8 · Git & GitHub",
-    "ro": {
-      "slug": "git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages",
-      "categoryLabel": "Competențe & Portofoliu",
-      "breadcrumbLabel": "Git & GitHub + GitHub Pages",
-      "metaDescription": "Scapă de fișierele proiect_final_v4.zip! Ghid practic Git & GitHub pentru gimnaziu și liceu: init, add, commit, push, .gitignore, README.md și găzduire gratuită HTTPS cu GitHub Pages."
-    },
-    "en": {
-      "slug": "git-github-for-students-commits-branches-github-pages-guide",
-      "categoryLabel": "Future Skills & Portfolio",
-      "breadcrumbLabel": "Git & GitHub + Pages Hosting",
-      "metaDescription": "Stop naming folders project_final_v4.zip! Student guide to Git & GitHub: init, add, commit, push, .gitignore, README.md, and publishing static sites free with HTTPS on GitHub Pages."
-    }
-  },
-  {
-    "id": "extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid",
-    "gradeTagRo": "Clasele V–VIII · Securitate PC",
-    "gradeTagEn": "Grades 5–8 · Malware Defense",
-    "ro": {
-      "slug": "extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid",
-      "categoryLabel": "Siguranță Online",
-      "breadcrumbLabel": "Extensii Fișiere, Malware & VirusTotal",
-      "metaDescription": "Cum identifici fișierele periculoase (.exe, .bat, .apk, .docm, dublă extensie tema.pdf.exe) înainte să dai dublu clic: setare extensii vizibile în Windows 11, arhive ZIP și scanare VirusTotal."
-    },
-    "en": {
-      "slug": "file-extensions-zip-archives-ransomware-virustotal-safety-guide",
-      "categoryLabel": "Cyber Safety",
-      "breadcrumbLabel": "File Extensions & VirusTotal",
-      "metaDescription": "Spot disguised malware (.exe, .bat, .apk, .docm, double extension homework.pdf.exe) before double-clicking: enable Windows file extensions, inspect ZIP archives, and scan with VirusTotal."
     }
   }
 ];

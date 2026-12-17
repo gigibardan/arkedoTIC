@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (42 Articole Bilingve — 84 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (44 Articole Bilingve — 88 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 42 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 44 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -12,15 +12,16 @@
 
 ## 1. Index Tematic pe Categorii
 
-### AI & Competențe / AI & Literacy (6)
+### AI & Competențe / AI & Literacy (7)
 - [AI & ChatGPT la școală](https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/) · [EN: AI & ChatGPT at School](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/) (Clasele V–VIII)
 - [LLM: Tokeni & Halucinații AI](https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/) · [EN: LLMs: Tokens & Hallucinations](https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/) (Clasele VI–VIII · Profesori)
 - [Agenți AI, RAG & Cariere 2026–2030](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) · [EN: AI Agents, RAG & Future Careers](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/) (Clasele VII–VIII · Viitor)
 - [Python de la Zero: Liste, Bucle & Proiecte](https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/) · [EN: Python for Kids: Lists & Projects](https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/) (Clasele V–VIII · Python 3)
 - [Git & GitHub + GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) · [EN: Git & GitHub + Pages Hosting](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/) (Clasele VII–VIII · Git & GitHub)
 - [Prompt Engineering pentru Școală](https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/) · [EN: Prompt Engineering for School](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/) (Clasele V–VIII & Profesori · Prompting AI)
+- [Avengers: Doomsday & CS](https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/) · [EN: Avengers: Doomsday & CS](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/) (Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming)
 
-### C++ & Algoritmi / C++ & Algorithms (9)
+### C++ & Algoritmi / C++ & Algorithms (10)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
 - [Scratch 3.0: Primul joc & Coordonate](https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/) · [EN: Scratch 3.0: First Game & Coordinates](https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/) (Clasele V–VI)
 - [OJI & Admitere Mate-Info C++](https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/) · [EN: C++ Olympiad & Binary Search](https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/) (Clasele VII–VIII · OJI)
@@ -30,6 +31,7 @@
 - [C++: Șiruri, Matrici 2D & Recursivitate](https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/) · [EN: C++: Strings, 2D Arrays & Recursion](https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/) (Clasele VII–VIII · OJI)
 - [JavaScript: DOM, Evenimente & Mini-Joc](https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/) · [EN: JavaScript: DOM & Browser Game](https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/) (Clasele VII–VIII · Web JS)
 - [SQL & Baze de Date Relaționale](https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/) · [EN: SQL & Relational Databases](https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/) (Clasele VII–VIII & Liceu · SQL)
+- [Vibe Coding & Jocuri 60 FPS](https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/) · [EN: Vibe Coding & 60 FPS Games](https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/) (Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS)
 
 ### Excel & Birotică / Excel & Office (7)
 - [Formule Excel & Rezolvare Erori](https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/) · [EN: Excel Formulas & Error Fixes](https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/) (Clasa a VIII-a)
@@ -68,7 +70,7 @@
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (42 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (44 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -657,3 +659,31 @@
   - *Ce este diferența dintre un fișier .STL și un fișier .GCODE?* → .STL descrie forma geometrică 3D a obiectului (o plasă de triunghiuri), în timp ce .GCODE este lista de instrucțiuni exacte (coordonate X/Y/Z, temperaturi și viteze) generată de Slicer pentru o anumită imprimantă 3D.
   - *De ce se desprinde piesa de pe masa imprimantei la jumătatea printării?* → Cele mai frecvente cauze sunt grăsimea de pe degete pe placa de printare (curăță cu alcool izopropilic sau apă caldă cu detergent), temperatura prea mică a patului sau lipsa unui Brim pe o bază foarte îngustă.
   - *Este Tinkercad complet gratuit pentru elevi și profesori?* → Da! Tinkercad (creat de Autodesk) rulează 100% gratuit direct în browser fără instalare și oferă inclusiv un simulator de circuite Arduino Uno + cod C++/Blocks.
+
+### 43. Avengers: Doomsday (2026), Incursiunile Battleworld & Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică
+- **EN Title**: Avengers: Doomsday (2026), Battleworld Incursions & Computer Science: Graphs, 2D Raycasting, AES-256 & Big-O
+- **URL RO**: https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/
+- **URL EN**: https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/
+- **Categorie & Nivel**: AI, Grafuri & Cyber | Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming | 12 min citire
+- **Răspuns Rapid (TL;DR RO)**: În spatele conceptelor SF din Avengers: Doomsday (decembrie 2026) și al arenei Battleworld stau exact algoritmii și protocoalele din Informatica de gimnaziu și liceu: coliziunile dintre Earth-828, Earth-10005 și Earth-616 se modelează prin Grafuri (BFS/DFS) și Căutare Binară O(log n) (~20 de pași pentru 1.000.000 de universuri), ramurile temporale TVA funcționează ca o Stivă (Stack LIFO), laserele folosesc Raycasting 2D pe vectori, iar scuturile cibernetice folosesc binar, porți XOR, criptare AES-256, portul HTTPS 443 și filtrare DDoS.
+- **Quick Answer (TL;DR EN)**: Behind the multiverse clashes of Avengers: Doomsday (December 2026) and Battleworld sit core Computer Science fundamentals: portal hops across Earth-828, Earth-10005, and Earth-616 model Graph Traversal (BFS) and O(log n) Binary Search (~20 steps for 1,000,000 worlds), TVA timeline branches operate like a LIFO Stack, optic beams run on 2D Raycasting, and Victor Prime’s defenses rely on Binary math, XOR logic, AES-256 encryption, HTTPS port 443, and DDoS mitigation.
+- **Cuprins Capitole RO**: 1. Incursiunile Multivers ca Grafuri, Căutare Binară O(log n) & Stive LIFO · 2. Simulează în C++ Căutarea Binară pe 1.000.000 de Universuri & Stiva TVA · 3. Cum Spargi Scutul lui Victor Prime cu Binar, Porți XOR, SQL & Apărare DDoS
+- **Checklist**: Diferența practică dintre căutarea liniară O(n) și Căutarea Binară O(log n) pe date sortate. | Conversii fulger între Binar (10110₂), Zecimal (22) și Hexazecimal (#FF = 255) pentru grafică RGB. | Evaluarea porților logice (AND, OR, XOR), funcționarea Stivei (LIFO) și clauza SQL WHERE. | Recunoașterea atacurilor DDoS și rolul portului standard HTTPS 443 în criptarea traficului.
+- **Întrebări Cheie (FAQ)**:
+  - *Unde pot juca gratuit jocul inspirat din Avengers: Doomsday în browser?* → Direct pe ArkyEdu la adresa /arcade/battleworld-incursion/ — jocul rulează la 60 FPS pe PC, laptop sau telefon, fără instalare, cu 6 eroi interschimbabili, 5 sectoare Battleworld și modul Endless.
+  - *De ce este Battleworld: Doomsday Incursion util pentru elevii de gimnaziu la TIC?* → Fiecare erou, card de upgrade și provocare H.E.R.B.I.E. exersează noțiuni reale din programa de Informatică și TIC (clasele V–VIII și pregătire liceu): binar, hexazecimal, porți logice, complexitate O(log n), operatori C++ (%), SQL WHERE și securitate de rețea.
+  - *Ce legătură are Earth-828 și TVA Loom cu structurile de date?* → Harta portalurilor dintre universuri formează un Graf (rezolvat optim cu BFS), căutarea rapidă a unui univers folosește Căutare Binară O(log n), iar ordinea de reparare a ramurilor temporale TVA ilustrează exact principiul LIFO al unei Stive (Stack).
+
+### 44. Vibe Coding, Roblox Obby & Geometry Dash în 2026–2027: Cum Creezi Propriul Joc 2D cu AI, Delta Time (60 FPS) și Web Audio
+- **EN Title**: Vibe Coding, Roblox Obby & Geometry Dash: Build Your Own 2D Browser Game with AI, 60 FPS Delta Time & Web Audio
+- **URL RO**: https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/
+- **URL EN**: https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/
+- **Categorie & Nivel**: Game Dev & Algoritmi | Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS | 13 min citire
+- **Răspuns Rapid (TL;DR RO)**: „Vibe Coding” înseamnă să construiești aplicații și jocuri descriind clar mecanicile către un asistent AI, dar un joc cu adevărat fluid (tip Geometry Dash, Roblox Obby sau Tower Defense) pică imediat testul dacă nu verifici 3 reguli de aur din Informatică: (1) bucla de randare requestAnimationFrame cu Delta Time (dt) limitat la max 0.05s ca personajul să nu sară diferit pe monitoare de 60 Hz vs 144 Hz; (2) detecția coliziunilor AABB (dreptunghi pe dreptunghi) cu toleranță iertătoare pe hitbox; (3) sunete sintetizate instant cu Web Audio API fără fișiere .mp3 grele.
+- **Quick Answer (TL;DR EN)**: "Vibe Coding" lets you design games by guiding an AI assistant in plain language—but a silky-smooth browser game (like Geometry Dash, Roblox Obby, or Tower Defense) still hinges on 3 Computer Science fundamentals: (1) a requestAnimationFrame loop scaled by clamped Delta Time (dt <= 0.05s) so 60 Hz and 144 Hz screens feel identical; (2) fair AABB collision boxes slightly smaller than the visual sprite; (3) zero-latency Web Audio API synthesis synced to BPM.
+- **Cuprins Capitole RO**: 1. Ce este „Vibe Coding” & De ce AI-ul are nevoie de Baze Solide de Algoritmi · 2. Motorul de Fizică 60 FPS cu Delta Time (`dt`) & Portal de Gravitație Inversă · 3. Sunete Web Audio Sync pe Beat (BPM) & Cum Publici Primul Tău Joc Online
+- **Checklist**: Fizica folosește Delta Time (dt) limitat la <= 0.05s în requestAnimationFrame (nu frame-counting brut). | Jocul se resetează curat la apăsarea Restart (scor, poziție, particule și timere curate). | Funcționează și pe desktop (Space / Tastatură / Mouse), și pe telefon (Touch fără scroll accidental). | Scorul maxim are protecție anti-cheat echitabilă și se salvează automat în localStorage / Cloud.
+- **Întrebări Cheie (FAQ)**:
+  - *Ce jocuri de pe ArkyEdu folosesc exact aceste tehnici de ritm, Obby și Tower Defense?* → Poți testa practic toate aceste mecanici în Cyber Dash: Beat Wave (/arcade/cyber-dash-beat-wave/ — Geometry Dash × Roblox Obby la 116–160 BPM), Cyber Pulse Dash (/arcade/cyber-pulse-dash/ — Porți Boolene în zbor) și Nexus Defense TD (/arcade/nexus-defense-td/ — Tower Defense cu Regex și 5 turele).
+  - *Mai are rost să învăț C++, JavaScript sau Scratch dacă AI-ul scrie cod prin Vibe Coding?* → Da, mai mult ca oricând! AI-ul greșește subtil la fizica cadrelor, la bucle infinite sau la optimizări O(n²) vs O(n). Elevii care înțeleg variabilele, vectorii, coliziunile și complexitatea devin „regizorii tehnici” care pot repara și lansa orice joc în câteva minute.
+  - *De ce folosesc jocurile Tower Defense formula dx*dx + dy*dy <= R*R în loc de Math.sqrt()?* → Calcularea radicalului (Math.sqrt) pentru zeci de turele și sute de inamici de 60 de ori pe secundă consumă inutil procesorul. Comparând pătratul distanței cu pătratul razei obții exact același rezultat geometric mult mai rapid!

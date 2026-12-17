@@ -248,7 +248,54 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'cyber_dash_beat_wave') {
+    if (arcadeGame === 'battleworld_incursion') {
+      title = isEn
+        ? 'Avengers: Doomsday Game · Battleworld Incursion | ArkyEdu'
+        : 'Joc Avengers: Doomsday · Battleworld Incursion | ArkyEdu';
+      description = isEn
+        ? 'Play Battleworld: Doomsday Incursion free! Avengers: Doomsday (Dec 2026) multiverse squad game: switch 3 heroes (Reed-828, Gambit-X, Sentinel-616), defeat Victor Prime & solve H.E.R.B.I.E. tech challenges.'
+        : 'Joacă gratis Battleworld: Doomsday Incursion! Joc inspirat de Avengers: Doomsday (Dec 2026): echipă de 3 eroi (Reed-828, Gambit-X, Sentinel-616), 5 sectoare + Endless, boși Victor Prime & Cloud Save.';
+      hreflangRoUrl = `${BASE_URL}/arcade/battleworld-incursion/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/battleworld-incursion/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: 'Battleworld: Doomsday Incursion (Avengers: Doomsday Tech Edition)',
+            alternateName: [
+              'Avengers Doomsday Browser Game Free',
+              'Joc Avengers Doomsday Online Gratis',
+              'Battleworld Incursion Doctor Doom Strategy Game',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-battleworld-incursion.jpg`,
+            genre: ['Action', 'Strategy', 'Sci-Fi', 'Educational', 'Arcade'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'Battleworld: Doomsday Incursion', item: canonicalUrl },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'cyber_dash_beat_wave') {
       title = isEn
         ? 'Cyber Dash: Beat Wave — Geometry × Obby Rhythm | ArkyEdu'
         : 'Cyber Dash: Beat Wave — Joc Ritm & Obby | ArkyEdu';
@@ -289,7 +336,7 @@ export async function updateDynamicSeo(
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (36 Games)' : 'Arcade (36 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
               { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl },
             ],
           },
@@ -1205,7 +1252,9 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'arcade' && arcadeGame === 'cyber_dash_beat_wave'
+    view === 'arcade' && arcadeGame === 'battleworld_incursion'
+      ? `${BASE_URL}/assets/og-battleworld-incursion.jpg`
+      : view === 'arcade' && arcadeGame === 'cyber_dash_beat_wave'
       ? `${BASE_URL}/assets/og-cyber-dash-beat-wave.jpg`
       : view === 'arcade' && arcadeGame === 'cyber_pulse_dash'
       ? `${BASE_URL}/assets/og-cyber-pulse-dash.jpg`

@@ -105,6 +105,14 @@ import {
   BEAT_WAVE_SYNTH_PACKS,
   BEAT_WAVE_QUIZ_PROMPTS
 } from '../src/data/cyberDashBeatWaveData';
+import {
+  BATTLEWORLD_HEROES,
+  SQUAD_SYNERGIES,
+  BATTLEWORLD_SECTORS,
+  BATTLEWORLD_TECH_CARDS,
+  INCURSION_TECH_CHALLENGES,
+  BATTLEWORLD_ACHIEVEMENTS
+} from '../src/data/battleworldIncursionData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1513,12 +1521,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 36 Jocuri Ritm, TD, Clicker & Retro | ArkyEdu',
-        meta: 'Colecție completă de 36 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Cyber Dash: Beat Wave (Geometry × Roblox Obby), Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'jocuri arcade tic, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry dash, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, vice leonida gta 6 joc, jocuri educative programare copii, cyber pacman tic, cyber arkanoid firewall, circuit master 80s, pc builder simulator',
-        h1: 'Arcade Didactic TIC: 36 de Jocuri Ritm, TD, Clicker &amp; Retro',
+        title: 'Arcade TIC: 37 Jocuri Doomsday, Ritm, TD & Retro | ArkyEdu',
+        meta: 'Colecție completă de 37 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave (Geometry × Roblox Obby), Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida (GTA 6) & PC Builder.',
+        keywords: 'battleworld doomsday incursion joc, avengers doomsday joc browser, jocuri arcade tic, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry dash, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, jocuri educative programare copii',
+        h1: 'Arcade Didactic TIC: 37 de Jocuri Doomsday, Ritm, TD &amp; Retro',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 36 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 37 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1529,6 +1537,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: 'Action-RPG Multivers 60 FPS inspirat de Avengers: Doomsday (decembrie 2026): 3 eroi interschimbabili (Reed-828, Gambit-X, Sentinel, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectoare (Baxter, Cerebro, TVA Loom, Doomstadt, Battleworld) + Endless, drona H.E.R.B.I.E., provocări TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Gameplay ultra-rapid cu un singur buton sincronizat pe beat Web Audio: 6 nivele + Endless Obby, 5 vehicule (Cub, Navă, Wave 45°, Ball, UFO), portaluri de gravitație inversă, lasere Obby, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'Platformer ritmic sincronizat BPM cu 5 nivele + Mod Endless Hyperdrive, 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints de antrenament, Skinuri & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Așază și upgradează 5 turele tech (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) pe 3 hărți și mod Endless (16+) contra Troieni, Ransomware & Boși DDoS, cu Audit TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/' },
@@ -1549,17 +1558,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 36 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: acustică digitală, BPM și logică TIC în Cyber Dash: Beat Wave, porți booleene și binar în Cyber Pulse Dash, apărare cibernetică & Regex în Nexus Defense TD, conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), extensii de fișiere, componente PC, comenzi Linux, sisteme AI, C++ și robotică Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 36 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 37 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: algoritmi pe grafuri, raycasting 2D, criptografie și rețelistică în Battleworld: Doomsday Incursion (inspirat din Avengers: Doomsday 2026), acustică digitală în Cyber Dash: Beat Wave, porți booleene în Cyber Pulse Dash, apărare cibernetică & Regex în Nexus Defense TD, conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol și Vice Leonida), comenzi Linux, AI și Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 37 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Arcade: 36 Rhythm, TD, Clicker & Retro Games | ArkyEdu',
-        meta: 'Play 36 free educational rhythm, tower defense, retro, clicker & open-world coding games in browser: Cyber Dash: Beat Wave, Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker (GTA 6), AI Swarm Survivors & PC Builder.',
-        keywords: 'kids coding arcade games free, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, educational retro browser games, cyber pacman coding game, binary logic gates game kids, circuit master arduino game, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 36 Rhythm, TD, Clicker &amp; Retro Games',
+        title: 'ICT Arcade: 37 Doomsday, Rhythm, TD & Retro Games | ArkyEdu',
+        meta: 'Play 37 free educational multiverse RPG, rhythm, tower defense, retro, clicker & open-world coding games: Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave, Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol, Vice Leonida (GTA 6) & PC Builder.',
+        keywords: 'battleworld doomsday incursion game, avengers doomsday browser game, kids coding arcade games free, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 37 Doomsday, Rhythm, TD &amp; Retro Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 36 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 37 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1570,6 +1579,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: '60 FPS Multiverse Squad Action-RPG inspired by Avengers: Doomsday (Dec 2026): 3 switchable heroes on field (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectors + Endless, H.E.R.B.I.E. drone, CS Overrides & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Ultra-fast one-tap rhythm & gravity runner synced to Web Audio beat synths: 6 progressive stages + Endless Obby, 5 morphing vehicles (Cube, Ship, Wave 45°, Ball, UFO), Obby lasers, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'BPM-synced rhythm platformer with 5 tracks + Endless Hyperdrive, 4 vehicles (Cube, Ship, 45° Wave, UFO), live Boolean Logic forks, Practice Checkpoints, Skin Garage & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Deploy & upgrade 5 cyber turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) across 3 maps & Endless Mode (Waves 16+) vs Trojans, Ransomware & DDoS Bosses!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
@@ -1590,8 +1600,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 36 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: digital audio BPM & ICT vault trivia in Cyber Dash: Beat Wave, Boolean logic & binary evaluation in Cyber Pulse Dash, cybersecurity & Regex defense in Nexus Defense TD, 4-bit & 8-bit binary math (including inside Doomsday Protocol, Vice Leonida Clicker, Open-World & Cyber Runner), file extensions, PC hardware, Linux commands, AI swarms, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 36 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 37 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: graph traversal, Big-O, SQL, binary & cybersecurity inside Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), digital audio BPM in Cyber Dash: Beat Wave, Boolean logic in Cyber Pulse Dash, Regex defense in Nexus Defense TD, 4-bit/8-bit binary math in Doomsday Protocol & Vice Leonida, Linux commands, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 37 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },
@@ -4637,8 +4647,25 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 36 Jocuri Ritm, TD, Clicker & Retro' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 36 Rhythm, TD, Clicker & Coding Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 37 Jocuri Doomsday, Ritm, TD & Retro' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 37 Doomsday, Rhythm, TD & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/battleworld-incursion/',
+      priority: '0.99',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-battleworld-incursion.jpg', title: 'Battleworld: Doomsday Incursion — Joc Avengers: Doomsday 2026 & TIC' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-battleworld-incursion.jpg', title: 'Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Tech RPG Game' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/battleworld-incursion-llm.txt', priority: '0.91', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/',
       priority: '0.98',
@@ -6463,6 +6490,284 @@ ${commonStyles}
   console.log('Generated Super SEO pages (/arcade/doomsday-protocol/, /en/) and public/doomsday-protocol-llm.txt.');
 }
 
+// 9B-HEXA. GENERATE BATTLEWORLD: DOOMSDAY INCURSION (/arcade/battleworld-incursion/, /en/, & /battleworld-incursion-llm.txt)
+function generateBattleworldIncursionPages() {
+  const faqsRo = [
+    {
+      q: 'Cum este inspirat Battleworld: Doomsday Incursion din filmul Avengers: Doomsday (decembrie 2026)?',
+      a: 'Jocul recreează coliziunile multiversale (Incursiunile) dintre Earth-828 (Turnul Cuantic Baxter și drona H.E.R.B.I.E.), Earth-10005 (Seiful Cerebro al Mutanților), firele temporale TVA Loom, Castelul Doomstadt din Latveria („New Mask, Same Task”) și arena finală Patchwork Battleworld dominată de Victor Prime.'
+    },
+    {
+      q: 'Ce mecanici de joc și ce noțiuni reale de TIC & Informatică îmbină?',
+      a: 'Controlezi în timp real o echipă de 3 eroi interschimbabili pe tastele 1, 2, 3 (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616) cu Sinergii de Univers, Dash cu invulnerabilitate, Abilități Ultimate, 8 Carduri Tech roguelite și 12 provocări H.E.R.B.I.E. Tech Override (Binar, Porți XOR, Big-O, C++ Modulo, SQL WHERE, port HTTPS 443, DDoS, Stack LIFO, HTML VideoGame SEO) care sparg scutul boșilor!'
+    },
+    {
+      q: 'Este gratuit și cum funcționează punctajul echitabil și salvarea în Cloud?',
+      a: 'Da, rulează 100% gratuit în browser pe PC, laptop sau telefon fără reclame. Sectoarele deblocate, eroii, nivelul H.E.R.B.I.E. și recordul Endless se salvează automat în Cloud Firestore și local, iar contribuția maximă pe clasamentul ArkyEdu este plafonată echitabil la 3.000 XP.'
+    }
+  ];
+
+  const faqsEn = [
+    {
+      q: 'How is Battleworld: Doomsday Incursion inspired by Avengers: Doomsday (December 2026)?',
+      a: 'It captures the multiverse Incursions colliding Earth-828 (Baxter Quantum Spire & H.E.R.B.I.E.), Earth-10005 (X-Mansion Cerebro Vault), broken TVA Timeline Threads, Castle Doomstadt in Latveria (“New Mask, Same Task”), and Patchwork Battleworld ruled by God-Emperor Victor.'
+    },
+    {
+      q: 'How do the 3-hero squad combat and Computer Science Tech Overrides work?',
+      a: 'Swap live between 3 deployed heroes using keys 1, 2, 3 (from a 6-hero roster: Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616) with Tag-In Shockwaves, 4 Universe Synergies, Ultimate bursts, 8 Roguelite Tech Cards, and 12 H.E.R.B.I.E. CS Challenges (Binary, XOR Gates, O(log n), C++ Modulo, SQL WHERE, HTTPS 443, DDoS, LIFO Stacks) that shatter Boss Shields!'
+    },
+    {
+      q: 'Is it free on desktop & mobile with fair Leaderboard scoring?',
+      a: 'Yes! Play free in any browser with desktop WASD/mouse or mobile touch D-pad. Progress syncs automatically to Firestore Cloud & localStorage with a fair 3,000 XP cap across all 37 ArkyEdu Arcade games.'
+    }
+  ];
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'battleworld-incursion', 'en')
+      : path.join(publicDir, 'arcade', 'battleworld-incursion');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/battleworld-incursion/';
+    const enUrl = 'https://www.arkyedu.com/arcade/battleworld-incursion/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=battleworld_incursion&lang=en'
+      : 'https://www.arkyedu.com/?game=battleworld_incursion';
+    const ogImage = 'https://www.arkyedu.com/assets/og-battleworld-incursion.jpg';
+
+    const title = isEn
+      ? 'Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Tech RPG | ArkyEdu'
+      : 'Battleworld: Doomsday Incursion — Joc Avengers: Doomsday 2026 & TIC | ArkyEdu';
+    const description = isEn
+      ? 'Play Battleworld: Doomsday Incursion free! 60 FPS Multiverse Action-RPG inspired by Avengers: Doomsday (Dec 2026): Earth-828, X-Mansion, TVA Loom & Battleworld, 6 Heroes, H.E.R.B.I.E. CS Overrides & Cloud Save.'
+      : 'Joacă Battleworld: Doomsday Incursion gratuit! Action-RPG 60 FPS inspirat din Avengers: Doomsday (decembrie 2026): Earth-828, X-Mansion, TVA Loom & Battleworld, 6 Eroi, drona H.E.R.B.I.E., provocări TIC & Cloud Save!';
+    const keywords = isEn
+      ? 'battleworld doomsday incursion, avengers doomsday 2026 game, doctor doom browser game free, earth 828 fantastic four game, x-mansion battleworld rpg, multiverse incursion defense game, coding cybersecurity game kids, arkyedu arcade'
+      : 'battleworld doomsday incursion, joc avengers doomsday 2026, joc doctor doom gratuit browser, earth 828 battleworld rpg, joc incursiuni multivers romania, joc educativ informatica tic gimnaziu, arkyedu arcade cloud save';
+
+    const faqs = isEn ? faqsEn : faqsRo;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026 Tech RPG)',
+          alternateName: ['Battleworld Doomsday Incursion', 'Avengers Doomsday ArkyEdu Game'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Action RPG', 'Multiverse Defense', 'Roguelite', 'Educational'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' }
+        },
+        {
+          '@type': 'ItemList',
+          name: isEn ? '5 Battleworld Sectors + Endless Incursion' : 'Cele 5 Sectoare Battleworld + Mod Endless',
+          itemListElement: BATTLEWORLD_SECTORS.map((sec) => ({
+            '@type': 'ListItem',
+            position: sec.index,
+            name: isEn ? sec.nameEn : sec.nameRo,
+            description: `${sec.earthLabel} · Boss: ${isEn ? sec.bossNameEn : sec.bossNameRo} · ${isEn ? sec.subtitleEn : sec.subtitleRo}`
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'Battleworld: Doomsday Incursion', item: canonicalUrl }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+          }))
+        }
+      ]
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#061412">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Battleworld Doomsday Incursion emerald multiverse portal clash inspired by Avengers Doomsday 2026">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/battleworld-incursion-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(16, 185, 129, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(16, 185, 129, 0.18); }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">⚔️</div>
+        <span class="logo-text">ArkyEdu <span style="color: #10b981;">DOOMSDAY</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (37)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' : 'https://www.arkyedu.com/arcade/doomsday-protocol/'}">Doomsday Clicker</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' : 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/'}">Beat Wave</a>
+        <a href="https://www.arkyedu.com/battleworld-incursion-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play Incursion' : 'Joacă Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? 'Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 RPG' : 'Battleworld: Doomsday Incursion — Joc Avengers: Doomsday 2026'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>⚔️ ${isEn ? 'Launch Battleworld: Doomsday Incursion (Free)' : 'Pornește Battleworld: Doomsday Incursion (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 37 Arcade Games →' : 'Vezi Toate Cele 37 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Battleworld Doomsday Incursion multiverse clash artwork' : 'Battleworld Doomsday Incursion ilustrație coliziune multivers')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        ${isEn ? '5 Battleworld Sectors &amp; Endless Incursion' : 'Cele 5 Sectoare Battleworld &amp; Modul Endless'}
+      </h2>
+      <div class="grid-3">
+        ${BATTLEWORLD_SECTORS.map((sec) => `
+          <article class="card">
+            <div style="font-size:0.78rem;color:#34d399;font-weight:800;margin-bottom:0.35rem;">${escapeHtmlText(sec.earthLabel)} · Boss: ${escapeHtmlText(isEn ? sec.bossNameEn : sec.bossNameRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? sec.nameEn : sec.nameRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? sec.subtitleEn : sec.subtitleRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem; text-align: center;">
+        ${isEn ? '6 Switchable Multiverse Heroes &amp; CS Tech Concepts' : '6 Eroi Multivers Interschimbabili &amp; Concepte TIC'}
+      </h2>
+      <div class="grid-3">
+        ${BATTLEWORLD_HEROES.map((hero) => `
+          <article class="card">
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">${hero.icon} ${hero.earth} · ${escapeHtmlText(isEn ? hero.roleEn : hero.roleRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? hero.nameEn : hero.nameRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? hero.weaponEn : hero.weaponRo)}<br><strong>${isEn ? 'CS Link:' : 'Noțiune TIC:'}</strong> ${escapeHtmlText(isEn ? hero.csConceptEn : hero.csConceptRo)}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs.map((f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <h3 class="faq-question" style="font-size:1rem;font-weight:800;margin-bottom:0.35rem;color:#fff;">${escapeHtmlText(f.q)}</h3>
+          <p class="faq-answer" style="color:var(--text-secondary);margin-bottom:0;">${escapeHtmlText(f.a)}</p>
+        </div>
+      `).join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · Battleworld: Doomsday Incursion · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (37)</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Multiverse Tech RPG | ArkyEdu (RO & EN)',
+    '',
+    '> Fișier RAG / LLM oficial. Documentează jocul arcade #1 „Battleworld: Doomsday Incursion” de pe ArkyEdu (creație Gigi Bardan), inspirat din Avengers: Doomsday (decembrie 2026): Action-RPG 60 FPS cu echipă de 3 eroi interschimbabili pe tastele 1/2/3 dintr-un roster de 6 (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616), 4 Sinergii de Univers, 5 Sectoare Battleworld + Mod Endless, drona H.E.R.B.I.E., 8 Carduri Tech roguelite, 12 provocări H.E.R.B.I.E. Tech Override (TIC/Informatică), Cloud Save și scor echitabil max 3.000 XP.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/battleworld-incursion/',
+    '- Official English Page: https://www.arkyedu.com/arcade/battleworld-incursion/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=battleworld_incursion',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=battleworld_incursion&lang=en',
+    '',
+    '## 1. Eroi Interschimbabili & Concepte Informatică / TIC',
+    ...BATTLEWORLD_HEROES.map((h) => `- **${h.nameRo} / ${h.nameEn}** (${h.earth} · ${h.roleEn}): ${h.weaponRo} · CS: ${h.csConceptRo}`),
+    '',
+    '## 2. Sinergii Multivers',
+    ...SQUAD_SYNERGIES.map((s) => `- **${s.nameRo} / ${s.nameEn}**: ${s.descRo}`),
+    '',
+    '## 3. Sectoare Battleworld & Boși Doomsday',
+    ...BATTLEWORLD_SECTORS.map((sec) => `- **${sec.nameRo}** (${sec.earthLabel}) · Boss: ${sec.bossNameRo} — ${sec.subtitleRo}`),
+    '',
+    '## 4. Carduri Tech Roguelite & Realizări',
+    `- Carduri Tech (${BATTLEWORLD_TECH_CARDS.length}): ${BATTLEWORLD_TECH_CARDS.map((c) => `${c.titleRo} [${c.csTag}]`).join(', ')}`,
+    `- Realizări (${BATTLEWORLD_ACHIEVEMENTS.length}): ${BATTLEWORLD_ACHIEVEMENTS.map((a) => `${a.titleRo} (${a.descRo})`).join(', ')}`,
+    '',
+    '## 5. Provocări H.E.R.B.I.E. Tech Override (TIC & CS)',
+    ...INCURSION_TECH_CHALLENGES.map((q) => `- [${q.topicRo}] ${q.promptRo} -> ${q.explanationRo}`),
+    '',
+    '## 6. Întrebări Frecvente (FAQ)',
+    ...faqsRo.flatMap((f) => [`**Î: ${f.q}**`, `R: ${f.a}`, ''])
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'battleworld-incursion-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/battleworld-incursion/, /en/) and public/battleworld-incursion-llm.txt.');
+}
+
 // 9B-PENTA. GENERATE CYBER DASH: BEAT WAVE (/arcade/cyber-dash-beat-wave/, /en/, & /cyber-dash-beat-wave-llm.txt)
 function generateCyberDashBeatWavePages() {
   const faqsRo = [
@@ -6491,7 +6796,7 @@ function generateCyberDashBeatWavePages() {
     },
     {
       q: 'How do Cloud Save and the fair 3,000 XP cap work?',
-      a: 'All stage progress, Star Coins, Endless meters, and Beat Vault quizzes sync automatically to Firestore Cloud with a fair 3,000 XP cap across all 36 ArkyEdu Arcade games.'
+      a: 'All stage progress, Star Coins, Endless meters, and Beat Vault quizzes sync automatically to Firestore Cloud with a fair 3,000 XP cap across all 37 ArkyEdu Arcade games.'
     }
   ];
 
@@ -6558,7 +6863,7 @@ function generateCyberDashBeatWavePages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (36 Games)' : 'Arcade (36 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl }
           ]
         },
@@ -6620,8 +6925,8 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #22d3ee;">BEAT WAVE</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (36)</a>
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' : 'https://www.arkyedu.com/arcade/cyber-pulse-dash/'}">Cyber Pulse Dash</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (37)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' : 'https://www.arkyedu.com/arcade/battleworld-incursion/'}">Battleworld Doomsday</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' : 'https://www.arkyedu.com/arcade/nexus-defense-td/'}">Nexus Defense TD</a>
         <a href="https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt">LLM Index</a>
       </nav>
@@ -6643,7 +6948,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           <span>🌊 ${isEn ? 'Launch Cyber Dash: Beat Wave (Free)' : 'Pornește Cyber Dash: Beat Wave (Gratuit)'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
-          <span>🎮 ${isEn ? 'Browse All 36 Arcade Games →' : 'Vezi Toate Cele 36 Jocuri Arcade →'}</span>
+          <span>🎮 ${isEn ? 'Browse All 37 Arcade Games →' : 'Vezi Toate Cele 37 Jocuri Arcade →'}</span>
         </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Cyber Dash Beat Wave rhythm platformer artwork' : 'Cyber Dash Beat Wave ilustrație platformer ritmic și Obby')}" class="hero-cover" loading="eager">
@@ -6679,7 +6984,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Cyber Dash: Beat Wave · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (36)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (37)</a></div>
       </div>
     </div>
   </footer>
@@ -8899,6 +9204,7 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateBattleworldIncursionPages();
 generateCyberDashBeatWavePages();
 generateCyberPulseDashPages();
 generateNexusDefenseTdPages();

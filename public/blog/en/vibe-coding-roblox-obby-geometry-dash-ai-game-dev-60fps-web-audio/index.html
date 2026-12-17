@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coding &amp; 2D Games: Obby Physics, 60 FPS &amp; AI | ArkyEdu</title>
+  <meta name="description" content="Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM &amp; Tower Defense math.">
+  <meta name="keywords" content="what is vibe coding for students, build 2d game with ai 2026 2027, roblox obby coding tutorial physics, geometry dash delta time 60 fps loop, web audio api synthesizer bpm, tower defense euclidean distance javascript">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:section" content="Game Dev &amp; Algorithms">
+  <meta property="og:title" content="Vibe Coding &amp; 2D Games: Obby Physics, 60 FPS &amp; AI | ArkyEdu">
+  <meta property="og:description" content="Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM &amp; Tower Defense math.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Game Dev &amp; Algorithms — Vibe Coding &amp; 60 FPS Games">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vibe Coding &amp; 2D Games: Obby Physics, 60 FPS &amp; AI | ArkyEdu">
+  <meta name="twitter:description" content="Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM &amp; Tower Defense math.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/#article",
+      "headline": "Vibe Coding, Roblox Obby & Geometry Dash: Build Your Own 2D Browser Game with AI, 60 FPS Delta Time & Web Audio",
+      "description": "Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM & Tower Defense math.",
+      "keywords": "what is vibe coding for students, build 2d game with ai 2026 2027, roblox obby coding tutorial physics, geometry dash delta time 60 fps loop, web audio api synthesizer bpm, tower defense euclidean distance javascript",
+      "articleSection": "Game Dev & Algorithms",
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/en/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ICT Blog & Guides",
+          "item": "https://www.arkyedu.com/blog/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vibe Coding & 60 FPS Games",
+          "item": "https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which ArkyEdu Arcade games use these Rhythm, Obby & Tower Defense mechanics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Play all three free in your browser: Cyber Dash: Beat Wave (/arcade/cyber-dash-beat-wave/en/ — Geometry Dash × Roblox Obby), Cyber Pulse Dash (/arcade/cyber-pulse-dash/en/ — mid-air Boolean logic gates), and Nexus Defense TD (/arcade/nexus-defense-td/en/ — Cyber Tower Defense)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should students still learn C++, JavaScript, and algorithms in the age of Vibe Coding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—understanding loops, coordinate math, Delta Time, and Big-O optimization lets you steer AI accurately and fix subtle physics or performance bugs in minutes instead of getting stuck."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do Tower Defense games check dx*dx + dy*dy <= range*range instead of Math.sqrt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Square roots are computationally expensive when checked across dozens of turrets and hundreds of enemies 60 times per second. Comparing squared distances gives the exact same range circle much faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Web Audio API create music without MP3 downloads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By chaining OscillatorNode waveforms (sine, square, sawtooth) into GainNode volume envelopes triggered on exact beat timestamps computed from 60 / BPM."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Vibe Coding & 60 FPS Games",
+      "description": "\"Vibe Coding\" lets you design games by guiding an AI assistant in plain language—but a silky-smooth browser game (like Geometry Dash, Roblox Obby, or Tower Defense) still hinges on 3 Computer Science fundamentals: (1) a requestAnimationFrame loop scaled by clamped Delta Time (dt <= 0.05s) so 60 Hz and 144 Hz screens feel identical; (2) fair AABB collision boxes slightly smaller than the visual sprite; (3) zero-latency Web Audio API synthesis synced to BPM.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Write one crisp design spec before prompting AI (vehicles, controls, level lengths, Practice Mode checkpoints, fair score caps)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Require requestAnimationFrame with clamped dt <= 0.05s and forgiving AABB hitboxes shrunk by ~20% vs. spike graphics."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Add localStorage persistence plus a CS twist (live Boolean gates, binary switches, or Regex target locks) so the game rewards sharp thinking."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Push your build to GitHub and deploy free on GitHub Pages in two minutes."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Grade 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Grade 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Grade 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Grade 8</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/" class="lang-pill" title="Vibe Coding, Roblox Obby &amp; Geometry Dash în 2026–2027: Cum Creezi Propriul Joc 2D cu AI, Delta Time (60 FPS) și Web Audio">RO</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Game Dev &amp; Algorithms</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Vibe Coding &amp; 60 FPS Games</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">Game Dev &amp; Algorithms</span>
+          <span aria-hidden="true">·</span>
+          <span>Grades 6–8 &amp; Creators · Vibe Coding &amp; 60 FPS Game Dev</span>
+          <span aria-hidden="true">·</span>
+          <span>13 min read</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-17">Updated 2026-12-17</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">Vibe Coding, Roblox Obby &amp; Geometry Dash: Build Your Own 2D Browser Game with AI, 60 FPS Delta Time &amp; Web Audio</h1>
+        <p class="article-intro" itemprop="description">More middle-schoolers than ever are prototyping Roblox Obby challenges, one-tap rhythm runners like Geometry Dash, and cyber Tower Defense arenas with AI (&quot;Vibe Coding&quot;). What separates a glitchy AI prototype from an addictive 60 FPS arcade release comes down to three simple game-engineering equations every student can master.</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-cat-cpp-algorithms.jpg" alt="Game Dev &amp; Algorithms — Vibe Coding &amp; 60 FPS Games" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=Vibe%20Coding%2C%20Roblox%20Obby%20%26%20Geometry%20Dash%3A%20Build%20Your%20Own%202D%20Browser%20Game%20with%20AI%2C%2060%20FPS%20Delta%20Time%20%26%20Web%20Audio%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fen%2Fvibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copy guide link</button>
+          <a href="https://www.arkyedu.com/blog/en/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← ICT Blog & Guides</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Quick Answer (TL;DR)</div>
+          <p class="tldr-text">&quot;Vibe Coding&quot; lets you design games by guiding an AI assistant in plain language—but a silky-smooth browser game (like Geometry Dash, Roblox Obby, or Tower Defense) still hinges on 3 Computer Science fundamentals: (1) a requestAnimationFrame loop scaled by clamped Delta Time (dt &lt;= 0.05s) so 60 Hz and 144 Hz screens feel identical; (2) fair AABB collision boxes slightly smaller than the visual sprite; (3) zero-latency Web Audio API synthesis synced to BPM.</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Table of Contents</div>
+          <ol class="toc-list">
+            <li><a href="#what-is-vibe-coding-why-cs-matters">1. What Is Vibe Coding &amp; Why AI Still Needs Computer Science Fundamentals</a></li>
+            <li><a href="#delta-time-60fps-gravity-flip-loop">2. Clean 60/144 Hz Physics Loop with Clamped Delta Time &amp; Gravity Flip</a></li>
+            <li><a href="#web-audio-bpm-and-shipping-live">3. Web Audio BPM Beat Synthesis &amp; 4 Steps to Ship Your Browser Game</a></li>
+            <li><a href="#checklist-h">Pre-Launch Checklist for Your Vibe-Coded 2D Game</a></li>
+            <li><a href="#labs-h">Play 60 FPS Arcade Releases &amp; Test Code Live on ArkyEdu</a></li>
+            <li><a href="#faq-h">Frequently Asked Questions (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="what-is-vibe-coding-why-cs-matters">
+            <h2>1. What Is Vibe Coding &amp; Why AI Still Needs Computer Science Fundamentals</h2>
+            <p>In Vibe Coding, you act as the game director—specifying rules, pacing, win conditions, and feel while AI writes TypeScript, JavaScript, or Roblox Luau boilerplate. However, vague prompts lead AI into classic traps: raw frame-counting movement, un-clamped tab-switch physics spikes, or unfair pixel-edge collisions.</p>
+            <p>Knowing coordinates, acceleration, Euclidean distance (Pythagorean theorem!), and clean state resets lets you prompt accurately and debug AI output in 30 seconds.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Trending Game Genre ↔ Underlying Computer Science Formula</caption>
+                      <thead><tr><th>Trending Game Genre</th><th>What Players Experience</th><th>Actual Formula / Algorithm in Code</th></tr></thead>
+                      <tbody><tr><td>Geometry Dash / Beat Runner</td><td>One-tap jumps, upside-down gravity portals, 45° Wave</td><td>vy += gravity * gravDir * dt; flip: gravDir *= -1; beatSec = 60 / bpm</td></tr><tr><td>Roblox Obby / Platformer</td><td>Vanishing glitch tiles, sweeping lasers, checkpoints</td><td>AABB overlap checks, timed tile state machines, checkpoint respawn</td></tr><tr><td>Tower Defense (TDS / Nexus TD)</td><td>Turrets lock onto enemies closest to the exit</td><td>Squared Euclidean distance: dx*dx + dy*dy &lt;= range*range (no slow sqrt!)</td></tr><tr><td>Web Audio Zero-Latency Synth</td><td>Punchy beat synced without downloading MP3 files</td><td>AudioContext OscillatorNode + exponential gain envelope</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="delta-time-60fps-gravity-flip-loop">
+            <h2>2. Clean 60/144 Hz Physics Loop with Clamped Delta Time &amp; Gravity Flip</h2>
+            <p>Why do naive games run twice as fast on a 144 Hz monitor compared to a 60 Hz Chromebook? Because position updates forgot to multiply velocity by dt (elapsed seconds since the previous frame). Run this clean pattern in ArkyEdu’s HTML5/JS Sandbox:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">game_loop_delta_time.js — Monitor-Independent Physics + Gravity Portals</div>
+                    <pre><code>let lastTime = performance.now();
+const cube = { x: 120, y: 380, w: 34, h: 34, vy: 0, gravDir: 1, grounded: false };
+
+function updatePhysics(now) {
+  // Clamp dt to 0.05s so switching browser tabs never teleports the player through floors
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  const GRAVITY = 2400; // px / s^2
+  cube.vy += GRAVITY * cube.gravDir * dt;
+  cube.y += cube.vy * dt;
+
+  // Floor (y=420) or Ceiling (y=60) when gravity portal flips gravDir to -1
+  if (cube.gravDir === 1 &amp;&amp; cube.y + cube.h &gt;= 420) {
+    cube.y = 420 - cube.h; cube.vy = 0; cube.grounded = true;
+  } else if (cube.gravDir === -1 &amp;&amp; cube.y &lt;= 60) {
+    cube.y = 60; cube.vy = 0; cube.grounded = true;
+  }
+
+  requestAnimationFrame(updatePhysics);
+}
+requestAnimationFrame(updatePhysics);</code></pre>
+                    <div class="code-cap">Clamping dt &lt;= 0.05 prevents collision tunneling if a player tabs away and returns mid-run.</div>
+                  </div>
+            
+            
+          </section>
+
+          <section class="art-section" id="web-audio-bpm-and-shipping-live">
+            <h2>3. Web Audio BPM Beat Synthesis &amp; 4 Steps to Ship Your Browser Game</h2>
+            <p>Games like Cyber Dash: Beat Wave and Cyber Pulse Dash skip heavy MP3 assets completely by synthesizing drums and synth leads mathematically inside the browser’s Web Audio API using exact BPM timing (beatInterval = 60 / bpm).</p>
+            <ol><li>Write one crisp design spec before prompting AI (vehicles, controls, level lengths, Practice Mode checkpoints, fair score caps).</li><li>Require requestAnimationFrame with clamped dt &lt;= 0.05s and forgiving AABB hitboxes shrunk by ~20% vs. spike graphics.</li><li>Add localStorage persistence plus a CS twist (live Boolean gates, binary switches, or Regex target locks) so the game rewards sharp thinking.</li><li>Push your build to GitHub and deploy free on GitHub Pages in two minutes.</li></ol>
+            
+            
+            
+            <div class="callout-warn">
+                    <div class="callout-title">Common Vibe Coding Bug: Unforgiving Hitboxes &amp; Dirty Restarts</div>
+                    <p style="margin:0;">If a spike’s lethal collision box matches its full bounding square, players feel cheated clipping invisible air corners. Shrink spike hitboxes by 6–8 px per side and verify that Restart resets every timer, projectile array, and gravity flag.</p>
+                  </div>
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Pre-Launch Checklist for Your Vibe-Coded 2D Game</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>All movement and gravity use clamped Delta Time (dt &lt;= 0.05s) inside requestAnimationFrame.</li>
+            <li>Restart resets player coordinates, velocity, timers, active enemies, and particle pools cleanly.</li>
+            <li>Supports both desktop (Space / Keyboard / Mouse) and mobile touchscreen controls without scrolling.</li>
+            <li>Scores save reliably in localStorage or Cloud with fair anti-cheat limits.</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Play 60 FPS Arcade Releases &amp; Test Code Live on ArkyEdu</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/" class="link-card">
+                <div class="link-card-title">Play Cyber Dash: Beat Wave (Geometry × Roblox Obby) →</div>
+                <div class="link-card-desc">5 morphing forms (Cube, Ship, Wave, Ball, UFO), gravity portals &amp; Web Audio BPM.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/cyber-pulse-dash/en/" class="link-card">
+                <div class="link-card-title">Play Cyber Pulse Dash (Rhythm &amp; Boolean Gates) →</div>
+                <div class="link-card-desc">Pick TRUE / FALSE lanes mid-flight across 5 synth stages + Endless mode.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/nexus-defense-td/en/" class="link-card">
+                <div class="link-card-title">Play Nexus Defense TD (Cyber Tower Defense) →</div>
+                <div class="link-card-desc">Deploy 5 cyber turrets across 3 maps &amp; Endless waves against DDoS bosses.</div>
+              </a>
+            <a href="https://www.arkyedu.com/sandbox/" class="link-card">
+                <div class="link-card-title">Live Browser HTML5, JavaScript &amp; C++ Sandbox →</div>
+                <div class="link-card-desc">Test the 60 FPS Delta Time loop above directly in your browser.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/" class="link-card">
+                <div class="link-card-title">JavaScript from Scratch: DOM Events &amp; First Browser Game →</div>
+                <div class="link-card-desc">Master let/const, event listeners, timers, and localStorage persistence.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/" class="link-card">
+                <div class="link-card-title">Prompt Engineering Guide for Students &amp; Teachers →</div>
+                <div class="link-card-desc">12 tested prompt templates for coding, debugging, and study reviews.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/scratch-algoritmi/" class="link-card">
+                <div class="link-card-title">Scratch 3.0 &amp; Decision Structures Mission (Grade 6) →</div>
+                <div class="link-card-desc">Master X/Y coordinates, loops, and collision checks visually.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/" class="link-card">
+                <div class="link-card-title">Git &amp; GitHub Pages Guide: Publish Your Game Free →</div>
+                <div class="link-card-desc">Host your HTML5/JS browser game live online in two minutes.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Frequently Asked Questions</h2>
+          <div class="faq-block">
+              <div class="faq-question">Which ArkyEdu Arcade games use these Rhythm, Obby &amp; Tower Defense mechanics?</div>
+              <div class="faq-answer">Play all three free in your browser: Cyber Dash: Beat Wave (/arcade/cyber-dash-beat-wave/en/ — Geometry Dash × Roblox Obby), Cyber Pulse Dash (/arcade/cyber-pulse-dash/en/ — mid-air Boolean logic gates), and Nexus Defense TD (/arcade/nexus-defense-td/en/ — Cyber Tower Defense).</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Should students still learn C++, JavaScript, and algorithms in the age of Vibe Coding?</div>
+              <div class="faq-answer">Yes—understanding loops, coordinate math, Delta Time, and Big-O optimization lets you steer AI accurately and fix subtle physics or performance bugs in minutes instead of getting stuck.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Why do Tower Defense games check dx*dx + dy*dy &lt;= range*range instead of Math.sqrt?</div>
+              <div class="faq-answer">Square roots are computationally expensive when checked across dozens of turrets and hundreds of enemies 60 times per second. Comparing squared distances gives the exact same range circle much faster.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">How does Web Audio API create music without MP3 downloads?</div>
+              <div class="faq-answer">By chaining OscillatorNode waveforms (sine, square, sawtooth) into GainNode volume envelopes triggered on exact beat timestamps computed from 60 / BPM.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">More Study Guides</h2>
+            <a href="https://www.arkyedu.com/blog/en/" class="card-link">← Back to Blog Index</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/en/middle-school-cpp-common-errors-if-while-digits/" class="link-card">
+                  <div class="link-card-title">Top 10 C++ Errors Fixed →</div>
+                  <div class="link-card-desc">Troubleshoot the 10 most common C++ mistakes in Grades 7–8 (Code::Blocks): = vs ==, stray semicolons after if/while, infinite loops, 5/2 integer division, and n = 0.</div>
+                </a>
+            <a href="/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/" class="link-card">
+                  <div class="link-card-title">Scratch 3.0: First Game &amp; Coordinates →</div>
+                  <div class="link-card-desc">Hands-on Scratch 3.0 guide for Grades 5–6 students: understand the 480x360 coordinate grid (-240..240 X, -180..180 Y), Forever &amp; Repeat Until loops, variables, cloning, and debugging.</div>
+                </a>
+            <a href="/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/" class="link-card">
+                  <div class="link-card-title">C++ Olympiad &amp; Binary Search →</div>
+                  <div class="link-card-desc">Complete C++ algorithms guide for grades 7–8: Big-O time limits, O(√n) primality &amp; Sieve of Eratosthenes, frequency arrays, bug-free binary search &amp; Visual Trace.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Free ICT & Coding Education.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Home</a> • <a href="https://www.arkyedu.com/blog/en/" style="color: var(--accent);">ICT Blog & Guides</a> • <a href="https://www.arkyedu.com/glosar/en/" style="color: var(--accent);">Glossary (44)</a> • <a href="https://www.arkyedu.com/despre/en/" style="color: var(--accent);">About</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/en/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>

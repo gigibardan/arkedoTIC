@@ -72,6 +72,7 @@ export interface ArcadeScores {
   nexus_defense_td?: number;
   cyber_pulse_dash?: number;
   cyber_dash_beat_wave?: number;
+  battleworld_incursion?: number;
   totalArcade: number;
 }
 
@@ -452,6 +453,25 @@ export interface CyberDashBeatWaveCloudSave {
   lastSavedAt: number;
 }
 
+export interface BattleworldIncursionCloudSave {
+  version: number;
+  clearedSectorIds: string[];
+  bestWaveBySector: Record<string, number>;
+  bestEndlessWave: number;
+  totalBossesDefeated: number;
+  totalRiftsSealed: number;
+  techOverridesSolved: number;
+  shards: number;
+  unlockedHeroIds: string[];
+  squadHeroIds: string[];
+  heroLevels: Record<string, number>;
+  unlockedAchievements: string[];
+  herbieLevel: number;
+  totalDamageDealt: number;
+  rankScore: number;
+  lastSavedAt: number;
+}
+
 export interface StudentProfile {
   id: string;
   username: string;
@@ -476,6 +496,7 @@ export interface StudentProfile {
   nexusDefenseSave?: NexusDefenseCloudSave;
   cyberPulseDashSave?: CyberPulseDashCloudSave;
   cyberDashBeatWaveSave?: CyberDashBeatWaveCloudSave;
+  battleworldIncursionSave?: BattleworldIncursionCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;

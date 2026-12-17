@@ -27,7 +27,8 @@ import {
   DoomsdayCloudSave,
   NexusDefenseCloudSave,
   CyberPulseDashCloudSave,
-  CyberDashBeatWaveCloudSave
+  CyberDashBeatWaveCloudSave,
+  BattleworldIncursionCloudSave
 } from '../types';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
@@ -1081,6 +1082,163 @@ export async function saveCyberDashBeatWaveProgress(
   return true;
 }
 
+export const LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY = 'arkyedu_battleworld_incursion_save_v1';
+
+function pickMoreProgressedBattleworldSave(
+  a?: BattleworldIncursionCloudSave | null,
+  b?: BattleworldIncursionCloudSave | null
+): BattleworldIncursionCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if (a.clearedSectorIds.length !== b.clearedSectorIds.length) {
+    return a.clearedSectorIds.length > b.clearedSectorIds.length ? a : b;
+  }
+  if (a.bestEndlessWave !== b.bestEndlessWave) return a.bestEndlessWave > b.bestEndlessWave ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestBattleworldIncursionSave(): BattleworldIncursionCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: BattleworldIncursionCloudSave | null = null;
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY}_${active.id}`
+      : LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY;
+    const raw =
+      localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as BattleworldIncursionCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedBattleworldSave(active?.battleworldIncursionSave, localRawSave);
+  return best || null;
+}
+
+let pendingBattleworldSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveBattleworldIncursionProgress(
+  saveState: BattleworldIncursionCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existingBestSave = loadBestBattleworldIncursionSave();
+
+  const mergedBestWave: Record<string, number> = { ...(existingBestSave?.bestWaveBySector || {}) };
+  for (const [k, v] of Object.entries(saveState.bestWaveBySector || {})) {
+    mergedBestWave[k] = Math.max(mergedBestWave[k] || 0, v);
+  }
+  const mergedHeroLevels: Record<string, number> = { ...(existingBestSave?.heroLevels || {}) };
+  for (const [k, v] of Object.entries(saveState.heroLevels || {})) {
+    mergedHeroLevels[k] = Math.max(mergedHeroLevels[k] || 1, v);
+  }
+
+  const mergedCleared = Array.from(
+    new Set([...(existingBestSave?.clearedSectorIds || []), ...(saveState.clearedSectorIds || [])])
+  );
+  const mergedUnlockedHeroes = Array.from(
+    new Set([
+      ...(existingBestSave?.unlockedHeroIds || ['reed_828', 'gambit_x', 'cap_sam']),
+      ...(saveState.unlockedHeroIds || ['reed_828', 'gambit_x', 'cap_sam']),
+    ])
+  );
+  const mergedAchievements = Array.from(
+    new Set([...(existingBestSave?.unlockedAchievements || []), ...(saveState.unlockedAchievements || [])])
+  );
+
+  const stamped: BattleworldIncursionCloudSave = {
+    version: 1,
+    clearedSectorIds: mergedCleared,
+    bestWaveBySector: mergedBestWave,
+    bestEndlessWave: Math.max(existingBestSave?.bestEndlessWave || 0, saveState.bestEndlessWave),
+    totalBossesDefeated: Math.max(existingBestSave?.totalBossesDefeated || 0, saveState.totalBossesDefeated),
+    totalRiftsSealed: Math.max(existingBestSave?.totalRiftsSealed || 0, saveState.totalRiftsSealed),
+    techOverridesSolved: Math.max(existingBestSave?.techOverridesSolved || 0, saveState.techOverridesSolved),
+    shards: Math.max(existingBestSave?.shards || 0, saveState.shards),
+    unlockedHeroIds: mergedUnlockedHeroes,
+    squadHeroIds:
+      saveState.squadHeroIds?.length === 3
+        ? saveState.squadHeroIds
+        : existingBestSave?.squadHeroIds?.length === 3
+          ? existingBestSave.squadHeroIds
+          : ['reed_828', 'gambit_x', 'cap_sam'],
+    heroLevels: mergedHeroLevels,
+    unlockedAchievements: mergedAchievements,
+    herbieLevel: Math.max(existingBestSave?.herbieLevel || 1, saveState.herbieLevel || 1),
+    totalDamageDealt: Math.max(existingBestSave?.totalDamageDealt || 0, saveState.totalDamageDealt || 0),
+    rankScore: Math.max(existingBestSave?.rankScore || 0, saveState.rankScore),
+    lastSavedAt: Date.now(),
+  };
+
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY}_${active.id}`
+      : LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_battleworld_incursion') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_battleworld_incursion', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    battleworldIncursionSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.battleworld_incursion || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('battleworld_incursion', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        battleworldIncursionSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Battleworld Incursion:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingBattleworldSaveTimer) {
+      clearTimeout(pendingBattleworldSaveTimer);
+      pendingBattleworldSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingBattleworldSaveTimer) {
+    pendingBattleworldSaveTimer = setTimeout(() => {
+      pendingBattleworldSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
   progressData: {
@@ -1678,6 +1836,23 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       } catch {}
     }
 
+    let localBattleworldSave: BattleworldIncursionCloudSave | null = null;
+    try {
+      const rawBwInc =
+        localStorage.getItem(`${LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY);
+      if (rawBwInc) localBattleworldSave = JSON.parse(rawBwInc) as BattleworldIncursionCloudSave;
+    } catch {}
+    const mergedBattleworldSave = pickMoreProgressedBattleworldSave(
+      pickMoreProgressedBattleworldSave(cloudData.battleworldIncursionSave, localProfile.battleworldIncursionSave),
+      localBattleworldSave
+    );
+    if (mergedBattleworldSave) {
+      try {
+        localStorage.setItem(`${LOCAL_BATTLEWORLD_INCURSION_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedBattleworldSave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -1697,6 +1872,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       nexusDefenseSave: mergedNexusSave,
       cyberPulseDashSave: mergedDashSave,
       cyberDashBeatWaveSave: mergedBeatWaveSave,
+      battleworldIncursionSave: mergedBattleworldSave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

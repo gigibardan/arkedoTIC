@@ -31,6 +31,22 @@ export interface ArcadeGameRegistryEntry {
 
 export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
+    scoreKey: 'battleworld_incursion',
+    controlId: 'battleworld_incursion',
+    localStorageKey: 'arkyedu_highscore_battleworld_incursion',
+    icon: '⚔️',
+    nameRo: 'Battleworld: Doomsday Incursion',
+    nameEn: 'Battleworld: Doomsday Incursion',
+    teacherNameRo: 'Battleworld: Doomsday Incursion (Echipă 3 Eroi)',
+    teacherNameEn: 'Battleworld: Doomsday Incursion (3-Hero Squad)',
+    badgeRo: 'NOU 🔥',
+    badgeEn: 'NEW 🔥',
+    category: 'cyber',
+    xpCap: 3000,
+    normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
+    suspiciousThreshold: 12000,
+  },
+  {
     scoreKey: 'cyber_dash_beat_wave',
     controlId: 'cyber_dash_beat_wave',
     localStorageKey: 'arkyedu_highscore_cyber_dash_beat_wave',

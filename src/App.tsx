@@ -134,6 +134,7 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('battleworld-incursion')) return 'battleworld_incursion';
   if (window.location.pathname.includes('cyber-dash-beat-wave')) return 'cyber_dash_beat_wave';
   if (window.location.pathname.includes('cyber-pulse-dash')) return 'cyber_pulse_dash';
   if (window.location.pathname.includes('nexus-defense-td')) return 'nexus_defense_td';
@@ -513,7 +514,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'cyber_dash_beat_wave'
+                  initialArcadeGame === 'battleworld_incursion'
+                    ? 'battleworld_incursion'
+                    : initialArcadeGame === 'cyber_dash_beat_wave'
                     ? 'cyber_dash_beat_wave'
                     : initialArcadeGame === 'cyber_pulse_dash'
                     ? 'cyber_pulse_dash'
@@ -536,7 +539,9 @@ function GameContent() {
                 onActiveGameChange={(nextGame) => {
                   const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
                   setInitialArcadeGame(cleanGame);
-                  if (cleanGame === 'cyber_dash_beat_wave') {
+                  if (cleanGame === 'battleworld_incursion') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/battleworld-incursion/en/' : '/arcade/battleworld-incursion/');
+                  } else if (cleanGame === 'cyber_dash_beat_wave') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/cyber-dash-beat-wave/en/' : '/arcade/cyber-dash-beat-wave/');
                   } else if (cleanGame === 'cyber_pulse_dash') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/cyber-pulse-dash/en/' : '/arcade/cyber-pulse-dash/');

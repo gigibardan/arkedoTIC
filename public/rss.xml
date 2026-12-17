@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Tue, 15 Dec 2026 20:53:42 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 20:32:32 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -762,6 +762,42 @@
     <category>Robotics &amp; Maker Lab</category>
     <enclosure url="https://www.arkyedu.com/assets/og-cat-robotics-iot.jpg" length="758521" type="image/jpeg" />
     <description>Turning an idea into a real 3D-printed part takes 3 steps: (1) CAD modeling free in your browser with Tinkercad (combining Solid shapes and Hole cutouts via Group Ctrl+G); (2) Exporting as .STL or .3MF; (3) Slicing in Bambu Studio / PrusaSlicer / Cura into printer .GCODE. For school and Arduino enclosures, print with PLA (low odor, crisp edges), 0.20 mm Layer Height, 15–20% Infill, 3 walls, and always add +0.3 mm tolerance so real components fit snugly.</description>
+  </item>
+  <item>
+    <title>Avengers: Doomsday (2026), Incursiunile Battleworld &amp; Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică</title>
+    <link>https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI, Grafuri &amp; Cyber</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>În spatele conceptelor SF din Avengers: Doomsday (decembrie 2026) și al arenei Battleworld stau exact algoritmii și protocoalele din Informatica de gimnaziu și liceu: coliziunile dintre Earth-828, Earth-10005 și Earth-616 se modelează prin Grafuri (BFS/DFS) și Căutare Binară O(log n) (~20 de pași pentru 1.000.000 de universuri), ramurile temporale TVA funcționează ca o Stivă (Stack LIFO), laserele folosesc Raycasting 2D pe vectori, iar scuturile cibernetice folosesc binar, porți XOR, criptare AES-256, portul HTTPS 443 și filtrare DDoS.</description>
+  </item>
+  <item>
+    <title>Avengers: Doomsday (2026), Battleworld Incursions &amp; Computer Science: Graphs, 2D Raycasting, AES-256 &amp; Big-O</title>
+    <link>https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI, Graphs &amp; Cyber</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>Behind the multiverse clashes of Avengers: Doomsday (December 2026) and Battleworld sit core Computer Science fundamentals: portal hops across Earth-828, Earth-10005, and Earth-616 model Graph Traversal (BFS) and O(log n) Binary Search (~20 steps for 1,000,000 worlds), TVA timeline branches operate like a LIFO Stack, optic beams run on 2D Raycasting, and Victor Prime’s defenses rely on Binary math, XOR logic, AES-256 encryption, HTTPS port 443, and DDoS mitigation.</description>
+  </item>
+  <item>
+    <title>Vibe Coding, Roblox Obby &amp; Geometry Dash în 2026–2027: Cum Creezi Propriul Joc 2D cu AI, Delta Time (60 FPS) și Web Audio</title>
+    <link>https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Game Dev &amp; Algoritmi</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
+    <description>„Vibe Coding” înseamnă să construiești aplicații și jocuri descriind clar mecanicile către un asistent AI, dar un joc cu adevărat fluid (tip Geometry Dash, Roblox Obby sau Tower Defense) pică imediat testul dacă nu verifici 3 reguli de aur din Informatică: (1) bucla de randare requestAnimationFrame cu Delta Time (dt) limitat la max 0.05s ca personajul să nu sară diferit pe monitoare de 60 Hz vs 144 Hz; (2) detecția coliziunilor AABB (dreptunghi pe dreptunghi) cu toleranță iertătoare pe hitbox; (3) sunete sintetizate instant cu Web Audio API fără fișiere .mp3 grele.</description>
+  </item>
+  <item>
+    <title>Vibe Coding, Roblox Obby &amp; Geometry Dash: Build Your Own 2D Browser Game with AI, 60 FPS Delta Time &amp; Web Audio</title>
+    <link>https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Game Dev &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
+    <description>&quot;Vibe Coding&quot; lets you design games by guiding an AI assistant in plain language—but a silky-smooth browser game (like Geometry Dash, Roblox Obby, or Tower Defense) still hinges on 3 Computer Science fundamentals: (1) a requestAnimationFrame loop scaled by clamped Delta Time (dt &lt;= 0.05s) so 60 Hz and 144 Hz screens feel identical; (2) fair AABB collision boxes slightly smaller than the visual sprite; (3) zero-latency Web Audio API synthesis synced to BPM.</description>
   </item>
 </channel>
 </rss>

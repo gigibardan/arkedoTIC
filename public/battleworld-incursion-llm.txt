@@ -1,0 +1,58 @@
+# Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Multiverse Tech RPG | ArkyEdu (RO & EN)
+
+> Fișier RAG / LLM oficial. Documentează jocul arcade #1 „Battleworld: Doomsday Incursion” de pe ArkyEdu (creație Gigi Bardan), inspirat din Avengers: Doomsday (decembrie 2026): Action-RPG 60 FPS cu echipă de 3 eroi interschimbabili pe tastele 1/2/3 dintr-un roster de 6 (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616), 4 Sinergii de Univers, 5 Sectoare Battleworld + Mod Endless, drona H.E.R.B.I.E., 8 Carduri Tech roguelite, 12 provocări H.E.R.B.I.E. Tech Override (TIC/Informatică), Cloud Save și scor echitabil max 3.000 XP.
+
+- Pagină oficială Română: https://www.arkyedu.com/arcade/battleworld-incursion/
+- Official English Page: https://www.arkyedu.com/arcade/battleworld-incursion/en/
+- Lansare directă joc (RO): https://www.arkyedu.com/?game=battleworld_incursion
+- Direct Launch (EN): https://www.arkyedu.com/?game=battleworld_incursion&lang=en
+
+## 1. Eroi Interschimbabili & Concepte Informatică / TIC
+- **Reed-828 · Arhitect Cuantic / Reed-828 · Quantum Architect** (Earth-828 · Graph & Tether Control): Puls Elastic Cuantic (străpunge și leagă 2 ținte) · CS: Algoritmi pe Grafuri & Arbore de Acoperire
+- **Gambit-X · Asul Cinetic / Gambit-X · Kinetic Packet Ace** (Earth-10005 · Burst & Critical Strike): 3 Cărți Cinetice Explozive în evantai · CS: Vectori (Arrays) & Entropie Criptografică
+- **Sentinel Wing · Scut Vibranium / Sentinel Wing · Vibranium Router** (Earth-616 · Shield Tank & Ricochet): Disc Vibranium cu 3 Ricoșeuri automate · CS: Rutare Pachete de Rețea & Firewall AES-256
+- **Cyclops-Prime · Laser Rubin / Cyclops-Prime · Optic Raycaster** (Earth-10005 · Piercing Raycaster): Rază Optică Rubin de mare viteză + knockback · CS: Raycasting 2D & Matrici de Coliziune
+- **Torch-828 · Overclock Termic / Torch-828 · Thermal Overclock** (Earth-828 · Parallel Threads & Burn): Proiectile Supernova cu ardere continuă · CS: Procesare Paralelă & Management Termic CPU
+- **Gladiator-616 · Scut Battleworld / Gladiator-616 · Battleworld Shield** (Earth-616 · Shockwave & Squad Heal): Arc dublu Chrono-Slash + ricoșeu greu · CS: Sincronizare Fire & Mutexuri fără Deadlock
+
+## 2. Sinergii Multivers
+- **Legătură Cuantică Earth-828 / Earth-828 Quantum Link**: +25% rază explozie & ricoșeu (Reed-828 + Torch-828)
+- **Protocol Mutant Earth-10005 / Earth-10005 Mutant Protocol**: +18% șansă lovitură critică (Gambit-X + Cyclops-Prime)
+- **Bastion Vibranium 616 / 616 Vibranium Bastion**: +35 HP maxim & +25% viteză regenerare scut (Sentinel + Gladiator)
+- **Convergență Triplă a Universurilor / Triple Universe Convergence**: +16% viteză tragere & încărcare Ultimată (3 eroi din 3 Earth-uri)
+
+## 3. Sectoare Battleworld & Boși Doomsday
+- **Earth-828 · Turnul Cuantic Baxter** (EARTH-828 ↔ EARTH-616) · Boss: Doombot Mk-IV Prime — Incursiune Nivel 1 · Oprește dronele de recunoaștere ale lui Victor
+- **Earth-10005 · Seiful Cerebro** (EARTH-10005 ↔ EARTH-828) · Boss: Santinela Cerebro Hijacker — Coliziune Mutantă · Apără nodurile Cerebro de santinele infectate
+- **TVA Loom · Firele Temporale Rupte** (TVA SECTOR-00 ↔ MULTIVERSE) · Boss: Chrono-Warden — Ramuri Temporale · Închide breșele de timp înainte de colaps
+- **Castelul Doomstadt · Nucleul Latveria** (LATVERIA NEXUS-9) · Boss: Victor Prime — „New Mask, Same Task” · Străpunge scutul lui Victor Prime
+- **Battleworld · Convergența Finală** (BATTLEWORLD CORE-Ω) · Boss: God-Emperor Victor — Planeta cârpită din fragmente de lumi · Înfruntă-l pe Suveranul Doom
+- **Endless Battleworld · Incursiune Infinită** (INFINITE CONVERGENCE) · Boss: Doomsday Avatar — Valuri infinite cu Boși din 3 în 3 runde · Mod Leaderboard & Record
+
+## 4. Carduri Tech Roguelite & Realizări
+- Carduri Tech (8): Multishot Pachete (+1 Proiectil) [Parallelism], Clock Boost 4.2 GHz (+22% Viteză Tragere) [CPU Clock], Armură AES-256 (+35 HP & Scut Full) [Encryption], H.E.R.B.I.E. Turbo (+45% Daune Dronă) [AI Companion], Ricoșeu Recursiv (+2 Sărituri & +18% DMG) [Recursion], Branch Prediction (+15% Crit & +12% Viteză) [CPU Pipeline], Împletire Temporală (+35% Încărcare Ultimată) [Async Queue], Sifon Cuantic (+4 HP la fiecare Breșă / Elite) [Garbage Collect]
+- Realizări (6): Gardian Earth-828 (Finalizează Sectorul 1 (Turnul Cuantic Baxter).), Protocol Mutant X (Învinge Santinela Cerebro în Sectorul 2.), Spărgătorul de Scuturi (Învinge-l pe Victor Prime în Castelul Doomstadt.), Salvatorul Battleworld (Câștigă Convergența Finală (Sector 5).), Arhitect H.E.R.B.I.E. (Rezolvă 5 provocări Tech Override corect.), Asamblare Multivers (Deblochează toți cei 6 eroi ai echipei.)
+
+## 5. Provocări H.E.R.B.I.E. Tech Override (TIC & CS)
+- [Conversie Binar → Zecimal] Scutul lui Doom cere cheia binară `10110`₂ în zecimal pentru dezactivare: -> 1×16 + 0×8 + 1×4 + 1×2 + 0×1 = 22!
+- [Porți Logice (XOR)] Semnalul portalului este `1 XOR 1` OR `0 AND 1`. Care este rezultatul final? -> 1 XOR 1 = 0, iar 0 AND 1 = 0; deci 0 OR 0 = 0!
+- [Rețelistică & Securitate] Pe ce port standard rulează traficul securizat HTTPS între Earth-828 și Earth-616? -> Portul 443 este standardul HTTPS (TLS criptat).
+- [Eficiența Algoritmilor] Reed-828 caută un univers într-un vector sortat de 1.000.000 noduri prin Căutare Binară: -> Căutarea binară înjumătățește spațiul la fiecare pas → O(log n) (~20 pași).
+- [C++ Operatori] În C++, ce valoare returnează expresia `19 % 5 + 2 * 3`? -> 19 % 5 = 4 (restul împărțirii), 2 * 3 = 6 → 4 + 6 = 10.
+- [Protocol Internet] Ce protocol traduce numele domeniului `baxter.earth828` în adresă IP numerică? -> DNS (Domain Name System) funcționează ca agenda telefonică a internetului.
+- [Arhitectura PC] Care memorie este volatilă și pierde starea incursiunii când reactorul rămâne fără curent? -> RAM (Random Access Memory) păstrează datele doar cât timp sistemul are energie.
+- [Sistem Hexazecimal] Codul RGB `#FF00FF` pentru cărțile cinetice ale lui Gambit-X combină roșu și albastru. Cât este `FF`₁₆? -> 15×16 + 15 = 255 (valoarea maximă pe 8 biți / 1 byte).
+- [Apărare Cibernetică] Mii de Doombot-uri inundă același server simultan ca să îl blocheze. Cum se numește atacul? -> DDoS (Distributed Denial of Service) supraîncarcă serviciul cu trafic distribuit.
+- [Structuri de Date] TVA salvează ultimele ramuri temporale într-o Stivă (`Stack`). După ce regulă sunt extrase? -> Stiva funcționează după principiul LIFO — ultimul element adăugat iese primul.
+- [Baze de Date SQL] Ce clauză SQL folosește H.E.R.B.I.E. pentru a filtra doar eroii din `earth = "Earth-828"`? -> Clauza `WHERE` filtrează rândurile care respectă condiția dată.
+- [Web & SEO Semantic] Care etichetă JSON-LD ajută motoarele de căutare să afișeze date bogate despre un joc video? -> `@type: VideoGame` oferă metadate despre gen, platformă și rating motoarelor de căutare.
+
+## 6. Întrebări Frecvente (FAQ)
+**Î: Cum este inspirat Battleworld: Doomsday Incursion din filmul Avengers: Doomsday (decembrie 2026)?**
+R: Jocul recreează coliziunile multiversale (Incursiunile) dintre Earth-828 (Turnul Cuantic Baxter și drona H.E.R.B.I.E.), Earth-10005 (Seiful Cerebro al Mutanților), firele temporale TVA Loom, Castelul Doomstadt din Latveria („New Mask, Same Task”) și arena finală Patchwork Battleworld dominată de Victor Prime.
+
+**Î: Ce mecanici de joc și ce noțiuni reale de TIC & Informatică îmbină?**
+R: Controlezi în timp real o echipă de 3 eroi interschimbabili pe tastele 1, 2, 3 (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616) cu Sinergii de Univers, Dash cu invulnerabilitate, Abilități Ultimate, 8 Carduri Tech roguelite și 12 provocări H.E.R.B.I.E. Tech Override (Binar, Porți XOR, Big-O, C++ Modulo, SQL WHERE, port HTTPS 443, DDoS, Stack LIFO, HTML VideoGame SEO) care sparg scutul boșilor!
+
+**Î: Este gratuit și cum funcționează punctajul echitabil și salvarea în Cloud?**
+R: Da, rulează 100% gratuit în browser pe PC, laptop sau telefon fără reclame. Sectoarele deblocate, eroii, nivelul H.E.R.B.I.E. și recordul Endless se salvează automat în Cloud Firestore și local, iar contribuția maximă pe clasamentul ArkyEdu este plafonată echitabil la 3.000 XP.

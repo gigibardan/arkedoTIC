@@ -398,6 +398,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Multiverse Clicker V-VIII',
   },
   {
+    id: 'battleworld_incursion',
+    titleRo: 'Battleworld: Doomsday Incursion (3 Eroi × Multivers) ⚔️🌌',
+    titleEn: 'Battleworld: Doomsday Incursion (Multiverse Squad) ⚔️🌌',
+    category: 'Strategie Multivers, Eroi & Cyber TIC',
+    categoryEn: 'Multiverse Action-RPG & Cyber Tech',
+    iconName: 'Swords',
+    descRo: 'Inspirat de Avengers: Doomsday (Dec 2026): controlează o echipă de 3 eroi (Reed-828, Gambit-X, Sentinel-616, Cyclops-Prime, Torch-828, Gladiator), oprește Incursiunile pe 5 sectoare + Endless, folosește Tech Override cu H.E.R.B.I.E. și învinge-l pe Victor!',
+    descEn: 'Inspired by Avengers: Doomsday (Dec 2026): command a 3-hero multiverse squad across 5 Battleworld sectors + Endless, seal dimensional rifts, solve H.E.R.B.I.E. Tech Overrides to shatter Boss Shields & unlock heroes!',
+    gradeBadge: 'Doomsday 2026 · V-VIII',
+  },
+  {
     id: 'cyber_dash_beat_wave',
     titleRo: 'Cyber Dash: Beat Wave (Geometry × Roblox Obby) 🌊⚡',
     titleEn: 'Cyber Dash: Beat Wave (Geometry × Roblox Obby) 🌊⚡',

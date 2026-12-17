@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avengers: Doomsday &amp; IT: Grafuri, Criptografie, AI | ArkyEdu</title>
+  <meta name="description" content="Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS.">
+  <meta name="keywords" content="avengers doomsday 2026 informatica, battleworld doomsday incursion joc, grafuri cautare binara o log n, raycasting 2d jocuri, port 443 https aes 256, ddos securitate cibernetica elevi, doctor doom earth 828 joc educativ, arkyedu arcade">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:section" content="AI, Grafuri &amp; Cyber">
+  <meta property="og:title" content="Avengers: Doomsday &amp; IT: Grafuri, Criptografie, AI | ArkyEdu">
+  <meta property="og:description" content="Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="AI, Grafuri &amp; Cyber — Avengers: Doomsday &amp; CS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Avengers: Doomsday &amp; IT: Grafuri, Criptografie, AI | ArkyEdu">
+  <meta name="twitter:description" content="Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/#article",
+      "headline": "Avengers: Doomsday (2026), Incursiunile Battleworld & Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică",
+      "description": "Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS.",
+      "keywords": "avengers doomsday 2026 informatica, battleworld doomsday incursion joc, grafuri cautare binara o log n, raycasting 2d jocuri, port 443 https aes 256, ddos securitate cibernetica elevi, doctor doom earth 828 joc educativ, arkyedu arcade",
+      "articleSection": "AI, Grafuri & Cyber",
+      "inLanguage": "ro",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-cat-ai-skills.jpg",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Ghiduri TIC",
+          "item": "https://www.arkyedu.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Avengers: Doomsday & CS",
+          "item": "https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Unde pot juca gratuit jocul inspirat din Avengers: Doomsday în browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct pe ArkyEdu la adresa /arcade/battleworld-incursion/ — jocul rulează la 60 FPS pe PC, laptop sau telefon, fără instalare, cu 6 eroi interschimbabili, 5 sectoare Battleworld și modul Endless."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De ce este Battleworld: Doomsday Incursion util pentru elevii de gimnaziu la TIC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fiecare erou, card de upgrade și provocare H.E.R.B.I.E. exersează noțiuni reale din programa de Informatică și TIC (clasele V–VIII și pregătire liceu): binar, hexazecimal, porți logice, complexitate O(log n), operatori C++ (%), SQL WHERE și securitate de rețea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce legătură are Earth-828 și TVA Loom cu structurile de date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Harta portalurilor dintre universuri formează un Graf (rezolvat optim cu BFS), căutarea rapidă a unui univers folosește Căutare Binară O(log n), iar ordinea de reparare a ramurilor temporale TVA ilustrează exact principiul LIFO al unei Stive (Stack)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Care este diferența dintre Doomsday Protocol Clicker și Battleworld: Doomsday Incursion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Doomsday Protocol (/arcade/doomsday-protocol/) este un joc strategic de tip Idle/Clicker cu resurse hardware (FLOPS, Boți, Rețele 6G, Terminal Linux), pe când Battleworld: Doomsday Incursion (/arcade/battleworld-incursion/) este un Action-RPG în timp real 60 FPS cu echipă de 3 eroi și lupte contra boșilor."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Avengers: Doomsday & CS",
+      "description": "În spatele conceptelor SF din Avengers: Doomsday (decembrie 2026) și al arenei Battleworld stau exact algoritmii și protocoalele din Informatica de gimnaziu și liceu: coliziunile dintre Earth-828, Earth-10005 și Earth-616 se modelează prin Grafuri (BFS/DFS) și Căutare Binară O(log n) (~20 de pași pentru 1.000.000 de universuri), ramurile temporale TVA funcționează ca o Stivă (Stack LIFO), laserele folosesc Raycasting 2D pe vectori, iar scuturile cibernetice folosesc binar, porți XOR, criptare AES-256, portul HTTPS 443 și filtrare DDoS.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Alege o echipă de 3 eroi din 3 universuri distincte (ex: Reed-828 + Gambit-X + Sentinel Wing) pentru a activa sinergia „Convergență Triplă” (+16% viteză de atac și încărcare Ultimată)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Folosește tastele 1, 2, 3 în luptă pentru a declanșa Tag-In Shockwave la fiecare schimbare de erou și închide breșele de Incursiune înainte să scadă Stabilitatea Universului."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Când Boss-ul activează Scutul Cuantic, apasă [H] (H.E.R.B.I.E. Tech Override) și rezolvă provocarea de Binar, Hexazecimal (#FF = 255), Big-O, SQL WHERE sau C++ Modulo (%) pentru a-i sparge scutul instantaneu."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Colectează fragmente pentru carduri roguelite (Packet Multishot, 4.2 GHz Overclock, Recursive Ricochet) și urcă pe modul Endless până la pragul echitabil de 3.000 XP în clasament."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --brand-cyan: #06b6d4;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  /* HEADER */
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #fff;
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff !important;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #1e293b;
+    color: var(--brand-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (min-width: 768px) {
+    h1 { font-size: 3rem; }
+  }
+  .lead-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 2rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .card-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    overflow-x: auto;
+    margin: 2rem 0 3rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  table.comp-table th {
+    padding: 1.25rem 1.5rem;
+    background: #0f172a;
+    font-weight: 800;
+    border-bottom: 2px solid var(--card-border);
+  }
+  table.comp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+  .faq-answer {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070a12;
+    border-top: 1px solid var(--card-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-col ul {
+    list-style: none;
+  }
+  .footer-col li {
+    margin-bottom: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigare Principală">
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Clasa 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Clasa 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Clasa 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
+        <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/" class="lang-pill" title="Avengers: Doomsday (2026), Battleworld Incursions &amp; Computer Science: Graphs, 2D Raycasting, AES-256 &amp; Big-O">EN</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Intră în Platformă</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Acasă</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <span aria-hidden="true">/</span>
+        <span>AI, Grafuri &amp; Cyber</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Avengers: Doomsday &amp; CS</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">AI, Grafuri &amp; Cyber</span>
+          <span aria-hidden="true">·</span>
+          <span>Clasele VI–VIII &amp; Liceu · Grafuri, Criptografie &amp; Gaming</span>
+          <span aria-hidden="true">·</span>
+          <span>12 min citire</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-17">Actualizat 2026-12-17</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">Avengers: Doomsday (2026), Incursiunile Battleworld &amp; Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică</h1>
+        <p class="article-intro" itemprop="description">Lansarea Avengers: Doomsday readuce în centrul atenției globale ideea de Multivers, Incursiuni între Earth-828, Earth-10005 (X-Mansion) și Battleworld, plus duelul tehnologic cu Victor Prime („New Mask, Same Task”). Pentru elevii pasionați de tehnologie, fiecare mecanică din acest univers — de la orientarea în rețeaua de universuri până la spargerea firewall-urilor lui Doom — se traduce direct în structuri de date, algoritmi C++ și securitate cibernetică.</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-cat-ai-skills.jpg" alt="AI, Grafuri &amp; Cyber — Avengers: Doomsday &amp; CS" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=Avengers%3A%20Doomsday%20(2026)%2C%20Incursiunile%20Battleworld%20%26%20Informatica%3A%20Grafuri%2C%20Raycasting%202D%2C%20Criptografie%20%C8%99i%20Securitate%20Cibernetic%C4%83%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Favengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copiază link ghid</button>
+          <a href="https://www.arkyedu.com/blog/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← Blog & Ghiduri TIC</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Răspuns Rapid (TL;DR)</div>
+          <p class="tldr-text">În spatele conceptelor SF din Avengers: Doomsday (decembrie 2026) și al arenei Battleworld stau exact algoritmii și protocoalele din Informatica de gimnaziu și liceu: coliziunile dintre Earth-828, Earth-10005 și Earth-616 se modelează prin Grafuri (BFS/DFS) și Căutare Binară O(log n) (~20 de pași pentru 1.000.000 de universuri), ramurile temporale TVA funcționează ca o Stivă (Stack LIFO), laserele folosesc Raycasting 2D pe vectori, iar scuturile cibernetice folosesc binar, porți XOR, criptare AES-256, portul HTTPS 443 și filtrare DDoS.</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Cuprinsul articolului</div>
+          <ol class="toc-list">
+            <li><a href="#multivers-grafuri-cautare-binara-stiva">1. Incursiunile Multivers ca Grafuri, Căutare Binară O(log n) &amp; Stive LIFO</a></li>
+            <li><a href="#algoritm-cpp-multivers-o-log-n-si-stack">2. Simulează în C++ Căutarea Binară pe 1.000.000 de Universuri &amp; Stiva TVA</a></li>
+            <li><a href="#spargere-scut-victor-prime-criptografie-securitate">3. Cum Spargi Scutul lui Victor Prime cu Binar, Porți XOR, SQL &amp; Apărare DDoS</a></li>
+            <li><a href="#checklist-h">Ce stăpânești după ce termini toate cele 5 Sectoare Battleworld</a></li>
+            <li><a href="#labs-h">Joacă Battleworld &amp; Exersează Algoritmii pe ArkyEdu</a></li>
+            <li><a href="#faq-h">Întrebări frecvente (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="multivers-grafuri-cautare-binara-stiva">
+            <h2>1. Incursiunile Multivers ca Grafuri, Căutare Binară O(log n) &amp; Stive LIFO</h2>
+            <p>Cum calculezi traseul optim între Earth-828 (Turnul Cuantic Baxter), Seiful Cerebro din Earth-10005 și Castelul Doomstadt? În Informatică, universurile sunt noduri (vârfuri), iar portalurile dintre ele sunt muchii într-un Graf. Algoritmul BFS (Breadth-First Search — parcurgerea în lățime) găsește drumul cu cele mai puține salturi prin portaluri fără să te rătăcești într-o buclă infinită.</p>
+            <p>Iar când trebuie să localizezi un singur univers dintr-un catalog sortat de 1.000.000 de realități paralele, o căutare liniară O(n) ar face până la un milion de verificări, în timp ce Căutarea Binară O(log n) înjumătățește spațiul la fiecare pas și îl găsește în cel mult 20 de comparații (2²⁰ = 1.048.576)!</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Harta paralelă: Universul Battleworld / Avengers: Doomsday ↔ Programa de Informatică &amp; TIC</caption>
+                      <thead><tr><th>Element din Universul Doomsday</th><th>Mecanica în Jocul Battleworld</th><th>Conceptul real de Informatică / TIC</th></tr></thead>
+                      <tbody><tr><td>Earth-828 · Reed-828 &amp; H.E.R.B.I.E.</td><td>Puls elastic ce leagă 2 ținte și colectează fragmente automat</td><td>Algoritmi pe Grafuri (BFS/DFS), Arbori de Acoperire &amp; AI Companion</td></tr><tr><td>Earth-10005 · Gambit-X &amp; Cyclops-Prime</td><td>Evantai de cărți cinetice + Rază Optică Rubin cu knockback</td><td>Vectori 1D (Arrays), Entropie Criptografică &amp; Raycasting 2D pe vectori</td></tr><tr><td>TVA Loom · Chrono-Warden</td><td>Restaurare ramuri temporale în ordinea inversă ruperii</td><td>Stiva (Stack LIFO — Last In, First Out) &amp; Cozi asincrone (Async Queue)</td></tr><tr><td>Earth-616 · Sentinel Wing &amp; Torch-828</td><td>Scut Vibranium cu 3 ricoșeuri + Overclock termic</td><td>Rutare pachete LAN/WAN, Firewall AES-256 &amp; Procesare Paralelă (Threads)</td></tr><tr><td>Castelul Doomstadt · Victor Prime</td><td>Scut cuantic invulnerabil dezactivat prin H.E.R.B.I.E. Override</td><td>Conversie Binar→Zecimal, Porți Logice XOR, Port HTTPS 443, SQL WHERE &amp; DDoS</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="algoritm-cpp-multivers-o-log-n-si-stack">
+            <h2>2. Simulează în C++ Căutarea Binară pe 1.000.000 de Universuri &amp; Stiva TVA</h2>
+            <p>Codul de mai jos poate fi copiat și rulat direct în Sandbox-ul C++ de pe ArkyEdu sau în Code::Blocks. El demonstrează de ce un algoritm O(log n) este de zeci de mii de ori mai rapid decât parcurgerea naivă și cum gestionează TVA-ul ultimele coordonate temporale într-o stivă LIFO:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">battleworld_radar.cpp — Căutare Binară O(log n) &amp; Stivă LIFO (Code::Blocks / ArkyEdu Sandbox)</div>
+                    <pre><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+// Localizează un cod de univers în vector sortat în O(log n)
+int binarySearchUniverse(int targetId, int totalWorlds) {
+    int st = 1, dr = totalWorlds, steps = 0;
+    while (st &lt;= dr) {
+        steps++;
+        int mid = st + (dr - st) / 2; // Evită overflow față de (st + dr) / 2
+        if (mid == targetId) return steps;
+        if (mid &lt; targetId) st = mid + 1;
+        else dr = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    cout &lt;&lt; &quot;Pasi pentru Earth-828 din 1.000.000 lumi: &quot;
+         &lt;&lt; binarySearchUniverse(828, 1000000) &lt;&lt; &quot;\n&quot;;
+
+    stack&lt;int&gt; tvaBranches;
+    tvaBranches.push(616);
+    tvaBranches.push(10005);
+    tvaBranches.push(828);
+
+    // LIFO: ultimul univers intrat (828) iese primul!
+    cout &lt;&lt; &quot;Ultima ramura reparata de TVA (LIFO): Earth-&quot; &lt;&lt; tvaBranches.top() &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+                    <div class="code-cap">Formula mid = st + (dr - st) / 2 previne depășirea limitei lui int la numere mari — detaliu esențial la Olimpiada OJI.</div>
+                  </div>
+            
+            
+          </section>
+
+          <section class="art-section" id="spargere-scut-victor-prime-criptografie-securitate">
+            <h2>3. Cum Spargi Scutul lui Victor Prime cu Binar, Porți XOR, SQL &amp; Apărare DDoS</h2>
+            <p>În jocul Battleworld: Doomsday Incursion de pe ArkyEdu, boșii din sectoare își ridică periodic un Scut Cuantic aproape impenetrabil. În locul click-urilor haotice, drona H.E.R.B.I.E. lansează un „Tech Override” bazat pe noțiuni reale de TIC pe care trebuie să le rezolvi în câteva secunde pentru a aplica daune critice:</p>
+            <p>De exemplu, dacă cheia scutului este binarul 10110₂, transformi rapid puterile lui 2 (16 + 0 + 4 + 2 + 0 = 22); dacă semnalul portalului cere (1 XOR 1) OR (0 AND 1), evaluezi 0 OR 0 = 0; iar dacă mii de Doombot-uri inundă simultan același server al Turnului Baxter, identifici imediat un atac DDoS (Distributed Denial of Service) și îl oprești pe portul securizat HTTPS 443.</p>
+            <ol><li>Alege o echipă de 3 eroi din 3 universuri distincte (ex: Reed-828 + Gambit-X + Sentinel Wing) pentru a activa sinergia „Convergență Triplă” (+16% viteză de atac și încărcare Ultimată).</li><li>Folosește tastele 1, 2, 3 în luptă pentru a declanșa Tag-In Shockwave la fiecare schimbare de erou și închide breșele de Incursiune înainte să scadă Stabilitatea Universului.</li><li>Când Boss-ul activează Scutul Cuantic, apasă [H] (H.E.R.B.I.E. Tech Override) și rezolvă provocarea de Binar, Hexazecimal (#FF = 255), Big-O, SQL WHERE sau C++ Modulo (%) pentru a-i sparge scutul instantaneu.</li><li>Colectează fragmente pentru carduri roguelite (Packet Multishot, 4.2 GHz Overclock, Recursive Ricochet) și urcă pe modul Endless până la pragul echitabil de 3.000 XP în clasament.</li></ol>
+            
+            
+            
+            <div class="callout-tip">
+                    <div class="callout-title">De la cinema direct în laboratorul interactiv de jocuri</div>
+                    <p style="margin:0;">Poți testa toate aceste mecanici gratuit chiar acum în browser în cel mai nou joc din ArkyEdu Arcade — Battleworld: Doomsday Incursion (3 eroi pe teren, 5 sectoare Battleworld + Endless, fără reclame și cu salvare automată în Cloud).</p>
+                  </div>
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Ce stăpânești după ce termini toate cele 5 Sectoare Battleworld</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Diferența practică dintre căutarea liniară O(n) și Căutarea Binară O(log n) pe date sortate.</li>
+            <li>Conversii fulger între Binar (10110₂), Zecimal (22) și Hexazecimal (#FF = 255) pentru grafică RGB.</li>
+            <li>Evaluarea porților logice (AND, OR, XOR), funcționarea Stivei (LIFO) și clauza SQL WHERE.</li>
+            <li>Recunoașterea atacurilor DDoS și rolul portului standard HTTPS 443 în criptarea traficului.</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Joacă Battleworld &amp; Exersează Algoritmii pe ArkyEdu</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/arcade/battleworld-incursion/" class="link-card">
+                <div class="link-card-title">Joacă Battleworld: Doomsday Incursion (NOU 2026) →</div>
+                <div class="link-card-desc">Action-RPG Multivers 60 FPS cu 6 eroi, 5 sectoare, drona H.E.R.B.I.E. și Cloud Save.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/doomsday-protocol/" class="link-card">
+                <div class="link-card-title">Joacă Doomsday Protocol: Multiverse Core Clicker →</div>
+                <div class="link-card-desc">Construiește infrastructura FLOPS, închide breșe Firewall și folosește comenzi Linux.</div>
+              </a>
+            <a href="https://www.arkyedu.com/laborator-algoritmi/" class="link-card">
+                <div class="link-card-title">Laboratorul Vizual de Algoritmi, Binar &amp; CPU →</div>
+                <div class="link-card-desc">Vizualizează pas cu pas sortări, sistemul binar, RGB și porți logice.</div>
+              </a>
+            <a href="https://www.arkyedu.com/sandbox/" class="link-card">
+                <div class="link-card-title">Sandbox C++ Live în Browser (Rulează codul de mai sus!) →</div>
+                <div class="link-card-desc">Compilează și testează Căutarea Binară O(log n) fără să instalezi Code::Blocks.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/g8_algo_e/" class="link-card">
+                <div class="link-card-title">Misiunea Căutare Binară &amp; Complexitate (Clasa VIII) →</div>
+                <div class="link-card-desc">Lecție interactivă oficială cu Vectori, Sortare și Căutare Binară.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/malware-securitate/" class="link-card">
+                <div class="link-card-title">Misiunea Securitate Cibernetică &amp; DDoS (Clasa VI) →</div>
+                <div class="link-card-desc">Apără serverele de atacuri cibernetice, viruși și phishing.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/sistem-binar-ascii-rgb-porti-logice-arhitectura-von-neumann/" class="link-card">
+                <div class="link-card-title">Ghid Binar, ASCII, RGB &amp; Porți Logice Von Neumann →</div>
+                <div class="link-card-desc">Înțelege rapid cum transformă procesorul 0 și 1 în grafică și jocuri.</div>
+              </a>
+            <a href="https://www.arkyedu.com/glosar/" class="link-card">
+                <div class="link-card-title">Glosar Bilingv Informatică &amp; TIC (44 Termeni A–Z) →</div>
+                <div class="link-card-desc">Definiții rapide pentru algoritmi, variabile, porturi HTTPS și erori frecvente.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Întrebări frecvente (FAQ)</h2>
+          <div class="faq-block">
+              <div class="faq-question">Unde pot juca gratuit jocul inspirat din Avengers: Doomsday în browser?</div>
+              <div class="faq-answer">Direct pe ArkyEdu la adresa /arcade/battleworld-incursion/ — jocul rulează la 60 FPS pe PC, laptop sau telefon, fără instalare, cu 6 eroi interschimbabili, 5 sectoare Battleworld și modul Endless.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">De ce este Battleworld: Doomsday Incursion util pentru elevii de gimnaziu la TIC?</div>
+              <div class="faq-answer">Fiecare erou, card de upgrade și provocare H.E.R.B.I.E. exersează noțiuni reale din programa de Informatică și TIC (clasele V–VIII și pregătire liceu): binar, hexazecimal, porți logice, complexitate O(log n), operatori C++ (%), SQL WHERE și securitate de rețea.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce legătură are Earth-828 și TVA Loom cu structurile de date?</div>
+              <div class="faq-answer">Harta portalurilor dintre universuri formează un Graf (rezolvat optim cu BFS), căutarea rapidă a unui univers folosește Căutare Binară O(log n), iar ordinea de reparare a ramurilor temporale TVA ilustrează exact principiul LIFO al unei Stive (Stack).</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Care este diferența dintre Doomsday Protocol Clicker și Battleworld: Doomsday Incursion?</div>
+              <div class="faq-answer">Doomsday Protocol (/arcade/doomsday-protocol/) este un joc strategic de tip Idle/Clicker cu resurse hardware (FLOPS, Boți, Rețele 6G, Terminal Linux), pe când Battleworld: Doomsday Incursion (/arcade/battleworld-incursion/) este un Action-RPG în timp real 60 FPS cu echipă de 3 eroi și lupte contra boșilor.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">Citește și alte ghiduri TIC</h2>
+            <a href="https://www.arkyedu.com/blog/" class="card-link">← Înapoi la Indexul Blogului</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/" class="link-card">
+                  <div class="link-card-title">AI &amp; ChatGPT la școală →</div>
+                  <div class="link-card-desc">Ghid practic pentru elevi (clasele V–VIII), părinți și profesori: cum folosești ChatGPT și Gemini la teme prin metoda R.C.C.L., verificare fapte și reguli de siguranță.</div>
+                </a>
+            <a href="/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/" class="link-card">
+                  <div class="link-card-title">LLM: Tokeni &amp; Halucinații AI →</div>
+                  <div class="link-card-desc">Explicație clară despre LLM-uri pentru elevi și profesori: cum devine textul tokeni numerici, cum funcționează probabilitatea Softmax, de ce apar halucinațiile și 5 șabloane de prompturi.</div>
+                </a>
+            <a href="/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/" class="link-card">
+                  <div class="link-card-title">Agenți AI, RAG &amp; Cariere 2026–2030 →</div>
+                  <div class="link-card-desc">Ghid strategic pentru elevi, părinți și profesori: diferența Chatbot vs RAG vs Agent AI, cadrul european DigComp, ce abilități NU poate automatiza AI-ul și portofoliul de gimnaziu.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Educație TIC & Coding 100% Gratuită.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog & Ghiduri TIC</a> • <a href="https://www.arkyedu.com/glosar/" style="color: var(--accent);">Glosar TIC (44)</a> • <a href="https://www.arkyedu.com/despre/" style="color: var(--accent);">Despre</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Link copiat!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>
