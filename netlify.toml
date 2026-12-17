@@ -169,6 +169,20 @@
   query = { lang = "en" }
 
 [[redirects]]
+  from = "/arcade/ce-este-milionar-tic/"
+  to = "/arcade/ce-este-milionar-tic/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/arcade/ce-este-milionar-tic"
+  to = "/arcade/ce-este-milionar-tic/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
   from = "/arcade/battleworld-incursion/"
   to = "/arcade/battleworld-incursion/en/"
   status = 301
@@ -577,6 +591,13 @@
 
 [[headers]]
   for = "/leonida-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/ce-este-milionar-tic-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

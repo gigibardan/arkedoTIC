@@ -38,6 +38,7 @@ import { NexusDefenseTDGame } from './NexusDefenseTDGame';
 import { CyberPulseDashGame } from './CyberPulseDashGame';
 import { CyberDashBeatWaveGame } from './CyberDashBeatWaveGame';
 import { BattleworldIncursionGame } from './BattleworldIncursionGame';
+import { WhatIsMillionaireGame } from './WhatIsMillionaireGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -91,10 +92,11 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  what_is_millionaire: { cat: 'logic', search: 'milionarul tic ce este x algoritm ip iot dns https firewall cloud ai llm quiz vreau sa fiu milionar milioner explicat simplu' },
   battleworld_incursion: { cat: 'cyber', search: 'avengers doomsday battleworld incursion doctor doom victor earth 828 fantastic four x-men gambit cyclops reed herbie squad boss' },
   cyber_dash_beat_wave: { cat: 'agility', search: 'cyber dash beat wave geometry dash roblox obby rhythm gravity flip cube ship wave ball ufo web audio practice endless' },
   cyber_pulse_dash: { cat: 'agility', search: 'cyber pulse dash geometry dash rhythm music cube ship wave ufo boolean logic gates practice endless skins' },
@@ -254,6 +256,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const cyberPulseDashHighScore = readHighScore('arkyedu_highscore_cyber_pulse_dash');
   const cyberDashBeatWaveHighScore = readHighScore('arkyedu_highscore_cyber_dash_beat_wave');
   const battleworldIncursionHighScore = readHighScore('arkyedu_highscore_battleworld_incursion');
+  const whatIsMillionaireHighScore = readHighScore('arkyedu_highscore_what_is_millionaire');
 
   const avatar = (() => {
     try {
@@ -322,6 +325,16 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'what_is_millionaire') {
+    return (
+      <WhatIsMillionaireGame
+        studentName={studentName || 'Elev TIC'}
+        studentAvatar={avatar}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -778,9 +791,9 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
           {(
             [
-              { id: 'all', ro: '🎮 Toate (37)', en: '🎮 All (37)' },
+              { id: 'all', ro: '🎮 Toate (38)', en: '🎮 All (38)' },
               { id: 'retro', ro: '🕹️ Retro Arcade (7)', en: '🕹️ Retro Arcade (7)' },
-              { id: 'logic', ro: '🧠 Logică & Cod (6)', en: '🧠 Logic & Code (6)' },
+              { id: 'logic', ro: '🧠 Logică & Cod (7)', en: '🧠 Logic & Code (7)' },
               { id: 'cyber', ro: '🛡️ Cyber & Hardware (14)', en: '🛡️ Cyber & Hardware (14)' },
               { id: 'agility', ro: '⚡ Viteză & Ritm (10)', en: '⚡ Agility & Rhythm (10)' },
             ] as const
@@ -827,6 +840,66 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
       {/* Mini-Games Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+        {/* Newest Flagship TV Quiz: Milionarul TIC: Ce este X? */}
+        {isArcadeCardVisible('what_is_millionaire') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'what_is_millionaire') ? 'border-amber-400/80 hover:border-amber-300 shadow-amber-500/20' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-500 border border-amber-300/50 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">💰</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('what_is_millionaire')}
+                {renderScoreBadges('what_is_millionaire', whatIsMillionaireHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono">
+              <span className="font-black text-amber-300">
+                {lang === 'en' ? 'NEW · TV SHOW QUIZ' : 'NOU · SHOW TV QUIZ'}
+              </span>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-sky-300 font-bold">
+                {lang === 'en' ? '45 "What is X?" Q&As' : '45 Întrebări „Ce este X?”'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-amber-300 transition-colors">
+              {lang === 'en' ? 'Tech Millionaire: What Is X? 💰' : 'Milionarul TIC: Ce este X? 💰'}
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Who Wants to Be a Millionaire meets Computer Science: 63 randomized progressive "What is an IP / Algorithm / IoT / LLM?" questions, live countdown bar, 4 lifelines & instant simple explanations!'
+                : 'Format Vreau să fiu Milionar cu 63 de întrebări progresive „Ce este un algoritm / IP / IoT / AI?”, 4 variante, bară de timp jos, 4 ajutoare, Enciclopedie și explicație simplă după fiecare răspuns!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-amber-300 font-mono font-bold">Cloud Save · Max 3.000 XP</span>
+              <a
+                href={lang === 'en' ? '/arcade/ce-este-milionar-tic/en/' : '/arcade/ce-este-milionar-tic/'}
+                className="text-[10px] font-mono text-sky-300 hover:text-sky-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? '63 "What Is X?" Study Guide →' : 'Ghid & 63 Răspunsuri Explicate →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'what_is_millionaire',
+              'Milionarul TIC: Ce este X?',
+              'Tech Millionaire: What Is X?',
+              'Joacă Milionarul TIC 💰',
+              'Play Tech Millionaire 💰',
+              'bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 shadow-amber-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
         {/* Newest Flagship Avengers: Doomsday Edition: Battleworld Incursion */}
         {isArcadeCardVisible('battleworld_incursion') && (
         <div className={`bg-gradient-to-br from-slate-900 via-emerald-950/50 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${

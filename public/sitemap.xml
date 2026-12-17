@@ -222,7 +222,7 @@
     <priority>0.92</priority>
     <image:image>
       <image:loc>https://www.arkyedu.com/assets/og-arcade-duel.jpg</image:loc>
-      <image:title>Arcade Didactic TIC: 37 Jocuri Doomsday, Ritm, TD &amp; Retro</image:title>
+      <image:title>Arcade Didactic TIC: 38 Jocuri Milionarul, Doomsday, TD &amp; Retro</image:title>
     </image:image>
   </url>
   <url>
@@ -232,8 +232,34 @@
     <priority>0.90</priority>
     <image:image>
       <image:loc>https://www.arkyedu.com/assets/og-arcade-duel.jpg</image:loc>
-      <image:title>ICT Educational Arcade: 37 Doomsday, Rhythm, TD &amp; Coding Games</image:title>
+      <image:title>ICT Educational Arcade: 38 Quiz, Doomsday, Rhythm &amp; Coding Games</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/arcade/ce-este-milionar-tic/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.99</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-what-is-millionaire.jpg</image:loc>
+      <image:title>Milionarul TIC: Ce este X? — Quiz Vreau să fiu Milionar (45 Întrebări Explicate Simplu)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-what-is-millionaire.jpg</image:loc>
+      <image:title>Tech Millionaire: What Is X? — 45 Explained Computer Science Quiz Questions</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/ce-este-milionar-tic-llm.txt</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/battleworld-incursion/</loc>

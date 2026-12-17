@@ -755,6 +755,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     {selectedStudentForDetails.arcadeScores?.battleworld_incursion || 0} pts
                   </span>
                 </div>
+
+                {/* 24. Milionarul TIC: Ce este X? */}
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <span className="text-slate-400">💰 Milionarul TIC: Ce este X?</span>
+                  <span className="font-mono font-bold text-amber-400">
+                    {selectedStudentForDetails.arcadeScores?.what_is_millionaire || 0} pts
+                  </span>
+                </div>
               </div>
 
               <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex justify-between items-center text-xs tabular-nums">

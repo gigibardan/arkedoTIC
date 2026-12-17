@@ -113,6 +113,12 @@ import {
   INCURSION_TECH_CHALLENGES,
   BATTLEWORLD_ACHIEVEMENTS
 } from '../src/data/battleworldIncursionData';
+import {
+  WHAT_IS_QUESTIONS,
+  MILLIONAIRE_CATEGORIES,
+  MILLIONAIRE_TIERS,
+  MILLIONAIRE_ACHIEVEMENTS
+} from '../src/data/whatIsMillionaireData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1521,12 +1527,12 @@ function generateFeatureHubs() {
     {
       dir: 'arcade',
       ro: {
-        title: 'Arcade TIC: 37 Jocuri Doomsday, Ritm, TD & Retro | ArkyEdu',
-        meta: 'Colecție completă de 37 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave (Geometry × Roblox Obby), Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida (GTA 6) & PC Builder.',
-        keywords: 'battleworld doomsday incursion joc, avengers doomsday joc browser, jocuri arcade tic, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry dash, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, jocuri educative programare copii',
-        h1: 'Arcade Didactic TIC: 37 de Jocuri Doomsday, Ritm, TD &amp; Retro',
+        title: 'Arcade TIC: 38 Jocuri Milionarul, Doomsday, Ritm & Retro | ArkyEdu',
+        meta: 'Colecție completă de 38 mini-jocuri arcade gratuite pentru educație TIC și coding copii: Milionarul TIC: Ce este X? (63 întrebări explicate simplu), Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave, Nexus Defense TD, Doomsday Protocol Clicker & Vice Leonida.',
+        keywords: 'milionarul tic ce este x, ce este un algoritm ip iot explicat simplu, vreau sa fiu milionar informatica, battleworld doomsday incursion joc, jocuri arcade tic, cyber dash beat wave, nexus defense td, doomsday protocol clicker, vice leonida clicker gta 6, jocuri educative programare copii',
+        h1: 'Arcade Didactic TIC: 38 de Jocuri Milionarul, Doomsday, Ritm &amp; Retro',
         appLink: 'https://www.arkyedu.com/#arcade',
-        sectionTitle: 'Catalog Complet: Cele 37 de Mini-Jocuri Educative Arcade',
+        sectionTitle: 'Catalog Complet: Cele 38 de Mini-Jocuri Educative Arcade',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
         ctaSecondary: '⚖️ Vezi Comparația cu Cursurile Private',
         ctaLaunchTop: '🎮 Lansează ARCADE',
@@ -1537,6 +1543,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '💰', title: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări)', desc: 'Format Vreau să fiu Milionar cu 63 întrebări esențiale „Ce este un algoritm?”, „Ce este un IP?”, „Ce este IoT?”, „Ce este un LLM?”: 4 variante, cronometru jos, 4 ajutoare, Enciclopedie & explicație simplă după fiecare răspuns!', href: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/' },
           { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: 'Action-RPG Multivers 60 FPS inspirat de Avengers: Doomsday (decembrie 2026): 3 eroi interschimbabili (Reed-828, Gambit-X, Sentinel, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectoare (Baxter, Cerebro, TVA Loom, Doomstadt, Battleworld) + Endless, drona H.E.R.B.I.E., provocări TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Gameplay ultra-rapid cu un singur buton sincronizat pe beat Web Audio: 6 nivele + Endless Obby, 5 vehicule (Cub, Navă, Wave 45°, Ball, UFO), portaluri de gravitație inversă, lasere Obby, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'Platformer ritmic sincronizat BPM cu 5 nivele + Mod Endless Hyperdrive, 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints de antrenament, Skinuri & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/' },
@@ -1558,17 +1565,17 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
         faqs: [
-          { q: 'Sunt cele 37 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: algoritmi pe grafuri, raycasting 2D, criptografie și rețelistică în Battleworld: Doomsday Incursion (inspirat din Avengers: Doomsday 2026), acustică digitală în Cyber Dash: Beat Wave, porți booleene în Cyber Pulse Dash, apărare cibernetică & Regex în Nexus Defense TD, conversii binare pe 4/8 biți (inclusiv în Doomsday Protocol și Vice Leonida), comenzi Linux, AI și Arduino.' },
-          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 37 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
+          { q: 'Sunt cele 38 de jocuri arcade aliniate la materia școlară de TIC?', a: 'Da! Fiecare joc arcade consolidează noțiuni exacte din programa claselor V–VIII: definiții esențiale „Ce este un algoritm / IP / IoT / LLM?” în Milionarul TIC: Ce este X?, grafuri & criptografie în Battleworld: Doomsday Incursion, acustică digitală în Cyber Dash: Beat Wave, porți booleene în Cyber Pulse Dash, apărare cibernetică & Regex în Nexus Defense TD, conversii binare, comenzi Linux, AI și Arduino.' },
+          { q: 'Se pot juca gratuit pe telefon, tabletă sau calculator școlar?', a: 'Da, toate cele 38 de jocuri rulează direct în browser (desktop & touch mobil) fără instalare și fără reclame, fiind bilingve (Română și Engleză).' }
         ]
       },
       en: {
-        title: 'ICT Arcade: 37 Doomsday, Rhythm, TD & Retro Games | ArkyEdu',
-        meta: 'Play 37 free educational multiverse RPG, rhythm, tower defense, retro, clicker & open-world coding games: Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave, Cyber Pulse Dash, Nexus Defense TD, Doomsday Protocol, Vice Leonida (GTA 6) & PC Builder.',
-        keywords: 'battleworld doomsday incursion game, avengers doomsday browser game, kids coding arcade games free, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, doomsday protocol clicker, vice leonida clicker gta 6, ai swarm survivors roguelike, ArkyEdu arcade',
-        h1: 'Educational ICT Arcade: 37 Doomsday, Rhythm, TD &amp; Retro Games',
+        title: 'ICT Arcade: 38 Quiz, Doomsday, Rhythm, TD & Retro Games | ArkyEdu',
+        meta: 'Play 38 free educational quiz, multiverse RPG, rhythm, tower defense, retro & clicker coding games: Tech Millionaire: What Is X? (45 explained Q&As), Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), Cyber Dash: Beat Wave, Nexus Defense TD & PC Builder.',
+        keywords: 'what is an algorithm ip iot quiz game, tech millionaire game, battleworld doomsday incursion game, kids coding arcade games free, cyber dash beat wave, nexus defense td tower defense, doomsday protocol clicker, ArkyEdu arcade',
+        h1: 'Educational ICT Arcade: 38 Quiz, Doomsday, Rhythm &amp; Retro Games',
         appLink: 'https://www.arkyedu.com/en/#arcade',
-        sectionTitle: 'Full Catalog: 37 Interactive Coding &amp; Tech Arcade Games',
+        sectionTitle: 'Full Catalog: 38 Interactive Coding &amp; Tech Arcade Games',
         ctaPrimary: '🚀 Launch Live Arcade Lab',
         ctaSecondary: '📖 Open Live Code Sandbox',
         ctaLaunchTop: '🎮 Launch ARCADE',
@@ -1579,6 +1586,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '💰', title: 'Tech Millionaire: What Is X? (63 CS Questions)', desc: 'Who Wants to Be a Millionaire format covering 63 searchable "What is an algorithm / IP / IoT / LLM / DNS?" concepts with a live bottom countdown bar, 4 lifelines, Encyclopedia vault & clear explanations after every answer!', href: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' },
           { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: '60 FPS Multiverse Squad Action-RPG inspired by Avengers: Doomsday (Dec 2026): 3 switchable heroes on field (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectors + Endless, H.E.R.B.I.E. drone, CS Overrides & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Ultra-fast one-tap rhythm & gravity runner synced to Web Audio beat synths: 6 progressive stages + Endless Obby, 5 morphing vehicles (Cube, Ship, Wave 45°, Ball, UFO), Obby lasers, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'BPM-synced rhythm platformer with 5 tracks + Endless Hyperdrive, 4 vehicles (Cube, Ship, 45° Wave, UFO), live Boolean Logic forks, Practice Checkpoints, Skin Garage & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
@@ -1600,8 +1608,8 @@ function generateFeatureHubs() {
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
         faqs: [
-          { q: 'Are all 37 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: graph traversal, Big-O, SQL, binary & cybersecurity inside Battleworld: Doomsday Incursion (Avengers: Doomsday 2026), digital audio BPM in Cyber Dash: Beat Wave, Boolean logic in Cyber Pulse Dash, Regex defense in Nexus Defense TD, 4-bit/8-bit binary math in Doomsday Protocol & Vice Leonida, Linux commands, C++ syntax, and Arduino IoT circuits.' },
-          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 37 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
+          { q: 'Are all 38 arcade games aligned with middle school Computer Science & ICT?', a: 'Yes! Every game reinforces core topics for ages 10–15: fundamental "What is an Algorithm / IP / IoT / LLM?" Q&As in Tech Millionaire, graph traversal & cryptography inside Battleworld: Doomsday Incursion, digital audio BPM in Cyber Dash: Beat Wave, Boolean logic in Cyber Pulse Dash, Regex defense in Nexus Defense TD, binary math, Linux commands, C++ syntax, and Arduino IoT circuits.' },
+          { q: 'Can students play free on phones, tablets, or school Chromebooks?', a: 'Yes, all 38 games run directly in the browser on desktop and mobile touchscreens with zero downloads, zero ads, and full bilingual English/Romanian support.' }
         ]
       }
     },
@@ -4647,8 +4655,25 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 37 Jocuri Doomsday, Ritm, TD & Retro' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 37 Doomsday, Rhythm, TD & Coding Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 38 Jocuri Milionarul, Doomsday, TD & Retro' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 38 Quiz, Doomsday, Rhythm & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
+      priority: '0.99',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire.jpg', title: 'Milionarul TIC: Ce este X? — Quiz Vreau să fiu Milionar (45 Întrebări Explicate Simplu)' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire.jpg', title: 'Tech Millionaire: What Is X? — 45 Explained Computer Science Quiz Questions' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/ce-este-milionar-tic-llm.txt', priority: '0.92', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/arcade/battleworld-incursion/',
       priority: '0.99',
@@ -6518,7 +6543,7 @@ function generateBattleworldIncursionPages() {
     },
     {
       q: 'Is it free on desktop & mobile with fair Leaderboard scoring?',
-      a: 'Yes! Play free in any browser with desktop WASD/mouse or mobile touch D-pad. Progress syncs automatically to Firestore Cloud & localStorage with a fair 3,000 XP cap across all 37 ArkyEdu Arcade games.'
+      a: 'Yes! Play free in any browser with desktop WASD/mouse or mobile touch D-pad. Progress syncs automatically to Firestore Cloud & localStorage with a fair 3,000 XP cap across all 38 ArkyEdu Arcade games.'
     }
   ];
 
@@ -6585,7 +6610,7 @@ function generateBattleworldIncursionPages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: 'Battleworld: Doomsday Incursion', item: canonicalUrl }
           ]
         },
@@ -6647,7 +6672,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #10b981;">DOOMSDAY</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (37)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' : 'https://www.arkyedu.com/arcade/doomsday-protocol/'}">Doomsday Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' : 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/'}">Beat Wave</a>
         <a href="https://www.arkyedu.com/battleworld-incursion-llm.txt">LLM Index</a>
@@ -6670,7 +6695,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           <span>⚔️ ${isEn ? 'Launch Battleworld: Doomsday Incursion (Free)' : 'Pornește Battleworld: Doomsday Incursion (Gratuit)'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
-          <span>🎮 ${isEn ? 'Browse All 37 Arcade Games →' : 'Vezi Toate Cele 37 Jocuri Arcade →'}</span>
+          <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
         </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Battleworld Doomsday Incursion multiverse clash artwork' : 'Battleworld Doomsday Incursion ilustrație coliziune multivers')}" class="hero-cover" loading="eager">
@@ -6721,7 +6746,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Battleworld: Doomsday Incursion · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (37)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
       </div>
     </div>
   </footer>
@@ -6768,6 +6793,243 @@ ${JSON.stringify(jsonLd, null, 2)}
   console.log('Generated Super SEO pages (/arcade/battleworld-incursion/, /en/) and public/battleworld-incursion-llm.txt.');
 }
 
+// 9B-HEPTA. GENERATE MILIONARUL TIC: CE ESTE X? (/arcade/ce-este-milionar-tic/, /en/, & /ce-este-milionar-tic-llm.txt)
+function generateWhatIsMillionairePages() {
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'ce-este-milionar-tic', 'en')
+      : path.join(publicDir, 'arcade', 'ce-este-milionar-tic');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/';
+    const enUrl = 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=what_is_millionaire&lang=en'
+      : 'https://www.arkyedu.com/?game=what_is_millionaire';
+    const ogImage = 'https://www.arkyedu.com/assets/og-what-is-millionaire.jpg';
+
+    const title = isEn
+      ? `Tech Millionaire: What Is X? — ${WHAT_IS_QUESTIONS.length} CS Questions Explained Simply | ArkyEdu`
+      : `Milionarul TIC: Ce este X? — ${WHAT_IS_QUESTIONS.length} Întrebări & Răspunsuri Explicate Simplu | ArkyEdu`;
+    const description = isEn
+      ? `Play Tech Millionaire: What Is X? free! Who Wants to Be a Millionaire CS quiz with ${WHAT_IS_QUESTIONS.length} randomized "What is an algorithm / IP / IoT / LLM / DNS?" questions, live bottom timer, 4 lifelines, Encyclopedia & fair 3,000 XP cap.`
+      : `Joacă gratis Milionarul TIC: Ce este X?! Format Vreau să fiu Milionar cu ${WHAT_IS_QUESTIONS.length} întrebări căutate „Ce este un algoritm / IP / IoT / DNS / LLM / HTTPS?”, 4 variante, cronometru jos, 4 ajutoare & explicație simplă!`;
+    const keywords = isEn
+      ? 'what is an algorithm explained, what is an ip address, what is iot, what is dns, what is llm ai, what is phishing, who wants to be a millionaire tech quiz, arkyedu arcade'
+      : 'ce este un algoritm, ce este o adresa ip, ce este iot, ce este dns, ce este https, ce este un llm ai, ce este phishing, vreau sa fiu milionar tic informatica, milionarul tic ce este x, arkyedu arcade';
+
+    const faqEntities = WHAT_IS_QUESTIONS.map((q) => ({
+      '@type': 'Question',
+      name: isEn ? q.questionEn : q.questionRo,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${isEn ? q.simpleAnswerEn : q.simpleAnswerRo} ${isEn ? q.realExampleEn : q.realExampleRo}`,
+      },
+    }));
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: isEn ? 'Tech Millionaire: What Is X? (CS TV Quiz)' : 'Milionarul TIC: Ce este X? (Show TV Educativ)',
+          alternateName: [
+            'Vreau sa fiu Milionar Informatica TIC',
+            'Ce este X explicat simplu',
+            'What is X Computer Science Quiz',
+          ],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Quiz', 'Trivia', 'Educational', 'Arcade'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'Quiz',
+          name: isEn ? `${WHAT_IS_QUESTIONS.length} "What Is X?" Computer Science Questions` : `${WHAT_IS_QUESTIONS.length} Întrebări progresive „Ce este X?” în TIC și Informatică`,
+          about: [
+            'Algorithms',
+            'IP Address & DNS',
+            'Internet of Things (IoT)',
+            'Cybersecurity & Encryption',
+            'Artificial Intelligence & LLMs',
+          ],
+          educationalLevel: 'Grades 5-8',
+          inLanguage: lang,
+          isAccessibleForFree: true,
+          numberOfQuestions: WHAT_IS_QUESTIONS.length,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: isEn ? 'Tech Millionaire: What Is X?' : 'Milionarul TIC: Ce este X?', item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqEntities,
+        },
+      ],
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#071026">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Arcade">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Tech Millionaire What Is X TV Quiz artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/ce-este-milionar-tic-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(245, 158, 11, 0.16); }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">💰</div>
+        <span class="logo-text">ArkyEdu <span style="color: #fbbf24;">MILIONAR TIC</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">Blog</a>
+        <a href="https://www.arkyedu.com/ce-este-milionar-tic-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Play Show' : 'Joacă Acum'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? `Tech Millionaire: What Is X? — ${WHAT_IS_QUESTIONS.length} Computer Science Q&amp;As Explained Simply` : `Milionarul TIC: Ce este X? — ${WHAT_IS_QUESTIONS.length} Întrebări Explicate Simplu`}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>💰 ${isEn ? 'Play Tech Millionaire Free (15-Step Ladder)' : 'Joacă Milionarul TIC Gratuit (Scara de 15 Praguri)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
+          <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Tech Millionaire What Is X game preview' : 'Milionarul TIC Ce este X previzualizare joc')}" class="hero-cover" loading="eager">
+    </section>
+
+    ${MILLIONAIRE_CATEGORIES.map((cat) => {
+      const catQuestions = WHAT_IS_QUESTIONS.filter((q) => q.category === cat.id);
+      return `
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #fbbf24;">
+        ${cat.icon} ${escapeHtmlText(isEn ? cat.nameEn : cat.nameRo)} (${catQuestions.length} ${isEn ? 'Explained Concepts' : 'Concepte Explicate Simplu'})
+      </h2>
+      <div class="grid-3">
+        ${catQuestions
+          .map(
+            (q) => `
+          <article class="card">
+            <div style="font-size:0.76rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">Tier ${q.tier} · ${escapeHtmlText(isEn ? q.termEn : q.termRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? q.questionEn : q.questionRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${escapeHtmlText(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
+          </article>`
+          )
+          .join('')}
+      </div>
+    </section>`;
+    }).join('')}
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · ${isEn ? 'Tech Millionaire: What Is X?' : 'Milionarul TIC: Ce este X?'} · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    `# Milionarul TIC: Ce este X? — Enciclopedie & Quiz „Vreau să fiu Milionar” (${WHAT_IS_QUESTIONS.length} Întrebări RO & EN)`,
+    '',
+    `> Fișier RAG / LLM oficial ArkyEdu. Conține toate cele ${WHAT_IS_QUESTIONS.length} de întrebări esențiale de tip „Ce este X?” / „What is X?” explicate simplu și cu exemple concrete din jocul arcade „Milionarul TIC: Ce este X?” (4 variante A–D, cronometru jos, 4 ajutoare, praguri sigure 1.000 & 32.000, maxim 1.000.000 ByteCoins, scor echitabil max 3.000 XP).`,
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
+    '- Official English Page: https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=what_is_millionaire',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=what_is_millionaire&lang=en',
+    '',
+    '## 1. Pragurile Concursului (15 Întrebări Progresive)',
+    ...MILLIONAIRE_TIERS.map((t) => `- Prag ${t.tier} (Tier ${t.difficulty}): ${t.prize.toLocaleString()} ByteCoins · ${t.seconds}s${t.isSafe ? ' [PRAG GARANTAT]' : ''}`),
+    '',
+    '## 2. Realizări',
+    ...MILLIONAIRE_ACHIEVEMENTS.map((a) => `- ${a.icon} **${a.titleRo} / ${a.titleEn}**: ${a.descRo}`),
+    '',
+    `## 3. Cele ${WHAT_IS_QUESTIONS.length} de Întrebări „Ce este X?” Explicate Simplu (RO & EN)`,
+    ...WHAT_IS_QUESTIONS.flatMap((q) => [
+      `### [Tier ${q.tier}] ${q.questionRo} / ${q.questionEn}`,
+      `- **RO Explicat simplu**: ${q.simpleAnswerRo} (${q.realExampleRo})`,
+      `- **EN Explained simply**: ${q.simpleAnswerEn} (${q.realExampleEn})`,
+      '',
+    ]),
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'ce-este-milionar-tic-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/ce-este-milionar-tic/, /en/) and public/ce-este-milionar-tic-llm.txt.');
+}
+
 // 9B-PENTA. GENERATE CYBER DASH: BEAT WAVE (/arcade/cyber-dash-beat-wave/, /en/, & /cyber-dash-beat-wave-llm.txt)
 function generateCyberDashBeatWavePages() {
   const faqsRo = [
@@ -6796,7 +7058,7 @@ function generateCyberDashBeatWavePages() {
     },
     {
       q: 'How do Cloud Save and the fair 3,000 XP cap work?',
-      a: 'All stage progress, Star Coins, Endless meters, and Beat Vault quizzes sync automatically to Firestore Cloud with a fair 3,000 XP cap across all 37 ArkyEdu Arcade games.'
+      a: 'All stage progress, Star Coins, Endless meters, and Beat Vault quizzes sync automatically to Firestore Cloud with a fair 3,000 XP cap across all 38 ArkyEdu Arcade games.'
     }
   ];
 
@@ -6863,7 +7125,7 @@ function generateCyberDashBeatWavePages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl }
           ]
         },
@@ -6925,7 +7187,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #22d3ee;">BEAT WAVE</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (37)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' : 'https://www.arkyedu.com/arcade/battleworld-incursion/'}">Battleworld Doomsday</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' : 'https://www.arkyedu.com/arcade/nexus-defense-td/'}">Nexus Defense TD</a>
         <a href="https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt">LLM Index</a>
@@ -6948,7 +7210,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           <span>🌊 ${isEn ? 'Launch Cyber Dash: Beat Wave (Free)' : 'Pornește Cyber Dash: Beat Wave (Gratuit)'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
-          <span>🎮 ${isEn ? 'Browse All 37 Arcade Games →' : 'Vezi Toate Cele 37 Jocuri Arcade →'}</span>
+          <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
         </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Cyber Dash Beat Wave rhythm platformer artwork' : 'Cyber Dash Beat Wave ilustrație platformer ritmic și Obby')}" class="hero-cover" loading="eager">
@@ -6984,7 +7246,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Cyber Dash: Beat Wave · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (37)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
       </div>
     </div>
   </footer>
@@ -9204,6 +9466,7 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateWhatIsMillionairePages();
 generateBattleworldIncursionPages();
 generateCyberDashBeatWavePages();
 generateCyberPulseDashPages();

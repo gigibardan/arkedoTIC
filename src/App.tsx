@@ -134,6 +134,7 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('ce-este-milionar-tic')) return 'what_is_millionaire';
   if (window.location.pathname.includes('battleworld-incursion')) return 'battleworld_incursion';
   if (window.location.pathname.includes('cyber-dash-beat-wave')) return 'cyber_dash_beat_wave';
   if (window.location.pathname.includes('cyber-pulse-dash')) return 'cyber_pulse_dash';
@@ -514,7 +515,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'battleworld_incursion'
+                  initialArcadeGame === 'what_is_millionaire'
+                    ? 'what_is_millionaire'
+                    : initialArcadeGame === 'battleworld_incursion'
                     ? 'battleworld_incursion'
                     : initialArcadeGame === 'cyber_dash_beat_wave'
                     ? 'cyber_dash_beat_wave'
@@ -539,7 +542,9 @@ function GameContent() {
                 onActiveGameChange={(nextGame) => {
                   const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
                   setInitialArcadeGame(cleanGame);
-                  if (cleanGame === 'battleworld_incursion') {
+                  if (cleanGame === 'what_is_millionaire') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/ce-este-milionar-tic/en/' : '/arcade/ce-este-milionar-tic/');
+                  } else if (cleanGame === 'battleworld_incursion') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/battleworld-incursion/en/' : '/arcade/battleworld-incursion/');
                   } else if (cleanGame === 'cyber_dash_beat_wave') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/cyber-dash-beat-wave/en/' : '/arcade/cyber-dash-beat-wave/');

@@ -398,6 +398,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Multiverse Clicker V-VIII',
   },
   {
+    id: 'what_is_millionaire',
+    titleRo: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări) 💰🧠',
+    titleEn: 'Tech Millionaire: What Is X? (TV Quiz 63 Questions) 💰🧠',
+    category: 'Logică TIC, Rețele, Securitate & AI',
+    categoryEn: 'Tech Concepts, Networks, Cyber & AI',
+    iconName: 'Trophy',
+    descRo: 'Format Vreau să fiu Milionar cu 63 de întrebări esențiale „Ce este un algoritm?”, „Ce este un IP?”, „Ce este IoT?”: 4 variante, cronometru jos, 4 ajutoare, explicație imediată și praguri sigure. Scor echitabil max 3.000 XP.',
+    descEn: 'Who Wants to Be a Millionaire TV quiz on 63 searchable "What is X?" CS concepts: 4 options, live bottom timer, 4 lifelines, post-answer explanations & fair 3,000 XP cap.',
+    gradeBadge: 'Quiz TV V-VIII',
+  },
+  {
     id: 'battleworld_incursion',
     titleRo: 'Battleworld: Doomsday Incursion (3 Eroi × Multivers) ⚔️🌌',
     titleEn: 'Battleworld: Doomsday Incursion (Multiverse Squad) ⚔️🌌',

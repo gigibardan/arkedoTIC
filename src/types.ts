@@ -73,6 +73,7 @@ export interface ArcadeScores {
   cyber_pulse_dash?: number;
   cyber_dash_beat_wave?: number;
   battleworld_incursion?: number;
+  what_is_millionaire?: number;
   totalArcade: number;
 }
 
@@ -472,6 +473,23 @@ export interface BattleworldIncursionCloudSave {
   lastSavedAt: number;
 }
 
+export interface WhatIsMillionaireCloudSave {
+  version: number;
+  bestTierReached: number;
+  bestPrizeMoney: number;
+  millionaireWins: number;
+  cleanNoLifelineRuns: number;
+  totalCorrect: number;
+  totalAnswered: number;
+  bestStreak: number;
+  fastAnswersCount: number;
+  seenQuestionIds: string[];
+  unlockedQuestionIds: string[];
+  unlockedAchievements: string[];
+  rankScore: number;
+  lastSavedAt: number;
+}
+
 export interface StudentProfile {
   id: string;
   username: string;
@@ -497,6 +515,7 @@ export interface StudentProfile {
   cyberPulseDashSave?: CyberPulseDashCloudSave;
   cyberDashBeatWaveSave?: CyberDashBeatWaveCloudSave;
   battleworldIncursionSave?: BattleworldIncursionCloudSave;
+  whatIsMillionaireSave?: WhatIsMillionaireCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;

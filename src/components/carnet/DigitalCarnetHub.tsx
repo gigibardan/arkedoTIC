@@ -367,6 +367,7 @@ export const DigitalCarnetHub: React.FC<DigitalCarnetHubProps> = ({
       cyber_pulse_dash: 'arkyedu_highscore_cyber_pulse_dash',
       cyber_dash_beat_wave: 'arkyedu_highscore_cyber_dash_beat_wave',
       battleworld_incursion: 'arkyedu_highscore_battleworld_incursion',
+      what_is_millionaire: 'arkyedu_highscore_what_is_millionaire',
     };
     for (const [k, lsKey] of Object.entries(localKeyMap)) {
       if (!lsKey) continue;

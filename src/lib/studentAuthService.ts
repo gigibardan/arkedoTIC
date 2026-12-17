@@ -28,7 +28,8 @@ import {
   NexusDefenseCloudSave,
   CyberPulseDashCloudSave,
   CyberDashBeatWaveCloudSave,
-  BattleworldIncursionCloudSave
+  BattleworldIncursionCloudSave,
+  WhatIsMillionaireCloudSave
 } from '../types';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
@@ -1239,6 +1240,144 @@ export async function saveBattleworldIncursionProgress(
   return true;
 }
 
+export const LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY = 'arkyedu_what_is_millionaire_save_v1';
+
+function pickMoreProgressedMillionaireSave(
+  a?: WhatIsMillionaireCloudSave | null,
+  b?: WhatIsMillionaireCloudSave | null
+): WhatIsMillionaireCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.rankScore !== b.rankScore) return a.rankScore > b.rankScore ? a : b;
+  if ((a.unlockedQuestionIds?.length || 0) !== (b.unlockedQuestionIds?.length || 0)) {
+    return (a.unlockedQuestionIds?.length || 0) > (b.unlockedQuestionIds?.length || 0) ? a : b;
+  }
+  if (a.bestTierReached !== b.bestTierReached) return a.bestTierReached > b.bestTierReached ? a : b;
+  return (a.lastSavedAt || 0) >= (b.lastSavedAt || 0) ? a : b;
+}
+
+export function loadBestWhatIsMillionaireSave(): WhatIsMillionaireCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: WhatIsMillionaireCloudSave | null = null;
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY}_${active.id}`
+      : LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY;
+    const raw =
+      localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as WhatIsMillionaireCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  const best = pickMoreProgressedMillionaireSave(active?.whatIsMillionaireSave, localRawSave);
+  return best || null;
+}
+
+let pendingMillionaireSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveWhatIsMillionaireProgress(
+  saveState: WhatIsMillionaireCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existingBestSave = loadBestWhatIsMillionaireSave();
+
+  const mergedSeen = Array.from(
+    new Set([...(existingBestSave?.seenQuestionIds || []), ...(saveState.seenQuestionIds || [])])
+  );
+  const mergedUnlocked = Array.from(
+    new Set([...(existingBestSave?.unlockedQuestionIds || []), ...(saveState.unlockedQuestionIds || [])])
+  );
+  const mergedAchievements = Array.from(
+    new Set([...(existingBestSave?.unlockedAchievements || []), ...(saveState.unlockedAchievements || [])])
+  );
+
+  const stamped: WhatIsMillionaireCloudSave = {
+    version: 1,
+    bestTierReached: Math.max(existingBestSave?.bestTierReached || 0, saveState.bestTierReached),
+    bestPrizeMoney: Math.max(existingBestSave?.bestPrizeMoney || 0, saveState.bestPrizeMoney),
+    millionaireWins: Math.max(existingBestSave?.millionaireWins || 0, saveState.millionaireWins),
+    cleanNoLifelineRuns: Math.max(existingBestSave?.cleanNoLifelineRuns || 0, saveState.cleanNoLifelineRuns),
+    totalCorrect: Math.max(existingBestSave?.totalCorrect || 0, saveState.totalCorrect),
+    totalAnswered: Math.max(existingBestSave?.totalAnswered || 0, saveState.totalAnswered),
+    bestStreak: Math.max(existingBestSave?.bestStreak || 0, saveState.bestStreak),
+    fastAnswersCount: Math.max(existingBestSave?.fastAnswersCount || 0, saveState.fastAnswersCount),
+    seenQuestionIds: mergedSeen,
+    unlockedQuestionIds: mergedUnlocked,
+    unlockedAchievements: mergedAchievements,
+    rankScore: Math.min(6000, Math.max(existingBestSave?.rankScore || 0, saveState.rankScore)),
+    lastSavedAt: Date.now(),
+  };
+
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY}_${active.id}`
+      : LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_what_is_millionaire') || '0') || 0;
+    if (stamped.rankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_what_is_millionaire', String(stamped.rankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    whatIsMillionaireSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.what_is_millionaire || 0;
+  if (stamped.rankScore > currentBestArcade) {
+    void updateStudentArcadeScore('what_is_millionaire', stamped.rankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        whatIsMillionaireSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud What Is Millionaire:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingMillionaireSaveTimer) {
+      clearTimeout(pendingMillionaireSaveTimer);
+      pendingMillionaireSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingMillionaireSaveTimer) {
+    pendingMillionaireSaveTimer = setTimeout(() => {
+      pendingMillionaireSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
   progressData: {
@@ -1853,6 +1992,23 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       } catch {}
     }
 
+    let localMillionaireSave: WhatIsMillionaireCloudSave | null = null;
+    try {
+      const rawMil =
+        localStorage.getItem(`${LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY);
+      if (rawMil) localMillionaireSave = JSON.parse(rawMil) as WhatIsMillionaireCloudSave;
+    } catch {}
+    const mergedMillionaireSave = pickMoreProgressedMillionaireSave(
+      pickMoreProgressedMillionaireSave(cloudData.whatIsMillionaireSave, localProfile.whatIsMillionaireSave),
+      localMillionaireSave
+    );
+    if (mergedMillionaireSave) {
+      try {
+        localStorage.setItem(`${LOCAL_WHAT_IS_MILLIONAIRE_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedMillionaireSave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -1873,6 +2029,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       cyberPulseDashSave: mergedDashSave,
       cyberDashBeatWaveSave: mergedBeatWaveSave,
       battleworldIncursionSave: mergedBattleworldSave,
+      whatIsMillionaireSave: mergedMillionaireSave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

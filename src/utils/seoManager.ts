@@ -248,7 +248,54 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'battleworld_incursion') {
+    if (arcadeGame === 'what_is_millionaire') {
+      title = isEn
+        ? 'Tech Millionaire: What Is X? — 63 CS Quiz Questions | ArkyEdu'
+        : 'Milionarul TIC: Ce este X? — Quiz 63 Întrebări Explicate | ArkyEdu';
+      description = isEn
+        ? 'Play Tech Millionaire: What Is X? free! 63 searchable "What is an Algorithm / IP / IoT / LLM / DNS?" questions in Who Wants to Be a Millionaire format with live timer, 4 lifelines & simple explanations.'
+        : 'Joacă gratuit Milionarul TIC: Ce este X?! Format Vreau să fiu Milionar cu 63 întrebări „Ce este un algoritm / IP / IoT / DNS / AI?”, cronometru jos, 4 ajutoare, Enciclopedie & explicație simplă!';
+      hreflangRoUrl = `${BASE_URL}/arcade/ce-este-milionar-tic/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/ce-este-milionar-tic/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: isEn ? 'Tech Millionaire: What Is X? (CS & ICT TV Quiz)' : 'Milionarul TIC: Ce este X? (Show TV Educativ)',
+            alternateName: [
+              'Vreau sa fiu Milionar Informatica TIC ArkyEdu',
+              'Ce este X explicat simplu joc quiz',
+              'What is an Algorithm IP IoT Quiz Game',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-what-is-millionaire.jpg`,
+            genre: ['Quiz', 'Trivia', 'Educational', 'Arcade'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: isEn ? 'Tech Millionaire: What Is X?' : 'Milionarul TIC: Ce este X?', item: canonicalUrl },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'battleworld_incursion') {
       title = isEn
         ? 'Avengers: Doomsday Game · Battleworld Incursion | ArkyEdu'
         : 'Joc Avengers: Doomsday · Battleworld Incursion | ArkyEdu';
@@ -289,7 +336,7 @@ export async function updateDynamicSeo(
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
               { '@type': 'ListItem', position: 3, name: 'Battleworld: Doomsday Incursion', item: canonicalUrl },
             ],
           },
@@ -336,7 +383,7 @@ export async function updateDynamicSeo(
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (37 Games)' : 'Arcade (37 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (38 Games)' : 'Arcade (38 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
               { '@type': 'ListItem', position: 3, name: 'Cyber Dash: Beat Wave', item: canonicalUrl },
             ],
           },
@@ -756,11 +803,11 @@ export async function updateDynamicSeo(
       };
     } else {
       title = isEn
-        ? 'ICT Educational Arcade: 34 Retro, TD & Clicker Games | ArkyEdu'
-        : 'Arcade TIC: 34 Jocuri Educative, Tower Defense & Clicker | ArkyEdu';
+        ? 'ICT Educational Arcade: 38 Quiz, Doomsday, TD & Retro Games | ArkyEdu'
+        : 'Arcade TIC: 38 Jocuri Milionarul, Doomsday, TD & Retro | ArkyEdu';
       description = isEn
-        ? 'Play 34 free educational tower defense, clicker, roguelike & open-world games: Nexus Defense TD, Doomsday Protocol, Vice Leonida Clicker & Pac-Man.'
-        : '34 mini-jocuri arcade gratuite pentru educație digitală: Nexus Defense TD, Doomsday Protocol Clicker, Vice Leonida Cyber Syndicate (GTA 6) & PC Builder.';
+        ? 'Play 38 free educational quiz, multiverse RPG, rhythm, tower defense & retro games: Tech Millionaire (What Is X?), Battleworld: Doomsday Incursion, Cyber Dash: Beat Wave, Nexus Defense TD & Pac-Man.'
+        : '38 mini-jocuri arcade gratuite pentru educație digitală: Milionarul TIC (Ce este X?), Battleworld: Doomsday Incursion, Cyber Dash: Beat Wave, Nexus Defense TD, Doomsday Protocol & PC Builder.';
       hreflangRoUrl = `${BASE_URL}/arcade/`;
       hreflangEnUrl = `${BASE_URL}/arcade/en/`;
       hreflangXDefaultUrl = hreflangRoUrl;
@@ -1252,7 +1299,9 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'arcade' && arcadeGame === 'battleworld_incursion'
+    view === 'arcade' && arcadeGame === 'what_is_millionaire'
+      ? `${BASE_URL}/assets/og-what-is-millionaire.jpg`
+      : view === 'arcade' && arcadeGame === 'battleworld_incursion'
       ? `${BASE_URL}/assets/og-battleworld-incursion.jpg`
       : view === 'arcade' && arcadeGame === 'cyber_dash_beat_wave'
       ? `${BASE_URL}/assets/og-cyber-dash-beat-wave.jpg`

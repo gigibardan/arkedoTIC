@@ -65,10 +65,11 @@ function buildEnglishIndexHtml(roHtml: string): string {
         },
         hasPart: [
           { '@type': 'CollectionPage', name: 'Worksheets & Grading Rubrics 1–10 (16 Sheets)', url: 'https://www.arkyedu.com/fise/en/' },
-          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (42 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
+          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (44 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
           { '@type': 'DefinedTermSet', name: 'Bilingual CS & ICT Glossary (44 Terms)', url: 'https://www.arkyedu.com/glosar/en/' },
           { '@type': 'WebApplication', name: 'Live Code Sandbox C++ / Python / HTML5', url: 'https://www.arkyedu.com/sandbox/en/' },
-          { '@type': 'CollectionPage', name: 'ICT Educational Arcade (37 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
+          { '@type': 'CollectionPage', name: 'ICT Educational Arcade (38 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
+          { '@type': 'VideoGame', name: 'Tech Millionaire: What Is X? (63 CS Questions)', url: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' },
           { '@type': 'VideoGame', name: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', url: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' },
           { '@type': 'VideoGame', name: 'Cyber Dash: Beat Wave (Rhythm & Gravity Dash)', url: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { '@type': 'VideoGame', name: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner', url: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
@@ -129,7 +130,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
           educationalRole: ['student', 'teacher', 'parent'],
         },
         description:
-          '100% free interactive coding, ICT, Scratch 3.0, C++, Excel, HTML5 & Arduino IoT educational platform with 40 interactive modules, 37 arcade games, and 21+ live 1v1 duels.',
+          '100% free interactive coding, ICT, Scratch 3.0, C++, Excel, HTML5 & Arduino IoT educational platform with 40 interactive modules, 38 arcade games, and 21+ live 1v1 duels.',
         url: 'https://www.arkyedu.com/en/',
         screenshot: 'https://www.arkyedu.com/pwa-512x512.png',
         offers: {
@@ -147,7 +148,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
             name: 'Is ArkyEdu completely free for students, parents, and teachers?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. ArkyEdu is 100% free with zero ads, zero subscriptions, and instant browser access to 40 curriculum modules, 16 printable worksheets, 37 arcade games, and 21+ 1v1 duels.',
+              text: 'Yes. ArkyEdu is 100% free with zero ads, zero subscriptions, and instant browser access to 40 curriculum modules, 16 printable worksheets, 38 arcade games, and 21+ 1v1 duels.',
             },
           },
           {
@@ -174,7 +175,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
   const enNoscript = `<noscript>
       <header>
         <h1>ArkyEdu — Free Interactive ICT, Coding &amp; Robotics Platform for Kids (Grades 5–8)</h1>
-        <p>100% free bilingual platform with 40 interactive curriculum modules, live C++ / Python / HTML5 sandbox, AI &amp; CPU simulators, 37 educational arcade games, and 21+ live 1v1 duels.</p>
+        <p>100% free bilingual platform with 40 interactive curriculum modules, live C++ / Python / HTML5 sandbox, AI &amp; CPU simulators, 38 educational arcade games, and 21+ live 1v1 duels.</p>
       </header>
       <nav aria-label="ArkyEdu English Navigation">
         <ul>
@@ -184,10 +185,11 @@ function buildEnglishIndexHtml(roHtml: string): string {
           <li><a href="/leonida/en/">Vice Leonida Open-World Story (GTA 6 2D Sandbox)</a></li>
           <li><a href="/laborator-ai/en/">Interactive AI Literacy &amp; Deepfake Detector Lab</a></li>
           <li><a href="/laborator-algoritmi/en/">Visual Algorithms, Binary &amp; Von Neumann CPU Lab</a></li>
-          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (42 Articles)</a></li>
+          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (44 Articles)</a></li>
           <li><a href="/glosar/en/">Computer Science &amp; ICT Glossary (44 Essential Terms)</a></li>
           <li><a href="/sandbox/en/">Live Browser Code Sandbox (C++17, Python 3 &amp; HTML5)</a></li>
-          <li><a href="/arcade/en/">ICT Educational Arcade (37 Retro &amp; Coding Games)</a></li>
+          <li><a href="/arcade/en/">ICT Educational Arcade (38 Quiz, Doomsday &amp; Coding Games)</a></li>
+          <li><a href="/arcade/ce-este-milionar-tic/en/">Tech Millionaire: What Is X? — 63 "What Is" CS Quiz Questions</a></li>
           <li><a href="/arcade/battleworld-incursion/en/">Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Squad Game</a></li>
           <li><a href="/arcade/cyber-dash-beat-wave/en/">Cyber Dash: Beat Wave — Rhythm &amp; Gravity Dash (Geometry × Obby)</a></li>
           <li><a href="/arcade/cyber-pulse-dash/en/">Cyber Pulse Dash: Rhythm &amp; Boolean Logic Runner</a></li>
@@ -220,7 +222,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
     .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${enTitle}" />`)
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      '<meta name="twitter:description" content="40 interactive ICT lessons, C++ &amp; Arduino IoT simulators, Excel, HTML5, 37 arcade games (incl. Battleworld: Doomsday Incursion, Cyber Dash: Beat Wave &amp; Vice Leonida) &amp; 21+ 1v1 duels — 100% free." />'
+      '<meta name="twitter:description" content="40 interactive ICT lessons, C++ &amp; Arduino IoT simulators, Excel, HTML5, 38 arcade games (incl. Tech Millionaire: What Is X?, Battleworld: Doomsday Incursion &amp; Cyber Dash) &amp; 21+ 1v1 duels — 100% free." />'
     )
     .replace(
       /<link\s+rel="canonical"\s+href="https:\/\/www\.arkyedu\.com\/"\s*\/?>/i,

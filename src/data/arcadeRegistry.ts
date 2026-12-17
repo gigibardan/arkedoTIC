@@ -31,6 +31,22 @@ export interface ArcadeGameRegistryEntry {
 
 export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
+    scoreKey: 'what_is_millionaire',
+    controlId: 'what_is_millionaire',
+    localStorageKey: 'arkyedu_highscore_what_is_millionaire',
+    icon: '💰',
+    nameRo: 'Milionarul TIC: Ce este X?',
+    nameEn: 'Tech Millionaire: What Is X?',
+    teacherNameRo: 'Milionarul TIC: Ce este X? (Quiz TV 45 Întrebări)',
+    teacherNameEn: 'Tech Millionaire: What Is X? (45-Q TV Quiz)',
+    badgeRo: 'NOU 🔥',
+    badgeEn: 'NEW 🔥',
+    category: 'logic',
+    xpCap: 3000,
+    normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
+    suspiciousThreshold: 12000,
+  },
+  {
     scoreKey: 'battleworld_incursion',
     controlId: 'battleworld_incursion',
     localStorageKey: 'arkyedu_highscore_battleworld_incursion',
