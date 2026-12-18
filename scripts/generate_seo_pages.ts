@@ -710,7 +710,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
         <a href="https://www.arkyedu.com/arcade/">34 Jocuri Arcade</a>
         <a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6</a>
-        <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
+        <a href="https://www.arkyedu.com/duel/">Duel 1v1 (22+)</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Educație Tehnologie</a>
       </nav>
       <a href="${appDeepLink}" class="nav-cta">
@@ -866,7 +866,7 @@ ${commonStyles}
           <ul>
             <li><a href="https://www.arkyedu.com/arcade/">34 Jocuri Didactice Arcade</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
-            <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
+            <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (22+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/profesor/">Portal Profesori &amp; Catalog</a></li>
             <li><a href="https://www.arkyedu.com/oras/">ArkyEdu Smart City IoT</a></li>
           </ul>
@@ -1157,7 +1157,7 @@ ${commonStyles}
           <ul>
             <li><a href="https://www.arkyedu.com/arcade/">34 Jocuri Arcade Didactice</a></li>
             <li><a href="https://www.arkyedu.com/leonida/">Vice Leonida GTA 6 Open-World</a></li>
-            <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (21+ Moduri)</a></li>
+            <li><a href="https://www.arkyedu.com/duel/">Arena Dueluri 1v1 (22+ Moduri)</a></li>
             <li><a href="https://www.arkyedu.com/blog/">Blog &amp; Ghiduri TIC (RO/EN)</a></li>
             <li><a href="https://www.arkyedu.com/glosar/">Glosar Bilingv TIC (44 Termeni A–Z)</a></li>
             <li><a href="https://www.arkyedu.com/sandbox/">Sandbox Cod Live (C++ / Python 3 / HTML5)</a></li>
@@ -1223,7 +1223,7 @@ function generateComparisonPage() {
             "name": "Ce tehnologii și limbaje de programare sunt incluse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 34 de jocuri arcade didactice (incl. Nexus Defense TD, Doomsday Protocol & Vice Leonida GTA 6) și 21+ dueluri 1v1."
+              "text": "Platforma include Scratch 3.0, limbajul C++ (mediul Code::Blocks, sintaxă nativă, bucle while/for, algoritmi de numere prime, Fibonacci și vectori), HTML5 semantic, calcul tabelar avansat în Microsoft Excel & Google Sheets, simulatoare de circuite Arduino Uno cu senzori (LDR, PIR, Ultrasonic HC-SR04, Gaz MQ-2, ecran LCD 1602 I2C, servomotoare SG90), 38 de jocuri arcade didactice (incl. Milionarul TIC: Ce este X?, Nexus Defense TD, Doomsday Protocol & Vice Leonida GTA 6) și 22+ dueluri 1v1."
             }
           },
           {
@@ -1399,7 +1399,7 @@ ${commonStyles}
           <tr>
             <td><strong>Competiții Tehnologice &amp; Dueluri</strong></td>
             <td>
-              <span class="check-icon">✓ ARENĂ DUELURI 1V1 (21+ MODURI LIVE)</span><br>
+              <span class="check-icon">✓ ARENĂ DUELURI 1V1 (22+ MODURI LIVE)</span><br>
               Vice Leonida 1v1 (GTA 6), Cyber Battleship 1v1, File-Drop Attack Tetris, System Sabotage, C++ Code Racer, Binary Clash, Circuit Clash — confruntări multiplayer între elevi sau cu AI Cyber-Bot.
             </td>
             <td>
@@ -1429,7 +1429,7 @@ ${commonStyles}
       <div class="faq-block">
         <div class="faq-question">1. Chiar este complet gratuit? Există vreo taxă ascunsă sau reclame?</div>
         <div class="faq-answer">
-          Absolut deloc! ArkyEdu este o inițiativă educațională deschisă non-profit. Nu există conturi premium plătite, nu există reclame și nu cerem niciodată date de card bancar. Toți elevii și profesorii au acces egal la toate cele 40 de module didactice, simulatoarele hardware, cele 32 de jocuri arcade și 21+ dueluri 1v1.
+          Absolut deloc! ArkyEdu este o inițiativă educațională deschisă non-profit. Nu există conturi premium plătite, nu există reclame și nu cerem niciodată date de card bancar. Toți elevii și profesorii au acces egal la toate cele 40 de module didactice, simulatoarele hardware, cele 38 de jocuri arcade și 22+ dueluri 1v1.
         </div>
       </div>
 
@@ -1616,10 +1616,10 @@ function generateFeatureHubs() {
     {
       dir: 'duel',
       ro: {
-        title: 'Arena Dueluri TIC 1v1: 21+ Competiții Live & Vice Leonida GTA 6 | ArkyEdu',
-        meta: 'Confruntări live multiplayer 1v1 între elevi sau cu AI Cyber-Bot: Vice Leonida 1v1 (GTA 6 Cyber-Heist), Cyber Battleship 1v1, File-Drop Attack Tetris Pro, System Sabotage, Cyber Clash Royale, C++ Code Racer & Binary Clash.',
-        keywords: 'dueluri tic 1v1, vice leonida 1v1 gta 6, cyber heist 1v1, competitii tehnologice scolare, cyber battleship 1v1, file drop attack tetris, system sabotage 1v1, binary clash 1v1, circuit clash arduino, c++ code racer',
-        h1: 'Arena Dueluri TIC 1v1: Peste 21 de Competiții Tehnologice Live',
+        title: 'Arena Dueluri TIC 1v1: 22+ Competiții Live & Milionarul TIC 1v1 | ArkyEdu',
+        meta: 'Confruntări live multiplayer 1v1 între elevi sau cu AI Cyber-Bot: Milionarul TIC 1v1 (Ce este X?), Vice Leonida 1v1 (GTA 6 Cyber-Heist), Cyber Battleship 1v1, File-Drop Attack Tetris Pro, System Sabotage, Cyber Clash Royale & C++ Code Racer.',
+        keywords: 'milionarul tic 1v1, dueluri tic 1v1, ce este un algoritm duel, vice leonida 1v1 gta 6, competitii tehnologice scolare, cyber battleship 1v1, file drop attack tetris, system sabotage 1v1, binary clash 1v1, c++ code racer',
+        h1: 'Arena Dueluri TIC 1v1: Peste 22 de Competiții Tehnologice Live',
         appLink: 'https://www.arkyedu.com/#duel',
         sectionTitle: 'Moduri Populare de Duel 1v1 (Live Cloud PvP & AI Cyber-Bot)',
         ctaPrimary: '🚀 Deschide Simulatorul Live',
@@ -1632,6 +1632,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Duelul →',
         cards: [
+          { icon: '💰', title: 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?”', desc: '12 întrebări comune „Ce este un algoritm / IP / DNS / IoT / LLM?” în Cloud PvP sau vs Cyber-Bot, bonus First-Strike (+50), bară Tug-of-War, sabotaje Blitz -4s / Static Blur / Mix A–D & explicație simplă după fiecare rundă!', href: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/' },
           { icon: '🌴', title: 'Vice Leonida 1v1: Cyber-Heist Showdown (GTA 6)', desc: 'Cursă competitivă până la 2.500 puncte Vault pe autostrada Vice Beach cu Lucia & Jason, Boost Gates TIC și 4 sabotaje live: Drone 3★, Glitch, Throttle și Firewall Lock.', href: 'https://www.arkyedu.com/duel/vice-leonida-1v1/' },
           { icon: '⚓', title: 'Cyber Battleship 1v1 (Bătălie Navală 10×10)', desc: '5 nave cibernetice + 2 Mine EMP, Railgun, Scanare Sonar 3×3, Bombă Cluster +, Torpile H/V și Nano-Reparație cu Scut.' },
           { icon: '🧱', title: 'File-Drop Attack 1v1 (Tetris Pro)', desc: 'SRS Wall-Kicks, T-Spin, Back-to-Back și atacuri live DDoS, Overclock x2.2, Scramble & Defrag Purge.' },
@@ -1642,18 +1643,18 @@ function generateFeatureHubs() {
         ],
         faqs: [
           { q: 'Cum se pot duela elevii 1v1 de pe calculatoare diferite sau pe același ecran?', a: 'Fiecare duel permite crearea unei camere private cu cod unic din 4 caractere (sincronizată în timp real prin cloud) sau antrenament solo contra AI Cyber-Bot.' },
-          { q: 'Contribuie duelurile 1v1 la punctajul elevului?', a: 'Da, victoriile sunt înregistrate în profilul elevului (puncte XP și trofee pe fiecare mod) și pot fi vizualizate în clasamentele școlare.' }
+          { q: 'Contribuie duelurile 1v1 la punctajul elevului?', a: 'Da, victoriile sunt înregistrate în profilul elevului (puncte XP echitabile și trofee pe fiecare mod) și pot fi vizualizate în clasamentele școlare.' }
         ]
       },
       en: {
-        title: '1v1 Live Coding & Tech Duels Arena (21+ Modes) | ArkyEdu',
-        meta: 'Compete live 1v1 against classmates or AI Cyber-Bot: Vice Leonida 1v1 (GTA 6 Cyber-Heist), Cyber Battleship 1v1, File-Drop Attack Tetris Pro, System Sabotage, Cyber Clash Royale, C++ Code Racer & Binary Clash.',
-        keywords: '1v1 coding duels kids, multiplayer tech classroom game, vice leonida 1v1 gta 6 duel, cyber battleship browser game, c++ code racer 1v1, binary clash game, arduino circuit clash, ArkyEdu duel arena',
-        h1: '1v1 Live Tech Duels Arena: 21+ Real-Time Coding Competitions',
+        title: '1v1 Live Coding & Tech Duels Arena (22+ Modes) | ArkyEdu',
+        meta: 'Compete live 1v1 against classmates or AI Cyber-Bot: Tech Millionaire 1v1 ("What Is X?"), Vice Leonida 1v1 (GTA 6 Cyber-Heist), Cyber Battleship 1v1, File-Drop Attack Tetris Pro, System Sabotage, Cyber Clash Royale & C++ Code Racer.',
+        keywords: 'tech millionaire 1v1 duel, 1v1 coding duels kids, what is an algorithm quiz duel, multiplayer tech classroom game, vice leonida 1v1 gta 6 duel, cyber battleship browser game, c++ code racer 1v1, binary clash game, ArkyEdu duel arena',
+        h1: '1v1 Live Tech Duels Arena: 22+ Real-Time Coding Competitions',
         appLink: 'https://www.arkyedu.com/en/#duel',
         sectionTitle: 'Popular 1v1 Duel Modes (Live Cloud PvP &amp; AI Cyber-Bot)',
         ctaPrimary: '🚀 Enter Live 1v1 Arena',
-        ctaSecondary: '🎮 Browse 33 Arcade Games',
+        ctaSecondary: '🎮 Browse 38 Arcade Games',
         ctaLaunchTop: '⚔️ Enter DUEL ARENA',
         faqHeading: '❓ Frequently Asked Questions',
         blogSectionTitle: '📚 Study Guides Connected to DUEL ARENA',
@@ -1662,6 +1663,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Duel Arena →',
         cardCtaHref: 'Details &amp; Launch Duel →',
         cards: [
+          { icon: '💰', title: 'Tech Millionaire 1v1: "What Is X?" Rapid Duel', desc: 'Compete head-to-head on 12 shared "What is an Algorithm / IP / DNS / IoT / LLM?" rounds with +50 First-Strike bonus, Tug-of-War meter, Blitz -4s, Static Blur & clear post-round explanations.', href: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' },
           { icon: '🌴', title: 'Vice Leonida 1v1: Cyber-Heist Showdown (GTA 6)', desc: 'Competitive sprint to 2,500 Vault Points along Vice Beach Highway with Lucia & Jason, ICT Boost Gates, and 4 live sabotages: Drone 3★, Glitch, Throttle & Firewall Lock.', href: 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' },
           { icon: '⚓', title: 'Cyber Battleship 1v1 (10×10 Tactical Grid)', desc: '5 cyber warships + 2 EMP Mines, Railgun strikes, 3×3 Sonar Sweep, Cluster+ Bombs, H/V Torpedoes & Nano-Repair Shield.' },
           { icon: '🧱', title: 'File-Drop Attack 1v1 (Tetris Pro)', desc: 'SRS Wall-Kicks, T-Spins, Back-to-Back combos, and live DDoS, Overclock x2.2, Scramble & Defrag Purge attacks.' },
@@ -1672,7 +1674,7 @@ function generateFeatureHubs() {
         ],
         faqs: [
           { q: 'How can students duel 1v1 from different computers or tablets?', a: 'Every mode lets you host a private real-time cloud room with a 4-character invite code, or practice immediately solo against an adaptive AI Cyber-Bot.' },
-          { q: 'Do 1v1 duels award student XP and trophies?', a: 'Yes! Victories add XP and mode-specific trophies to the student profile and classroom leaderboards.' }
+          { q: 'Do 1v1 duels award student XP and trophies?', a: 'Yes! Victories add fair XP and mode-specific trophies to the student profile and classroom leaderboards.' }
         ]
       }
     },
@@ -2186,7 +2188,7 @@ ${commonStyles}
       </div>
       <div class="card">
         <div class="card-icon">⚔️</div>
-        <h3 class="card-title">Arena Dueluri 1v1 (21+ Moduri)</h3>
+        <h3 class="card-title">Arena Dueluri 1v1 (22+ Moduri)</h3>
         <p class="card-desc">Vice Leonida 1v1 (GTA 6), Cyber Battleship, File-Drop Attack Tetris, System Sabotage, C++ Code Racer și Binary Clash live sau cu AI Bot.</p>
         <a href="https://www.arkyedu.com/duel/" class="card-link">Intră în Arenă →</a>
       </div>
@@ -4815,8 +4817,11 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/laborator-algoritmi-llm.txt', priority: '0.88', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/', priority: '0.93', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida VI: Cyber Runner (GTA 6 Arcade)' }] },
     { loc: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida VI: Cyber Runner English Edition' }] },
-    { loc: 'https://www.arkyedu.com/duel/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arena Dueluri TIC 1v1 Live & Cyber-Bot' }] },
-    { loc: 'https://www.arkyedu.com/duel/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: '1v1 Live Tech & Coding Duels Arena (21+ Modes)' }] },
+    { loc: 'https://www.arkyedu.com/duel/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arena Dueluri TIC 1v1 Live & Cyber-Bot (22+ Moduri)' }] },
+    { loc: 'https://www.arkyedu.com/duel/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: '1v1 Live Tech & Coding Duels Arena (22+ Modes)' }] },
+    { loc: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/', priority: '0.94', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg', title: 'Milionarul TIC 1v1: Duelul Răspunsurilor Ce este X?' }] },
+    { loc: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/', priority: '0.91', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg', title: 'Tech Millionaire 1v1: What Is X? Rapid Duel' }] },
+    { loc: 'https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt', priority: '0.88', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/duel/vice-leonida-1v1/', priority: '0.93', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida 1v1: Cyber-Heist Showdown' }] },
     { loc: 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida 1v1 Showdown English Edition' }] },
     { loc: 'https://www.arkyedu.com/profesor/', priority: '0.88', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'Portal Profesor TIC — Catalog Digital & Bareme 1–10' }] },
@@ -5178,7 +5183,7 @@ function generateViceLeonidaSeoPages() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: p.kind === 'arcade' ? 'Arcade (34)' : 'Duel 1v1 (21+)',
+              name: p.kind === 'arcade' ? 'Arcade (38)' : 'Duel 1v1 (22+)',
               item: p.kind === 'arcade' ? 'https://www.arkyedu.com/arcade/' : 'https://www.arkyedu.com/duel/'
             },
             { '@type': 'ListItem', position: 3, name: p.h1, item: p.canonicalUrl }
@@ -5244,7 +5249,7 @@ ${commonStyles}
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/leonida/en/' : 'https://www.arkyedu.com/leonida/'}">${isEn ? 'Open-World Hub' : 'Open-World Hub'}</a>
         <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
-        <a href="https://www.arkyedu.com/duel/">Duel 1v1 (21+)</a>
+        <a href="https://www.arkyedu.com/duel/">Duel 1v1 (22+)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-clicker/'}">Syndicate Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/' : 'https://www.arkyedu.com/arcade/vice-leonida-gta6/'}">Vice Leonida Arcade</a>
         <a href="${isEn ? 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' : 'https://www.arkyedu.com/duel/vice-leonida-1v1/'}">Vice Leonida 1v1</a>
@@ -6933,6 +6938,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       </a>
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' : 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/'}">${isEn ? 'Duel 1v1' : 'Duel 1v1'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">Blog</a>
         <a href="https://www.arkyedu.com/ce-este-milionar-tic-llm.txt">LLM Index</a>
@@ -6953,6 +6959,9 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="cta-group">
         <a href="${launchUrl}" class="btn-primary">
           <span>💰 ${isEn ? 'Play Tech Millionaire Free (15-Step Ladder)' : 'Joacă Milionarul TIC Gratuit (Scara de 15 Praguri)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' : 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/'}" class="btn-secondary">
+          <span>⚔️ ${isEn ? 'Challenge Friend 1v1 or AI Bot →' : 'Provoacă un Coleg 1v1 sau AI Bot →'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
           <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
@@ -7028,6 +7037,278 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   fs.writeFileSync(path.join(publicDir, 'ce-este-milionar-tic-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/ce-este-milionar-tic/, /en/) and public/ce-este-milionar-tic-llm.txt.');
+}
+
+// 9B-OCTA. GENERATE MILIONARUL TIC 1v1: DUELUL RASPUNSURILOR (/duel/ce-este-milionar-tic-1v1/, /en/, & /ce-este-milionar-tic-1v1-llm.txt)
+function generateWhatIsMillionaireDuelPages() {
+  const sampleQuestions = WHAT_IS_QUESTIONS.slice(0, 12);
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'duel', 'ce-este-milionar-tic-1v1', 'en')
+      : path.join(publicDir, 'duel', 'ce-este-milionar-tic-1v1');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/';
+    const enUrl = 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?mode=what_is_millionaire_duel&lang=en'
+      : 'https://www.arkyedu.com/?mode=what_is_millionaire_duel';
+    const ogImage = 'https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg';
+
+    const title = isEn
+      ? 'Tech Millionaire 1v1: "What Is X?" Live Quiz Duel & AI Bot | ArkyEdu'
+      : 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?” Live & AI Bot | ArkyEdu';
+    const description = isEn
+      ? 'Play Tech Millionaire 1v1 free! Challenge classmates or adaptive Cyber-Bot on 12 shared "What is an Algorithm / IP / DNS / IoT / LLM?" questions with +50 First-Strike bonus, Blitz -4s, Static Blur & explanations.'
+      : 'Joacă gratis Milionarul TIC 1v1! Duel 1v1 în timp real sau vs Cyber-Bot pe 12 întrebări „Ce este un algoritm / IP / DNS / IoT / LLM?” cu bonus First-Strike +50, Blitz -4s, Static Blur & explicații simple!';
+    const keywords = isEn
+      ? 'tech millionaire 1v1, what is x quiz duel, 1v1 computer science quiz game, what is an algorithm ip dns iot quiz, multiplayer trivia classroom game, arkyedu duel'
+      : 'milionarul tic 1v1, duel quiz informatica 1v1, ce este un algoritm joc 1v1, ce este o adresa ip dns iot, vreau sa fiu milionar 1v1 elevi, arkyedu duel';
+
+    const features = isEn
+      ? [
+          { icon: '🤝', title: 'Exact Same 12-Question Deck (Live PvP or Cyber-Bot)', desc: 'Both contenders answer the same balanced mix (4 Base + 4 Medium + 4 Expert) picked randomly without repeats from 63 searchable CS concepts.' },
+          { icon: '⚡', title: '+50 First-Strike & Tug-of-War Momentum', desc: 'Beat your rival to the correct answer for a +50 First-Strike bonus, combo streak points, and push the live Tug-of-War needle onto your side.' },
+          { icon: '🛡️', title: '3 Live Cyber Sabotages + 2 Lifelines', desc: 'Build 2 correct answers to fire Blitz Clock (-4s), Static Blur (2 Decrypt taps), or Mix A–D! Defend yourself using 50:50 and Anti-Sabotage Shield.' },
+          { icon: '💡', title: 'Mandatory Post-Round Explanation & Fair 1,000 XP', desc: 'After every round (right, wrong, or timeout), read the clear definition & real-world example with Pause control. Fair 1,000 XP duel cap!' },
+        ]
+      : [
+          { icon: '🤝', title: 'Același Set de 12 Întrebări (Live Cloud PvP sau Cyber-Bot)', desc: 'Ambii jucători primesc exact aceeași ordine de 12 întrebări echilibrate (4 Bază + 4 Mediu + 4 Expert) extrase aleatoriu din cele 63 de concepte TIC.' },
+          { icon: '⚡', title: '+50 First-Strike & Bară Live Tug-of-War', desc: 'Blochează răspunsul corect înaintea adversarului pentru bonusul +50 First-Strike, puncte de serie și împinge acul Tug-of-War în teritoriul tău.' },
+          { icon: '🛡️', title: '3 Sabotaje Cyber Live & 2 Ajutoare Tactice', desc: 'Strânge 2 răspunsuri corecte și trimite Blitz Clock (-4s), Static Blur (necesită 2 tap-uri Decrypt) sau Mix A–D! Folosește 50:50 și Scut Anti-Sabotaj.' },
+          { icon: '💡', title: 'Explicație Simplă După Fiecare Rundă & Max 1.000 XP', desc: 'Indiferent dacă răspunzi corect sau greșești, vezi răspunsul corect, definiția simplă și exemplul concret (cu buton Pauză), plus max 1.000 XP pe duel.' },
+        ];
+
+    const faqs = isEn
+      ? [
+          { q: 'How do I challenge a classmate in Tech Millionaire 1v1?', a: 'Click Create Duel Room to get a 4-character invite code, share it with your classmate, or hit VS AI Bot immediately to duel adaptive Cyber-Bot Milionar.' },
+          { q: 'Do both players see the exact same "What is X?" questions?', a: 'Yes! When a live room starts, ArkyEdu saves the 12 selected question IDs into the shared room state so both devices play identical rounds fairly.' },
+          { q: 'How does scoring work in 1v1 Duel vs Solo Arcade?', a: 'Each round awards speed + streak + First-Strike (+50) match points, while Student Leaderboard XP is fairly capped at 1,000 XP per duel victory (plus Cloud Save stats).' },
+        ]
+      : [
+          { q: 'Cum provoc un coleg la Milionarul TIC 1v1 de pe alt calculator?', a: 'Apasă Creează Cameră PvP pentru a genera codul unic de 4 caractere, trimite-l colegului sau alege instant VS AI Bot pentru a juca contra Cyber-Bot Milionar.' },
+          { q: 'Primesc ambii jucători exact aceleași întrebări „Ce este X?”?', a: 'Da! La crearea camerei, ArkyEdu salvează lista celor 12 ID-uri ale întrebărilor în camera comună din cloud, astfel încât ambii adversari concurează pe runde identice.' },
+          { q: 'Cum funcționează punctajul și salvarea în clasamentul școlar?', a: 'În meci câștigi puncte pe viteză, serie și First-Strike (+50), iar XP-ul oficial pentru Carnetul Digital este plafonat echitabil la maxim 1.000 XP pe duel.' },
+        ];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: isEn ? 'Tech Millionaire 1v1: Rapid Duel' : 'Milionarul TIC 1v1: Duelul Răspunsurilor',
+          alternateName: ['Milionarul TIC 1v1 Ce este X', 'What Is X 1v1 Speed Quiz Duel'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Multiplayer 1v1', 'Quiz', 'Trivia', 'Educational'],
+          playMode: ['MultiPlayer', 'SinglePlayer'],
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'Quiz',
+          name: isEn ? '12-Round 1v1 "What Is X?" CS Speed Duel' : 'Duel 1v1 de 12 Runde „Ce este X?” în Informatică și TIC',
+          about: ['Algorithms', 'IP Address & DNS', 'IoT', 'Cybersecurity', 'Artificial Intelligence'],
+          educationalLevel: 'Grades 5-8',
+          inLanguage: lang,
+          isAccessibleForFree: true,
+          numberOfQuestions: 12,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Duel 1v1 (22+ Modes)' : 'Duel 1v1 (22+ Moduri)', item: isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/' },
+            { '@type': 'ListItem', position: 3, name: isEn ? 'Tech Millionaire 1v1' : 'Milionarul TIC 1v1', item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ],
+    };
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#071026">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Duel 1v1">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Tech Millionaire 1v1 Quiz Duel Arena artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/ce-este-milionar-tic-1v1-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(245, 158, 11, 0.16); }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">⚔️</div>
+        <span class="logo-text">ArkyEdu <span style="color: #fbbf24;">MILIONAR 1V1</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/'}">Duel 1v1 (22+)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' : 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/'}">${isEn ? 'Solo Arcade (63 Qs)' : 'Arcade Solo (63 Întrebări)'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
+        <a href="https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Launch 1v1 Duel' : 'Lansează Duel 1v1'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? 'Tech Millionaire 1v1: "What Is X?" Rapid Live Duel &amp; AI Cyber-Bot' : 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?” Live &amp; AI Cyber-Bot'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>⚔️ ${isEn ? 'Enter Tech Millionaire 1v1 Arena (Free)' : 'Intră în Duelul Milionarul TIC 1v1 (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' : 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/'}" class="btn-secondary">
+          <span>💰 ${isEn ? 'Play Solo 15-Step Ladder (63 Qs) →' : 'Joacă Versiunea Solo Arcade (63 Întrebări) →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Tech Millionaire 1v1 Duel Arena preview' : 'Milionarul TIC 1v1 Arena Duel previzualizare')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.55rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? '1v1 Competitive Mechanics &amp; Live Cyber Sabotages' : 'Mecanici Competitive 1v1 &amp; Sabotaje Cyber Live'}</h2>
+      <div class="grid-2">
+        ${features
+          .map(
+            (f) => `
+          <div class="card">
+            <div class="card-icon">${f.icon}</div>
+            <h3 class="card-title">${escapeHtmlText(f.title)}</h3>
+            <p class="card-desc">${escapeHtmlText(f.desc)}</p>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #fbbf24;">
+        ${isEn ? 'Sample "What Is X?" Duel Questions Covered in 1v1 Matches' : 'Exemple de Întrebări „Ce este X?” din Duelul 1v1 Explicate Simplu'}
+      </h2>
+      <div class="grid-3">
+        ${sampleQuestions
+          .map(
+            (q) => `
+          <article class="card">
+            <div style="font-size:0.76rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">Tier ${q.tier} · ${escapeHtmlText(isEn ? q.termEn : q.termRo)}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? q.questionEn : q.questionRo)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${escapeHtmlText(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
+          </article>`
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">❓ ${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs
+        .map(
+          (f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${escapeHtmlText(f.q)}</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">${escapeHtmlText(f.a)}</div>
+        </div>`
+        )
+        .join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · ${isEn ? 'Tech Millionaire 1v1: Rapid Duel' : 'Milionarul TIC 1v1: Duelul Răspunsurilor'} · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/'}" style="color: var(--accent);">Duel 1v1 (22+)</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' : 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/'}" style="color: var(--accent);">Arcade Solo</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?” — Live PvP & AI Cyber-Bot',
+    '',
+    '> Documentație RAG oficială ArkyEdu pentru modul competitiv 1v1 al jocului „Milionarul TIC: Ce este X?”. Ambii adversari primesc exact același pachet aleatoriu de 12 întrebări (4 Tier 1 + 4 Tier 2 + 4 Tier 3) din cele 63 de întrebări ale bazei.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/',
+    '- Official English Page: https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/',
+    '- Lansare directă Duel 1v1 (RO): https://www.arkyedu.com/?mode=what_is_millionaire_duel',
+    '- Direct 1v1 Launch (EN): https://www.arkyedu.com/?mode=what_is_millionaire_duel&lang=en',
+    '- Versiune Solo Arcade (63 întrebări): https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
+    '',
+    '## 1. Mecanici 1v1 & Sabotaje Live',
+    '- **Pachet Comun de 12 Întrebări**: Sincronizat prin Cloud Firestore în camere cu cod din 4 caractere sau contra **Cyber-Bot Milionar**.',
+    '- **First-Strike (+50 pts)**: Primul jucător care blochează răspunsul corect primește bonus +50 puncte și împinge bara live **Tug-of-War**.',
+    '- **3 Sabotaje Cyber**: `Blitz Clock (-4s)`, `Static Blur` (necesită 2 tap-uri Decrypt), `Mix A–D` (amestecă variantele adversarului).',
+    '- **2 Ajutoare Tactice**: `50:50` și `Scut Anti-Sabotaj`.',
+    '- **Explicații Obligatorii După Fiecare Rundă**: Definiție simplă + exemplu real + buton Pauză, plus plafon echitabil de **1.000 XP** per duel.',
+    '',
+    '## 2. Exemple de Întrebări din Pachetul de Duel',
+    ...sampleQuestions.map((q) => `- **${q.questionRo} / ${q.questionEn}**: ${q.simpleAnswerRo} (${q.realExampleRo})`),
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'ce-este-milionar-tic-1v1-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/duel/ce-este-milionar-tic-1v1/, /en/) and public/ce-este-milionar-tic-1v1-llm.txt.');
 }
 
 // 9B-PENTA. GENERATE CYBER DASH: BEAT WAVE (/arcade/cyber-dash-beat-wave/, /en/, & /cyber-dash-beat-wave-llm.txt)
@@ -9467,6 +9748,7 @@ generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
 generateWhatIsMillionairePages();
+generateWhatIsMillionaireDuelPages();
 generateBattleworldIncursionPages();
 generateCyberDashBeatWavePages();
 generateCyberPulseDashPages();

@@ -73,6 +73,7 @@ import { SystemSabotageDuelGame } from './minigames/SystemSabotageDuelGame';
 import { FileDropAttackDuelGame } from './minigames/FileDropAttackDuelGame';
 import { CyberBattleshipDuelGame } from './minigames/CyberBattleshipDuelGame';
 import { ViceLeonidaDuelGame } from './minigames/ViceLeonidaDuelGame';
+import { WhatIsMillionaireDuelGame } from './minigames/WhatIsMillionaireDuelGame';
 import { recordStudentDuelResult } from '../lib/studentAuthService';
 import { isCloudConnected } from '../lib/firebase';
 import { useLanguage } from '../context/LanguageContext';
@@ -158,7 +159,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
       return ['cyber_precision', 'mouse_duel', 'pixel_clash', 'roblox_clicker'].includes(modeKey);
     }
     if (cat === 'speed') {
-      return ['vice_leonida_duel', 'file_drop_attack', 'system_sabotage', 'cyber_sprint', 'quiz_blitz', 'binary_clash'].includes(modeKey);
+      return ['what_is_millionaire_duel', 'vice_leonida_duel', 'file_drop_attack', 'system_sabotage', 'cyber_sprint', 'quiz_blitz', 'binary_clash'].includes(modeKey);
     }
     if (cat === 'algo') {
       return ['block_coding', 'algo_race_cpp', 'speed_crafting'].includes(modeKey);
@@ -184,6 +185,21 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     iconBg: string;
     selectedGradient: string;
   }[] = [
+    {
+      key: 'what_is_millionaire_duel',
+      titleRo: 'Milionarul TIC 1v1: Duelul Răspunsurilor 💰⚡',
+      titleEn: 'Tech Millionaire 1v1: Rapid Duel 💰⚡',
+      badgeRo: 'NOU 🔥',
+      badgeEn: 'NEW 🔥',
+      badgeClass: 'bg-amber-500/20 text-amber-300',
+      subtitleRo: '12 Întrebări „Ce este X?” · First-Strike, Sabotaje & Explicații',
+      subtitleEn: '12 "What is X?" Rounds · First-Strike, Sabotages & Explanations',
+      descRo: 'Duel cap la cap pe același set de 12 întrebări „Ce este un algoritm / IP / DNS / AI?”! Răspunde primul pentru +50 First-Strike, trage bara Tug-of-War, lansează Blitz -4s, Static Blur sau Mix A–D și citește explicația simplă după fiecare rundă!',
+      descEn: 'Head-to-head on a shared 12-question "What is X?" deck! Lock the first correct answer for +50 First-Strike, push the Tug-of-War meter, launch Blitz -4s, Static Blur or Mix A–D sabotages, and review the clear explanation after every round!',
+      icon: <Crown className="w-4 h-4 text-white" />,
+      iconBg: 'bg-gradient-to-br from-amber-500 to-yellow-600 shadow-amber-500/30',
+      selectedGradient: 'bg-gradient-to-br from-amber-950/90 via-slate-900 to-indigo-950/80 border-amber-400 ring-2 ring-amber-500/40 shadow-lg',
+    },
     {
       key: 'vice_leonida_duel',
       titleRo: 'Vice Leonida 1v1 (GTA 6 Tech) 🌴⚡',
@@ -1099,6 +1115,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
           return '⚓ Cyber Battleship (10×10 Tactical Naval Warfare 1v1)';
         case 'vice_leonida_duel':
           return '🌴 Vice Leonida 1v1 (GTA 6 Cyber-Heist Showdown)';
+        case 'what_is_millionaire_duel':
+          return '💰 Tech Millionaire 1v1 (What Is X? Duel)';
         default:
           return '⚔️ ICT 1v1 Duel';
       }
@@ -1146,6 +1164,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
         return '⚓ Cyber Battleship (Bătălie Navală 10×10 & Sonar 1v1)';
       case 'vice_leonida_duel':
         return '🌴 Vice Leonida 1v1 (Cursa GTA 6 Cyber-Heist)';
+      case 'what_is_millionaire_duel':
+        return '💰 Milionarul TIC 1v1 (Duelul „Ce este X?”)';
       default:
         return '⚔️ Duel 1v1 TIC';
     }
@@ -1214,7 +1234,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               }`}
             >
               <Swords className="w-4 h-4 shrink-0" />
-              <span>{lang === 'en' ? '1. Host a Duel (21 Modes)' : '1. Alege & Creează Meci'}</span>
+              <span>{lang === 'en' ? '1. Host a Duel (22 Modes)' : '1. Alege & Creează Meci'}</span>
             </button>
             <button
               type="button"
@@ -1290,9 +1310,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                     {lang === 'en' ? 'Filter:' : 'Filtru:'}
                   </span>
                   {[
-                    { id: 'all', labelRo: 'Toate (21)', labelEn: 'All (21)' },
+                    { id: 'all', labelRo: 'Toate (22)', labelEn: 'All (22)' },
                     { id: 'precision', labelRo: '🎯 Precizie & Mouse (4)', labelEn: '🎯 Precision & Mouse (4)' },
-                    { id: 'speed', labelRo: '⚡ Viteză, Sabotaj & Reacție (6)', labelEn: '⚡ Speed, Sabotage & Typing (6)' },
+                    { id: 'speed', labelRo: '⚡ Viteză, Quiz & Sabotaj (7)', labelEn: '⚡ Speed, Quiz & Sabotage (7)' },
                     { id: 'algo', labelRo: '🧠 Algoritmi & Logică (3)', labelEn: '🧠 Algorithms & Logic (3)' },
                     { id: 'hardware', labelRo: '⚔️ Strategie, Cyber & Hardware (8)', labelEn: '⚔️ Strategy, Cyber & Hardware (8)' },
                   ].map(cat => (
@@ -2475,6 +2495,32 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               onFinish={(_finalScore, won) => {
                 if (won) {
                   onAwardXP?.(360, lang === 'en' ? 'Victory in Vice Leonida 1v1!' : 'Victorie în Vice Leonida 1v1!');
+                }
+              }}
+              onBack={() => {
+                if (currentRoom?.roomCode) {
+                  leaveDuelRoom(currentRoom.roomCode, isHost);
+                }
+                setViewState('lobby');
+              }}
+            />
+          )}
+
+          {/* MODE 17: MILIONARUL TIC 1v1 (WHAT IS X? DUEL) */}
+          {currentRoom.mode === 'what_is_millionaire_duel' && (
+            <WhatIsMillionaireDuelGame
+              roomData={currentRoom}
+              isHost={isHost}
+              studentName={resolvedStudentName}
+              studentAvatar={resolvedAvatar}
+              onFinish={(_finalScore, won) => {
+                if (won) {
+                  onAwardXP?.(
+                    350,
+                    lang === 'en'
+                      ? 'Champion Victory in Tech Millionaire 1v1!'
+                      : 'Victorie în Milionarul TIC 1v1: Duelul Răspunsurilor!'
+                  );
                 }
               }}
               onBack={() => {

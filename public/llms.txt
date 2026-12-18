@@ -152,17 +152,18 @@ Hub dedicat RO: https://www.arkyedu.com/arcade/ · EN: https://www.arkyedu.com/a
 
 ---
 
-## 3. Arena Dueluri Tehnologice 1v1 în Timp Real (21+ Moduri Multiplayer & AI Cyber-Bot)
+## 3. Arena Dueluri Tehnologice 1v1 în Timp Real (22+ Moduri Multiplayer & AI Cyber-Bot)
 Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/duel/en/
 
 - Sincronizare live prin Firebase Firestore (camere cu cod din 4 caractere) + mod de antrenament cu **AI Cyber-Bot**.
 - Moduri emblematice:
-  0. **Vice Leonida 1v1 (GTA 6 Cyber-Heist Showdown)** ([Pagină dedicată](https://www.arkyedu.com/duel/vice-leonida-1v1/)): Cursă competitivă până la 2.500 puncte Vault în Vice Beach cu Lucia & Jason, Boost Gates TIC și 4 sabotaje live (Drone 3★, Glitch, Throttle, Firewall Lock).
-  1. **Cyber Battleship 1v1**: Bătălie navală tactică 10×10 cu 5 nave, Mine EMP, Railgun, Sonar 3×3, Bombă Cluster +, Torpile H/V și Nano-Reparație cu Scut.
-  2. **File-Drop Attack 1v1 (Tetris Pro)**: SRS Wall-Kicks, T-Spin, Back-to-Back și atacuri cibernetice live (DDoS, Overclock, Scramble, Defrag Purge).
-  3. **System Sabotage 1v1 (stil Among Us)**: 8 sarcini tehnice de reparație și sabotaje live (Stinge Lumina, Adware, Criogenare, Meltdown).
-  4. **Cyber Clash Royale 1v1**: Strategie pe 2 benzi cu turnuri, elixire și unități cibernetice.
-  5. **Binary Clash 1v1**, **Circuit Clash Arduino**, **C++ Code Racer 1v1**, **Pixel Art Sprite Clash 1v1**, **Network Packet Racer 1v1**, **Hacker vs Defender 1v1**, **Cursa Algoritmilor Block Coding**, **Cyber Cursor Clash**, **Hardware PC Rush**, **Cyber Shield**, **Quiz Blitz TIC**, **Speed Crafting**, **Cyber Sprint**, **Cyber Precision**, **Circuit Overdrive**, **Roblox Clicker Duel**.
+  0. **Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?”** ([Pagină dedicată RO](https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/) · [EN](https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/) · [RAG](https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt)): Duel cap la cap pe același set de 12 întrebări căutate (*„Ce este un algoritm / IP / DNS / IoT / LLM?”*) cu bonus **First-Strike (+50)**, bară **Tug-of-War**, **Blitz -4s**, **Static Blur** (2 Decrypt taps), **Mix A–D**, explicații simple după fiecare rundă, **50:50**, **Scut Anti-Sabotaj** și XP echitabil plafonat la 1.000 XP.
+  1. **Vice Leonida 1v1 (GTA 6 Cyber-Heist Showdown)** ([Pagină dedicată](https://www.arkyedu.com/duel/vice-leonida-1v1/)): Cursă competitivă până la 2.500 puncte Vault în Vice Beach cu Lucia & Jason, Boost Gates TIC și 4 sabotaje live (Drone 3★, Glitch, Throttle, Firewall Lock).
+  2. **Cyber Battleship 1v1**: Bătălie navală tactică 10×10 cu 5 nave, Mine EMP, Railgun, Sonar 3×3, Bombă Cluster +, Torpile H/V și Nano-Reparație cu Scut.
+  3. **File-Drop Attack 1v1 (Tetris Pro)**: SRS Wall-Kicks, T-Spin, Back-to-Back și atacuri cibernetice live (DDoS, Overclock, Scramble, Defrag Purge).
+  4. **System Sabotage 1v1 (stil Among Us)**: 8 sarcini tehnice de reparație și sabotaje live (Stinge Lumina, Adware, Criogenare, Meltdown).
+  5. **Cyber Clash Royale 1v1**: Strategie pe 2 benzi cu turnuri, elixire și unități cibernetice.
+  6. **Binary Clash 1v1**, **Circuit Clash Arduino**, **C++ Code Racer 1v1**, **Pixel Art Sprite Clash 1v1**, **Network Packet Racer 1v1**, **Hacker vs Defender 1v1**, **Cursa Algoritmilor Block Coding**, **Cyber Cursor Clash**, **Hardware PC Rush**, **Cyber Shield**, **Quiz Blitz TIC**, **Speed Crafting**, **Cyber Sprint**, **Cyber Precision**, **Circuit Overdrive**, **Roblox Clicker Duel**.
 
 ---
 

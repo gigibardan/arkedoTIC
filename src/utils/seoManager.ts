@@ -824,7 +824,63 @@ export async function updateDynamicSeo(
       };
     }
   } else if (view === 'duel') {
-    if (duelMode === 'vice_leonida_duel') {
+    if (duelMode === 'what_is_millionaire_duel') {
+      title = isEn
+        ? 'Tech Millionaire 1v1: "What Is X?" Live Quiz Duel & AI Bot | ArkyEdu'
+        : 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?” Live & AI Bot | ArkyEdu';
+      description = isEn
+        ? 'Play Tech Millionaire 1v1 live! Compete head-to-head on 12 shared "What is an Algorithm / IP / DNS / IoT / LLM?" questions with First-Strike bonuses, Blitz -4s, Static Blur & clear explanations.'
+        : 'Joacă Milionarul TIC 1v1 live! Duel 1v1 pe același set de 12 întrebări „Ce este un algoritm / IP / DNS / IoT / LLM?” cu bonus First-Strike, Blitz -4s, Static Blur & explicații simple!';
+      hreflangRoUrl = `${BASE_URL}/duel/ce-este-milionar-tic-1v1/`;
+      hreflangEnUrl = `${BASE_URL}/duel/ce-este-milionar-tic-1v1/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            name: isEn ? 'Tech Millionaire 1v1: Rapid Duel' : 'Milionarul TIC 1v1: Duelul Răspunsurilor',
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-what-is-millionaire-duel.jpg`,
+            genre: ['Multiplayer 1v1', 'Quiz', 'Trivia', 'Educational'],
+            playMode: ['MultiPlayer', 'SinglePlayer'],
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'Game',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'Quiz',
+            name: isEn ? '12-Round "What Is X?" 1v1 Speed Quiz' : 'Duel 1v1 de 12 Runde „Ce este X?” în TIC și Informatică',
+            about: ['Algorithms', 'IP Address & DNS', 'IoT', 'Cybersecurity', 'Artificial Intelligence'],
+            educationalLevel: 'Grades 5-8',
+            inLanguage: ['ro', 'en'],
+            isAccessibleForFree: true,
+            numberOfQuestions: 12,
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn ? 'How does Tech Millionaire 1v1 work with friends or Cyber-Bot?' : 'Cum funcționează Milionarul TIC 1v1 contra unui coleg sau contra Cyber-Bot?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Both players receive the exact same randomized 12-question deck (Tier 1 to Tier 3). Answer first to claim +50 First-Strike bonus, push the Tug-of-War meter, launch Blitz -4s, Static Blur, or Mix A–D sabotages, and review a clear explanation after every round.'
+                    : 'Ambii jucători primesc exact același set aleatoriu de 12 întrebări „Ce este X?” (Tier 1–3). Răspunde primul pentru +50 First-Strike, trage bara Tug-of-War, lansează Blitz -4s, Static Blur sau Mix A–D și citește explicația simplă după fiecare rundă.',
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (duelMode === 'vice_leonida_duel') {
       title = isEn
         ? 'Vice Leonida 1v1: GTA 6 Cyber-Heist Live Showdown | ArkyEdu'
         : 'Vice Leonida 1v1: Duel GTA 6 Cyber-Heist Live & AI Bot | ArkyEdu';
@@ -873,11 +929,11 @@ export async function updateDynamicSeo(
       };
     } else {
       title = isEn
-        ? '1v1 Live Tech & Coding Duels Arena (21+ Modes) | ArkyEdu'
-        : 'Arena Dueluri TIC 1v1 Live: 21+ Competiții Coding | ArkyEdu';
+        ? '1v1 Live Tech & Coding Duels Arena (22+ Modes) | ArkyEdu'
+        : 'Arena Dueluri TIC 1v1 Live: 22+ Competiții Coding | ArkyEdu';
       description = isEn
-        ? 'Compete live 1v1 in Vice Leonida 1v1 (GTA 6), Cyber Battleship, File-Drop Attack Tetris, System Sabotage, C++ Code Racer, Binary Clash & Circuit Duel.'
-        : 'Confruntări live 1v1 pentru elevi: Vice Leonida 1v1 (GTA 6), Cyber Battleship, File-Drop Attack, System Sabotage, C++ Code Racer, Binary Clash și Circuit Clash.';
+        ? 'Compete live 1v1 in Tech Millionaire 1v1 (What Is X?), Vice Leonida 1v1 (GTA 6), Cyber Battleship, File-Drop Attack Tetris, System Sabotage, C++ Code Racer & Binary Clash.'
+        : 'Confruntări live 1v1 pentru elevi: Milionarul TIC 1v1 (Ce este X?), Vice Leonida 1v1 (GTA 6), Cyber Battleship, File-Drop Attack, System Sabotage, C++ Code Racer & Binary Clash.';
       hreflangRoUrl = `${BASE_URL}/duel/`;
       hreflangEnUrl = `${BASE_URL}/duel/en/`;
       hreflangXDefaultUrl = hreflangRoUrl;
@@ -1299,7 +1355,9 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'arcade' && arcadeGame === 'what_is_millionaire'
+    view === 'duel' && duelMode === 'what_is_millionaire_duel'
+      ? `${BASE_URL}/assets/og-what-is-millionaire-duel.jpg`
+      : view === 'arcade' && arcadeGame === 'what_is_millionaire'
       ? `${BASE_URL}/assets/og-what-is-millionaire.jpg`
       : view === 'arcade' && arcadeGame === 'battleworld_incursion'
       ? `${BASE_URL}/assets/og-battleworld-incursion.jpg`

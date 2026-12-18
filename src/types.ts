@@ -198,6 +198,7 @@ export interface DuelStats {
   fileDropAttackWins?: number;
   cyberBattleshipWins?: number;
   viceLeonidaWins?: number;
+  whatIsMillionaireWins?: number;
 }
 
 export type ShopCategory = 'arky_skin' | 'theme' | 'title' | 'avatar_frame';

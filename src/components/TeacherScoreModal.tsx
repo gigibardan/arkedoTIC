@@ -54,6 +54,8 @@ const DUEL_ARENA_FIELDS: Array<{
   { key: 'systemSabotageWins', label: '🛠️ System Sabotage' },
   { key: 'fileDropAttackWins', label: '📥 File-Drop Attack' },
   { key: 'cyberBattleshipWins', label: '🚢 Cyber Battleship' },
+  { key: 'viceLeonidaWins', label: '🌴 Vice Leonida 1v1' },
+  { key: 'whatIsMillionaireWins', label: '💰 Milionarul TIC 1v1', highlight: true },
 ];
 
 function createEmptyDuelStats(): DuelStats {
@@ -74,6 +76,8 @@ function createEmptyDuelStats(): DuelStats {
     systemSabotageWins: 0,
     fileDropAttackWins: 0,
     cyberBattleshipWins: 0,
+    viceLeonidaWins: 0,
+    whatIsMillionaireWins: 0,
   };
 }
 

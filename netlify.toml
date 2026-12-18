@@ -281,6 +281,20 @@
   query = { lang = "en" }
 
 [[redirects]]
+  from = "/duel/ce-este-milionar-tic-1v1/"
+  to = "/duel/ce-este-milionar-tic-1v1/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
+  from = "/duel/ce-este-milionar-tic-1v1"
+  to = "/duel/ce-este-milionar-tic-1v1/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
+[[redirects]]
   from = "/profesor/"
   to = "/profesor/en/"
   status = 301
@@ -598,6 +612,13 @@
 
 [[headers]]
   for = "/ce-este-milionar-tic-llm.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/ce-este-milionar-tic-1v1-llm.txt"
   [headers.values]
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"

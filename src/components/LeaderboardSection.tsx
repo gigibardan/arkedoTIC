@@ -997,6 +997,18 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     🔧 {selectedStudentForDetails.duelStats?.pcRushWins || 0}
                   </span>
                 </div>
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                  <span className="text-slate-400 text-[10px] block font-semibold">Vice Leonida 1v1</span>
+                  <span className="font-mono font-bold text-fuchsia-400 text-base">
+                    🌴 {selectedStudentForDetails.duelStats?.viceLeonidaWins || 0}
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                  <span className="text-slate-400 text-[10px] block font-semibold">Milionarul TIC 1v1</span>
+                  <span className="font-mono font-bold text-amber-400 text-base">
+                    💰 {selectedStudentForDetails.duelStats?.whatIsMillionaireWins || 0}
+                  </span>
+                </div>
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center col-span-2">
                   <span className="text-slate-400 text-[10px] block font-semibold">Puncte Duel Câștigate</span>
                   <span className="font-mono font-black text-emerald-400 text-base">

@@ -16,6 +16,7 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Swords,
   Trophy,
   Volume2,
   VolumeX,
@@ -789,6 +790,43 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
                 <Sparkles className="w-4 h-4" />
                 <span>{isEn ? 'Play Selected Domain' : 'Joacă Domeniul Ales'}</span>
               </button>
+            </div>
+
+            {/* Cross-Promo: Live 1v1 Duel & Cyber-Bot Mode */}
+            <div className="lg:col-span-3 rounded-2xl bg-gradient-to-r from-indigo-950/90 via-slate-900 to-amber-950/70 border border-amber-400/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-white shrink-0 shadow-md">
+                  <Swords className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider">
+                    {isEn ? 'NEW · MULTIPLAYER 1v1 & ADAPTIVE CYBER-BOT' : 'NOU · MULTIPLAYER 1v1 & AI CYBER-BOT'}
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-white font-heading">
+                    {isEn
+                      ? 'Tech Millionaire 1v1: Rapid Duel with Sabotages'
+                      : 'Milionarul TIC 1v1: Duelul Răspunsurilor'}
+                  </h3>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    {isEn
+                      ? 'Play head-to-head on the exact same 12 "What is X?" questions, lock First-Strike bonuses, launch Blitz -4s or Static Blur, and compare answers!'
+                      : 'Înfruntă un coleg pe același set de 12 întrebări „Ce este X?”, ia bonusul First-Strike, lansează Blitz -4s sau Static Blur și bate Cyber-Botul!'}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={isEn ? '/duel/ce-este-milionar-tic-1v1/en/' : '/duel/ce-este-milionar-tic-1v1/'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const target = isEn ? '/duel/ce-este-milionar-tic-1v1/en/' : '/duel/ce-este-milionar-tic-1v1/';
+                  window.history.pushState({}, '', target);
+                  window.dispatchEvent(new Event('arky_url_change'));
+                }}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 whitespace-nowrap shadow-lg"
+              >
+                <Swords className="w-4 h-4" />
+                <span>{isEn ? 'Enter 1v1 Duel Arena' : 'Intră în Duel 1v1'}</span>
+              </a>
             </div>
           </div>
         )}

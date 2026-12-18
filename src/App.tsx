@@ -150,6 +150,7 @@ function parseDuelModeFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qMode = params.get('mode') || params.get('duel');
   if (qMode) return qMode;
+  if (window.location.pathname.includes('ce-este-milionar-tic-1v1')) return 'what_is_millionaire_duel';
   if (window.location.pathname.includes('vice-leonida')) return 'vice_leonida_duel';
   return null;
 }
@@ -177,7 +178,7 @@ function GameContent() {
   const [glossarySlug, setGlossarySlug] = useState<string | null>(() => parseGlossarySlugFromUrl());
   const [worksheetSlug, setWorksheetSlug] = useState<string | null>(() => parseWorksheetSlugFromUrl());
   const [initialArcadeGame, setInitialArcadeGame] = useState<string | null>(() => parseArcadeGameFromUrl());
-  const [initialDuelMode] = useState<string | null>(() => parseDuelModeFromUrl());
+  const [initialDuelMode, setInitialDuelMode] = useState<string | null>(() => parseDuelModeFromUrl());
   const [sandboxLang, setSandboxLang] = useState<'cpp' | 'python' | 'html'>('cpp');
   const [sandboxChallengeId, setSandboxChallengeId] = useState<string | null>(null);
   const [sandboxTab, setSandboxTab] = useState<'editor' | 'trace' | 'olympiad' | 'sql' | 'excel'>(() => parseSandboxTabFromUrl());
@@ -259,6 +260,7 @@ function GameContent() {
       else if (next === 'fise') setWorksheetSlug(parseWorksheetSlugFromUrl());
       else if (next === 'sandbox') setSandboxTab(parseSandboxTabFromUrl());
       else if (next === 'arcade') setInitialArcadeGame(parseArcadeGameFromUrl());
+      else if (next === 'duel') setInitialDuelMode(parseDuelModeFromUrl());
       const path = window.location.pathname;
       if (next !== 'catalog' || path === '/' || path === '/en' || path === '/en/') {
         setView(next);
@@ -357,7 +359,10 @@ function GameContent() {
     else if (newView === 'arcade') {
       setInitialArcadeGame(null);
       window.history.pushState({}, '', lang === 'en' ? '/arcade/en/' : '/arcade/');
-    } else if (newView === 'duel') window.history.pushState({}, '', lang === 'en' ? '/duel/en/' : '/duel/');
+    } else if (newView === 'duel') {
+      setInitialDuelMode(null);
+      window.history.pushState({}, '', lang === 'en' ? '/duel/en/' : '/duel/');
+    }
     else if (newView === 'city') window.history.pushState({}, '', lang === 'en' ? '/oras/en/' : '/oras/');
     else if (newView === 'carnet') window.history.pushState({}, '', '/carnet');
     else if (newView === 'evaluare') window.history.pushState({}, '', '/evaluare');
@@ -568,7 +573,13 @@ function GameContent() {
             ) : view === 'duel' ? (
               <DuelArena
                 studentName={studentName}
-                initialMode={initialDuelMode === 'vice_leonida_duel' ? 'vice_leonida_duel' : undefined}
+                initialMode={
+                  initialDuelMode === 'what_is_millionaire_duel'
+                    ? 'what_is_millionaire_duel'
+                    : initialDuelMode === 'vice_leonida_duel'
+                    ? 'vice_leonida_duel'
+                    : undefined
+                }
                 onBack={() => navigateToView('catalog')}
               />
             ) : view === 'city' ? (

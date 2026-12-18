@@ -550,7 +550,7 @@
     <priority>0.92</priority>
     <image:image>
       <image:loc>https://www.arkyedu.com/assets/og-arcade-duel.jpg</image:loc>
-      <image:title>Arena Dueluri TIC 1v1 Live &amp; Cyber-Bot</image:title>
+      <image:title>Arena Dueluri TIC 1v1 Live &amp; Cyber-Bot (22+ Moduri)</image:title>
     </image:image>
   </url>
   <url>
@@ -560,8 +560,34 @@
     <priority>0.90</priority>
     <image:image>
       <image:loc>https://www.arkyedu.com/assets/og-arcade-duel.jpg</image:loc>
-      <image:title>1v1 Live Tech &amp; Coding Duels Arena (21+ Modes)</image:title>
+      <image:title>1v1 Live Tech &amp; Coding Duels Arena (22+ Modes)</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg</image:loc>
+      <image:title>Milionarul TIC 1v1: Duelul Răspunsurilor Ce este X?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.91</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg</image:loc>
+      <image:title>Tech Millionaire 1v1: What Is X? Rapid Duel</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/vice-leonida-1v1/</loc>

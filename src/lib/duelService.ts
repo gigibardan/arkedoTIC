@@ -10,6 +10,7 @@ import {
   type Unsubscribe
 } from 'firebase/firestore';
 import { db } from './firebase';
+import { WHAT_IS_QUESTIONS } from '../data/whatIsMillionaireData';
 
 export type DuelGameMode =
   | 'cyber_sprint'
@@ -33,7 +34,20 @@ export type DuelGameMode =
   | 'system_sabotage'
   | 'file_drop_attack'
   | 'cyber_battleship'
-  | 'vice_leonida_duel';
+  | 'vice_leonida_duel'
+  | 'what_is_millionaire_duel';
+
+export type MillionaireDuelAttackType = 'time_squeeze' | 'blur_shield' | 'scramble_opts';
+
+export interface MillionaireDuelSyncEvent {
+  id: string;
+  kind: MillionaireDuelAttackType | 'round_solved';
+  questionIndex?: number;
+  correct?: boolean;
+  elapsedMs?: number;
+  pointsEarned?: number;
+  createdAt: number;
+}
 
 export type ViceLeonidaAttackType = 'roadblock' | 'glitch' | 'throttle' | 'firewall_lock';
 
@@ -226,6 +240,9 @@ export interface DuelRoomData {
   guestBattleshipEvents?: BattleshipSyncEvent[]; // Live fleet deployment, shots & outcomes from Guest
   hostViceEvents?: ViceLeonidaSyncEvent[]; // Live cyber heist sabotage attacks from Host
   guestViceEvents?: ViceLeonidaSyncEvent[]; // Live cyber heist sabotage attacks from Guest
+  millionaireDuelQuestionIds?: string[]; // Shared 12 progressive "What is X?" IDs for Milionarul TIC 1v1
+  hostMillionaireEvents?: MillionaireDuelSyncEvent[]; // Live sabotages & round solves from Host
+  guestMillionaireEvents?: MillionaireDuelSyncEvent[]; // Live sabotages & round solves from Guest
   winnerId?: string | 'tie';
   winnerName?: string;
   createdAt: number;
@@ -855,6 +872,15 @@ export async function createDuelRoom(
   const shuffledShieldItems = [...DUEL_CYBER_SHIELD_ITEMS].sort(() => Math.random() - 0.5).slice(0, 6);
   const pcParts = [...DUEL_PC_PARTS];
   const codingChallenges = [...DUEL_BLOCK_CODING_CHALLENGES];
+  const shuffleIds = (tier: 1 | 2 | 3, count: number) =>
+    WHAT_IS_QUESTIONS.filter((q) => q.tier === tier)
+      .map((q) => q.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, count);
+  const millionaireDuelQuestionIds =
+    mode === 'what_is_millionaire_duel'
+      ? [...shuffleIds(1, 4), ...shuffleIds(2, 4), ...shuffleIds(3, 4)]
+      : undefined;
 
   const roomData: DuelRoomData = {
     id: code,
@@ -870,6 +896,7 @@ export async function createDuelRoom(
     shieldItems: shuffledShieldItems,
     pcPartsOrder: pcParts,
     codingChallenges,
+    ...(millionaireDuelQuestionIds ? { millionaireDuelQuestionIds } : {}),
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
@@ -1182,6 +1209,43 @@ export async function sendViceLeonidaEvent(
   const cleanCode = roomCode.trim().toUpperCase();
   const fieldName = isHost ? 'hostViceEvents' : 'guestViceEvents';
   const trimmed = recentEvents.slice(-24);
+
+  if (db) {
+    try {
+      const roomRef = doc(db, 'duel_rooms', cleanCode);
+      await updateDoc(roomRef, {
+        [fieldName]: trimmed,
+        updatedAt: Date.now()
+      });
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota')) {
+        isFirestoreQuotaExhausted = true;
+      }
+    }
+  } else {
+    try {
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
+      if (raw) {
+        const parsed = JSON.parse(raw) as DuelRoomData;
+        (parsed as any)[fieldName] = trimmed;
+        parsed.updatedAt = Date.now();
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+      }
+    } catch {}
+  }
+}
+
+// Broadcast real-time Milionarul TIC 1v1 sabotages and round solve events
+export async function sendMillionaireDuelEvent(
+  roomCode: string,
+  isHost: boolean,
+  recentEvents: MillionaireDuelSyncEvent[]
+): Promise<void> {
+  if (isFirestoreQuotaExhausted || !roomCode) return;
+  const cleanCode = roomCode.trim().toUpperCase();
+  const fieldName = isHost ? 'hostMillionaireEvents' : 'guestMillionaireEvents';
+  const trimmed = recentEvents.slice(-30);
 
   if (db) {
     try {

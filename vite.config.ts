@@ -36,11 +36,11 @@ function autoBuildVersionPlugin(buildId: string): Plugin {
 function buildEnglishIndexHtml(roHtml: string): string {
   const enTitle = 'ArkyEdu – Free Kids ICT, Coding &amp; Arduino Education (Ages 10–15)';
   const enDesc =
-    '100% free interactive ICT, C++, Scratch, Excel &amp; Arduino IoT learning platform for students (ages 10–15), featuring 40 lessons, 36 arcade games &amp; 21+ 1v1 duels.';
+    '100% free interactive ICT, C++, Scratch, Excel &amp; Arduino IoT learning platform for students (ages 10–15), featuring 40 lessons, 38 arcade games &amp; 22+ 1v1 duels.';
   const enOgDesc =
-    '100% free interactive ICT, C++, Scratch, Excel &amp; Arduino robotics platform for kids (Grades 5–8): 40 modules, 36 arcade games &amp; 21+ live 1v1 duels.';
+    '100% free interactive ICT, C++, Scratch, Excel &amp; Arduino robotics platform for kids (Grades 5–8): 40 modules, 38 arcade games &amp; 22+ live 1v1 duels.';
   const enKeywords =
-    'kids coding platform free, ict education grades 5-8, computer science for kids, c++ algorithms kids, scratch 3.0 interactive lessons, excel formulas for students, arduino smart home simulator, html5 web design kids, cyber security for students, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, vice leonida gta 6 tech game, cyber battleship 1v1, ArkyEdu';
+    'kids coding platform free, ict education grades 5-8, computer science for kids, tech millionaire 1v1 quiz duel, what is an algorithm ip iot, c++ algorithms kids, scratch 3.0 interactive lessons, excel formulas for students, arduino smart home simulator, html5 web design kids, cyber security for students, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, vice leonida gta 6 tech game, cyber battleship 1v1, ArkyEdu';
 
   const enJsonLd = {
     '@context': 'https://schema.org',
@@ -74,7 +74,8 @@ function buildEnglishIndexHtml(roHtml: string): string {
           { '@type': 'VideoGame', name: 'Cyber Dash: Beat Wave (Rhythm & Gravity Dash)', url: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { '@type': 'VideoGame', name: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner', url: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
           { '@type': 'VideoGame', name: 'Nexus Defense TD: Cyber Tower Defense', url: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
-          { '@type': 'CollectionPage', name: '1v1 Live Coding Duels Arena (21+ Modes)', url: 'https://www.arkyedu.com/duel/en/' },
+          { '@type': 'CollectionPage', name: '1v1 Live Coding Duels Arena (22+ Modes)', url: 'https://www.arkyedu.com/duel/en/' },
+          { '@type': 'VideoGame', name: 'Tech Millionaire 1v1: "What Is X?" Rapid Duel', url: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' },
           { '@type': 'WebApplication', name: 'ArkyEdu Smart City Arduino IoT Lab', url: 'https://www.arkyedu.com/oras/en/' },
           { '@type': 'WebApplication', name: 'ICT Teacher Portal & Digital Gradebook', url: 'https://www.arkyedu.com/profesor/en/' },
           { '@type': 'WebApplication', name: 'Vice Leonida Open-World GTA 6 Sandbox 2D', url: 'https://www.arkyedu.com/leonida/en/' },
@@ -130,7 +131,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
           educationalRole: ['student', 'teacher', 'parent'],
         },
         description:
-          '100% free interactive coding, ICT, Scratch 3.0, C++, Excel, HTML5 & Arduino IoT educational platform with 40 interactive modules, 38 arcade games, and 21+ live 1v1 duels.',
+          '100% free interactive coding, ICT, Scratch 3.0, C++, Excel, HTML5 & Arduino IoT educational platform with 40 interactive modules, 38 arcade games, and 22+ live 1v1 duels.',
         url: 'https://www.arkyedu.com/en/',
         screenshot: 'https://www.arkyedu.com/pwa-512x512.png',
         offers: {
@@ -148,7 +149,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
             name: 'Is ArkyEdu completely free for students, parents, and teachers?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. ArkyEdu is 100% free with zero ads, zero subscriptions, and instant browser access to 40 curriculum modules, 16 printable worksheets, 38 arcade games, and 21+ 1v1 duels.',
+              text: 'Yes. ArkyEdu is 100% free with zero ads, zero subscriptions, and instant browser access to 40 curriculum modules, 16 printable worksheets, 38 arcade games, and 22+ 1v1 duels.',
             },
           },
           {
@@ -175,7 +176,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
   const enNoscript = `<noscript>
       <header>
         <h1>ArkyEdu — Free Interactive ICT, Coding &amp; Robotics Platform for Kids (Grades 5–8)</h1>
-        <p>100% free bilingual platform with 40 interactive curriculum modules, live C++ / Python / HTML5 sandbox, AI &amp; CPU simulators, 38 educational arcade games, and 21+ live 1v1 duels.</p>
+        <p>100% free bilingual platform with 40 interactive curriculum modules, live C++ / Python / HTML5 sandbox, AI &amp; CPU simulators, 38 educational arcade games, and 22+ live 1v1 duels.</p>
       </header>
       <nav aria-label="ArkyEdu English Navigation">
         <ul>
@@ -194,7 +195,8 @@ function buildEnglishIndexHtml(roHtml: string): string {
           <li><a href="/arcade/cyber-dash-beat-wave/en/">Cyber Dash: Beat Wave — Rhythm &amp; Gravity Dash (Geometry × Obby)</a></li>
           <li><a href="/arcade/cyber-pulse-dash/en/">Cyber Pulse Dash: Rhythm &amp; Boolean Logic Runner</a></li>
           <li><a href="/arcade/nexus-defense-td/en/">Nexus Defense TD: Cyber Tower Defense</a></li>
-          <li><a href="/duel/en/">1v1 Live Coding Duels Arena (21+ Modes)</a></li>
+          <li><a href="/duel/en/">1v1 Live Coding Duels Arena (22+ Modes)</a></li>
+          <li><a href="/duel/ce-este-milionar-tic-1v1/en/">Tech Millionaire 1v1: "What Is X?" Rapid Duel (Live PvP &amp; AI Bot)</a></li>
           <li><a href="/oras/en/">ArkyEdu Smart City: Arduino IoT &amp; Robotics Lab</a></li>
           <li><a href="/profesor/en/">ICT Teacher Portal &amp; Digital Gradebook</a></li>
           <li><a href="/arcade/vice-leonida-gta6/en/">Vice Leonida VI: Cyber Runner Arcade Game</a></li>
@@ -222,7 +224,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
     .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${enTitle}" />`)
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      '<meta name="twitter:description" content="40 interactive ICT lessons, C++ &amp; Arduino IoT simulators, Excel, HTML5, 38 arcade games (incl. Tech Millionaire: What Is X?, Battleworld: Doomsday Incursion &amp; Cyber Dash) &amp; 21+ 1v1 duels — 100% free." />'
+      '<meta name="twitter:description" content="40 interactive ICT lessons, C++ &amp; Arduino IoT simulators, Excel, HTML5, 38 arcade games (incl. Tech Millionaire: What Is X?, Battleworld: Doomsday Incursion &amp; Cyber Dash) &amp; 22+ 1v1 duels — 100% free." />'
     )
     .replace(
       /<link\s+rel="canonical"\s+href="https:\/\/www\.arkyedu\.com\/"\s*\/?>/i,
