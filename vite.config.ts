@@ -65,7 +65,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
         },
         hasPart: [
           { '@type': 'CollectionPage', name: 'Worksheets & Grading Rubrics 1–10 (16 Sheets)', url: 'https://www.arkyedu.com/fise/en/' },
-          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (44 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
+          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (45 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
           { '@type': 'DefinedTermSet', name: 'Bilingual CS & ICT Glossary (44 Terms)', url: 'https://www.arkyedu.com/glosar/en/' },
           { '@type': 'WebApplication', name: 'Live Code Sandbox C++ / Python / HTML5', url: 'https://www.arkyedu.com/sandbox/en/' },
           { '@type': 'CollectionPage', name: 'ICT Educational Arcade (38 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
@@ -186,7 +186,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
           <li><a href="/leonida/en/">Vice Leonida Open-World Story (GTA 6 2D Sandbox)</a></li>
           <li><a href="/laborator-ai/en/">Interactive AI Literacy &amp; Deepfake Detector Lab</a></li>
           <li><a href="/laborator-algoritmi/en/">Visual Algorithms, Binary &amp; Von Neumann CPU Lab</a></li>
-          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (44 Articles)</a></li>
+          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (45 Articles)</a></li>
           <li><a href="/glosar/en/">Computer Science &amp; ICT Glossary (44 Essential Terms)</a></li>
           <li><a href="/sandbox/en/">Live Browser Code Sandbox (C++17, Python 3 &amp; HTML5)</a></li>
           <li><a href="/arcade/en/">ICT Educational Arcade (38 Quiz, Doomsday &amp; Coding Games)</a></li>

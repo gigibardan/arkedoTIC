@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Thu, 17 Dec 2026 21:20:30 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 07:20:59 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -798,6 +798,24 @@
     <category>Game Dev &amp; Algorithms</category>
     <enclosure url="https://www.arkyedu.com/assets/og-cat-cpp-algorithms.jpg" length="644972" type="image/jpeg" />
     <description>&quot;Vibe Coding&quot; lets you design games by guiding an AI assistant in plain language—but a silky-smooth browser game (like Geometry Dash, Roblox Obby, or Tower Defense) still hinges on 3 Computer Science fundamentals: (1) a requestAnimationFrame loop scaled by clamped Delta Time (dt &lt;= 0.05s) so 60 Hz and 144 Hz screens feel identical; (2) fair AABB collision boxes slightly smaller than the visual sprite; (3) zero-latency Web Audio API synthesis synced to BPM.</description>
+  </item>
+  <item>
+    <title>Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? Ghid Complet „Ce este X?” Explicat Simplu cu Exemple</title>
+    <link>https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Fundamente TIC</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>Un algoritm este o secvență finită de pași clari pentru a rezolva o problemă (precum GPS-ul); o adresă IP este adresa numerică unică a dispozitivului în rețea, tradusă din nume de site prin DNS; HTTPS criptează traficul pe web; IoT conectează obiecte fizice cu senzori la Internet; SQL interoghează baze de date; un API leagă două aplicații prin JSON; iar un LLM este un model AI antrenat pe texte și cod care prezice tokeni și poate folosi RAG (căutare în surse reale) pentru a evita halucinațiile.</description>
+  </item>
+  <item>
+    <title>What Is an Algorithm, IP, DNS, HTTPS, IoT, SQL, API &amp; LLM? Complete “What Is X?” CS Guide with Examples</title>
+    <link>https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; CS Fundamentals</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
+    <description>An algorithm is a finite sequence of clear steps to solve a problem (like GPS routing); an IP address is a device’s unique network identifier translated from domain names by DNS; HTTPS encrypts web traffic over port 443; IoT connects everyday sensor-equipped gadgets online; SQL queries structured tables; an API exchanges JSON data between apps; and an LLM is an AI trained on text and code that predicts tokens and uses RAG (live retrieval) to prevent hallucinations.</description>
   </item>
 </channel>
 </rss>

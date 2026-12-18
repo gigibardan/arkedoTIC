@@ -584,7 +584,7 @@ export const GLOSSARY_TERMS_PART_2: GlossaryTerm[] = [
     gradeTagEn: 'Grades 6–8',
     relatedModuleId: 'g8_web_b',
     relatedMissionId: 'g8_web_b',
-    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites', 'siguranta-copii-tiktok-roblox-discord-phishing-2fa'],
+    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites', 'siguranta-copii-tiktok-roblox-discord-phishing-2fa', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['ip-address-dns', 'phishing-social-engineering', 'html5-semantics'],
     ro: {
       slug: 'protocol-http-vs-https-ssl-tls',
@@ -655,7 +655,7 @@ export const GLOSSARY_TERMS_PART_2: GlossaryTerm[] = [
     gradeTagEn: 'Grades 5–8',
     relatedModuleId: 'internet-siguranta',
     relatedMissionId: 'internet1',
-    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites'],
+    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['http-vs-https-ssl', 'phishing-social-engineering', 'html5-semantics'],
     ro: {
       slug: 'adresa-ip-si-server-dns',
@@ -726,7 +726,7 @@ export const GLOSSARY_TERMS_PART_2: GlossaryTerm[] = [
     gradeTagEn: 'Grades 5–8',
     relatedModuleId: 'malware-securitate',
     relatedMissionId: 'g6_malware',
-    relatedBlogIds: ['siguranta-copii-tiktok-roblox-discord-phishing-2fa'],
+    relatedBlogIds: ['siguranta-copii-tiktok-roblox-discord-phishing-2fa', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['two-factor-auth-2fa', 'malware-cybersecurity', 'http-vs-https-ssl'],
     ro: {
       slug: 'phishing-inginerie-sociala',

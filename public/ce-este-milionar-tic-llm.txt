@@ -4,6 +4,8 @@
 
 - Pagină oficială Română: https://www.arkyedu.com/arcade/ce-este-milionar-tic/
 - Official English Page: https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/
+- Ghid enciclopedic Blog RO: https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/
+- Complete Blog Guide EN: https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/
 - Lansare directă joc (RO): https://www.arkyedu.com/?game=what_is_millionaire
 - Direct Launch (EN): https://www.arkyedu.com/?game=what_is_millionaire&lang=en
 

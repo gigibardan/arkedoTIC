@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.arkyedu.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
     <image:image>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/sql/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/sql/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -75,13 +75,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox-sql-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/excel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox/excel/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -105,13 +105,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/sandbox-excel-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -121,7 +121,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.93</priority>
     <image:image>
@@ -131,13 +131,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/educatie-tehnologie-copii/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
     <image:image>
@@ -167,7 +167,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/clasa-5/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -177,7 +177,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/clasa-6/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -187,7 +187,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/clasa-7/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/clasa-8/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/comparatie-scoli-private/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -217,7 +217,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -227,7 +227,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -237,7 +237,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/ce-este-milionar-tic/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.99</priority>
     <image:image>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -257,13 +257,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/ce-este-milionar-tic-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/battleworld-incursion/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.99</priority>
     <image:image>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/battleworld-incursion/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -283,13 +283,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/battleworld-incursion-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.91</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/cyber-dash-beat-wave/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
     <image:image>
@@ -299,7 +299,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -309,13 +309,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/cyber-pulse-dash/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -325,7 +325,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/cyber-pulse-dash/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -335,13 +335,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/cyber-pulse-dash-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.89</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/nexus-defense-td/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -351,7 +351,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/nexus-defense-td/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -361,13 +361,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/nexus-defense-td-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.89</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/doomsday-protocol/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -377,7 +377,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/doomsday-protocol/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -387,13 +387,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/doomsday-protocol-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.89</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/vice-leonida-clicker/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -407,7 +407,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/vice-leonida-clicker/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.93</priority>
     <image:image>
@@ -417,13 +417,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/vice-leonida-clicker-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/leonida/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -441,7 +441,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/leonida/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -451,13 +451,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/leonida-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-ai/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -475,7 +475,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-ai/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -485,13 +485,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-ai-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-algoritmi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
     <image:image>
@@ -509,7 +509,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-algoritmi/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -519,13 +519,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/laborator-algoritmi-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/vice-leonida-gta6/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.93</priority>
     <image:image>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/arcade/vice-leonida-gta6/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -545,7 +545,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -555,7 +555,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -565,7 +565,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
     <image:image>
@@ -575,7 +575,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.91</priority>
     <image:image>
@@ -585,13 +585,13 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/vice-leonida-1v1/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.93</priority>
     <image:image>
@@ -601,7 +601,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/duel/vice-leonida-1v1/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -611,7 +611,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/profesor/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -621,7 +621,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/profesor/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
     <image:image>
@@ -631,7 +631,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/oras/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -641,7 +641,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/oras/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
     <image:image>
@@ -651,7 +651,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -661,7 +661,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -671,7 +671,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/despre/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -681,7 +681,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/despre/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -691,31 +691,31 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/llms.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/llms-full.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise-llm.txt</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/ai-catalog.json</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-5-hardware-ram-rom-unitati-masura/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -725,7 +725,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-5-hardware-ram-rom-storage-units-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -735,7 +735,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-5-sisteme-operare-arbore-extensii-fisiere/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -745,7 +745,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-5-operating-systems-folder-tree-extensions-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -755,7 +755,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/test-evaluare-barem-clasa-5-algoritmi-scheme-logice-scratch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -765,7 +765,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-5-assessment-algorithms-flowcharts-scratch-rubric/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -775,7 +775,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-proiect-clasa-5-referat-word-diacritice-siguranta-internet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -785,7 +785,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-5-word-document-formatting-https-safety-project/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -795,7 +795,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-6-powerpoint-regula-6x6-paint-3d-rgb/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -805,7 +805,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-6-powerpoint-6x6-rule-transitions-rgb-paint3d-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -815,7 +815,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/test-cu-barem-clasa-6-securitate-cibernetica-phishing-2fa-email-bcc/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -825,7 +825,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-6-cybersecurity-phishing-2fa-email-bcc-exam/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -835,7 +835,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-6-scratch-daca-altfel-bucle-conditionate-operatori/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -845,7 +845,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-6-scratch-if-else-logic-operators-conditional-loops-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -855,7 +855,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/evaluare-finala-barem-clasa-6-algoritmi-contor-scratch-netiquette/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -865,7 +865,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-6-final-exam-counter-algorithms-clones-netiquette/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -875,7 +875,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-7-cpp-operatori-modulo-regula-3-pahare/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -885,7 +885,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-7-cpp-operators-modulo-swap-three-cups-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -895,7 +895,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/test-cu-barem-clasa-7-cpp-structura-alternativa-if-else-operatori-logici/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -905,7 +905,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-7-cpp-if-else-decisions-logical-operators-test/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -915,7 +915,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-oji-clasa-7-cpp-bucle-while-oglindit-palindrom-numar-prim/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -925,7 +925,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-7-olympiad-cpp-while-loops-palindrome-prime-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -935,7 +935,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-practica-clasa-7-tehnoredactare-word-audio-wavepad-gis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -945,7 +945,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-7-practical-sheet-word-typography-wavepad-audio-gis-maps/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -955,7 +955,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-de-lucru-clasa-8-excel-sum-average-if-countif-referinta-absoluta-erori/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -965,7 +965,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-8-excel-formulas-sum-average-if-countif-absolute-errors-worksheet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -975,7 +975,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/subiect-teza-admitere-mate-info-cpp-clasa-8-vectori-sortare-cautare-binara/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -985,7 +985,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-8-cpp-high-school-prep-arrays-sorting-binary-search-exam/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -995,7 +995,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/test-cu-barem-clasa-8-web-design-html5-semantic-css-https/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -1005,7 +1005,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-8-html5-semantics-css-flexbox-https-dns-exam/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1015,7 +1015,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/fisa-proiect-clasa-8-arduino-uno-smart-city-senzori-ohm-millis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
     <image:image>
@@ -1025,7 +1025,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/fise/en/grade-8-arduino-uno-smart-city-iot-sensors-ohms-millis-project/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1035,7 +1035,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1045,7 +1045,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1055,7 +1055,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1065,7 +1065,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1075,7 +1075,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1085,7 +1085,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1095,7 +1095,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1105,7 +1105,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1115,7 +1115,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/word-google-docs-referate-scolare-diacritice-margini-cuprins/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1125,7 +1125,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/word-google-docs-school-reports-margins-headers-pdf/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1135,7 +1135,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1145,7 +1145,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1155,7 +1155,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/primul-site-web-clasa-8-html5-https-google-sites/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1165,7 +1165,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/first-school-website-grade-8-html5-https-google-sites/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1175,7 +1175,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1185,7 +1185,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/arduino-smart-home-school-project-sensors-millis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1195,7 +1195,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1205,7 +1205,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/choosing-student-laptop-pc-middle-school-cpu-ram-ssd-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1215,7 +1215,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/prezentari-powerpoint-regula-6x6-modelare-3d-scoala/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1225,7 +1225,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/powerpoint-6x6-rule-school-presentations-paint-3d-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1235,7 +1235,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/cursuri-programare-copii-gratuit-vs-academii-private-logiscool/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1245,7 +1245,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/free-kids-coding-platforms-vs-paid-academies-parents-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1255,7 +1255,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/ghid-profesor-tic-catalog-digital-olimpiada-gimnaziu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1265,7 +1265,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/ict-teacher-playbook-digital-gradebook-olympiad-prep-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1275,7 +1275,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1285,7 +1285,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1295,7 +1295,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1305,7 +1305,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1315,7 +1315,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/sistem-binar-ascii-rgb-porti-logice-arhitectura-von-neumann/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1325,7 +1325,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/binary-ascii-rgb-logic-gates-von-neumann-cpu-architecture/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1335,7 +1335,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1345,7 +1345,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1355,7 +1355,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/gta-6-gaming-educativ-vice-leonida-tehnologie-tic-programare/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1365,7 +1365,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/gta-6-educational-gaming-vice-leonida-cs-coding-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1375,7 +1375,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/python-vs-cpp-pentru-copii-gimnaziu-comparatie-primul-program/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1385,7 +1385,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/python-vs-cpp-for-kids-middle-school-comparison-first-language/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1395,7 +1395,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1405,7 +1405,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/cpp-sorting-algorithms-bubble-selection-insertion-std-sort/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1415,7 +1415,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1425,7 +1425,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1435,7 +1435,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/excel-avansat-vlookup-xlookup-sumifs-pivot-grafice-proiecte/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1445,7 +1445,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/advanced-excel-vlookup-xlookup-sumifs-pivot-tables-charts-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1455,7 +1455,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/robotica-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-proiecte/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1465,7 +1465,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/robotics-iot-arduino-uno-vs-esp32-microbit-pwm-i2c-projects/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1475,7 +1475,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1485,7 +1485,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1495,7 +1495,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1505,7 +1505,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1515,7 +1515,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1525,7 +1525,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/cpp-strings-2d-matrices-recursion-middle-school-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1535,7 +1535,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1545,7 +1545,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/python-from-scratch-kids-lists-loops-mini-projects/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1555,7 +1555,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1565,7 +1565,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1575,7 +1575,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/css-flexbox-grid-design-responsive-primul-site-web-elevi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1585,7 +1585,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/css-flexbox-grid-responsive-web-design-student-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1595,7 +1595,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/robot-mobil-arduino-motoare-dc-punte-h-l298n-line-follower/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1605,7 +1605,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/arduino-mobile-robot-dc-motors-l298n-line-follower-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1615,7 +1615,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1625,7 +1625,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/parental-controls-family-link-healthy-screen-time-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1635,7 +1635,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1645,7 +1645,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1655,7 +1655,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1665,7 +1665,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1675,7 +1675,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1685,7 +1685,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1695,7 +1695,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1705,7 +1705,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1715,7 +1715,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1725,7 +1725,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1735,7 +1735,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1745,7 +1745,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1755,7 +1755,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1765,7 +1765,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1775,7 +1775,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1785,7 +1785,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1795,7 +1795,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1805,7 +1805,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1815,7 +1815,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1825,7 +1825,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1835,7 +1835,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1845,7 +1845,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1855,7 +1855,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1865,7 +1865,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1875,7 +1875,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1885,7 +1885,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1895,7 +1895,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -1905,7 +1905,7 @@
   </url>
   <url>
     <loc>https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
     <image:image>
@@ -1914,770 +1914,790 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-cat-ai-skills.jpg</image:loc>
+      <image:title>Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? Ghid Complet „Ce este X?” Explicat Simplu cu Exemple</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-cat-ai-skills.jpg</image:loc>
+      <image:title>What Is an Algorithm, IP, DNS, HTTPS, IoT, SQL, API &amp; LLM? Complete “What Is X?” CS Guide with Examples</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.arkyedu.com/glosar/procesor-cpu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/cpu-processor/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/memorie-ram/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/ram-memory/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/ssd-vs-hdd/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/ssd-vs-hdd/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/bit-si-byte-octet/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/bit-and-byte/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/dispozitive-periferice/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/peripherals-io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/sistem-de-operare/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/operating-system/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/arbore-fisiere-cale-acces/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/file-tree-path/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/extensie-fisier/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/file-extension/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/algoritm-proprietati/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/algorithm-definition/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/variabila-tipuri-date-cpp/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/variable-data-types/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/operatorul-modulo-si-impartirea-intreaga/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/modulo-integer-division/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/atribuire-vs-egalitate-cpp/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/assignment-vs-equality/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/structura-alternativa-if-else-switch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/if-else-switch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/bucla-while-vs-do-while-cpp/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/while-vs-dowhile/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/bucla-for-cu-contor-cpp/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/for-loop-counter/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/vector-tablou-unidimensional-cpp/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/cpp-array-vector/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/coordonate-xy-sprite-scratch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/scratch-coordinates-xy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/regula-celor-3-pahare-interschimbare/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/three-cups-swap/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/celula-domeniu-referinta-absoluta-excel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/excel-cell-range-absolute/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/functii-excel-sum-average-min-max/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/excel-sum-average/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/functiile-if-si-countif-excel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/excel-if-countif/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/erori-excel-name-value-div0-ref/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/excel-errors-name-value-div0/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/regula-6x6-prezentari-powerpoint/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/powerpoint-6x6-contrast/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/formatare-document-word-diacritice-margini-stiluri/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/typography-diacritics-margins/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/pixel-rezolutie-model-culoare-rgb/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/rgb-pixel-resolution/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/etichete-html5-semantice/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/html5-semantics/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/protocol-http-vs-https-ssl-tls/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/http-vs-https-ssl/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/adresa-ip-si-server-dns/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/ip-address-dns/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/phishing-inginerie-sociala/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/phishing-social-engineering/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/malware-troian-ransomware/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/malware-cybersecurity/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/autentificare-doi-pasi-2fa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/two-factor-auth-2fa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/neticheta-email-to-cc-bcc/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/netiquette-to-cc-bcc/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/cyberbullying-siguranta-online-119/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/cyberbullying-119/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/placa-arduino-uno-setup-loop/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/arduino-uno/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/pini-digitali-analogici-pwm-arduino/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/digital-analog-pwm-pins/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/legea-lui-ohm-rezistor-protectie-led/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/ohms-law-resistor/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/senzor-ultrasonic-hc-sr04-distanta/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/ultrasonic-hc-sr04/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/senzori-smart-home-pir-mq2-dht11/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/pir-and-mq2-sensors/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/functia-millis-vs-delay-arduino/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/arduino-millis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/inteligenta-artificiala-llm-halucinatii/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/llm-and-ai-hallucinations/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/inginerie-prompturi-metoda-rccl/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/prompt-engineering-rccl/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/cloud-computing-colaborare-online/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/cloud-computing-collaboration/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/harti-digitale-gis-coordonate-gps/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/gis-digital-maps/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/editare-audio-video-timeline-fps-keyframe/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/glosar/en/audio-video-multitrack-keyframe/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/hardware/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/fisiere-so/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/internet-siguranta/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/editoare-text/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/algoritmi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/scratch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/prezentari-slides/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/paint-3d/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/malware-securitate/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/prezentari-slides-2/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/email-neticheta/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/algoritmi-bucle-scratch-1/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/animatie-vr-toontastic-cospaces/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/algoritmi-contor-minecraft-scratch/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_word_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_word_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_audio_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_video_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_cloud_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_gis_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_cpp_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_cpp_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_decision_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_loop_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_stem_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g7_robot_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_calc_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_calc_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_calc_c/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_calc_d/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_web_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_web_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_web_c/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_algo_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_algo_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_algo_c/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_algo_d/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_algo_e/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_robot_a/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.arkyedu.com/cursuri/g8_robot_b/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

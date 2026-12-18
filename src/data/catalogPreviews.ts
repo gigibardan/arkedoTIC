@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 44,
+  blog: 45,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,23 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic",
+    "gradeTagRo": "Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz",
+    "gradeTagEn": "“What Is X?” Encyclopedia · Grades 5–8, High School & Quiz",
+    "ro": {
+      "slug": "ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu",
+      "categoryLabel": "AI & Fundamente TIC",
+      "breadcrumbLabel": "Ce este X? Ghid Complet TIC",
+      "metaDescription": "Ce este un algoritm, o adresă IP, DNS, HTTPS, IoT, SQL, API sau un LLM? 63 definiții „Ce este X?” explicate simplu cu exemple reale, cod și quiz interactiv."
+    },
+    "en": {
+      "slug": "what-is-an-algorithm-ip-dns-iot-llm-explained-simply",
+      "categoryLabel": "AI & CS Fundamentals",
+      "breadcrumbLabel": "What Is X? Full CS Guide",
+      "metaDescription": "What is an algorithm, IP address, DNS, HTTPS, IoT, SQL, API, or LLM? 63 \"What is X?\" computer science definitions explained simply with examples and quiz."
+    }
+  },
   {
     "id": "vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio",
     "gradeTagRo": "Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS",
@@ -156,23 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "Coding & Data",
       "breadcrumbLabel": "SQL & Relational Databases",
       "metaDescription": "Learn SQL step by step with school database examples: tables, Primary vs Foreign Keys, SELECT, WHERE, ORDER BY, COUNT/AVG, INNER JOIN, and preventing SQL Injection."
-    }
-  },
-  {
-    "id": "ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu",
-    "gradeTagRo": "Clasele V–VIII · OJI & Admitere",
-    "gradeTagEn": "Grades 5–8 · Olympiad Roadmap",
-    "ro": {
-      "slug": "ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu",
-      "categoryLabel": "Ghid Părinți & Profesori",
-      "breadcrumbLabel": "Plan Admitere Mate-Info & OJI / TIC",
-      "metaDescription": "Cum pregătești eficient Olimpiada de Informatică (OJI), Olimpiada TIC și admiterea la liceu Matematică-Informatică din clasa a V-a până în a VIII-a: diferența OJI vs OTIC, rutină săptămânală și resurse 0 lei."
-    },
-    "en": {
-      "slug": "middle-school-cs-olympiad-high-school-admissions-study-roadmap",
-      "categoryLabel": "Parents & Teachers",
-      "breadcrumbLabel": "CS Olympiad & HS Prep Roadmap",
-      "metaDescription": "Structured study plan for Grades 5–8 coding olympiads and top CS high school tracks: competitive C++ vs practical ICT olympiad, 3-hour weekly routine, contest strategy, and free browser labs."
     }
   }
 ];

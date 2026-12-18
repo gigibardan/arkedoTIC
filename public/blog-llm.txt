@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (44 Articole Bilingve — 88 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (45 Articole Bilingve — 90 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 44 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 45 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -12,7 +12,7 @@
 
 ## 1. Index Tematic pe Categorii
 
-### AI & Competențe / AI & Literacy (7)
+### AI & Competențe / AI & Literacy (8)
 - [AI & ChatGPT la școală](https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/) · [EN: AI & ChatGPT at School](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/) (Clasele V–VIII)
 - [LLM: Tokeni & Halucinații AI](https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/) · [EN: LLMs: Tokens & Hallucinations](https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/) (Clasele VI–VIII · Profesori)
 - [Agenți AI, RAG & Cariere 2026–2030](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) · [EN: AI Agents, RAG & Future Careers](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/) (Clasele VII–VIII · Viitor)
@@ -20,6 +20,7 @@
 - [Git & GitHub + GitHub Pages](https://www.arkyedu.com/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/) · [EN: Git & GitHub + Pages Hosting](https://www.arkyedu.com/blog/en/git-github-for-students-commits-branches-github-pages-guide/) (Clasele VII–VIII · Git & GitHub)
 - [Prompt Engineering pentru Școală](https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/) · [EN: Prompt Engineering for School](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/) (Clasele V–VIII & Profesori · Prompting AI)
 - [Avengers: Doomsday & CS](https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/) · [EN: Avengers: Doomsday & CS](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/) (Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming)
+- [Ce este X? Ghid Complet TIC](https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/) · [EN: What Is X? Full CS Guide](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/) (Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz)
 
 ### C++ & Algoritmi / C++ & Algorithms (10)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
@@ -70,7 +71,7 @@
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (44 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (45 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -687,3 +688,17 @@
   - *Ce jocuri de pe ArkyEdu folosesc exact aceste tehnici de ritm, Obby și Tower Defense?* → Poți testa practic toate aceste mecanici în Cyber Dash: Beat Wave (/arcade/cyber-dash-beat-wave/ — Geometry Dash × Roblox Obby la 116–160 BPM), Cyber Pulse Dash (/arcade/cyber-pulse-dash/ — Porți Boolene în zbor) și Nexus Defense TD (/arcade/nexus-defense-td/ — Tower Defense cu Regex și 5 turele).
   - *Mai are rost să învăț C++, JavaScript sau Scratch dacă AI-ul scrie cod prin Vibe Coding?* → Da, mai mult ca oricând! AI-ul greșește subtil la fizica cadrelor, la bucle infinite sau la optimizări O(n²) vs O(n). Elevii care înțeleg variabilele, vectorii, coliziunile și complexitatea devin „regizorii tehnici” care pot repara și lansa orice joc în câteva minute.
   - *De ce folosesc jocurile Tower Defense formula dx*dx + dy*dy <= R*R în loc de Math.sqrt()?* → Calcularea radicalului (Math.sqrt) pentru zeci de turele și sute de inamici de 60 de ori pe secundă consumă inutil procesorul. Comparând pătratul distanței cu pătratul razei obții exact același rezultat geometric mult mai rapid!
+
+### 45. Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? Ghid Complet „Ce este X?” Explicat Simplu cu Exemple
+- **EN Title**: What Is an Algorithm, IP, DNS, HTTPS, IoT, SQL, API & LLM? Complete “What Is X?” CS Guide with Examples
+- **URL RO**: https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/
+- **URL EN**: https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/
+- **Categorie & Nivel**: AI & Fundamente TIC | Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz | 16 min citire
+- **Răspuns Rapid (TL;DR RO)**: Un algoritm este o secvență finită de pași clari pentru a rezolva o problemă (precum GPS-ul); o adresă IP este adresa numerică unică a dispozitivului în rețea, tradusă din nume de site prin DNS; HTTPS criptează traficul pe web; IoT conectează obiecte fizice cu senzori la Internet; SQL interoghează baze de date; un API leagă două aplicații prin JSON; iar un LLM este un model AI antrenat pe texte și cod care prezice tokeni și poate folosi RAG (căutare în surse reale) pentru a evita halucinațiile.
+- **Quick Answer (TL;DR EN)**: An algorithm is a finite sequence of clear steps to solve a problem (like GPS routing); an IP address is a device’s unique network identifier translated from domain names by DNS; HTTPS encrypts web traffic over port 443; IoT connects everyday sensor-equipped gadgets online; SQL queries structured tables; an API exchanges JSON data between apps; and an LLM is an AI trained on text and code that predicts tokens and uses RAG (live retrieval) to prevent hallucinations.
+- **Cuprins Capitole RO**: 1. Algoritmi & Programare: Ce este un Algoritm, Variabilă, if-else, Recursivitate, Big-O & Compilator? · 2. Internet & Web: Ce este o Adresă IP, DNS, URL, HTTPS, Ping, Firewall, VPN, API & JSON? · 3. Hardware & Arhitectură: Ce este CPU, GPU, RAM, Cache L1/L2/L3, SSD, Sistem Binar, Unicode & Qubit? · 4. Securitate Cibernetică: Ce este Phishing, Inginerie Socială, 2FA, Ransomware, Hashing, Zero-Day & SQL Injection? · 5. AI & Viitor: Ce este AI, Machine Learning, Rețea Neurală, LLM, Token, Prompt Engineering, Halucinație & RAG? · 6. IoT, Cloud & Dezvoltare Software: Ce este IoT, Cloud vs Edge Computing, Docker, Git & SQL? · 7. Cum Testezi Toate Cele 63 de Concepte „Ce este X?”: Solo TV Show & Duel 1v1 Live
+- **Checklist**: Diferențe esențiale: Bit vs Byte (1 Byte = 8 Biți), RAM (volatil) vs Cache vs SSD (permanent), CPU vs GPU. | Internet & Web: Adresă IP vs MAC, DNS ca agendă telefonică, HTTPS (Port 443), Ping vs Bandwidth, API & JSON. | Algoritmică: Algoritm, Variabile, Array (index 0), Bucle, Recursivitate cu caz de bază, Big-O `O(log n)` vs `O(n²)`. | AI, Cloud & Cyber: Phishing, 2FA, Hashing vs Criptare, Zero-Day, LLM, Tokeni, Halucinații AI, RAG, IoT, Edge & Git.
+- **Întrebări Cheie (FAQ)**:
+  - *Ce este un algoritm în informatică?* → Un algoritm este o succesiune finită, clară și ordonată de pași care transformă datele de intrare în rezultatul dorit — exact ca o rețetă de gătit sau calculul celei mai scurte rute în Google Maps.
+  - *Ce este o adresă IP și la ce folosește?* → O adresă IP (Internet Protocol, ex. 192.168.1.1 în IPv4) este identificatorul numeric unic al unui dispozitiv conectat la rețea, necesar pentru ca pachetele de date și paginile web să știe exact unde să ajungă.
+  - *Ce este DNS-ul pe Internet?* → DNS (Domain Name System) este „agenda telefonică” a Internetului care traduce automat numele de domeniu ușor de reținut (ex. arkyedu.com) în adresa IP numerică a serverului.

@@ -442,7 +442,7 @@ export const GLOSSARY_TERMS_PART_3: GlossaryTerm[] = [
     gradeTagEn: 'Grades 6–8',
     relatedModuleId: 'g7_cloud_a',
     relatedMissionId: 'g7_cloud_a',
-    relatedBlogIds: ['ai-chatgpt-scoala-gimnaziu'],
+    relatedBlogIds: ['ai-chatgpt-scoala-gimnaziu', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['prompt-engineering-rccl', 'cloud-computing-collaboration', 'cyberbullying-119'],
     ro: {
       slug: 'inteligenta-artificiala-llm-halucinatii',

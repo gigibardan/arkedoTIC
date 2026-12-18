@@ -105,7 +105,7 @@ Hub Dueluri RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 6. Blog & Ghiduri Practice TIC (44 Subiecte Ample — 88 Pagini Bilingve RO & EN)
+## 6. Blog & Ghiduri Practice TIC (45 Subiecte Ample — 90 Pagini Bilingve RO & EN)
 Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/en/ (EN) · Index RAG Markdown: https://www.arkyedu.com/blog-llm.txt · Feed RSS: https://www.arkyedu.com/rss.xml
 
 1. **AI & ChatGPT la școală fără plagiat (Metoda R.C.C.L.)** — https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/ ([EN](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/))
@@ -152,6 +152,7 @@ Index Blog: https://www.arkyedu.com/blog/ (RO) · https://www.arkyedu.com/blog/e
 42. **Modelare & Imprimare 3D pentru Școală (Tinkercad, `.STL`, Infill, Supports & Carcase Arduino)** — https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/ ([EN](https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/))
 43. **Avengers: Doomsday (2026), Battleworld & Informatica (Grafuri, Căutare Binară `O(log n)`, Raycasting 2D, AES-256 & DDoS)** — https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/ ([EN](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/))
 44. **Vibe Coding, Roblox Obby & Geometry Dash (Jocuri 2D cu AI, 60 FPS Delta Time, AABB & Web Audio BPM)** — https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/ ([EN](https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/))
+45. **Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? (Enciclopedia „Ce este X?” cu 63 Definiții & Exemple)** — https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/ ([EN](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/))
 
 ---
 

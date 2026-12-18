@@ -12,7 +12,7 @@ export const GLOSSARY_TERMS_PART_1: GlossaryTerm[] = [
     gradeTagEn: 'Grade 5',
     relatedModuleId: 'hardware',
     relatedMissionId: 'hardware',
-    relatedBlogIds: ['alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente'],
+    relatedBlogIds: ['alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['ram-memory', 'ssd-vs-hdd', 'bit-and-byte'],
     ro: {
       slug: 'procesor-cpu',
@@ -600,7 +600,7 @@ export const GLOSSARY_TERMS_PART_1: GlossaryTerm[] = [
     gradeTagEn: 'Grades 5–8',
     relatedModuleId: 'algoritmi',
     relatedMissionId: 'algo1',
-    relatedBlogIds: ['erori-cpp-gimnaziu-if-while-algoritmi-cifre', 'scratch-3-incepatori-coordonate-bucle-variabile-primul-joc'],
+    relatedBlogIds: ['erori-cpp-gimnaziu-if-while-algoritmi-cifre', 'scratch-3-incepatori-coordonate-bucle-variabile-primul-joc', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['variable-data-types', 'if-else-switch', 'three-cups-swap'],
     ro: {
       slug: 'algoritm-proprietati',

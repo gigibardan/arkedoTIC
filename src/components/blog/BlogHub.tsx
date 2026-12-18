@@ -117,6 +117,14 @@ export const BlogHub: React.FC<BlogHubProps> = ({
       e.preventDefault();
       sounds.playClick();
       onNavigateToView(link.targetView);
+      return;
+    }
+    if (link.url.startsWith('/')) {
+      e.preventDefault();
+      sounds.playClick();
+      window.history.pushState({}, '', link.url);
+      window.dispatchEvent(new Event('arky_url_change'));
+      forceScrollToTop();
     }
   };
 

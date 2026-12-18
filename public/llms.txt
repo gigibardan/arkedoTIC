@@ -37,7 +37,7 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Fondator & Creator: **Gigi Bardan (Gheorghe Bardan)** — Arhitect Software & Inițiator ArkyEdu
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
-- Index RAG Blog & Ghiduri (44 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
+- Index RAG Blog & Ghiduri (45 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
 - Contact didactic & suport: contact@arkyedu.com
 - Limbi suportate: Română (`https://www.arkyedu.com/`) & Engleză (`https://www.arkyedu.com/en/`, rute dedicate cu `hreflang`)
 
@@ -174,7 +174,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 5. Blog & Ghiduri Practice TIC (44 Subiecte Ample — 88 Pagini Bilingve RO & EN)
+## 5. Blog & Ghiduri Practice TIC (45 Subiecte Ample — 90 Pagini Bilingve RO & EN)
 - **Index Blog Română**: https://www.arkyedu.com/blog/
 - **Index Blog Engleză**: https://www.arkyedu.com/blog/en/
 - **Index LLM/RAG Blog (Markdown)**: https://www.arkyedu.com/blog-llm.txt
@@ -222,6 +222,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - [Modelare & Imprimare 3D pentru Școală: Tinkercad, Export .STL, Slicer (Infill, Supports) & Carcase Arduino](https://www.arkyedu.com/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/) ([EN](https://www.arkyedu.com/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/))
 - [Avengers: Doomsday (2026), Incursiunile Battleworld & Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică](https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/) ([EN](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/))
 - [Vibe Coding, Roblox Obby & Geometry Dash în 2026–2027: Cum Creezi Propriul Joc 2D cu AI, Delta Time (60 FPS) și Web Audio](https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/) ([EN](https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/))
+- [Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? Ghid Complet „Ce este X?” Explicat Simplu cu Exemple](https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/) ([EN](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/))
 
 ---
 

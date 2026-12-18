@@ -2953,7 +2953,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary (44)' : 'Glosar (44)'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (38)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${alternateLangUrl}" class="lang-pill" title="${escapeHtmlText(other.title)}">${isEn ? 'RO' : 'EN'}</a>
@@ -6963,6 +6963,9 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${isEn ? 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' : 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/'}" class="btn-secondary">
           <span>⚔️ ${isEn ? 'Challenge Friend 1v1 or AI Bot →' : 'Provoacă un Coleg 1v1 sau AI Bot →'}</span>
         </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/' : 'https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/'}" class="btn-secondary">
+          <span>📖 ${isEn ? 'Full Study Guide: What Is Algorithm / IP / IoT / LLM? →' : 'Ghid Complet: Ce este Algoritm / IP / IoT / LLM? →'}</span>
+        </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
           <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
         </a>
@@ -7017,6 +7020,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     '',
     '- Pagină oficială Română: https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
     '- Official English Page: https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/',
+    '- Ghid enciclopedic Blog RO: https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/',
+    '- Complete Blog Guide EN: https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/',
     '- Lansare directă joc (RO): https://www.arkyedu.com/?game=what_is_millionaire',
     '- Direct Launch (EN): https://www.arkyedu.com/?game=what_is_millionaire&lang=en',
     '',
@@ -7216,6 +7221,9 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' : 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/'}" class="btn-secondary">
           <span>💰 ${isEn ? 'Play Solo 15-Step Ladder (63 Qs) →' : 'Joacă Versiunea Solo Arcade (63 Întrebări) →'}</span>
         </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/' : 'https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/'}" class="btn-secondary">
+          <span>📖 ${isEn ? 'Read Complete "What Is X?" Study Guide →' : 'Citește Ghidul Complet „Ce este X?” →'}</span>
+        </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Tech Millionaire 1v1 Duel Arena preview' : 'Milionarul TIC 1v1 Arena Duel previzualizare')}" class="hero-cover" loading="eager">
     </section>
@@ -7295,6 +7303,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     '- Lansare directă Duel 1v1 (RO): https://www.arkyedu.com/?mode=what_is_millionaire_duel',
     '- Direct 1v1 Launch (EN): https://www.arkyedu.com/?mode=what_is_millionaire_duel&lang=en',
     '- Versiune Solo Arcade (63 întrebări): https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
+    '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/',
+    '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/',
     '',
     '## 1. Mecanici 1v1 & Sabotaje Live',
     '- **Pachet Comun de 12 Întrebări**: Sincronizat prin Cloud Firestore în camere cu cod din 4 caractere sau contra **Cyber-Bot Milionar**.',

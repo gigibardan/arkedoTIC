@@ -13,6 +13,7 @@ import { BLOG_BATCH_11 } from './batch11';
 import { BLOG_BATCH_12 } from './batch12';
 import { BLOG_BATCH_13 } from './batch13';
 import { BLOG_BATCH_14 } from './batch14';
+import { BLOG_BATCH_15 } from './batch15';
 
 export type {
   BlogArticle,
@@ -41,6 +42,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ...BLOG_BATCH_12,
   ...BLOG_BATCH_13,
   ...BLOG_BATCH_14,
+  ...BLOG_BATCH_15,
 ];
 
 export const BLOG_CATEGORIES: { id: BlogCategoryId | 'all'; labelRo: string; labelEn: string }[] = [
