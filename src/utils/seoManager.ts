@@ -248,7 +248,54 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'what_is_millionaire') {
+    if (arcadeGame === 'real_or_ai') {
+      title = isEn
+        ? 'Real or AI? Deepfake, C2PA & SynthID Lab | ArkyEdu'
+        : 'Real sau AI? Detectiv Deepfake, C2PA & SynthID | ArkyEdu';
+      description = isEn
+        ? 'Play Real or AI? free! Audit 30 cases across images, LLM text, hallucinated code, voice spectrograms, phishing scams & EU AI Act Art. 50 rules with C2PA & SynthID tools.'
+        : 'Joacă Real sau AI? gratuit! Investighează 30 de cazuri: imagini cu lupă 2×, text LLM, cod halucinat, spectrograme vocale, phishing și standarde C2PA, SynthID & EU AI Act.';
+      hreflangRoUrl = `${BASE_URL}/arcade/real-sau-ai/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/real-sau-ai/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: isEn ? 'Real or AI? Forensic Media Lab' : 'Real sau AI? Laborator Forensic',
+            alternateName: [
+              'Joc Real sau AI Romania',
+              'Deepfake detector game C2PA SynthID',
+              'EU AI Act Article 50 quiz game',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-real-or-ai.jpg`,
+            genre: ['Educational', 'Quiz', 'Forensic Simulation', 'Arcade'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (39 Games)' : 'Arcade (39 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: isEn ? 'Real or AI? Forensic Lab' : 'Real sau AI? Laborator Forensic', item: canonicalUrl },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'what_is_millionaire') {
       title = isEn
         ? 'Tech Millionaire: What Is X? — 63 CS Quiz Questions | ArkyEdu'
         : 'Milionarul TIC: Ce este X? — Quiz 63 Întrebări Explicate | ArkyEdu';
@@ -824,7 +871,75 @@ export async function updateDynamicSeo(
       };
     }
   } else if (view === 'duel') {
-    if (duelMode === 'what_is_millionaire_duel') {
+    if (duelMode === 'real_or_ai_duel') {
+      title = isEn
+        ? 'Real or AI? 1v1: Forensic Media Duel & Bot | ArkyEdu'
+        : 'Real sau AI? 1v1: Duelul Forensic Live & Bot | ArkyEdu';
+      description = isEn
+        ? 'Play Real or AI? 1v1 free! Challenge classmates or Cyber-Bots on 10 shared cases with +75 First-Strike, EMP sabotages & C2PA checks.'
+        : 'Joacă Real sau AI? 1v1 gratis! 10 probe comune live sau vs Cyber-Bot cu +75 First-Strike, sabotaje EMP, Firewall & scor echitabil.';
+      hreflangRoUrl = `${BASE_URL}/duel/real-sau-ai-1v1/`;
+      hreflangEnUrl = `${BASE_URL}/duel/real-sau-ai-1v1/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            name: isEn ? 'Real or AI? 1v1: Forensic Media Duel' : 'Real sau AI? 1v1: Duelul Forensic',
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-real-or-ai-duel.jpg`,
+            genre: ['Multiplayer 1v1', 'Educational', 'Cybersecurity', 'Quiz'],
+            playMode: ['MultiPlayer', 'SinglePlayer'],
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'Game',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'Quiz',
+            name: isEn
+              ? '10-Case Real or AI? 1v1 Forensic Verification Duel'
+              : 'Duel Forensic 1v1 de 10 Probe Real sau AI?',
+            about: ['Deepfake Detection', 'C2PA Content Credentials', 'SynthID', 'EU AI Act Article 50', 'Phishing Safety'],
+            educationalLevel: 'Grades 5-8',
+            inLanguage: ['ro', 'en'],
+            isAccessibleForFree: true,
+            numberOfQuestions: 10,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Duel 1v1' : 'Duel 1v1', item: isEn ? `${BASE_URL}/duel/en/` : `${BASE_URL}/duel/` },
+              { '@type': 'ListItem', position: 3, name: isEn ? 'Real or AI? 1v1' : 'Real sau AI? 1v1', item: canonicalUrl },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: isEn
+                  ? 'How does Real or AI? 1v1 ensure fair scoring against classmates or bots?'
+                  : 'Cum garantează Real sau AI? 1v1 un punctaj echitabil contra colegilor sau Cyber-Botului?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: isEn
+                    ? 'Both players receive the exact same 10-case forensic deck (4 Tier 1, 3 Tier 2, 3 Tier 3, at least 2 visual cases). Tie-breakers compare Score, Accuracy, and average response time, while leaderboard XP is capped at 1,000 XP per duel.'
+                    : 'Ambii jucători primesc exact același set de 10 probe comune (4 Tier 1, 3 Tier 2, 3 Tier 3, minim 2 vizuale). Departajarea compară Scorul, Acuratețea și timpul mediu, iar XP-ul oficial este plafonat la 1.000 XP pe duel.',
+                },
+              },
+            ],
+          },
+        ],
+      };
+    } else if (duelMode === 'what_is_millionaire_duel') {
       title = isEn
         ? 'Tech Millionaire 1v1: "What Is X?" Live Quiz Duel & AI Bot | ArkyEdu'
         : 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?” Live & AI Bot | ArkyEdu';
@@ -974,7 +1089,9 @@ export async function updateDynamicSeo(
       hreflangEnUrl = `${BASE_URL}/blog/en/${article.en.slug}/`;
       hreflangXDefaultUrl = hreflangRoUrl;
       canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
-      blogArticleSocialImage = getBlogCategoryOgImage(article.category, true);
+      blogArticleSocialImage = article.ogImage
+        ? `${BASE_URL}${article.ogImage.startsWith('/') ? article.ogImage : `/${article.ogImage}`}`
+        : getBlogCategoryOgImage(article.category, true);
       dynamicJsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -1355,8 +1472,12 @@ export async function updateDynamicSeo(
   }
 
   const socialImage =
-    view === 'duel' && duelMode === 'what_is_millionaire_duel'
+    view === 'duel' && duelMode === 'real_or_ai_duel'
+      ? `${BASE_URL}/assets/og-real-or-ai-duel.jpg`
+      : view === 'duel' && duelMode === 'what_is_millionaire_duel'
       ? `${BASE_URL}/assets/og-what-is-millionaire-duel.jpg`
+      : view === 'arcade' && arcadeGame === 'real_or_ai'
+      ? `${BASE_URL}/assets/og-real-or-ai.jpg`
       : view === 'arcade' && arcadeGame === 'what_is_millionaire'
       ? `${BASE_URL}/assets/og-what-is-millionaire.jpg`
       : view === 'arcade' && arcadeGame === 'battleworld_incursion'

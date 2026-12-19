@@ -12,6 +12,10 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Fișe de Lucru, Teste cu Barem 1–10 & OJI (Tipărire A4, RO/EN): https://www.arkyedu.com/fise/
 - Index LLM Fișe, Teste & Bareme (Markdown): https://www.arkyedu.com/fise-llm.txt
 - Universul Vice Leonida (Open-World GTA 6 + Tehnologie TIC, RO/EN): https://www.arkyedu.com/leonida/
+- Real sau AI? Laborator Forensic (30 cazuri deepfake, text LLM, cod halucinat, spectrograme vocale, phishing, C2PA, SynthID & EU AI Act Art. 50, RO/EN): https://www.arkyedu.com/arcade/real-sau-ai/ (EN: https://www.arkyedu.com/arcade/real-sau-ai/en/)
+- Index LLM Real sau AI? Laborator Forensic (Markdown RAG): https://www.arkyedu.com/real-sau-ai-llm.txt
+- Real sau AI? 1v1: Duelul Forensic (10 probe comune live PvP sau 3 Cyber-Boți, +75 First-Strike, pariu 1.8×, sabotaje EMP, Firewall & max 1.000 XP, RO/EN): https://www.arkyedu.com/duel/real-sau-ai-1v1/ (EN: https://www.arkyedu.com/duel/real-sau-ai-1v1/en/)
+- Index LLM Real sau AI? 1v1 Duelul Forensic (Markdown RAG): https://www.arkyedu.com/real-sau-ai-1v1-llm.txt
 - Milionarul TIC: Ce este X? (Quiz Show TV „Vreau să fiu Milionar” cu 63 întrebări „Ce este un algoritm / IP / IoT / LLM / DNS?”, cronometru jos, 4 ajutoare, Enciclopedie & Cloud Save, RO/EN): https://www.arkyedu.com/arcade/ce-este-milionar-tic/ (EN: https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/)
 - Index LLM Milionarul TIC: Ce este X? (Markdown RAG): https://www.arkyedu.com/ce-este-milionar-tic-llm.txt
 - Battleworld: Doomsday Incursion (Joc Avengers: Doomsday Dec 2026 — Echipă 3 Eroi, 5 Sectoare + Endless, H.E.R.B.I.E. Tech Override, RO/EN): https://www.arkyedu.com/arcade/battleworld-incursion/ (EN: https://www.arkyedu.com/arcade/battleworld-incursion/en/)
@@ -37,7 +41,7 @@ Platforma oferă educație tehnologică de performanță **100% GRATUIT (0 Lei)*
 - Fondator & Creator: **Gigi Bardan (Gheorghe Bardan)** — Arhitect Software & Inițiator ArkyEdu
 - Sitemap XML complet: https://www.arkyedu.com/sitemap.xml
 - Documentație tehnică exhaustivă LLM: https://www.arkyedu.com/llms-full.txt
-- Index RAG Blog & Ghiduri (45 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
+- Index RAG Blog & Ghiduri (46 Articole RO/EN): https://www.arkyedu.com/blog-llm.txt
 - Contact didactic & suport: contact@arkyedu.com
 - Limbi suportate: Română (`https://www.arkyedu.com/`) & Engleză (`https://www.arkyedu.com/en/`, rute dedicate cu `hreflang`)
 
@@ -111,9 +115,10 @@ Toate cele 40 de module didactice includ sinteză teoretică, obiective curricul
 
 ---
 
-## 2. Arcade Didactic TIC (38 Mini-jocuri Quiz TV, Multiverse Action-RPG, Rhythm Obby, Tower Defense & Clicker)
+## 2. Arcade Didactic TIC (39 Mini-jocuri Forensic AI, Quiz TV, Multiverse Action-RPG, Rhythm Obby, Tower Defense & Clicker)
 Hub dedicat RO: https://www.arkyedu.com/arcade/ · EN: https://www.arkyedu.com/arcade/en/ · Hub Univers GTA 6 Leonida: https://www.arkyedu.com/leonida/ (EN: https://www.arkyedu.com/leonida/en/ · Markdown RAG: https://www.arkyedu.com/leonida-llm.txt)
 
+000D. **Real sau AI? Laborator Forensic** ([Pagină dedicată RO](https://www.arkyedu.com/arcade/real-sau-ai/) · [EN](https://www.arkyedu.com/arcade/real-sau-ai/en/) · [Markdown RAG](https://www.arkyedu.com/real-sau-ai-llm.txt)) — Investigație forensic interactivă cu 30 de cazuri reale din 6 categorii (*Imagini & Deepfake cu lupă 2×*, *Text & Stilometrie LLM*, *Cod & Halucinații AI / Slopsquatting*, *Audio & Voce Clonată cu spectrogramă Canvas 2D*, *Phishing & Mesaje Viral*, *Proveniență 2026: C2PA Content Credentials, Google SynthID & EU AI Act Art. 50*). Include mod Dosar (12 cazuri), Blitz 60s, Antrenament pe Categorie, trusă forensic cu 3 unelte, pariu de încredere 2×, Cloud Save Firestore și scor echitabil max 3.000 XP.
 000C. **Milionarul TIC: Ce este X?** ([Pagină dedicată RO](https://www.arkyedu.com/arcade/ce-este-milionar-tic/) · [EN](https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/) · [Markdown RAG](https://www.arkyedu.com/ce-este-milionar-tic-llm.txt)) — Joc tip „Vreau să fiu Milionar” cu 63 de întrebări esențiale *„Ce este un algoritm?”, „Ce este un IP?”, „Ce este IoT?”, „Ce este un LLM?”* pe 3 praguri de dificultate progresive, randomizare anti-repetare, 4 variante (A–D), cronometru live în josul ecranului, 4 ajutoare (`50:50`, `Sondajul Clasei`, `Indiciu Arky AI`, `Schimbă Întrebarea`), explicație simplă și exemplu concret după FIECARE răspuns (corect sau greșit), Enciclopedie deblocabilă 63/63, salvare Cloud Firestore și scor echitabil max 3.000 XP.
 000B. **Battleworld: Doomsday Incursion** ([Pagină dedicată RO](https://www.arkyedu.com/arcade/battleworld-incursion/) · [EN](https://www.arkyedu.com/arcade/battleworld-incursion/en/) · [Markdown RAG](https://www.arkyedu.com/battleworld-incursion-llm.txt)) — Joc de acțiune-strategie multiversală inspirat din *Avengers: Doomsday* (Decembrie 2026): comandă o echipă dinamică de 3 eroi (`Reed-828`, `Gambit-X`, `Sentinel Wing`, `Cyclops-Prime`, `Torch-828`, `Gladiator-616`) cu 4 sinergii de echipă, apără 5 sectoare Battleworld (*Turnul Baxter Earth-828*, *Seiful Cerebro Earth-10005*, *TVA Loom*, *Castelul Doomstadt*, *Patchwork Battleworld*) + mod Endless, închide breșe temporale, rezolvă provocări TIC prin *H.E.R.B.I.E. Tech Override* ca să spargi scuturile boșilor (`Victor Prime`, `God-Emperor Victor`), salvare Cloud Firestore și scor echitabil max 3.000 XP.
 000A. **Cyber Dash: Beat Wave** ([Pagină dedicată RO](https://www.arkyedu.com/arcade/cyber-dash-beat-wave/) · [EN](https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/) · [Markdown RAG](https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt)) — Rhythm & Gravity Dash în stil Geometry Dash × Roblox Obby: gameplay ultra-rapid cu un singur tap sincronizat pe beat Web Audio (116–160 BPM), 6 nivele progresive + Endless Obby, 5 vehicule (`Cube`, `Ship`, `Wave 45°`, `Gravity Ball`, `UFO`), portaluri de gravitație inversă, platforme glitch Obby, lasere oscilante, Practice Mode, 3 pachete Synth Audio, Quiz TIC Beat Vault, salvare Cloud Firestore și scor echitabil max 3.000 XP.
@@ -157,6 +162,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 - Sincronizare live prin Firebase Firestore (camere cu cod din 4 caractere) + mod de antrenament cu **AI Cyber-Bot**.
 - Moduri emblematice:
+  0A. **Real sau AI? 1v1: Duelul Forensic** ([Pagină dedicată RO](https://www.arkyedu.com/duel/real-sau-ai-1v1/) · [EN](https://www.arkyedu.com/duel/real-sau-ai-1v1/en/) · [RAG](https://www.arkyedu.com/real-sau-ai-1v1-llm.txt)): Duel cap la cap pe 10 probe comune din 6 categorii forensic (imagini 2×, audio, text LLM, cod, phishing & C2PA 2026) în Cloud PvP sau vs 3 Cyber-Boți, cu **First-Strike (+75)**, **Pariu 1.8×**, **Mască Redactată**, **Blitz -4s**, **Bruiaj C2PA**, **Scut Firewall** și XP echitabil plafonat la 1.000 XP.
   0. **Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?”** ([Pagină dedicată RO](https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/) · [EN](https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/) · [RAG](https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt)): Duel cap la cap pe același set de 12 întrebări căutate (*„Ce este un algoritm / IP / DNS / IoT / LLM?”*) cu bonus **First-Strike (+50)**, bară **Tug-of-War**, **Blitz -4s**, **Static Blur** (2 Decrypt taps), **Mix A–D**, explicații simple după fiecare rundă, **50:50**, **Scut Anti-Sabotaj** și XP echitabil plafonat la 1.000 XP.
   1. **Vice Leonida 1v1 (GTA 6 Cyber-Heist Showdown)** ([Pagină dedicată](https://www.arkyedu.com/duel/vice-leonida-1v1/)): Cursă competitivă până la 2.500 puncte Vault în Vice Beach cu Lucia & Jason, Boost Gates TIC și 4 sabotaje live (Drone 3★, Glitch, Throttle, Firewall Lock).
   2. **Cyber Battleship 1v1**: Bătălie navală tactică 10×10 cu 5 nave, Mine EMP, Railgun, Sonar 3×3, Bombă Cluster +, Torpile H/V și Nano-Reparație cu Scut.
@@ -174,7 +180,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 
 ---
 
-## 5. Blog & Ghiduri Practice TIC (45 Subiecte Ample — 90 Pagini Bilingve RO & EN)
+## 5. Blog & Ghiduri Practice TIC (46 Subiecte Ample — 92 Pagini Bilingve RO & EN)
 - **Index Blog Română**: https://www.arkyedu.com/blog/
 - **Index Blog Engleză**: https://www.arkyedu.com/blog/en/
 - **Index LLM/RAG Blog (Markdown)**: https://www.arkyedu.com/blog-llm.txt
@@ -223,6 +229,7 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - [Avengers: Doomsday (2026), Incursiunile Battleworld & Informatica: Grafuri, Raycasting 2D, Criptografie și Securitate Cibernetică](https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/) ([EN](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/))
 - [Vibe Coding, Roblox Obby & Geometry Dash în 2026–2027: Cum Creezi Propriul Joc 2D cu AI, Delta Time (60 FPS) și Web Audio](https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/) ([EN](https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/))
 - [Ce este un Algoritm, IP, DNS, HTTPS, IoT, SQL, API sau LLM? Ghid Complet „Ce este X?” Explicat Simplu cu Exemple](https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/) ([EN](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/))
+- [Real sau AI în 2026? Ghid Complet Forensic: Deepfake, C2PA, SynthID, EU AI Act Art. 50 & Protocol SIFT](https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/) ([EN](https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/))
 
 ---
 

@@ -1,0 +1,31 @@
+# Real sau AI? 1v1: Duelul Forensic — Live Cloud PvP & 3 Cyber-Boți
+
+> Documentație RAG oficială ArkyEdu pentru duelul 1v1 „Real sau AI? Duelul Forensic”. Ambii adversari primesc exact același set aleatoriu de 10 probe (4 Tier 1 + 3 Tier 2 + 3 Tier 3, minim 2 vizuale) din cele 30 de cazuri forensic.
+
+- Pagină oficială Română: https://www.arkyedu.com/duel/real-sau-ai-1v1/
+- Official English Page: https://www.arkyedu.com/duel/real-sau-ai-1v1/en/
+- Lansare directă Duel 1v1 (RO): https://www.arkyedu.com/?mode=real_or_ai_duel
+- Direct 1v1 Launch (EN): https://www.arkyedu.com/?mode=real_or_ai_duel&lang=en
+- Versiune Solo Laborator (30 cazuri): https://www.arkyedu.com/arcade/real-sau-ai/
+- Ghid complet Blog (RO): https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/
+- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/
+
+## 1. Mecanici Competitive & Punctaj Echitabil
+- **Pachet Comun de 10 Probe**: Sincronizat în Cloud Firestore (cod cameră 4 caractere) sau contra **Junior OSINT**, **Analyst C2PA** și **Chief Forensic**.
+- **First-Strike (+75 pts)**, **Pariu Încredere 1.8×** (-90 la greșeală, prag minim 0), **Bară Live Credibilitate (Tug-of-War)**.
+- **Sabotaje EMP**: `Redacted Mask` (2 tap-uri Decrypt), `Blitz -4s`, `Metadata Jam` + **1× Scut Firewall**.
+- **Departajare & Plafon Echitabil**: Scor → Acuratețe → Timp mediu (ms); XP maxim **1.000 XP** per duel.
+
+## 2. Exemple de Probe Forensic
+- **Cafenea ploioasă, fotografie alb-negru / Rainy cafe, black-and-white photograph** (Tier 1, visual): Autentic (Referință documentară) (C2PA 2.x)
+- **Portret luminos de barista la tejghea / Warm portrait of a cafe barista** (Tier 1, visual): Generat cu AI (Sintetic) (EU AI Act Art. 50)
+- **Banc de lucru cu microcontroler și fire / Electronics workbench with microcontroller** (Tier 2, visual): Autentic (C2PA eliminat de compresie) (Capcana Metadata)
+- **Bibliotecă aurie cu scări în spirală / Golden grand library with spiral stairs** (Tier 2, visual): Generat cu AI (Arhitectură sintetică) (Google SynthID)
+- **Trecere de pietoni noaptea după ploaie / Rainy night city crosswalk** (Tier 3, visual): Generat cu AI (Nocturn stilizat) (Apărare Multistrat)
+- **Eseu despre rolul algoritmilor în școală / Essay paragraph on algorithms in education** (Tier 1, text): Generat cu AI (Stil generic LLM) (SynthID Text)
+- **Notiță după ora de informatică / Quick reflection after CS class** (Tier 1, text): Autentic (Text uman real) (Regulă Stilometrică)
+- **Știre scurtă cu „date tehnice” inventate / Short tech blurb with suspiciously neat stats** (Tier 2, text): Generat cu AI (Sursă halucinată) (EU AI Act Art. 50)
+- **Notă de versiune (Changelog) open-source / Open-source release changelog note** (Tier 2, text): Autentic (Changelog uman real) (Gândire Critică)
+- **Recenzie de produs „impecabilă” / Suspiciously balanced product review** (Tier 3, text): Generat cu AI (Recenzie sintetică) (Protecția Consumatorului)
+- **Funcție JavaScript de sortare array / JavaScript array sorting helper** (Tier 1, code): Halucinație AI (API inventat) (Regula de Aur Dev)
+- **Citire JSON în siguranță cu Python / Safe JSON file reading in Python** (Tier 1, code): Autentic (Cod Python valid) (Audit Cod)

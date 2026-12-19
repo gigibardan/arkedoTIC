@@ -31,6 +31,22 @@ export interface ArcadeGameRegistryEntry {
 
 export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
   {
+    scoreKey: 'real_or_ai',
+    controlId: 'real_or_ai',
+    localStorageKey: 'arkyedu_highscore_real_or_ai',
+    icon: '🔍',
+    nameRo: 'Real sau AI? Laborator Forensic',
+    nameEn: 'Real or AI? Forensic Lab',
+    teacherNameRo: 'Real sau AI? (30 Cazuri · C2PA/SynthID)',
+    teacherNameEn: 'Real or AI? (30 Cases · C2PA/SynthID)',
+    badgeRo: 'NOU 🔥',
+    badgeEn: 'NEW 🔥',
+    category: 'cyber',
+    xpCap: 3000,
+    normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
+    suspiciousThreshold: 12000,
+  },
+  {
     scoreKey: 'what_is_millionaire',
     controlId: 'what_is_millionaire',
     localStorageKey: 'arkyedu_highscore_what_is_millionaire',

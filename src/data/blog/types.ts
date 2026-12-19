@@ -71,6 +71,7 @@ export interface BlogArticle {
   publishedAt: string;
   updatedAt: string;
   featured?: boolean;
+  ogImage?: string;
   ro: BlogLangContent;
   en: BlogLangContent;
 }

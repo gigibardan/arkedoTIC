@@ -74,6 +74,7 @@ export interface ArcadeScores {
   cyber_dash_beat_wave?: number;
   battleworld_incursion?: number;
   what_is_millionaire?: number;
+  real_or_ai?: number;
   totalArcade: number;
 }
 
@@ -199,6 +200,7 @@ export interface DuelStats {
   cyberBattleshipWins?: number;
   viceLeonidaWins?: number;
   whatIsMillionaireWins?: number;
+  realOrAiDuelWins?: number;
 }
 
 export type ShopCategory = 'arky_skin' | 'theme' | 'title' | 'avatar_frame';
@@ -517,6 +519,7 @@ export interface StudentProfile {
   cyberDashBeatWaveSave?: CyberDashBeatWaveCloudSave;
   battleworldIncursionSave?: BattleworldIncursionCloudSave;
   whatIsMillionaireSave?: WhatIsMillionaireCloudSave;
+  realOrAiSave?: import('./data/realOrAiData').RealOrAiCloudSave;
   diplomas?: Record<string, StudentDiploma>;
   dailyStreak?: DailyStreakInfo;
   dailyQuests?: DailyQuestState;

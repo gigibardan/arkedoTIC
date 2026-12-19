@@ -513,7 +513,7 @@ export const GLOSSARY_TERMS_PART_2: GlossaryTerm[] = [
     gradeTagEn: 'Grade 8',
     relatedModuleId: 'g8_web_a',
     relatedMissionId: 'g8_web_a',
-    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites'],
+    relatedBlogIds: ['primul-site-web-clasa-8-html5-https-google-sites', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['http-vs-https-ssl', 'file-tree-path', 'rgb-pixel-resolution'],
     ro: {
       slug: 'etichete-html5-semantice',
@@ -797,7 +797,7 @@ export const GLOSSARY_TERMS_PART_2: GlossaryTerm[] = [
     gradeTagEn: 'Grades 6–8',
     relatedModuleId: 'malware-securitate',
     relatedMissionId: 'g6_malware',
-    relatedBlogIds: ['siguranta-copii-tiktok-roblox-discord-phishing-2fa'],
+    relatedBlogIds: ['siguranta-copii-tiktok-roblox-discord-phishing-2fa', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['phishing-social-engineering', 'file-extension', 'two-factor-auth-2fa'],
     ro: {
       slug: 'malware-troian-ransomware',

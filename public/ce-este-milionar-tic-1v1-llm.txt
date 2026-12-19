@@ -9,6 +9,8 @@
 - Versiune Solo Arcade (63 întrebări): https://www.arkyedu.com/arcade/ce-este-milionar-tic/
 - Ghid complet Blog (RO): https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/
 - Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/
+- Ghid complet Blog (RO): https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/
+- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/
 
 ## 1. Mecanici 1v1 & Sabotaje Live
 - **Pachet Comun de 12 Întrebări**: Sincronizat prin Cloud Firestore în camere cu cod din 4 caractere sau contra **Cyber-Bot Milionar**.

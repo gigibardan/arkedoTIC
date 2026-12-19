@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (45 Articole Bilingve — 90 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (46 Articole Bilingve — 92 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 45 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 46 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -12,7 +12,7 @@
 
 ## 1. Index Tematic pe Categorii
 
-### AI & Competențe / AI & Literacy (8)
+### AI & Competențe / AI & Literacy (9)
 - [AI & ChatGPT la școală](https://www.arkyedu.com/blog/inteligenta-artificiala-chatgpt-scoala-gimnaziu/) · [EN: AI & ChatGPT at School](https://www.arkyedu.com/blog/en/ai-chatgpt-middle-school-homework-guide/) (Clasele V–VIII)
 - [LLM: Tokeni & Halucinații AI](https://www.arkyedu.com/blog/cum-functioneaza-llm-tokeni-softmax-halucinatii-ai-scoala/) · [EN: LLMs: Tokens & Hallucinations](https://www.arkyedu.com/blog/en/how-llms-work-tokens-softmax-ai-hallucinations-school-guide/) (Clasele VI–VIII · Profesori)
 - [Agenți AI, RAG & Cariere 2026–2030](https://www.arkyedu.com/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/) · [EN: AI Agents, RAG & Future Careers](https://www.arkyedu.com/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/) (Clasele VII–VIII · Viitor)
@@ -21,6 +21,7 @@
 - [Prompt Engineering pentru Școală](https://www.arkyedu.com/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/) · [EN: Prompt Engineering for School](https://www.arkyedu.com/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/) (Clasele V–VIII & Profesori · Prompting AI)
 - [Avengers: Doomsday & CS](https://www.arkyedu.com/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/) · [EN: Avengers: Doomsday & CS](https://www.arkyedu.com/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/) (Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming)
 - [Ce este X? Ghid Complet TIC](https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/) · [EN: What Is X? Full CS Guide](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/) (Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz)
+- [Real sau AI? Ghid Forensic 2026](https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/) · [EN: Real or AI? 2026 Forensic Guide](https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/) (Ghid Forensic 2026 · Deepfake, C2PA, SynthID & EU AI Act)
 
 ### C++ & Algoritmi / C++ & Algorithms (10)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
@@ -71,7 +72,7 @@
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (45 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (46 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -702,3 +703,17 @@
   - *Ce este un algoritm în informatică?* → Un algoritm este o succesiune finită, clară și ordonată de pași care transformă datele de intrare în rezultatul dorit — exact ca o rețetă de gătit sau calculul celei mai scurte rute în Google Maps.
   - *Ce este o adresă IP și la ce folosește?* → O adresă IP (Internet Protocol, ex. 192.168.1.1 în IPv4) este identificatorul numeric unic al unui dispozitiv conectat la rețea, necesar pentru ca pachetele de date și paginile web să știe exact unde să ajungă.
   - *Ce este DNS-ul pe Internet?* → DNS (Domain Name System) este „agenda telefonică” a Internetului care traduce automat numele de domeniu ușor de reținut (ex. arkyedu.com) în adresa IP numerică a serverului.
+
+### 46. Real sau AI în 2026? Ghid Complet Forensic: Deepfake, C2PA, SynthID, EU AI Act Art. 50 & Protocol de Verificare
+- **EN Title**: Real or AI in 2026? Complete Forensic Guide: Deepfakes, C2PA, SynthID, EU AI Act Art. 50 & Verification Protocol
+- **URL RO**: https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/
+- **URL EN**: https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/
+- **Categorie & Nivel**: AI & Verificare Media | Ghid Forensic 2026 · Deepfake, C2PA, SynthID & EU AI Act | 18 min citire
+- **Răspuns Rapid (TL;DR RO)**: În 2026 nu există un singur detector infailibil care să decidă „Real sau AI”. Verificarea corectă combină 4 straturi: (1) semnale de proveniență (semnătura criptografică C2PA / Content Credentials, watermark-ul Google SynthID și etichetele cerute de EU AI Act Articolul 50, aplicabil din 2 august 2026), (2) analiza fizică și contextuală (umbre, reflexii oculare, linii de perspectivă, artefacte audio, pachete de cod inexistente), (3) citirea laterală din surse independente (metoda SIFT) și (4) regula de aur: absența metadatelor C2PA sau EXIF nu dovedește că o imagine este AI, pentru că rețelele sociale și capturile de ecran le șterg frecvent.
+- **Quick Answer (TL;DR EN)**: In 2026, no single detector can reliably decide “Real or AI.” Sound verification combines 4 layers: (1) provenance signals (cryptographic C2PA / Content Credentials, Google SynthID watermarks, and transparency disclosures under EU AI Act Article 50, applicable from August 2, 2026), (2) physical & contextual forensics (shadows, eye reflections, perspective lines, audio silence floors, hallucinated code packages), (3) lateral reading across independent sources (SIFT), and (4) the golden rule: missing C2PA or EXIF metadata never proves media is AI-generated, because social platforms and screenshots routinely strip it.
+- **Cuprins Capitole RO**: 1. Standardele de Proveniență în 2026: C2PA, Google SynthID, EXIF & EU AI Act Art. 50 · 2. Imagini & Video Deepfake în 2026: Ce să cauți dincolo de „numără degetele” · 3. Text Generat de AI (LLM), Stilometrie & De ce detectoarele automate greșesc · 4. Cod Generat de AI: Halucinații, Bug-uri Subtile & Riscul „Slopsquatting” · 5. Audio Deepfake, Clonare Vocală & Escrocherii Telefonice / WhatsApp · 6. Phishing & Mesaje Virale Asistate de AI (Email, SMS, Discord & Social Media) · 7. Protocolul Forensic în 7 Pași (Metoda SIFT & Verificare 2026) · 8. Cum exersezi gratuit la școală sau acasă (Solo & Duel 1v1)
+- **Checklist**: Am verificat cine a publicat inițial materialul într-un tab separat (citire laterală)? | Am ținut cont că lipsa C2PA sau EXIF pe rețele sociale NU dovedește automat că e AI? | La imagini/video am verificat umbrele, reflexiile oculare, perspectivele și textul mic din fundal? | La texte suspecte am verificat manual citatele, datele, linkurile și cifrele (fără să mă bazez doar pe un detector procentual)? | La cod sugerat de AI am confirmat că fiecare bibliotecă există oficial (risc slopsquatting) și am rulat teste? | La apeluri sau mesaje urgente cu voce familiară am închis și am sunat înapoi pe numărul salvat? | Am ignorat linkurile scurte/suspecte și nu am trimis niciodată parole sau coduri 2FA? | Dacă ceva nu poate fi confirmat din două surse credibile, am ales să NU redistribui?
+- **Întrebări Cheie (FAQ)**:
+  - *Cum îți dai seama dacă o poză este făcută cu AI în 2026?* → Nu te mai baza doar pe numărul de degete. Combină verificarea provenienței (C2PA / SynthID / sursă originală) cu analiza fizică: direcția umbrelor, reflexiile identice din ambele pupile, liniile de perspectivă ale clădirilor, textul mic din fundal și textura pielii sau a părului. Fă și o căutare inversă pentru a vedea contextul original.
+  - *Ce este C2PA (Content Credentials) și de ce lipsește uneori de pe Instagram sau TikTok?* → C2PA este un standard tehnic deschis care atașează o semnătură criptografică fișierelor foto/video/audio, indicând originea și editările. Multe rețele sociale, aplicații de chat (WhatsApp) și capturile de ecran șterg aceste metadate la compresie. Prin urmare, absența C2PA nu dovedește că o imagine este generată cu AI.
+  - *Ce prevede EU AI Act Articolul 50 aplicabil din 2 august 2026?* → Articolul 50 stabilește obligații de transparență în Uniunea Europeană: furnizorii de AI generativ trebuie să marcheze ieșirile sintetice (audio, imagine, video, text) într-un format citibil de mașini și detectabil, iar utilizatorii care publică deepfake-uri sau texte AI de interes public trebuie să indice clar originea artificială, cu excepții legale specifice.

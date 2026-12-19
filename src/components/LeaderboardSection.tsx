@@ -763,6 +763,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     {selectedStudentForDetails.arcadeScores?.what_is_millionaire || 0} pts
                   </span>
                 </div>
+
+                {/* 25. Real sau AI? Laborator Forensic */}
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <span className="text-slate-400">🔍 Real sau AI? (Forensic)</span>
+                  <span className="font-mono font-bold text-teal-300">
+                    {selectedStudentForDetails.arcadeScores?.real_or_ai || 0} pts
+                  </span>
+                </div>
               </div>
 
               <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex justify-between items-center text-xs tabular-nums">

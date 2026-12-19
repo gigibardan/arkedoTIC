@@ -40,7 +40,7 @@ function buildEnglishIndexHtml(roHtml: string): string {
   const enOgDesc =
     '100% free interactive ICT, C++, Scratch, Excel &amp; Arduino robotics platform for kids (Grades 5–8): 40 modules, 38 arcade games &amp; 22+ live 1v1 duels.';
   const enKeywords =
-    'kids coding platform free, ict education grades 5-8, computer science for kids, tech millionaire 1v1 quiz duel, what is an algorithm ip iot, c++ algorithms kids, scratch 3.0 interactive lessons, excel formulas for students, arduino smart home simulator, html5 web design kids, cyber security for students, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, vice leonida gta 6 tech game, cyber battleship 1v1, ArkyEdu';
+    'kids coding platform free, real or ai 1v1 forensic duel, deepfake quiz multiplayer, ict education grades 5-8, computer science for kids, tech millionaire 1v1 quiz duel, what is an algorithm ip iot, c++ algorithms kids, scratch 3.0 interactive lessons, excel formulas for students, arduino smart home simulator, html5 web design kids, cyber security for students, cyber dash beat wave geometry dash roblox obby, cyber pulse dash geometry rhythm game, nexus defense td tower defense, vice leonida gta 6 tech game, cyber battleship 1v1, ArkyEdu';
 
   const enJsonLd = {
     '@context': 'https://schema.org',
@@ -65,16 +65,18 @@ function buildEnglishIndexHtml(roHtml: string): string {
         },
         hasPart: [
           { '@type': 'CollectionPage', name: 'Worksheets & Grading Rubrics 1–10 (16 Sheets)', url: 'https://www.arkyedu.com/fise/en/' },
-          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (45 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
+          { '@type': 'CollectionPage', name: 'ICT & Coding Blog Guides (46 Guides)', url: 'https://www.arkyedu.com/blog/en/' },
           { '@type': 'DefinedTermSet', name: 'Bilingual CS & ICT Glossary (44 Terms)', url: 'https://www.arkyedu.com/glosar/en/' },
           { '@type': 'WebApplication', name: 'Live Code Sandbox C++ / Python / HTML5', url: 'https://www.arkyedu.com/sandbox/en/' },
-          { '@type': 'CollectionPage', name: 'ICT Educational Arcade (38 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
+          { '@type': 'CollectionPage', name: 'ICT Educational Arcade (39 Games)', url: 'https://www.arkyedu.com/arcade/en/' },
+          { '@type': 'VideoGame', name: 'Real or AI? Forensic Media Lab (30 Cases · C2PA & SynthID)', url: 'https://www.arkyedu.com/arcade/real-sau-ai/en/' },
           { '@type': 'VideoGame', name: 'Tech Millionaire: What Is X? (63 CS Questions)', url: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' },
           { '@type': 'VideoGame', name: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', url: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' },
           { '@type': 'VideoGame', name: 'Cyber Dash: Beat Wave (Rhythm & Gravity Dash)', url: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { '@type': 'VideoGame', name: 'Cyber Pulse Dash: Rhythm & Boolean Logic Runner', url: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
           { '@type': 'VideoGame', name: 'Nexus Defense TD: Cyber Tower Defense', url: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
           { '@type': 'CollectionPage', name: '1v1 Live Coding Duels Arena (22+ Modes)', url: 'https://www.arkyedu.com/duel/en/' },
+          { '@type': 'VideoGame', name: 'Real or AI? 1v1: Forensic Media Duel', url: 'https://www.arkyedu.com/duel/real-sau-ai-1v1/en/' },
           { '@type': 'VideoGame', name: 'Tech Millionaire 1v1: "What Is X?" Rapid Duel', url: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' },
           { '@type': 'WebApplication', name: 'ArkyEdu Smart City Arduino IoT Lab', url: 'https://www.arkyedu.com/oras/en/' },
           { '@type': 'WebApplication', name: 'ICT Teacher Portal & Digital Gradebook', url: 'https://www.arkyedu.com/profesor/en/' },
@@ -186,16 +188,18 @@ function buildEnglishIndexHtml(roHtml: string): string {
           <li><a href="/leonida/en/">Vice Leonida Open-World Story (GTA 6 2D Sandbox)</a></li>
           <li><a href="/laborator-ai/en/">Interactive AI Literacy &amp; Deepfake Detector Lab</a></li>
           <li><a href="/laborator-algoritmi/en/">Visual Algorithms, Binary &amp; Von Neumann CPU Lab</a></li>
-          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (45 Articles)</a></li>
+          <li><a href="/blog/en/">ICT, Coding &amp; AI Study Guides (46 Articles)</a></li>
           <li><a href="/glosar/en/">Computer Science &amp; ICT Glossary (44 Essential Terms)</a></li>
           <li><a href="/sandbox/en/">Live Browser Code Sandbox (C++17, Python 3 &amp; HTML5)</a></li>
-          <li><a href="/arcade/en/">ICT Educational Arcade (38 Quiz, Doomsday &amp; Coding Games)</a></li>
+          <li><a href="/arcade/en/">ICT Educational Arcade (39 Real or AI, Quiz, Doomsday &amp; Coding Games)</a></li>
+          <li><a href="/arcade/real-sau-ai/en/">Real or AI? Forensic Media Lab — 30 Deepfake, C2PA, SynthID &amp; EU AI Act Cases</a></li>
           <li><a href="/arcade/ce-este-milionar-tic/en/">Tech Millionaire: What Is X? — 63 "What Is" CS Quiz Questions</a></li>
           <li><a href="/arcade/battleworld-incursion/en/">Battleworld: Doomsday Incursion — Avengers: Doomsday 2026 Squad Game</a></li>
           <li><a href="/arcade/cyber-dash-beat-wave/en/">Cyber Dash: Beat Wave — Rhythm &amp; Gravity Dash (Geometry × Obby)</a></li>
           <li><a href="/arcade/cyber-pulse-dash/en/">Cyber Pulse Dash: Rhythm &amp; Boolean Logic Runner</a></li>
           <li><a href="/arcade/nexus-defense-td/en/">Nexus Defense TD: Cyber Tower Defense</a></li>
           <li><a href="/duel/en/">1v1 Live Coding Duels Arena (22+ Modes)</a></li>
+          <li><a href="/duel/real-sau-ai-1v1/en/">Real or AI? 1v1: Forensic Media Duel (Live PvP &amp; Cyber-Bots)</a></li>
           <li><a href="/duel/ce-este-milionar-tic-1v1/en/">Tech Millionaire 1v1: "What Is X?" Rapid Duel (Live PvP &amp; AI Bot)</a></li>
           <li><a href="/oras/en/">ArkyEdu Smart City: Arduino IoT &amp; Robotics Lab</a></li>
           <li><a href="/profesor/en/">ICT Teacher Portal &amp; Digital Gradebook</a></li>

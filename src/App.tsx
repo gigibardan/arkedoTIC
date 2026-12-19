@@ -134,6 +134,7 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('real-sau-ai')) return 'real_or_ai';
   if (window.location.pathname.includes('ce-este-milionar-tic')) return 'what_is_millionaire';
   if (window.location.pathname.includes('battleworld-incursion')) return 'battleworld_incursion';
   if (window.location.pathname.includes('cyber-dash-beat-wave')) return 'cyber_dash_beat_wave';
@@ -150,6 +151,7 @@ function parseDuelModeFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qMode = params.get('mode') || params.get('duel');
   if (qMode) return qMode;
+  if (window.location.pathname.includes('real-sau-ai-1v1')) return 'real_or_ai_duel';
   if (window.location.pathname.includes('ce-este-milionar-tic-1v1')) return 'what_is_millionaire_duel';
   if (window.location.pathname.includes('vice-leonida')) return 'vice_leonida_duel';
   return null;
@@ -520,7 +522,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'what_is_millionaire'
+                  initialArcadeGame === 'real_or_ai'
+                    ? 'real_or_ai'
+                    : initialArcadeGame === 'what_is_millionaire'
                     ? 'what_is_millionaire'
                     : initialArcadeGame === 'battleworld_incursion'
                     ? 'battleworld_incursion'
@@ -547,7 +551,9 @@ function GameContent() {
                 onActiveGameChange={(nextGame) => {
                   const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
                   setInitialArcadeGame(cleanGame);
-                  if (cleanGame === 'what_is_millionaire') {
+                  if (cleanGame === 'real_or_ai') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/real-sau-ai/en/' : '/arcade/real-sau-ai/');
+                  } else if (cleanGame === 'what_is_millionaire') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/ce-este-milionar-tic/en/' : '/arcade/ce-este-milionar-tic/');
                   } else if (cleanGame === 'battleworld_incursion') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/battleworld-incursion/en/' : '/arcade/battleworld-incursion/');
@@ -574,7 +580,9 @@ function GameContent() {
               <DuelArena
                 studentName={studentName}
                 initialMode={
-                  initialDuelMode === 'what_is_millionaire_duel'
+                  initialDuelMode === 'real_or_ai_duel'
+                    ? 'real_or_ai_duel'
+                    : initialDuelMode === 'what_is_millionaire_duel'
                     ? 'what_is_millionaire_duel'
                     : initialDuelMode === 'vice_leonida_duel'
                     ? 'vice_leonida_duel'

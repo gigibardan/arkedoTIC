@@ -31,6 +31,7 @@ import {
   BattleworldIncursionCloudSave,
   WhatIsMillionaireCloudSave
 } from '../types';
+import type { RealOrAiCloudSave } from '../data/realOrAiData';
 import { DEFAULT_EQUIPPED, DEFAULT_INVENTORY } from './shopCatalog';
 import { ARCADE_REGISTRY } from '../data/arcadeRegistry';
 import { CARNET_MISSIONS } from '../data/missionsRegistry';
@@ -1378,6 +1379,138 @@ export async function saveWhatIsMillionaireProgress(
   return true;
 }
 
+export const LOCAL_REAL_OR_AI_SAVE_KEY = 'arkyedu_real_or_ai_save_v1';
+
+function pickMoreProgressedRealOrAiSave(
+  a?: RealOrAiCloudSave | null,
+  b?: RealOrAiCloudSave | null
+): RealOrAiCloudSave | undefined {
+  if (!a && !b) return undefined;
+  if (!a) return b || undefined;
+  if (!b) return a || undefined;
+  if (a.bestRankScore !== b.bestRankScore) return a.bestRankScore > b.bestRankScore ? a : b;
+  if ((a.solvedCaseIds?.length || 0) !== (b.solvedCaseIds?.length || 0)) {
+    return (a.solvedCaseIds?.length || 0) > (b.solvedCaseIds?.length || 0) ? a : b;
+  }
+  return (a.lastPlayedAt || '') >= (b.lastPlayedAt || '') ? a : b;
+}
+
+export function loadBestRealOrAiSave(): RealOrAiCloudSave | null {
+  const active = getActiveStudent();
+  let localRawSave: RealOrAiCloudSave | null = null;
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_REAL_OR_AI_SAVE_KEY}_${active.id}`
+      : LOCAL_REAL_OR_AI_SAVE_KEY;
+    const raw =
+      localStorage.getItem(storageKey) || localStorage.getItem(LOCAL_REAL_OR_AI_SAVE_KEY);
+    if (raw) localRawSave = JSON.parse(raw) as RealOrAiCloudSave;
+  } catch {
+    localRawSave = null;
+  }
+  return pickMoreProgressedRealOrAiSave(active?.realOrAiSave, localRawSave) || null;
+}
+
+let pendingRealOrAiSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function saveRealOrAiProgress(
+  saveState: RealOrAiCloudSave,
+  options?: { forceCloud?: boolean }
+): Promise<boolean> {
+  const active = getActiveStudent();
+  const existing = loadBestRealOrAiSave();
+
+  const mergedSolved = Array.from(new Set([...(existing?.solvedCaseIds || []), ...(saveState.solvedCaseIds || [])]));
+  const mergedAchievements = Array.from(
+    new Set([...(existing?.unlockedAchievements || []), ...(saveState.unlockedAchievements || [])])
+  );
+  const mergedCatCorrect: Record<string, number> = { ...(existing?.categoryCorrect || {}) };
+  for (const [k, v] of Object.entries(saveState.categoryCorrect || {})) {
+    mergedCatCorrect[k] = Math.max(mergedCatCorrect[k] || 0, Number(v) || 0);
+  }
+
+  const stamped: RealOrAiCloudSave = {
+    version: 1,
+    bestRankScore: Math.min(6000, Math.max(existing?.bestRankScore || 0, saveState.bestRankScore)),
+    bestLocalScore: Math.max(existing?.bestLocalScore || 0, saveState.bestLocalScore),
+    bestStreak: Math.max(existing?.bestStreak || 0, saveState.bestStreak),
+    totalRuns: Math.max(existing?.totalRuns || 0, saveState.totalRuns),
+    totalCasesResolved: Math.max(existing?.totalCasesResolved || 0, saveState.totalCasesResolved),
+    totalCorrect: Math.max(existing?.totalCorrect || 0, saveState.totalCorrect),
+    solvedCaseIds: mergedSolved,
+    unlockedAchievements: mergedAchievements,
+    categoryCorrect: mergedCatCorrect as RealOrAiCloudSave['categoryCorrect'],
+    lastPlayedAt: new Date().toISOString(),
+  };
+
+  try {
+    const storageKey = active?.id
+      ? `${LOCAL_REAL_OR_AI_SAVE_KEY}_${active.id}`
+      : LOCAL_REAL_OR_AI_SAVE_KEY;
+    localStorage.setItem(storageKey, JSON.stringify(stamped));
+    if (!active?.id) {
+      localStorage.setItem(LOCAL_REAL_OR_AI_SAVE_KEY, JSON.stringify(stamped));
+    }
+    const existingBest = Number(localStorage.getItem('arkyedu_highscore_real_or_ai') || '0') || 0;
+    if (stamped.bestRankScore > existingBest) {
+      localStorage.setItem('arkyedu_highscore_real_or_ai', String(stamped.bestRankScore));
+    }
+  } catch {}
+
+  if (!active) return false;
+
+  const updatedProfile: StudentProfile = {
+    ...active,
+    realOrAiSave: stamped,
+    lastActiveAt: new Date().toISOString(),
+  };
+  saveActiveStudentLocally(updatedProfile);
+
+  const currentBestArcade = active.arcadeScores?.real_or_ai || 0;
+  if (stamped.bestRankScore > currentBestArcade) {
+    void updateStudentArcadeScore('real_or_ai', stamped.bestRankScore);
+  }
+
+  if (!isCloudConnected || !db || !active.id || isQuotaExhausted()) {
+    return false;
+  }
+
+  const flushCloud = async (): Promise<boolean> => {
+    if (!db || isQuotaExhausted()) return false;
+    try {
+      await updateDoc(doc(db, STUDENTS_COLLECTION, active.id), {
+        realOrAiSave: stamped,
+        lastActiveAt: new Date().toISOString(),
+      });
+      return true;
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota') || errMsg.includes('Quota exceeded')) {
+        markQuotaExhausted();
+      } else {
+        console.warn('Eroare salvare cloud Real sau AI:', err);
+      }
+      return false;
+    }
+  };
+
+  if (options?.forceCloud) {
+    if (pendingRealOrAiSaveTimer) {
+      clearTimeout(pendingRealOrAiSaveTimer);
+      pendingRealOrAiSaveTimer = null;
+    }
+    return await flushCloud();
+  }
+
+  if (!pendingRealOrAiSaveTimer) {
+    pendingRealOrAiSaveTimer = setTimeout(() => {
+      pendingRealOrAiSaveTimer = null;
+      void flushCloud();
+    }, 10000);
+  }
+  return true;
+}
+
 export async function updateStudentLessonProgress(
   missionKey: keyof Omit<LessonsProgress, 'totalLessonScore'>,
   progressData: {
@@ -1666,7 +1799,8 @@ export async function recordStudentDuelResult(
     fileDropAttackWins: (prevStats.fileDropAttackWins || 0) + (isWinner && mode === 'file_drop_attack' ? 1 : 0),
     cyberBattleshipWins: (prevStats.cyberBattleshipWins || 0) + (isWinner && mode === 'cyber_battleship' ? 1 : 0),
     viceLeonidaWins: (prevStats.viceLeonidaWins || 0) + (isWinner && mode === 'vice_leonida_duel' ? 1 : 0),
-    whatIsMillionaireWins: (prevStats.whatIsMillionaireWins || 0) + (isWinner && mode === 'what_is_millionaire_duel' ? 1 : 0)
+    whatIsMillionaireWins: (prevStats.whatIsMillionaireWins || 0) + (isWinner && mode === 'what_is_millionaire_duel' ? 1 : 0),
+    realOrAiDuelWins: (prevStats.realOrAiDuelWins || 0) + (isWinner && mode === 'real_or_ai_duel' ? 1 : 0)
   };
 
   const totalXP = (current.totalXP || 0) + awardAmount;
@@ -2010,6 +2144,23 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       } catch {}
     }
 
+    let localRealOrAiSave: RealOrAiCloudSave | null = null;
+    try {
+      const rawRoa =
+        localStorage.getItem(`${LOCAL_REAL_OR_AI_SAVE_KEY}_${snap.id}`) ||
+        localStorage.getItem(LOCAL_REAL_OR_AI_SAVE_KEY);
+      if (rawRoa) localRealOrAiSave = JSON.parse(rawRoa) as RealOrAiCloudSave;
+    } catch {}
+    const mergedRealOrAiSave = pickMoreProgressedRealOrAiSave(
+      pickMoreProgressedRealOrAiSave(cloudData.realOrAiSave, localProfile.realOrAiSave),
+      localRealOrAiSave
+    );
+    if (mergedRealOrAiSave) {
+      try {
+        localStorage.setItem(`${LOCAL_REAL_OR_AI_SAVE_KEY}_${snap.id}`, JSON.stringify(mergedRealOrAiSave));
+      } catch {}
+    }
+
     const mergedProfile: StudentProfile = {
       ...localProfile,
       ...cloudData,
@@ -2031,6 +2182,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       cyberDashBeatWaveSave: mergedBeatWaveSave,
       battleworldIncursionSave: mergedBattleworldSave,
       whatIsMillionaireSave: mergedMillionaireSave,
+      realOrAiSave: mergedRealOrAiSave,
       classGrade: cloudData.classGrade || localProfile.classGrade || getLocalClassGrade() || '',
       dailyStreak: mergedStreak,
       dailyQuests: mergedQuests,

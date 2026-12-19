@@ -74,6 +74,7 @@ import { FileDropAttackDuelGame } from './minigames/FileDropAttackDuelGame';
 import { CyberBattleshipDuelGame } from './minigames/CyberBattleshipDuelGame';
 import { ViceLeonidaDuelGame } from './minigames/ViceLeonidaDuelGame';
 import { WhatIsMillionaireDuelGame } from './minigames/WhatIsMillionaireDuelGame';
+import { RealOrAiDuelGame } from './minigames/RealOrAiDuelGame';
 import { recordStudentDuelResult } from '../lib/studentAuthService';
 import { isCloudConnected } from '../lib/firebase';
 import { useLanguage } from '../context/LanguageContext';
@@ -159,7 +160,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
       return ['cyber_precision', 'mouse_duel', 'pixel_clash', 'roblox_clicker'].includes(modeKey);
     }
     if (cat === 'speed') {
-      return ['what_is_millionaire_duel', 'vice_leonida_duel', 'file_drop_attack', 'system_sabotage', 'cyber_sprint', 'quiz_blitz', 'binary_clash'].includes(modeKey);
+      return ['real_or_ai_duel', 'what_is_millionaire_duel', 'vice_leonida_duel', 'file_drop_attack', 'system_sabotage', 'cyber_sprint', 'quiz_blitz', 'binary_clash'].includes(modeKey);
     }
     if (cat === 'algo') {
       return ['block_coding', 'algo_race_cpp', 'speed_crafting'].includes(modeKey);
@@ -185,6 +186,21 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     iconBg: string;
     selectedGradient: string;
   }[] = [
+    {
+      key: 'real_or_ai_duel',
+      titleRo: 'Real sau AI? 1v1: Duelul Forensic 🔍⚡',
+      titleEn: 'Real or AI? 1v1: Forensic Duel 🔍⚡',
+      badgeRo: 'NOU 🔥',
+      badgeEn: 'NEW 🔥',
+      badgeClass: 'bg-teal-500/20 text-teal-300',
+      subtitleRo: '10 Probe Comune · First-Strike +75, Pariu 1.8×, Sabotaje EMP & Firewall',
+      subtitleEn: '10 Shared Cases · +75 First-Strike, 1.8× Stake, EMP Sabotages & Firewall',
+      descRo: 'Duel cap la cap pe 10 probe comune din 6 categorii (imagini cu zoom 2×, audio, text LLM, cod, phishing & C2PA 2026)! Prinde +75 First-Strike, apără bara Credibilitate, folosește Firewall, lansează Mască Redactată / Blitz -4s / Bruiaj C2PA și concurează pe punctaj echitabil max 1.000 XP.',
+      descEn: 'Head-to-head on 10 shared forensic cases across 6 tracks (2× zoom images, audio, LLM text, code, phishing & 2026 C2PA)! Lock +75 First-Strike, swing Credibility Tug-of-War, deploy Firewall, fire Redacted Mask / Blitz -4s / C2PA Jam, and score fairly up to 1,000 XP.',
+      icon: <ShieldCheck className="w-4 h-4 text-white" />,
+      iconBg: 'bg-gradient-to-br from-teal-500 to-cyan-600 shadow-teal-500/30',
+      selectedGradient: 'bg-gradient-to-br from-teal-950/90 via-slate-900 to-amber-950/60 border-teal-400 ring-2 ring-teal-500/40 shadow-lg',
+    },
     {
       key: 'what_is_millionaire_duel',
       titleRo: 'Milionarul TIC 1v1: Duelul Răspunsurilor 💰⚡',
@@ -1117,6 +1133,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
           return '🌴 Vice Leonida 1v1 (GTA 6 Cyber-Heist Showdown)';
         case 'what_is_millionaire_duel':
           return '💰 Tech Millionaire 1v1 (What Is X? Duel)';
+        case 'real_or_ai_duel':
+          return '🔍 Real or AI? 1v1 (Forensic Media Duel)';
         default:
           return '⚔️ ICT 1v1 Duel';
       }
@@ -1166,6 +1184,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
         return '🌴 Vice Leonida 1v1 (Cursa GTA 6 Cyber-Heist)';
       case 'what_is_millionaire_duel':
         return '💰 Milionarul TIC 1v1 (Duelul „Ce este X?”)';
+      case 'real_or_ai_duel':
+        return '🔍 Real sau AI? 1v1 (Duelul Forensic)';
       default:
         return '⚔️ Duel 1v1 TIC';
     }
@@ -2520,6 +2540,32 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                     lang === 'en'
                       ? 'Champion Victory in Tech Millionaire 1v1!'
                       : 'Victorie în Milionarul TIC 1v1: Duelul Răspunsurilor!'
+                  );
+                }
+              }}
+              onBack={() => {
+                if (currentRoom?.roomCode) {
+                  leaveDuelRoom(currentRoom.roomCode, isHost);
+                }
+                setViewState('lobby');
+              }}
+            />
+          )}
+
+          {/* MODE 18: REAL SAU AI? 1v1 (FORENSIC MEDIA DUEL) */}
+          {currentRoom.mode === 'real_or_ai_duel' && (
+            <RealOrAiDuelGame
+              roomData={currentRoom}
+              isHost={isHost}
+              studentName={resolvedStudentName}
+              studentAvatar={resolvedAvatar}
+              onFinish={(_finalScore, won) => {
+                if (won) {
+                  onAwardXP?.(
+                    320,
+                    lang === 'en'
+                      ? 'Victory in Real or AI? 1v1 Forensic Duel!'
+                      : 'Victorie în Real sau AI? 1v1: Duelul Forensic!'
                   );
                 }
               }}

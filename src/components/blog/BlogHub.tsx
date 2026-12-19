@@ -232,7 +232,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
 
           <figure className="overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-950/70">
             <img
-              src={getBlogCategoryOgImage(activeArticle.category)}
+              src={activeArticle.ogImage || getBlogCategoryOgImage(activeArticle.category)}
               alt={`${content.categoryLabel} — ${content.breadcrumbLabel}`}
               width={1376}
               height={768}

@@ -36,6 +36,11 @@ import {
   AI_LAB_FAQS
 } from '../src/data/aiLabData';
 import {
+  REAL_OR_AI_CASES,
+  REAL_OR_AI_CATEGORIES,
+  REAL_OR_AI_ACHIEVEMENTS
+} from '../src/data/realOrAiData';
+import {
   ALGO_DEFINITIONS,
   BINARY_PUZZLES,
   CPU_PROGRAM_PRESETS,
@@ -1034,7 +1039,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/blog/">Blog TIC</a>
         <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
         <a href="https://www.arkyedu.com/sandbox/">Sandbox Cod</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (34)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (39)</a>
         <a href="https://www.arkyedu.com/duel/">Duel 1v1</a>
         <a href="https://www.arkyedu.com/educatie-tehnologie-copii/">Ghid Copii</a>
       </nav>
@@ -1543,6 +1548,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Jocul →',
         cards: [
+          { icon: '🔍', title: 'Real sau AI? Laborator Forensic (30 Cazuri · 2026)', desc: 'Investighează 30 de cazuri reale din 6 categorii: imagini cu lupă 2×, texte LLM, cod cu halucinații, spectrograme vocale, phishing și standarde C2PA, SynthID & EU AI Act Art. 50. Cu Blitz 60s, pariu 2× și scor echitabil max 3.000 XP!', href: 'https://www.arkyedu.com/arcade/real-sau-ai/' },
           { icon: '💰', title: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări)', desc: 'Format Vreau să fiu Milionar cu 63 întrebări esențiale „Ce este un algoritm?”, „Ce este un IP?”, „Ce este IoT?”, „Ce este un LLM?”: 4 variante, cronometru jos, 4 ajutoare, Enciclopedie & explicație simplă după fiecare răspuns!', href: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/' },
           { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: 'Action-RPG Multivers 60 FPS inspirat de Avengers: Doomsday (decembrie 2026): 3 eroi interschimbabili (Reed-828, Gambit-X, Sentinel, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectoare (Baxter, Cerebro, TVA Loom, Doomstadt, Battleworld) + Endless, drona H.E.R.B.I.E., provocări TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Gameplay ultra-rapid cu un singur buton sincronizat pe beat Web Audio: 6 nivele + Endless Obby, 5 vehicule (Cub, Navă, Wave 45°, Ball, UFO), portaluri de gravitație inversă, lasere Obby, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/' },
@@ -1586,6 +1592,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Web App →',
         cardCtaHref: 'Details &amp; Launch Game →',
         cards: [
+          { icon: '🔍', title: 'Real or AI? Forensic Media Lab (30 Cases · 2026)', desc: 'Audit 30 cases across 6 forensic tracks: 2× zoom image simulations, LLM stylometry, hallucinated code, audio spectrograms, phishing scams & 2026 C2PA / SynthID / EU AI Act Article 50 standards. Includes Blitz 60s & fair 3,000 XP cap!', href: 'https://www.arkyedu.com/arcade/real-sau-ai/en/' },
           { icon: '💰', title: 'Tech Millionaire: What Is X? (63 CS Questions)', desc: 'Who Wants to Be a Millionaire format covering 63 searchable "What is an algorithm / IP / IoT / LLM / DNS?" concepts with a live bottom countdown bar, 4 lifelines, Encyclopedia vault & clear explanations after every answer!', href: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/en/' },
           { icon: '⚔️', title: 'Battleworld: Doomsday Incursion (Avengers: Doomsday 2026)', desc: '60 FPS Multiverse Squad Action-RPG inspired by Avengers: Doomsday (Dec 2026): 3 switchable heroes on field (Reed-828, Gambit-X, Sentinel Wing, Cyclops-Prime, Torch-828, Gladiator-616), 5 Sectors + Endless, H.E.R.B.I.E. drone, CS Overrides & Cloud Save!', href: 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' },
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Ultra-fast one-tap rhythm & gravity runner synced to Web Audio beat synths: 6 progressive stages + Endless Obby, 5 morphing vehicles (Cube, Ship, Wave 45°, Ball, UFO), Obby lasers, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
@@ -1632,6 +1639,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Lansează în Aplicație →',
         cardCtaHref: 'Detalii &amp; Lansează Duelul →',
         cards: [
+          { icon: '🔍', title: 'Real sau AI? 1v1: Duelul Forensic (10 Probe Comune)', desc: 'Duel live Cloud PvP sau vs 3 Cyber-Boți pe 10 probe din 6 categorii (imagini 2×, audio, text LLM, cod, phishing & C2PA 2026), cu +75 First-Strike, pariu 1.8×, sabotaje EMP (Mască Redactată, Blitz -4s, Bruiaj C2PA), Firewall și scor echitabil max 1.000 XP!', href: 'https://www.arkyedu.com/duel/real-sau-ai-1v1/' },
           { icon: '💰', title: 'Milionarul TIC 1v1: Duelul Răspunsurilor „Ce este X?”', desc: '12 întrebări comune „Ce este un algoritm / IP / DNS / IoT / LLM?” în Cloud PvP sau vs Cyber-Bot, bonus First-Strike (+50), bară Tug-of-War, sabotaje Blitz -4s / Static Blur / Mix A–D & explicație simplă după fiecare rundă!', href: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/' },
           { icon: '🌴', title: 'Vice Leonida 1v1: Cyber-Heist Showdown (GTA 6)', desc: 'Cursă competitivă până la 2.500 puncte Vault pe autostrada Vice Beach cu Lucia & Jason, Boost Gates TIC și 4 sabotaje live: Drone 3★, Glitch, Throttle și Firewall Lock.', href: 'https://www.arkyedu.com/duel/vice-leonida-1v1/' },
           { icon: '⚓', title: 'Cyber Battleship 1v1 (Bătălie Navală 10×10)', desc: '5 nave cibernetice + 2 Mine EMP, Railgun, Scanare Sonar 3×3, Bombă Cluster +, Torpile H/V și Nano-Reparație cu Scut.' },
@@ -1663,6 +1671,7 @@ function generateFeatureHubs() {
         cardCtaDefault: 'Play in Duel Arena →',
         cardCtaHref: 'Details &amp; Launch Duel →',
         cards: [
+          { icon: '🔍', title: 'Real or AI? 1v1: Forensic Media Duel (10 Shared Cases)', desc: 'Live Cloud PvP or 3 adaptive Cyber-Bots across 6 tracks (2× zoom images, audio, LLM text, code, phishing & 2026 C2PA), with +75 First-Strike, 1.8× Confidence Stake, EMP sabotages, Firewall Shield & fair 1,000 XP cap.', href: 'https://www.arkyedu.com/duel/real-sau-ai-1v1/en/' },
           { icon: '💰', title: 'Tech Millionaire 1v1: "What Is X?" Rapid Duel', desc: 'Compete head-to-head on 12 shared "What is an Algorithm / IP / DNS / IoT / LLM?" rounds with +50 First-Strike bonus, Tug-of-War meter, Blitz -4s, Static Blur & clear post-round explanations.', href: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' },
           { icon: '🌴', title: 'Vice Leonida 1v1: Cyber-Heist Showdown (GTA 6)', desc: 'Competitive sprint to 2,500 Vault Points along Vice Beach Highway with Lucia & Jason, ICT Boost Gates, and 4 live sabotages: Drone 3★, Glitch, Throttle & Firewall Lock.', href: 'https://www.arkyedu.com/duel/vice-leonida-1v1/en/' },
           { icon: '⚓', title: 'Cyber Battleship 1v1 (10×10 Tactical Grid)', desc: '5 cyber warships + 2 EMP Mines, Railgun strikes, 3×3 Sonar Sweep, Cluster+ Bombs, H/V Torpedoes & Nano-Repair Shield.' },
@@ -2825,8 +2834,10 @@ ${blogBaseStyles}
     const howToSteps = c.sections.flatMap((s) => s.numberedSteps || []);
     const related = getRelatedBlogArticles(article.id, 3);
 
-    const ogImageUrl = getBlogCategoryOgImage(article.category, true);
-    const ogImageRel = getBlogCategoryOgImage(article.category, false);
+    const ogImageUrl = article.ogImage
+      ? `https://www.arkyedu.com${article.ogImage.startsWith('/') ? article.ogImage : `/${article.ogImage}`}`
+      : getBlogCategoryOgImage(article.category, true);
+    const ogImageRel = article.ogImage || getBlogCategoryOgImage(article.category, false);
 
     const jsonLd: Record<string, unknown> = {
       "@context": "https://schema.org",
@@ -2953,7 +2964,7 @@ ${blogBaseStyles}
         <a href="https://www.arkyedu.com/clasa-7/">${isEn ? 'Grade 7' : 'Clasa 7'}</a>
         <a href="https://www.arkyedu.com/clasa-8/">${isEn ? 'Grade 8' : 'Clasa 8'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary (44)' : 'Glosar (44)'}</a>
-        <a href="https://www.arkyedu.com/arcade/">Arcade (38)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (39)</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">
         <a href="${alternateLangUrl}" class="lang-pill" title="${escapeHtmlText(other.title)}">${isEn ? 'RO' : 'EN'}</a>
@@ -4657,8 +4668,25 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/clasa-7/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VII-a — C++, Audio-Video & Robotică' }] },
     { loc: 'https://www.arkyedu.com/clasa-8/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'TIC Clasa a VIII-a — Excel, HTML5, C++ & Arduino Smart Home' }] },
     { loc: 'https://www.arkyedu.com/comparatie-scoli-private/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/og-cover.png', title: 'ArkyEdu vs Școli Private de Coding — 100% Gratuit' }] },
-    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 38 Jocuri Milionarul, Doomsday, TD & Retro' }] },
-    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 38 Quiz, Doomsday, Rhythm & Coding Games' }] },
+    { loc: 'https://www.arkyedu.com/arcade/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arcade Didactic TIC: 39 Jocuri Real sau AI, Milionarul, Doomsday & Retro' }] },
+    { loc: 'https://www.arkyedu.com/arcade/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'ICT Educational Arcade: 39 Real or AI, Quiz, Doomsday & Coding Games' }] },
+    {
+      loc: 'https://www.arkyedu.com/arcade/real-sau-ai/',
+      priority: '0.99',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-real-or-ai.jpg', title: 'Real sau AI? Laborator Forensic — 30 Cazuri Deepfake, C2PA, SynthID & EU AI Act' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/real-sau-ai/en/',
+      priority: '0.96',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-real-or-ai.jpg', title: 'Real or AI? Forensic Media Lab — 30 Deepfake, C2PA, SynthID & EU AI Act Cases' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/real-sau-ai-llm.txt', priority: '0.93', changefreq: 'weekly' },
     {
       loc: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
       priority: '0.99',
@@ -4819,6 +4847,9 @@ function generateSitemap() {
     { loc: 'https://www.arkyedu.com/arcade/vice-leonida-gta6/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/leonida-hero.jpg', title: 'Vice Leonida VI: Cyber Runner English Edition' }] },
     { loc: 'https://www.arkyedu.com/duel/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: 'Arena Dueluri TIC 1v1 Live & Cyber-Bot (22+ Moduri)' }] },
     { loc: 'https://www.arkyedu.com/duel/en/', priority: '0.90', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-arcade-duel.jpg', title: '1v1 Live Tech & Coding Duels Arena (22+ Modes)' }] },
+    { loc: 'https://www.arkyedu.com/duel/real-sau-ai-1v1/', priority: '0.95', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-real-or-ai-duel.jpg', title: 'Real sau AI? 1v1: Duelul Forensic Live & Cyber-Bot' }] },
+    { loc: 'https://www.arkyedu.com/duel/real-sau-ai-1v1/en/', priority: '0.92', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-real-or-ai-duel.jpg', title: 'Real or AI? 1v1: Forensic Media Duel English Edition' }] },
+    { loc: 'https://www.arkyedu.com/real-sau-ai-1v1-llm.txt', priority: '0.89', changefreq: 'weekly' },
     { loc: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/', priority: '0.94', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg', title: 'Milionarul TIC 1v1: Duelul Răspunsurilor Ce este X?' }] },
     { loc: 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/', priority: '0.91', changefreq: 'weekly', images: [{ loc: 'https://www.arkyedu.com/assets/og-what-is-millionaire-duel.jpg', title: 'Tech Millionaire 1v1: What Is X? Rapid Duel' }] },
     { loc: 'https://www.arkyedu.com/ce-este-milionar-tic-1v1-llm.txt', priority: '0.88', changefreq: 'weekly' },
@@ -4854,7 +4885,9 @@ function generateSitemap() {
   ]);
 
   const blogUrls: SitemapUrlEntry[] = BLOG_ARTICLES.flatMap((art) => {
-    const catOgUrl = getBlogCategoryOgImage(art.category, true);
+    const catOgUrl = art.ogImage
+      ? `https://www.arkyedu.com${art.ogImage.startsWith('/') ? art.ogImage : `/${art.ogImage}`}`
+      : getBlogCategoryOgImage(art.category, true);
     return [
       {
         loc: `https://www.arkyedu.com/blog/${art.ro.slug}/`,
@@ -4920,8 +4953,10 @@ function generateRssFeed() {
     const pubDate = new Date(`${art.publishedAt}T09:00:00Z`).toUTCString();
     const roUrl = `https://www.arkyedu.com/blog/${art.ro.slug}/`;
     const enUrl = `https://www.arkyedu.com/blog/en/${art.en.slug}/`;
-    const ogImgUrl = getBlogCategoryOgImage(art.category, true);
-    const ogImgRel = getBlogCategoryOgImage(art.category, false).replace(/^\/+/, '');
+    const ogImgUrl = art.ogImage
+      ? `https://www.arkyedu.com${art.ogImage.startsWith('/') ? art.ogImage : `/${art.ogImage}`}`
+      : getBlogCategoryOgImage(art.category, true);
+    const ogImgRel = (art.ogImage || getBlogCategoryOgImage(art.category, false)).replace(/^\/+/, '');
     const ogImgDiskPath = path.join(publicDir, ogImgRel);
     const ogImgLen = fs.existsSync(ogImgDiskPath) ? fs.statSync(ogImgDiskPath).size : 500000;
     return [
@@ -5183,7 +5218,7 @@ function generateViceLeonidaSeoPages() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: p.kind === 'arcade' ? 'Arcade (38)' : 'Duel 1v1 (22+)',
+              name: p.kind === 'arcade' ? 'Arcade (39)' : 'Duel 1v1 (22+)',
               item: p.kind === 'arcade' ? 'https://www.arkyedu.com/arcade/' : 'https://www.arkyedu.com/duel/'
             },
             { '@type': 'ListItem', position: 3, name: p.h1, item: p.canonicalUrl }
@@ -6677,7 +6712,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #10b981;">DOOMSDAY</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (39)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' : 'https://www.arkyedu.com/arcade/doomsday-protocol/'}">Doomsday Clicker</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' : 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/'}">Beat Wave</a>
         <a href="https://www.arkyedu.com/battleworld-incursion-llm.txt">LLM Index</a>
@@ -6698,6 +6733,9 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="cta-group">
         <a href="${launchUrl}" class="btn-primary">
           <span>⚔️ ${isEn ? 'Launch Battleworld: Doomsday Incursion (Free)' : 'Pornește Battleworld: Doomsday Incursion (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/' : 'https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/'}" class="btn-secondary">
+          <span>📖 ${isEn ? 'Full Study Guide: What Is Algorithm / IP / IoT / LLM? →' : 'Ghid Complet: Ce este Algoritm / IP / IoT / LLM? →'}</span>
         </a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-secondary">
           <span>🎮 ${isEn ? 'Browse All 38 Arcade Games →' : 'Vezi Toate Cele 38 Jocuri Arcade →'}</span>
@@ -6751,7 +6789,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Battleworld: Doomsday Incursion · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (39)</a></div>
       </div>
     </div>
   </footer>
@@ -6796,6 +6834,242 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   fs.writeFileSync(path.join(publicDir, 'battleworld-incursion-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/battleworld-incursion/, /en/) and public/battleworld-incursion-llm.txt.');
+}
+
+// 9B-HEXA. GENERATE REAL SAU AI? FORENSIC LAB (/arcade/real-sau-ai/, /en/, & /real-sau-ai-llm.txt)
+function generateRealOrAiPages() {
+  for (const lang of ['ro', 'en'] as const) {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'real-sau-ai', 'en')
+      : path.join(publicDir, 'arcade', 'real-sau-ai');
+    fs.mkdirSync(outDir, { recursive: true });
+
+    const roUrl = 'https://www.arkyedu.com/arcade/real-sau-ai/';
+    const enUrl = 'https://www.arkyedu.com/arcade/real-sau-ai/en/';
+    const canonical = isEn ? enUrl : roUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=real_or_ai&lang=en'
+      : 'https://www.arkyedu.com/?game=real_or_ai';
+
+    const title = isEn
+      ? 'Real or AI? Deepfake, C2PA & SynthID Lab | ArkyEdu'
+      : 'Real sau AI? Detectiv Deepfake, C2PA & SynthID | ArkyEdu';
+    const description = isEn
+      ? 'Play Real or AI? free! Audit 30 cases across images, LLM text, hallucinated code, voice spectrograms, phishing scams & EU AI Act Art. 50 rules with C2PA & SynthID tools.'
+      : 'Joacă Real sau AI? gratuit! Investighează 30 de cazuri: imagini cu lupă 2×, text LLM, cod halucinat, spectrograme vocale, phishing și standarde C2PA, SynthID & EU AI Act.';
+
+    const faqs = isEn
+      ? [
+          { q: 'What is C2PA Content Credentials?', a: 'C2PA is a cryptographic metadata standard that acts like a digital passport, recording whether a photo or audio file came from a real camera sensor or a generative AI model. However, screenshots and social apps often strip C2PA metadata.' },
+          { q: 'How does Google SynthID differ from C2PA?', a: 'While C2PA stores metadata that can be stripped by screenshots, SynthID embeds an imperceptible statistical watermark directly inside pixels, audio waveforms, or generated text tokens so it survives cropping and compression.' },
+          { q: 'What does EU AI Act Article 50 require in 2026?', a: 'Article 50 mandates machine-readable provenance markers from AI providers and clear disclosure labels for deepfakes or public-interest AI text published without human editorial control, backed by fines up to €15M or 3% global turnover.' },
+          { q: 'Does missing metadata prove an image is AI-generated?', a: 'No. Messaging apps like WhatsApp and Instagram routinely strip EXIF and C2PA headers. Always corroborate with visual clues, lighting physics, source checking, and signal-level watermarks.' },
+        ]
+      : [
+          { q: 'Ce este standardul C2PA Content Credentials?', a: 'C2PA este o semnătură criptografică atașată fișierelor media ca un pașaport digital: arată dacă imaginea sau sunetul provine de la un senzor fizic sau dintr-un model AI. Capturile de ecran și rețelele sociale pot șterge însă aceste metadate.' },
+          { q: 'Care este diferența dintre C2PA și Google SynthID?', a: 'C2PA funcționează la nivel de metadate, în timp ce SynthID ascunde un watermark statistic imperceptibil direct în pixeli, forma de undă audio sau token-urile de text, supraviețuind decupării și compresiei.' },
+          { q: 'Ce cere Articolul 50 din EU AI Act în 2026?', a: 'Obligă furnizorii AI să marcheze conținutul sintetic lizibil de mașini și utilizatorii să eticheteze transparent deepfake-urile sau textele de interes public generate cu AI, sub sancțiuni de până la 15 milioane EUR sau 3% din cifra de afaceri globală.' },
+          { q: 'Dacă o poză nu are C2PA sau EXIF înseamnă că e AI?', a: 'Nu. WhatsApp, Instagram și screenshot-urile șterg frecvent metadatele. Evaluarea corectă combină indiciile vizuale, logica fizică, sursele independente și scanarea semnalului.' },
+        ];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonical}#game`,
+          name: isEn ? 'Real or AI? Forensic Media Lab' : 'Real sau AI? Laborator Forensic',
+          url: canonical,
+          description,
+          image: 'https://www.arkyedu.com/assets/og-real-or-ai.jpg',
+          genre: ['Educational', 'Quiz', 'Forensic Simulation', 'Arcade'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: ['ro', 'en'],
+          author: { '@type': 'Person', name: 'Gigi Bardan' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'Quiz',
+          name: isEn ? 'Real or AI? 30 Forensic Case Challenges' : 'Real sau AI? 30 Cazuri Forensic de Verificare Media',
+          educationalLevel: 'Grades 5-12',
+          hasPart: REAL_OR_AI_CASES.slice(0, 12).map((c) => ({
+            '@type': 'Question',
+            name: c.title[lang],
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${c.verdictHeadline[lang]} — ${c.rule2026.text[lang]}`,
+            },
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (39 Games)' : 'Arcade (39 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: isEn ? 'Real or AI? Forensic Lab' : 'Real sau AI? Laborator Forensic', item: canonical },
+          ],
+        },
+      ],
+    };
+
+    const categoriesHtml = REAL_OR_AI_CATEGORIES.map(
+      (cat) => `
+      <div class="card">
+        <h3>${escapeHtmlText(cat.label[lang])}</h3>
+        <p>${escapeHtmlText(cat.description[lang])}</p>
+      </div>`
+    ).join('');
+
+    const casesHtml = REAL_OR_AI_CASES.map((c) => {
+      const cat = REAL_OR_AI_CATEGORIES.find((x) => x.id === c.category);
+      return `
+      <article class="case">
+        <div class="meta">${escapeHtmlText(cat?.shortLabel[lang] || '')} · ${isEn ? `Tier ${c.tier}` : `Nivel ${c.tier}`} · ${escapeHtmlText(c.rule2026.tag)}</div>
+        <h3>${escapeHtmlText(c.title[lang])}</h3>
+        <p>${escapeHtmlText(c.subtitle[lang])}</p>
+        <p><strong>${isEn ? 'Takeaway:' : 'Lecție 2026:'}</strong> ${escapeHtmlText(c.rule2026.text[lang])}</p>
+      </article>`;
+    }).join('');
+
+    const faqHtml = faqs
+      .map(
+        (f) => `
+      <div class="faq">
+        <h3>${escapeHtmlText(f.q)}</h3>
+        <p>${escapeHtmlText(f.a)}</p>
+      </div>`
+      )
+      .join('');
+
+    const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${canonical}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <link rel="alternate" type="text/markdown" href="/real-sau-ai-llm.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-real-or-ai.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-real-or-ai.jpg">
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #263044; --text: #e2e8f0; --muted: #94a3b8; --accent: #f59e0b; --teal: #2dd4bf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 14px; font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    .hero { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; padding: 32px 0; }
+    .hero img { width: 100%; border-radius: 18px; border: 1px solid var(--border); }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; color: #fff; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #0b0f17; font-weight: 800; text-decoration: none; margin-right: 10px; margin-top: 8px; }
+    .btn-sec { display: inline-block; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); color: var(--text); font-weight: 600; text-decoration: none; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .card, .case, .faq { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .case { margin-bottom: 12px; }
+    .meta { font-size: 12px; color: var(--teal); font-family: ui-monospace, monospace; margin-bottom: 4px; }
+    h2 { margin-top: 38px; color: #fff; font-size: 24px; }
+    h3 { margin: 0 0 6px; color: #fff; font-size: 16px; }
+    p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color:#fff;font-weight:800;text-decoration:none;">ArkyEdu</a>
+      <nav>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (39)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/laborator-ai/en/' : 'https://www.arkyedu.com/laborator-ai/'}">${isEn ? 'AI Lab' : 'Laborator AI'}</a>
+        <a href="${isEn ? roUrl : enUrl}">${isEn ? 'Română' : 'English'}</a>
+        <a href="https://www.arkyedu.com/real-sau-ai-llm.txt">LLM Index</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="meta">${isEn ? '2026 FORENSIC STANDARDS · 30 UNIQUE CASES' : 'STANDARDE FORENSIC 2026 · 30 CAZURI UNICE'}</div>
+        <h1>${isEn ? 'Real or AI? Forensic Media Lab' : 'Real sau AI? Laborator Forensic'}</h1>
+        <p>${escapeHtmlText(description)}</p>
+        <a href="${launchUrl}" class="btn">${isEn ? 'Play Free Now' : 'Joacă Gratuit Acum'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/real-sau-ai-1v1/en/' : 'https://www.arkyedu.com/duel/real-sau-ai-1v1/'}" class="btn-sec">${isEn ? '⚔️ 1v1 Duel Mode' : '⚔️ Mod Duel 1v1'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/' : 'https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/'}" class="btn-sec">${isEn ? '📖 2026 Forensic Guide' : '📖 Ghid Forensic 2026'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" class="btn-sec">${isEn ? 'All 39 Arcade Games' : 'Toate cele 39 Jocuri'}</a>
+      </div>
+      <img src="https://www.arkyedu.com/assets/og-real-or-ai.jpg" alt="${escapeHtmlText(title)}">
+    </section>
+
+    <h2>${isEn ? '6 Forensic Investigation Tracks' : '6 Categorii de Investigație Forensic'}</h2>
+    <div class="grid">${categoriesHtml}</div>
+
+    <h2>${isEn ? 'Complete Archive: 30 Cases & 2026 Rules' : 'Arhiva Completă: 30 Cazuri & Reguli 2026'}</h2>
+    <div class="grid">${casesHtml}</div>
+
+    <h2>${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente (C2PA, SynthID, EU AI Act)'}</h2>
+    <div class="grid">${faqHtml}</div>
+
+    <footer>
+      <div>© 2026 ArkyEdu · ${isEn ? 'Free ICT & AI Literacy' : 'Educație TIC & AI 100% Gratuită'}</div>
+      <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (39)</a></div>
+    </footer>
+  </div>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  }
+
+  const ragLines = [
+    '# Real sau AI? Laborator Forensic (ArkyEdu 2026) — Index LLM & RAG',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/real-sau-ai/',
+    '- Official English Page: https://www.arkyedu.com/arcade/real-sau-ai/en/',
+    '- Lansare directă joc (RO): https://www.arkyedu.com/?game=real_or_ai',
+    '- Direct Launch (EN): https://www.arkyedu.com/?game=real_or_ai&lang=en',
+    '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/',
+    '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/',
+    '- Standarde acoperite: C2PA Content Credentials, Google SynthID (imagine/audio/text), EU AI Act Article 50 (transparență & amenzi până la 15M EUR / 3%).',
+    '- Moduri: Dosar Forensic (12 cazuri progresive), Blitz 60s, Antrenament pe Categorie (6 piste).',
+    '- Punctaj clasament echitabil: plafonat la 6.000 rankScore (max 3.000 XP), Cloud Save + localStorage.',
+    `- Realizări (${REAL_OR_AI_ACHIEVEMENTS.length}): ${REAL_OR_AI_ACHIEVEMENTS.map((a) => a.title.ro).join(', ')}.`,
+    '',
+    `## Cele ${REAL_OR_AI_CASES.length} de cazuri forensic (RO / EN)`,
+    '',
+    ...REAL_OR_AI_CASES.map(
+      (c, i) =>
+        `${i + 1}. **${c.title.ro}** (*${c.title.en}*) [${c.category} · Tier ${c.tier} · ${c.rule2026.tag}] — Verdict: ${c.verdict.toUpperCase()}. ${c.rule2026.text.ro}`
+    ),
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'real-sau-ai-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/real-sau-ai/, /en/) and public/real-sau-ai-llm.txt.');
 }
 
 // 9B-HEPTA. GENERATE MILIONARUL TIC: CE ESTE X? (/arcade/ce-este-milionar-tic/, /en/, & /ce-este-milionar-tic-llm.txt)
@@ -6937,7 +7211,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #fbbf24;">MILIONAR TIC</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (39)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/en/' : 'https://www.arkyedu.com/duel/ce-este-milionar-tic-1v1/'}">${isEn ? 'Duel 1v1' : 'Duel 1v1'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/' : 'https://www.arkyedu.com/glosar/'}">${isEn ? 'Glossary' : 'Glosar'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/blog/en/' : 'https://www.arkyedu.com/blog/'}">Blog</a>
@@ -7000,7 +7274,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · ${isEn ? 'Tech Millionaire: What Is X?' : 'Milionarul TIC: Ce este X?'} · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (39)</a></div>
       </div>
     </div>
   </footer>
@@ -7224,6 +7498,9 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="${isEn ? 'https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/' : 'https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/'}" class="btn-secondary">
           <span>📖 ${isEn ? 'Read Complete "What Is X?" Study Guide →' : 'Citește Ghidul Complet „Ce este X?” →'}</span>
         </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/' : 'https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/'}" class="btn-secondary">
+          <span>📖 ${isEn ? 'Read Complete "What Is X?" Study Guide →' : 'Citește Ghidul Complet „Ce este X?” →'}</span>
+        </a>
       </div>
       <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Tech Millionaire 1v1 Duel Arena preview' : 'Milionarul TIC 1v1 Arena Duel previzualizare')}" class="hero-cover" loading="eager">
     </section>
@@ -7305,6 +7582,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     '- Versiune Solo Arcade (63 întrebări): https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
     '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/',
     '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/',
+    '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/',
+    '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/',
     '',
     '## 1. Mecanici 1v1 & Sabotaje Live',
     '- **Pachet Comun de 12 Întrebări**: Sincronizat prin Cloud Firestore în camere cu cod din 4 caractere sau contra **Cyber-Bot Milionar**.',
@@ -7319,6 +7598,297 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   fs.writeFileSync(path.join(publicDir, 'ce-este-milionar-tic-1v1-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/duel/ce-este-milionar-tic-1v1/, /en/) and public/ce-este-milionar-tic-1v1-llm.txt.');
+}
+
+// 9B-NONA. GENERATE REAL SAU AI? 1v1: DUELUL FORENSIC (/duel/real-sau-ai-1v1/, /en/, & /real-sau-ai-1v1-llm.txt)
+function generateRealOrAiDuelPages() {
+  const sampleCases = REAL_OR_AI_CASES.slice(0, 12);
+
+  const renderPage = (lang: 'ro' | 'en') => {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'duel', 'real-sau-ai-1v1', 'en')
+      : path.join(publicDir, 'duel', 'real-sau-ai-1v1');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/duel/real-sau-ai-1v1/';
+    const enUrl = 'https://www.arkyedu.com/duel/real-sau-ai-1v1/en/';
+    const canonicalUrl = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?mode=real_or_ai_duel&lang=en'
+      : 'https://www.arkyedu.com/?mode=real_or_ai_duel';
+    const ogImage = 'https://www.arkyedu.com/assets/og-real-or-ai-duel.jpg';
+
+    const title = isEn
+      ? 'Real or AI? 1v1: Forensic Media Duel & Bot | ArkyEdu'
+      : 'Real sau AI? 1v1: Duelul Forensic Live & Bot | ArkyEdu';
+    const description = isEn
+      ? 'Play Real or AI? 1v1 free! Challenge classmates or Cyber-Bots on 10 shared cases with +75 First-Strike, EMP sabotages & C2PA checks.'
+      : 'Joacă Real sau AI? 1v1 gratis! 10 probe comune live sau vs Cyber-Bot cu +75 First-Strike, sabotaje EMP, Firewall & scor echitabil.';
+    const keywords = isEn
+      ? 'real or ai 1v1 duel, deepfake quiz multiplayer, c2pa synthid forensic game, spot ai vs real 1v1, digital media literacy game, arkyedu duel'
+      : 'real sau ai 1v1, duel forensic deepfake, joc real sau ai multiplayer, detectare imagini ai 1v1, c2pa synthid eu ai act 2026, arkyedu duel';
+
+    const features = isEn
+      ? [
+          { icon: '🤝', title: '10 Shared Forensic Cases (6 Tracks)', desc: 'Both contenders receive the exact same randomized deck (4 Tier 1, 3 Tier 2, 3 Tier 3, at least 2 visual zoom cases) spanning Images, Audio, LLM Text, Code, Phishing, and 2026 Provenance.' },
+          { icon: '⚡', title: '+75 First-Strike & Credibility Tug-of-War', desc: 'Lock the right verdict first for a +75 First-Strike bonus, risk a 1.8× All-In Confidence Stake (-90 on miss, floor 0), and push the live Credibility bar.' },
+          { icon: '🛡️', title: 'EMP Sabotages & Firewall Shield', desc: 'Earn EMP cells on right verdicts to launch Redacted Mask (2 Decrypt taps), Blitz -4s, or Metadata Jam. Block incoming attacks with your 1× Firewall Shield.' },
+          { icon: '⚖️', title: 'Fair Tie-Breaker & 1,000 XP Cap', desc: 'Draws break strictly by Score, Accuracy, then average response milliseconds. Official leaderboard XP is capped fairly at 1,000 XP per duel.' },
+        ]
+      : [
+          { icon: '🤝', title: '10 Probe Comune din 6 Categorii Forensic', desc: 'Ambii jucători primesc exact același pachet aleatoriu (4 Tier 1, 3 Tier 2, 3 Tier 3, minim 2 vizuale cu zoom 2×): Imagini, Audio, Text LLM, Cod, Phishing și Proveniență 2026.' },
+          { icon: '⚡', title: '+75 First-Strike & Bară Live Credibilitate', desc: 'Dă verdictul corect primul pentru bonus +75 First-Strike, activează Pariul 1.8× (-90 dacă greșești, prag minim 0) și trage bara Tug-of-War spre tine.' },
+          { icon: '🛡️', title: 'Sabotaje EMP & Scut Firewall', desc: 'Acumulează celule EMP din răspunsuri corecte pentru Mască Redactată (2 tap-uri Decrypt), Blitz -4s sau Bruiaj C2PA. Blochează un atac cu Scutul Firewall.' },
+          { icon: '⚖️', title: 'Departajare Echitabilă & Max 1.000 XP', desc: 'Egalitatea se departajează strict prin Scor → Acuratețe → Timp mediu (ms). XP-ul pentru clasament este plafonat echitabil la 1.000 XP pe duel.' },
+        ];
+
+    const faqs = isEn
+      ? [
+          { q: 'Can I play Real or AI? 1v1 solo before challenging classmates?', a: 'Yes. Choose from 3 adaptive Cyber-Bots (Junior OSINT, Analyst C2PA, Chief Forensic) instantly, or create a 4-character Cloud PvP room for real-time head-to-head play.' },
+          { q: 'Do both players inspect the exact same evidence in Live PvP?', a: 'Yes. Room creation locks 10 shared case IDs in the room state so both devices evaluate identical evidence with fair timing and transparent post-round debriefs.' },
+          { q: 'How is the 1,000 XP fair cap calculated?', a: 'Duels award Victory (320 XP), Accuracy (up to 280 XP), and First-Strike/Shield play (up to 200 XP), with a 120 XP participation floor and strict 1,000 XP maximum per match.' },
+        ]
+      : [
+          { q: 'Pot juca Real sau AI? 1v1 solo înainte să provoc un coleg?', a: 'Da. Alege instant dintre cei 3 Cyber-Boți adaptivi (Junior OSINT, Analyst C2PA, Chief Forensic) sau creează o cameră Cloud PvP cu cod din 4 caractere.' },
+          { q: 'Analizează ambii jucători exact aceleași probe în Cloud PvP?', a: 'Da. La crearea camerei se salvează cele 10 ID-uri comune, astfel încât ambii adversari evaluează dovezi identice cu mini-explicație după fiecare rundă.' },
+          { q: 'Cum se calculează plafonul echitabil de 1.000 XP?', a: 'Victoria oferă 320 XP, acuratețea până la 280 XP, iar First-Strike/Firewall până la 200 XP (minim 120 XP participare), strict plafonat la 1.000 XP pe duel.' },
+        ];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonicalUrl}#game`,
+          name: isEn ? 'Real or AI? 1v1: Forensic Media Duel' : 'Real sau AI? 1v1: Duelul Forensic',
+          alternateName: ['Real sau AI 1v1', 'Real or AI 1v1 Forensic Duel'],
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          genre: ['Multiplayer 1v1', 'Cybersecurity', 'Educational', 'Quiz'],
+          playMode: ['MultiPlayer', 'SinglePlayer'],
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: lang,
+          author: { '@type': 'Person', name: 'Gigi Bardan', url: 'https://www.arkyedu.com/despre/' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'Quiz',
+          name: isEn ? '10-Case Real or AI? 1v1 Forensic Verification Duel' : 'Duel Forensic 1v1 de 10 Probe Real sau AI?',
+          about: ['Deepfake Detection', 'C2PA Content Credentials', 'Google SynthID', 'EU AI Act Article 50', 'Phishing Safety'],
+          educationalLevel: 'Grades 5-8',
+          inLanguage: lang,
+          isAccessibleForFree: true,
+          numberOfQuestions: 10,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Duel 1v1 (22+ Modes)' : 'Duel 1v1 (22+ Moduri)', item: isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/' },
+            { '@type': 'ListItem', position: 3, name: isEn ? 'Real or AI? 1v1' : 'Real sau AI? 1v1', item: canonicalUrl },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ],
+    };
+
+    const categoriesHtml = REAL_OR_AI_CATEGORIES.map(
+      (cat) => `
+          <div class="card">
+            <h3 class="card-title">${escapeHtmlText(isEn ? cat.label.en : cat.label.ro)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? cat.description.en : cat.description.ro)}</p>
+          </div>`
+    ).join('');
+
+    const casesHtml = sampleCases
+      .map(
+        (c) => `
+          <article class="card">
+            <div style="font-size:0.76rem;color:#2dd4bf;font-weight:800;margin-bottom:0.35rem;">Tier ${c.tier} · ${escapeHtmlText(c.category.toUpperCase())}</div>
+            <h3 class="card-title">${escapeHtmlText(isEn ? c.title.en : c.title.ro)}</h3>
+            <p class="card-desc">${escapeHtmlText(isEn ? c.verdictHeadline.en : c.verdictHeadline.ro)}</p>
+          </article>`
+      )
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="keywords" content="${escapeHtmlText(keywords)}">
+  <meta name="author" content="Gigi Bardan — ArkyEdu">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <meta name="theme-color" content="#071026">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="ArkyEdu TIC &amp; Duel 1v1">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'ro_RO' : 'en_US'}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="Real or AI 1v1 Forensic Media Duel cover artwork">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" href="/real-sau-ai-1v1-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(45, 212, 191, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(45, 212, 191, 0.14); }
+  </style>
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">🔍</div>
+        <span class="logo-text">ArkyEdu <span style="color: #2dd4bf;">REAL SAU AI 1V1</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/'}">Duel 1v1 (22+)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/real-sau-ai/en/' : 'https://www.arkyedu.com/arcade/real-sau-ai/'}">${isEn ? 'Solo Lab (30 Cases)' : 'Laborator Solo (30 Cazuri)'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/laborator-ai/en/' : 'https://www.arkyedu.com/laborator-ai/'}">${isEn ? 'AI Lab' : 'Laborator AI'}</a>
+        <a href="https://www.arkyedu.com/real-sau-ai-1v1-llm.txt">LLM Index</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" style="color:#94a3b8;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.4rem 0.7rem;border:1px solid #334155;border-radius:0.6rem;">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta">
+          <span>${isEn ? 'Launch 1v1 Duel' : 'Lansează Duel 1v1'}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1>${isEn ? 'Real or AI? 1v1: Forensic Media Duel &amp; 3 Cyber-Bots' : 'Real sau AI? 1v1: Duelul Forensic Live &amp; 3 Cyber-Boți'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary">
+          <span>⚔️ ${isEn ? 'Enter Real or AI? 1v1 Arena (Free)' : 'Intră în Duelul Real sau AI? 1v1 (Gratuit)'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/real-sau-ai/en/' : 'https://www.arkyedu.com/arcade/real-sau-ai/'}" class="btn-secondary">
+          <span>🔍 ${isEn ? 'Play Solo Forensic Lab (30 Cases) →' : 'Joacă Laboratorul Solo (30 Cazuri) →'}</span>
+        </a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/' : 'https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/'}" class="btn-secondary">
+          <span>📖 ${isEn ? 'Read 2026 Forensic Guide (C2PA &amp; SynthID) →' : 'Citește Ghidul Forensic 2026 (C2PA &amp; SynthID) →'}</span>
+        </a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(isEn ? 'Real or AI 1v1 Forensic Duel preview' : 'Real sau AI 1v1 Duelul Forensic previzualizare')}" class="hero-cover" loading="eager">
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.55rem; margin-bottom: 1.25rem; text-align: center;">${isEn ? 'Competitive Forensic Mechanics &amp; EMP Sabotages' : 'Mecanici Forensic Competitive &amp; Sabotaje EMP'}</h2>
+      <div class="grid-2">
+        ${features
+          .map(
+            (f) => `
+          <div class="card">
+            <div class="card-icon">${f.icon}</div>
+            <h3 class="card-title">${escapeHtmlText(f.title)}</h3>
+            <p class="card-desc">${escapeHtmlText(f.desc)}</p>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #2dd4bf;">
+        ${isEn ? '6 Forensic Evidence Tracks in Every Duel' : '6 Categorii de Probe Forensic în Fiecare Duel'}
+      </h2>
+      <div class="grid-3">${categoriesHtml}</div>
+    </section>
+
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #fbbf24;">
+        ${isEn ? 'Sample Cases &amp; Explanations from the 1v1 Deck' : 'Exemple de Probe și Explicații din Pachetul 1v1'}
+      </h2>
+      <div class="grid-3">${casesHtml}</div>
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">❓ ${isEn ? 'Frequently Asked Questions' : 'Întrebări Frecvente'}</h2>
+      ${faqs
+        .map(
+          (f) => `
+        <div class="faq-block" style="margin-bottom: 1rem;">
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${escapeHtmlText(f.q)}</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">${escapeHtmlText(f.a)}</div>
+        </div>`
+        )
+        .join('')}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 ArkyEdu · ${isEn ? 'Real or AI? 1v1: Forensic Media Duel' : 'Real sau AI? 1v1: Duelul Forensic'} · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/duel/en/' : 'https://www.arkyedu.com/duel/'}" style="color: var(--accent);">Duel 1v1 (22+)</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/real-sau-ai/en/' : 'https://www.arkyedu.com/arcade/real-sau-ai/'}" style="color: var(--accent);">Laborator Solo</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  };
+
+  renderPage('ro');
+  renderPage('en');
+
+  const ragLines: string[] = [
+    '# Real sau AI? 1v1: Duelul Forensic — Live Cloud PvP & 3 Cyber-Boți',
+    '',
+    '> Documentație RAG oficială ArkyEdu pentru duelul 1v1 „Real sau AI? Duelul Forensic”. Ambii adversari primesc exact același set aleatoriu de 10 probe (4 Tier 1 + 3 Tier 2 + 3 Tier 3, minim 2 vizuale) din cele 30 de cazuri forensic.',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/duel/real-sau-ai-1v1/',
+    '- Official English Page: https://www.arkyedu.com/duel/real-sau-ai-1v1/en/',
+    '- Lansare directă Duel 1v1 (RO): https://www.arkyedu.com/?mode=real_or_ai_duel',
+    '- Direct 1v1 Launch (EN): https://www.arkyedu.com/?mode=real_or_ai_duel&lang=en',
+    '- Versiune Solo Laborator (30 cazuri): https://www.arkyedu.com/arcade/real-sau-ai/',
+    '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/',
+    '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/',
+    '',
+    '## 1. Mecanici Competitive & Punctaj Echitabil',
+    '- **Pachet Comun de 10 Probe**: Sincronizat în Cloud Firestore (cod cameră 4 caractere) sau contra **Junior OSINT**, **Analyst C2PA** și **Chief Forensic**.',
+    '- **First-Strike (+75 pts)**, **Pariu Încredere 1.8×** (-90 la greșeală, prag minim 0), **Bară Live Credibilitate (Tug-of-War)**.',
+    '- **Sabotaje EMP**: `Redacted Mask` (2 tap-uri Decrypt), `Blitz -4s`, `Metadata Jam` + **1× Scut Firewall**.',
+    '- **Departajare & Plafon Echitabil**: Scor → Acuratețe → Timp mediu (ms); XP maxim **1.000 XP** per duel.',
+    '',
+    '## 2. Exemple de Probe Forensic',
+    ...sampleCases.map((c) => `- **${c.title.ro} / ${c.title.en}** (Tier ${c.tier}, ${c.category}): ${c.verdictHeadline.ro} (${c.rule2026.tag})`),
+  ];
+
+  fs.writeFileSync(path.join(publicDir, 'real-sau-ai-1v1-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/duel/real-sau-ai-1v1/, /en/) and public/real-sau-ai-1v1-llm.txt.');
 }
 
 // 9B-PENTA. GENERATE CYBER DASH: BEAT WAVE (/arcade/cyber-dash-beat-wave/, /en/, & /cyber-dash-beat-wave-llm.txt)
@@ -7478,7 +8048,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="logo-text">ArkyEdu <span style="color: #22d3ee;">BEAT WAVE</span></span>
       </a>
       <nav class="nav-links">
-        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (38)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (39)</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/battleworld-incursion/en/' : 'https://www.arkyedu.com/arcade/battleworld-incursion/'}">Battleworld Doomsday</a>
         <a href="${isEn ? 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' : 'https://www.arkyedu.com/arcade/nexus-defense-td/'}">Nexus Defense TD</a>
         <a href="https://www.arkyedu.com/cyber-dash-beat-wave-llm.txt">LLM Index</a>
@@ -7537,7 +8107,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <div class="container">
       <div class="footer-bottom">
         <div>© 2026 ArkyEdu · Cyber Dash: Beat Wave · Powered by <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);text-decoration:none;">Gigi Bardan</a></div>
-        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (38)</a></div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color: var(--accent);">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color: var(--accent);">Arcade (39)</a></div>
       </div>
     </div>
   </footer>
@@ -9757,8 +10327,10 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateRealOrAiPages();
 generateWhatIsMillionairePages();
 generateWhatIsMillionaireDuelPages();
+generateRealOrAiDuelPages();
 generateBattleworldIncursionPages();
 generateCyberDashBeatWavePages();
 generateCyberPulseDashPages();

@@ -91,7 +91,7 @@ export const GLOSSARY_TERMS_PART_1: GlossaryTerm[] = [
     gradeTagEn: 'Grade 5',
     relatedModuleId: 'hardware',
     relatedMissionId: 'hardware',
-    relatedBlogIds: ['alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente'],
+    relatedBlogIds: ['alegere-laptop-pc-scoala-gimnaziu-ram-ssd-cpu-componente', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['ssd-vs-hdd', 'cpu-processor', 'bit-and-byte'],
     ro: {
       slug: 'memorie-ram',
@@ -671,7 +671,7 @@ export const GLOSSARY_TERMS_PART_1: GlossaryTerm[] = [
     gradeTagEn: 'Grades 6–8',
     relatedModuleId: 'g7_cpp_a',
     relatedMissionId: 'g7_cpp_a',
-    relatedBlogIds: ['erori-cpp-gimnaziu-if-while-algoritmi-cifre', 'scratch-3-incepatori-coordonate-bucle-variabile-primul-joc'],
+    relatedBlogIds: ['erori-cpp-gimnaziu-if-while-algoritmi-cifre', 'scratch-3-incepatori-coordonate-bucle-variabile-primul-joc', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['assignment-vs-equality', 'modulo-integer-division', 'cpp-array-vector'],
     ro: {
       slug: 'variabila-tipuri-date-cpp',

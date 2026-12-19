@@ -655,7 +655,7 @@ export const GLOSSARY_TERMS_PART_3: GlossaryTerm[] = [
     gradeTagEn: 'Grade 7',
     relatedModuleId: 'g7_gis_b',
     relatedMissionId: 'g7_gis_b',
-    relatedBlogIds: ['ai-chatgpt-scoala-gimnaziu'],
+    relatedBlogIds: ['ai-chatgpt-scoala-gimnaziu', 'ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic'],
     relatedTermIds: ['cloud-computing-collaboration', 'ip-address-dns', 'rgb-pixel-resolution'],
     ro: {
       slug: 'harti-digitale-gis-coordonate-gps',

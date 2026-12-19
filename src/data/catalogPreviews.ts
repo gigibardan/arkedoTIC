@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 45,
+  blog: 46,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,23 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "real-sau-ai-c2pa-synthid-eu-ai-act-2026-ghid-complet",
+    "gradeTagRo": "Ghid Forensic 2026 · Deepfake, C2PA, SynthID & EU AI Act",
+    "gradeTagEn": "2026 Forensic Guide · Deepfakes, C2PA, SynthID & EU AI Act",
+    "ro": {
+      "slug": "real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026",
+      "categoryLabel": "AI & Verificare Media",
+      "breadcrumbLabel": "Real sau AI? Ghid Forensic 2026",
+      "metaDescription": "Cum distingi realul de AI în 2026: poze, deepfake audio, text LLM, cod, phishing, C2PA, SynthID și EU AI Act Art. 50. Ghid practic, întrebări & simulator."
+    },
+    "en": {
+      "slug": "real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide",
+      "categoryLabel": "AI & Media Literacy",
+      "breadcrumbLabel": "Real or AI? 2026 Forensic Guide",
+      "metaDescription": "How to tell real from AI in 2026: images, voice clones, LLM text, code, phishing, C2PA, SynthID & EU AI Act Art. 50. Practical guide, FAQs & simulator."
+    }
+  },
   {
     "id": "ce-este-algoritm-ip-dns-iot-llm-ghid-complet-tic",
     "gradeTagRo": "Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz",
@@ -156,23 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "AI & Literacy",
       "breadcrumbLabel": "Prompt Engineering for School",
       "metaDescription": "Write high-precision AI prompts in ChatGPT, Gemini, or Claude without hallucinations: Zero-Shot vs Few-Shot, Socratic C++ debugging, Excel prompts, and teacher rubrics."
-    }
-  },
-  {
-    "id": "sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple",
-    "gradeTagRo": "Clasele VII–VIII & Liceu · SQL",
-    "gradeTagEn": "Grades 7–8 & High School · SQL",
-    "ro": {
-      "slug": "sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple",
-      "categoryLabel": "Programare & Date",
-      "breadcrumbLabel": "SQL & Baze de Date Relaționale",
-      "metaDescription": "Învață SQL de la zero cu exemple școlare clare: tabele, Primary Key vs Foreign Key, SELECT, WHERE, ORDER BY, COUNT/AVG, INNER JOIN și prevenirea SQL Injection."
-    },
-    "en": {
-      "slug": "sql-databases-for-students-select-where-join-guide",
-      "categoryLabel": "Coding & Data",
-      "breadcrumbLabel": "SQL & Relational Databases",
-      "metaDescription": "Learn SQL step by step with school database examples: tables, Primary vs Foreign Keys, SELECT, WHERE, ORDER BY, COUNT/AVG, INNER JOIN, and preventing SQL Injection."
     }
   }
 ];

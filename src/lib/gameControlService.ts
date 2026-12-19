@@ -398,6 +398,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Multiverse Clicker V-VIII',
   },
   {
+    id: 'real_or_ai',
+    titleRo: 'Real sau AI? Laborator Forensic (30 Cazuri · 2026) 🔍🛡️',
+    titleEn: 'Real or AI? Forensic Media Lab (30 Cases · 2026) 🔍🛡️',
+    category: 'Deepfake, C2PA, SynthID & EU AI Act',
+    categoryEn: 'Deepfake, C2PA, SynthID & EU AI Act',
+    iconName: 'Shield',
+    descRo: 'Investighează 30 de cazuri reale din 6 categorii: imagini cu lupă 2×, text LLM, cod cu halucinații, spectrograme vocale, fraude phishing și standarde 2026 (C2PA, SynthID, EU AI Act Art. 50). Scor echitabil max 3.000 XP.',
+    descEn: 'Audit 30 cases across 6 forensic tracks: 2× zoom image simulations, LLM text, hallucinated code, audio spectrograms, phishing scams, and 2026 C2PA/SynthID/EU AI Act Art. 50 standards. Fair 3,000 XP cap.',
+    gradeBadge: 'Forensic 2026 · V-XII',
+  },
+  {
     id: 'what_is_millionaire',
     titleRo: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări) 💰🧠',
     titleEn: 'Tech Millionaire: What Is X? (TV Quiz 63 Questions) 💰🧠',

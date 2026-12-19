@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Fri, 18 Dec 2026 07:20:59 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 06:45:50 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -816,6 +816,24 @@
     <category>AI &amp; CS Fundamentals</category>
     <enclosure url="https://www.arkyedu.com/assets/og-cat-ai-skills.jpg" length="568908" type="image/jpeg" />
     <description>An algorithm is a finite sequence of clear steps to solve a problem (like GPS routing); an IP address is a device’s unique network identifier translated from domain names by DNS; HTTPS encrypts web traffic over port 443; IoT connects everyday sensor-equipped gadgets online; SQL queries structured tables; an API exchanges JSON data between apps; and an LLM is an AI trained on text and code that predicts tokens and uses RAG (live retrieval) to prevent hallucinations.</description>
+  </item>
+  <item>
+    <title>Real sau AI în 2026? Ghid Complet Forensic: Deepfake, C2PA, SynthID, EU AI Act Art. 50 &amp; Protocol de Verificare</title>
+    <link>https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Verificare Media</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-real-or-ai.jpg" length="773794" type="image/jpeg" />
+    <description>În 2026 nu există un singur detector infailibil care să decidă „Real sau AI”. Verificarea corectă combină 4 straturi: (1) semnale de proveniență (semnătura criptografică C2PA / Content Credentials, watermark-ul Google SynthID și etichetele cerute de EU AI Act Articolul 50, aplicabil din 2 august 2026), (2) analiza fizică și contextuală (umbre, reflexii oculare, linii de perspectivă, artefacte audio, pachete de cod inexistente), (3) citirea laterală din surse independente (metoda SIFT) și (4) regula de aur: absența metadatelor C2PA sau EXIF nu dovedește că o imagine este AI, pentru că rețelele sociale și capturile de ecran le șterg frecvent.</description>
+  </item>
+  <item>
+    <title>Real or AI in 2026? Complete Forensic Guide: Deepfakes, C2PA, SynthID, EU AI Act Art. 50 &amp; Verification Protocol</title>
+    <link>https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Media Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-real-or-ai.jpg" length="773794" type="image/jpeg" />
+    <description>In 2026, no single detector can reliably decide “Real or AI.” Sound verification combines 4 layers: (1) provenance signals (cryptographic C2PA / Content Credentials, Google SynthID watermarks, and transparency disclosures under EU AI Act Article 50, applicable from August 2, 2026), (2) physical &amp; contextual forensics (shadows, eye reflections, perspective lines, audio silence floors, hallucinated code packages), (3) lateral reading across independent sources (SIFT), and (4) the golden rule: missing C2PA or EXIF metadata never proves media is AI-generated, because social platforms and screenshots routinely strip it.</description>
   </item>
 </channel>
 </rss>

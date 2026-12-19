@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 import { WHAT_IS_QUESTIONS } from '../data/whatIsMillionaireData';
+import { REAL_OR_AI_CASES } from '../data/realOrAiData';
 
 export type DuelGameMode =
   | 'cyber_sprint'
@@ -35,7 +36,22 @@ export type DuelGameMode =
   | 'file_drop_attack'
   | 'cyber_battleship'
   | 'vice_leonida_duel'
-  | 'what_is_millionaire_duel';
+  | 'what_is_millionaire_duel'
+  | 'real_or_ai_duel';
+
+export type RealOrAiDuelAttackType = 'redacted_mask' | 'blitz_clock' | 'metadata_jam';
+
+export interface RealOrAiDuelSyncEvent {
+  id: string;
+  kind: RealOrAiDuelAttackType | 'round_solved';
+  roundIndex?: number;
+  verdict?: 'real' | 'ai' | 'timeout';
+  correct?: boolean;
+  elapsedMs?: number;
+  pointsEarned?: number;
+  confidenceHigh?: boolean;
+  createdAt: number;
+}
 
 export type MillionaireDuelAttackType = 'time_squeeze' | 'blur_shield' | 'scramble_opts';
 
@@ -243,6 +259,9 @@ export interface DuelRoomData {
   millionaireDuelQuestionIds?: string[]; // Shared 12 progressive "What is X?" IDs for Milionarul TIC 1v1
   hostMillionaireEvents?: MillionaireDuelSyncEvent[]; // Live sabotages & round solves from Host
   guestMillionaireEvents?: MillionaireDuelSyncEvent[]; // Live sabotages & round solves from Guest
+  realOrAiDuelCaseIds?: string[]; // Shared 10-case balanced forensic deck for Real sau AI? 1v1
+  hostRealOrAiEvents?: RealOrAiDuelSyncEvent[]; // Live sabotages & round verdicts from Host
+  guestRealOrAiEvents?: RealOrAiDuelSyncEvent[]; // Live sabotages & round verdicts from Guest
   winnerId?: string | 'tie';
   winnerName?: string;
   createdAt: number;
@@ -882,6 +901,21 @@ export async function createDuelRoom(
       ? [...shuffleIds(1, 4), ...shuffleIds(2, 4), ...shuffleIds(3, 4)]
       : undefined;
 
+  const buildSharedRealOrAiCaseIds = (): string[] => {
+    const t1 = [...REAL_OR_AI_CASES.filter((c) => c.tier === 1)].sort(() => Math.random() - 0.5).slice(0, 4);
+    const t2 = [...REAL_OR_AI_CASES.filter((c) => c.tier === 2)].sort(() => Math.random() - 0.5).slice(0, 3);
+    const t3 = [...REAL_OR_AI_CASES.filter((c) => c.tier === 3)].sort(() => Math.random() - 0.5).slice(0, 3);
+    const picked = [...t1, ...t2, ...t3];
+    // Guarantee at least 2 visual cases in every duel for maximum excitement
+    if (picked.filter((c) => c.category === 'visual').length < 2) {
+      const visuals = REAL_OR_AI_CASES.filter((c) => c.category === 'visual' && !picked.some((p) => p.id === c.id));
+      if (visuals.length > 0) picked[0] = visuals[0];
+    }
+    return picked.map((c) => c.id);
+  };
+  const realOrAiDuelCaseIds =
+    mode === 'real_or_ai_duel' ? buildSharedRealOrAiCaseIds() : undefined;
+
   const roomData: DuelRoomData = {
     id: code,
     roomCode: code,
@@ -897,6 +931,7 @@ export async function createDuelRoom(
     pcPartsOrder: pcParts,
     codingChallenges,
     ...(millionaireDuelQuestionIds ? { millionaireDuelQuestionIds } : {}),
+    ...(realOrAiDuelCaseIds ? { realOrAiDuelCaseIds } : {}),
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
@@ -1245,6 +1280,43 @@ export async function sendMillionaireDuelEvent(
   if (isFirestoreQuotaExhausted || !roomCode) return;
   const cleanCode = roomCode.trim().toUpperCase();
   const fieldName = isHost ? 'hostMillionaireEvents' : 'guestMillionaireEvents';
+  const trimmed = recentEvents.slice(-30);
+
+  if (db) {
+    try {
+      const roomRef = doc(db, 'duel_rooms', cleanCode);
+      await updateDoc(roomRef, {
+        [fieldName]: trimmed,
+        updatedAt: Date.now()
+      });
+    } catch (err: any) {
+      const errMsg = err?.message || String(err);
+      if (err?.code === 'resource-exhausted' || errMsg.includes('quota')) {
+        isFirestoreQuotaExhausted = true;
+      }
+    }
+  } else {
+    try {
+      const raw = localStorage.getItem('arkyedu_local_duel_room_' + cleanCode);
+      if (raw) {
+        const parsed = JSON.parse(raw) as DuelRoomData;
+        (parsed as any)[fieldName] = trimmed;
+        parsed.updatedAt = Date.now();
+        localStorage.setItem('arkyedu_local_duel_room_' + cleanCode, JSON.stringify(parsed));
+      }
+    } catch {}
+  }
+}
+
+// Broadcast real-time Real sau AI? 1v1 forensic sabotages and round verdicts
+export async function sendRealOrAiDuelEvent(
+  roomCode: string,
+  isHost: boolean,
+  recentEvents: RealOrAiDuelSyncEvent[]
+): Promise<void> {
+  if (isFirestoreQuotaExhausted || !roomCode) return;
+  const cleanCode = roomCode.trim().toUpperCase();
+  const fieldName = isHost ? 'hostRealOrAiEvents' : 'guestRealOrAiEvents';
   const trimmed = recentEvents.slice(-30);
 
   if (db) {

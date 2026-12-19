@@ -39,6 +39,7 @@ import { CyberPulseDashGame } from './CyberPulseDashGame';
 import { CyberDashBeatWaveGame } from './CyberDashBeatWaveGame';
 import { BattleworldIncursionGame } from './BattleworldIncursionGame';
 import { WhatIsMillionaireGame } from './WhatIsMillionaireGame';
+import { RealOrAiGame } from './RealOrAiGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -92,10 +93,11 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire' | 'real_or_ai';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  real_or_ai: { cat: 'cyber', search: 'real sau ai deepfake c2pa synthid eu ai act articolul 50 halucinatii cod phishing voce clonata spectrograma forensic detectiv content credentials' },
   what_is_millionaire: { cat: 'logic', search: 'milionarul tic ce este x algoritm ip iot dns https firewall cloud ai llm quiz vreau sa fiu milionar milioner explicat simplu' },
   battleworld_incursion: { cat: 'cyber', search: 'avengers doomsday battleworld incursion doctor doom victor earth 828 fantastic four x-men gambit cyclops reed herbie squad boss' },
   cyber_dash_beat_wave: { cat: 'agility', search: 'cyber dash beat wave geometry dash roblox obby rhythm gravity flip cube ship wave ball ufo web audio practice endless' },
@@ -257,6 +259,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const cyberDashBeatWaveHighScore = readHighScore('arkyedu_highscore_cyber_dash_beat_wave');
   const battleworldIncursionHighScore = readHighScore('arkyedu_highscore_battleworld_incursion');
   const whatIsMillionaireHighScore = readHighScore('arkyedu_highscore_what_is_millionaire');
+  const realOrAiHighScore = readHighScore('arkyedu_highscore_real_or_ai');
 
   const avatar = (() => {
     try {
@@ -325,6 +328,15 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'real_or_ai') {
+    return (
+      <RealOrAiGame
+        studentName={studentName || 'Detectiv Forensic'}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -840,7 +852,67 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
 
       {/* Mini-Games Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-        {/* Newest Flagship TV Quiz: Milionarul TIC: Ce este X? */}
+        {/* Newest Flagship 2026 Forensic Lab: Real sau AI? */}
+        {isArcadeCardVisible('real_or_ai') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-teal-950/35 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'real_or_ai') ? 'border-teal-400/75 hover:border-teal-300 shadow-teal-500/15' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/15 rounded-full blur-2xl pointer-events-none" />
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400 via-sky-500 to-indigo-500 border border-teal-300/40 flex items-center justify-center text-slate-950 shadow-lg shadow-teal-500/25 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">🔍</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('real_or_ai')}
+                {renderScoreBadges('real_or_ai', realOrAiHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono">
+              <span className="font-black text-teal-300">
+                {lang === 'en' ? 'NEW · FORENSIC LAB 2026' : 'NOU · LABORATOR 2026'}
+              </span>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-amber-300 font-bold">
+                {lang === 'en' ? '30 Cases · C2PA & SynthID' : '30 Cazuri · C2PA & SynthID'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-teal-300 transition-colors">
+              {lang === 'en' ? 'Real or AI? Forensic Lab' : 'Real sau AI? Laborator Forensic'}
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Spot deepfake clues, LLM essays, hallucinated code, cloned voice spectrograms, phishing traps & EU AI Act Art. 50 rules. Includes 2× zoom loupe, C2PA/SynthID toolkit & fair 3,000 XP cap.'
+                : 'Identifică deepfake-uri, texte LLM, cod halucinat, spectrograme vocale, fraude phishing și regulile EU AI Act Art. 50. Cu lupă 2×, trusă C2PA/SynthID, Blitz 60s și max 3.000 XP echitabil!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-teal-300 font-mono font-bold">Cloud Save · Max 3.000 XP</span>
+              <a
+                href={lang === 'en' ? '/arcade/real-sau-ai/en/' : '/arcade/real-sau-ai/'}
+                className="text-[10px] font-mono text-sky-300 hover:text-sky-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? '30 Cases & 2026 Standards Guide →' : 'Ghid 30 Cazuri & C2PA / SynthID →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'real_or_ai',
+              'Real sau AI? Laborator Forensic',
+              'Real or AI? Forensic Lab',
+              'Joacă Real sau AI? 🔍',
+              'Play Real or AI? 🔍',
+              'bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400 hover:from-teal-300 hover:to-amber-300 text-slate-950 shadow-teal-500/20'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Flagship TV Quiz: Milionarul TIC: Ce este X? */}
         {isArcadeCardVisible('what_is_millionaire') && (
         <div className={`bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
           isGameOpen(gameSettings, 'what_is_millionaire') ? 'border-amber-400/80 hover:border-amber-300 shadow-amber-500/20' : 'border-rose-500/40 opacity-95'
