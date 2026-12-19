@@ -40,6 +40,7 @@ import { CyberDashBeatWaveGame } from './CyberDashBeatWaveGame';
 import { BattleworldIncursionGame } from './BattleworldIncursionGame';
 import { WhatIsMillionaireGame } from './WhatIsMillionaireGame';
 import { RealOrAiGame } from './RealOrAiGame';
+import { BacOjiPredictorGame } from './BacOjiPredictorGame';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -93,10 +94,11 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire' | 'real_or_ai';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire' | 'real_or_ai' | 'bac_oji_predictor';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  bac_oji_predictor: { cat: 'logic', search: 'bac 2027 oji 2027 informatica grile ce afiseaza algoritmul pseudocod c++ recursivitate backtracking grafuri arbori complexitate simulare 24 martie 17 iunie' },
   real_or_ai: { cat: 'cyber', search: 'real sau ai deepfake c2pa synthid eu ai act articolul 50 halucinatii cod phishing voce clonata spectrograma forensic detectiv content credentials' },
   what_is_millionaire: { cat: 'logic', search: 'milionarul tic ce este x algoritm ip iot dns https firewall cloud ai llm quiz vreau sa fiu milionar milioner explicat simplu' },
   battleworld_incursion: { cat: 'cyber', search: 'avengers doomsday battleworld incursion doctor doom victor earth 828 fantastic four x-men gambit cyclops reed herbie squad boss' },
@@ -260,6 +262,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const battleworldIncursionHighScore = readHighScore('arkyedu_highscore_battleworld_incursion');
   const whatIsMillionaireHighScore = readHighScore('arkyedu_highscore_what_is_millionaire');
   const realOrAiHighScore = readHighScore('arkyedu_highscore_real_or_ai');
+  const bacOjiPredictorHighScore = readHighScore('arkyedu_highscore_bac_oji_predictor');
 
   const avatar = (() => {
     try {
@@ -328,6 +331,15 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'bac_oji_predictor') {
+    return (
+      <BacOjiPredictorGame
+        studentName={studentName || 'Elev Informatică'}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -1975,6 +1987,65 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
               'Joacă Acum',
               'Play Now',
               'bg-amber-600 hover:bg-amber-500 shadow-amber-600/30'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Placed mid-list per request: OJI / BAC Info 2027 Predictor C++ & Pseudocod */}
+        {isArcadeCardVisible('bac_oji_predictor') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-emerald-950/35 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'bac_oji_predictor') ? 'border-emerald-400/70 hover:border-emerald-300 shadow-emerald-500/15' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 border border-emerald-300/40 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform shrink-0">
+                <span className="text-2xl select-none">📐</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('bac_oji_predictor')}
+                {renderScoreBadges('bac_oji_predictor', bacOjiPredictorHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono">
+              <span className="font-black text-emerald-300">
+                {lang === 'en' ? 'BAC & OJI 2027' : 'BAC & OJI 2027'}
+              </span>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-amber-300 font-bold">
+                {lang === 'en' ? '30 Verified Items' : '30 Itemi Verificați'}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-emerald-300 transition-colors">
+              {lang === 'en' ? 'OJI / BAC 2027: C++ & Pseudocode Predictor' : 'OJI / BAC 2027: Predictor C++ & Pseudocod'}
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Dual Pseudocode/C++20 exam simulator for OJI (Mar 13), Mock BAC (Mar 24) & BAC (Jun 17). Step-by-step variable trace tables, recursion, graphs, bitwise tricks & estimated 1.00–10.00 grade.'
+                : 'Simulator dual Pseudocod / C++20 pentru OJI (13 mar), Simulare BAC (24 mar) și BAC (17 iun). Tabel de urmărire pas cu pas, grile, recursivitate, grafuri, biți și notă simulată 1,00–10,00!'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-emerald-300 font-mono font-bold">Max 3.000 XP · Dual View</span>
+              <a
+                href={lang === 'en' ? '/arcade/bac-oji-2027-predictor/en/' : '/arcade/bac-oji-2027-predictor/'}
+                className="text-[10px] font-mono text-sky-300 hover:text-sky-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? '2027 Calendar & Solved Items →' : 'Calendar 2027 & Grile Rezolvate →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'bac_oji_predictor',
+              'OJI / BAC 2027: Predictor C++ & Pseudocod',
+              'OJI / BAC 2027: C++ & Pseudocode Predictor',
+              'Începe Testul 📐',
+              'Start Exam 📐',
+              'bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 hover:from-emerald-300 hover:to-indigo-300 text-slate-950 shadow-emerald-500/20'
             )}
           </div>
         </div>

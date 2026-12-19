@@ -771,6 +771,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
                     {selectedStudentForDetails.arcadeScores?.real_or_ai || 0} pts
                   </span>
                 </div>
+
+                {/* 26. OJI / BAC 2027: Predictor C++ & Pseudocod */}
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <span className="text-slate-400">📐 OJI / BAC 2027 Predictor</span>
+                  <span className="font-mono font-bold text-emerald-300">
+                    {selectedStudentForDetails.arcadeScores?.bac_oji_predictor || 0} pts
+                  </span>
+                </div>
               </div>
 
               <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex justify-between items-center text-xs tabular-nums">

@@ -171,6 +171,7 @@ export const TeacherStudentManagement: React.FC = () => {
       (arc.battleworld_incursion && arc.battleworld_incursion > 12000) ||
       (arc.what_is_millionaire && arc.what_is_millionaire > 12000) ||
       (arc.real_or_ai && arc.real_or_ai > 12000) ||
+      (arc.bac_oji_predictor && arc.bac_oji_predictor > 12000) ||
       (s.totalXP > 10000 && (!s.lessonsProgress || Object.keys(s.lessonsProgress).length === 0))
     );
   });

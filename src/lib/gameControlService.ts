@@ -409,6 +409,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'Forensic 2026 · V-XII',
   },
   {
+    id: 'bac_oji_predictor',
+    titleRo: 'OJI / BAC Info 2027: Predictor C++ & Pseudocod 📐💻',
+    titleEn: 'OJI / BAC 2027: C++ & Pseudocode Predictor 📐💻',
+    category: 'Pseudocod S.II, Grile S.I, OJI & Complexitate',
+    categoryEn: 'Pseudocode, Exam Grids, Olympiad & Complexity',
+    iconName: 'Code2',
+    descRo: '30 de subiecte verificate matematic după tiparele BAC & OJI (2022–2026) și predicții 2027. Comută instant între Pseudocod și C++20, vezi tabelul de execuție pas cu pas și primește nota simulată (1,00–10,00). Max 3.000 XP echitabil.',
+    descEn: '30 mathematically verified problems modeled on 2022–2026 Romanian CS exams & 2027 predictions. Dual Pseudocode/C++20 toggle, step-by-step variable trace tables, and simulated 1.00–10.00 grade. Fair 3,000 XP cap.',
+    gradeBadge: 'BAC & OJI 2027 · IX-XII',
+  },
+  {
     id: 'what_is_millionaire',
     titleRo: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări) 💰🧠',
     titleEn: 'Tech Millionaire: What Is X? (TV Quiz 63 Questions) 💰🧠',

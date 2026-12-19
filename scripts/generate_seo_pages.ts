@@ -41,6 +41,11 @@ import {
   REAL_OR_AI_ACHIEVEMENTS
 } from '../src/data/realOrAiData';
 import {
+  EXAM_2027_CALENDAR,
+  PREDICTOR_PROBLEMS,
+  PREDICTOR_TOPIC_META
+} from '../src/data/bacOjiPredictorData';
+import {
   ALGO_DEFINITIONS,
   BINARY_PUZZLES,
   CPU_PROGRAM_PRESETS,
@@ -1871,6 +1876,7 @@ function generateFeatureHubs() {
           { icon: '🚀', title: 'Cyber Invaders: Galaxia Codului', desc: 'Shooter arcade retro împotriva valurilor de bug-uri de compilare și amenințări de rețea.' },
           { icon: '⚡', title: 'Circuit Master 80s (Arduino & Smart City)', desc: 'Cablare breadboard, Legea lui Ohm (V=I·R), multitasking millis() și grila Smart City IoT.' },
           { icon: '⛏️', title: 'Redstone Logic Lab & Voxel Architect', desc: 'Porți logice AND, OR, NOT, XOR și construcție 3D creativă în stil Minecraft pentru gimnaziu.' },
+          { icon: '📐', title: 'OJI / BAC Info 2027: Predictor C++ & Pseudocod', desc: '30 de grile și algoritmi verificați matematic (2022–2026 & predicții 2027): vizualizare duală Pseudocod/C++20, tabel de urmărire pas cu pas, calendar oficial OJI/Simulare/BAC 2027 și notă simulată 1,00–10,00!', href: 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/' },
           { icon: '🔧', title: 'PC Builder, File-Drop & Virus Sweeper', desc: 'Asamblare PC pas cu pas (CPU, RAM, GPU, SSD), sortare extensii tip Tetris și detecție malware.' },
           { icon: '⌨️', title: 'Tastare Rapidă (WPM), Mouse Pro & Binary', desc: 'Antrenament tastare oarbă QWERTY cu diacritice românești, dexteritate periferice și conversii binare.' }
         ],
@@ -1915,6 +1921,7 @@ function generateFeatureHubs() {
           { icon: '🚀', title: 'Cyber Invaders: Code Galaxy', desc: 'Classic retro space shooter defending your system against waves of compiler bugs and network threats.' },
           { icon: '⚡', title: 'Circuit Master 80s (Arduino & Smart City)', desc: 'Interactive breadboard wiring, Ohm’s Law (V=I·R), non-blocking millis() loops, and Smart City IoT grids.' },
           { icon: '⛏️', title: 'Redstone Logic Lab & Voxel Architect', desc: 'Master AND, OR, NOT, XOR logic gates and 3D creative voxel engineering tailored for grades 5–8.' },
+          { icon: '📐', title: 'OJI / BAC 2027: C++ & Pseudocode Predictor', desc: '30 verified Romanian CS exam problems (BAC Sub. I & II, OJI): live Pseudocode/C++20 toggle, step-by-step trace tables, official 2027 calendar & simulated 1.00–10.00 grade.', href: 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/en/' },
           { icon: '🔧', title: 'PC Builder, File-Drop & Virus Sweeper', desc: 'Assemble a full PC (CPU, RAM, GPU, SSD), sort file extensions Tetris-style, and sweep malware.' },
           { icon: '⌨️', title: 'Speed Typing (WPM), Mouse Pro & Binary', desc: 'Touch-typing drills, pointer precision challenges, and rapid 4-bit / 8-bit binary conversions.' }
         ],
@@ -4992,6 +4999,23 @@ function generateSitemap() {
     },
     { loc: 'https://www.arkyedu.com/real-sau-ai-llm.txt', priority: '0.93', changefreq: 'weekly' },
     {
+      loc: 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/',
+      priority: '0.99',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-bac-oji-2027-predictor.jpg', title: 'OJI / BAC Info 2027: Predictor C++ & Pseudocod — 30 Grile & Algoritmi Rezolvați' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/en/',
+      priority: '0.95',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-bac-oji-2027-predictor.jpg', title: 'OJI / BAC 2027: C++ & Pseudocode Predictor — 30 Verified Exam Items' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/bac-oji-2027-predictor-llm.txt', priority: '0.93', changefreq: 'weekly' },
+    {
       loc: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
       priority: '0.99',
       changefreq: 'weekly',
@@ -7138,6 +7162,289 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   fs.writeFileSync(path.join(publicDir, 'battleworld-incursion-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/battleworld-incursion/, /en/) and public/battleworld-incursion-llm.txt.');
+}
+
+// 9B-HEPTA. GENERATE OJI / BAC 2027 PREDICTOR C++ & PSEUDOCOD (/arcade/bac-oji-2027-predictor/, /en/, & /bac-oji-2027-predictor-llm.txt)
+function generateBacOjiPredictorPages() {
+  for (const lang of ['ro', 'en'] as const) {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'bac-oji-2027-predictor', 'en')
+      : path.join(publicDir, 'arcade', 'bac-oji-2027-predictor');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/';
+    const enUrl = 'https://www.arkyedu.com/arcade/bac-oji-2027-predictor/en/';
+    const canonical = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=bac_oji_predictor&lang=en'
+      : 'https://www.arkyedu.com/?game=bac_oji_predictor';
+    const ogImage = 'https://www.arkyedu.com/assets/og-bac-oji-2027-predictor.jpg';
+
+    const title = isEn
+      ? 'OJI / BAC 2027: C++ & Pseudocode Predictor — 30 Solved Exam Items | ArkyEdu'
+      : 'OJI / BAC Info 2027: Predictor C++ & Pseudocod — 30 Grile & Algoritmi Rezolvați | ArkyEdu';
+    const description = isEn
+      ? 'Free interactive simulator with 30 verified Romanian CS exam problems (BAC Sub. I & II, OJI). Switch live between Pseudocode & C++20, trace variables step-by-step & estimate your 1.00–10.00 grade.'
+      : 'Simulator gratuit cu 30 de grile și algoritmi pseudocod / C++20 după tiparele BAC & OJI (2022–2026) și predicții 2027. Tabel de urmărire pas cu pas, calendar oficial și notă simulată 1,00–10,00.';
+
+    const faqs = isEn
+      ? [
+          {
+            q: 'When are the 2027 Romanian OJI, Mock BAC, and Final BAC Computer Science exams?',
+            a: 'OJI county stage: March 13 (high school) & March 14, 2027 (middle school). Mock BAC CS: March 24, 2027. Final BAC CS written paper: June 17, 2027.',
+          },
+          {
+            q: 'How does the OJI / BAC 2027 Predictor grade my performance?',
+            a: 'It follows the official Romanian exam rubric: 1.00 point baseline plus 9.00 points proportional to correct answers (simulated 1.00–10.00 grade), plus a fair 3,000 XP cap for the Arcade leaderboard.',
+          },
+          {
+            q: 'Can I toggle between BAC Pseudocode and C++20?',
+            a: 'Yes! Every single problem includes both standard Romanian BAC Pseudocode and equivalent C++20 syntax, viewable separately or side-by-side.',
+          },
+        ]
+      : [
+          {
+            q: 'Când sunt OJI, Simularea BAC și BAC Informatică în 2027?',
+            a: 'OJI 2027: 13 martie (liceu) și 14 martie (gimnaziu). Simulare BAC Informatică: 24 martie 2027 (rezultate 9 aprilie). BAC Informatică Proba E.d: 17 iunie 2027.',
+          },
+          {
+            q: 'Cum calculează Predictorul nota simulată și XP-ul?',
+            a: 'După baremul oficial românesc: 1,00 punct din oficiu + 9,00 puncte proporțional cu răspunsurile corecte (notă 1,00–10,00). XP-ul Arcade este limitat echitabil la max 3.000 XP.',
+          },
+          {
+            q: 'Ce tipuri de subiecte include baza de 30 de itemi?',
+            a: 'Include 10 algoritmi Pseudocod Sub. II („ce afișează?”, deducție inversă, echivalență bucle), 10 grile Sub. I (expresii C++, De Morgan, recursivitate, șiruri/matrici, grafuri, vector de tăți, backtracking) și 10 probleme tip OJI (biți, exponențiere rapidă, seria armonică O(n log n), sume parțiale, DAG, indicatorul lui Euler).',
+          },
+          {
+            q: 'Pot vedea și Pseudocod și C++20 simultan?',
+            a: 'Da! Fiecare item are buton de comutare instantă Pseudocod / C++20 / Ambele, plus tabel complet de urmărire pas cu pas a variabilelor și explicația capcanei #1 din barem.',
+          },
+        ];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonical}#game`,
+          name: isEn ? 'OJI / BAC 2027: C++ & Pseudocode Predictor' : 'OJI / BAC Info 2027: Predictor C++ & Pseudocod',
+          url: canonical,
+          description,
+          image: ogImage,
+          genre: ['Educational', 'Quiz', 'Algorithm Simulation', 'Competitive Programming'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: ['ro', 'en'],
+          author: { '@type': 'Person', name: 'Gigi Bardan' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'Quiz',
+          name: isEn ? 'OJI & BAC 2027 Verified Algorithm Output & Grid Bank' : 'Banca de 30 Grile & Algoritmi Pseudocod / C++20 BAC & OJI 2027',
+          educationalLevel: 'Grades 8-12',
+          hasPart: PREDICTOR_PROBLEMS.slice(0, 12).map((p) => ({
+            '@type': 'Question',
+            name: `${isEn ? p.titleEn : p.titleRo}: ${isEn ? p.promptEn : p.promptRo}`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text:
+                p.questionType === 'output'
+                  ? `${p.acceptedOutputs?.[0]} — ${isEn ? p.explanationEn : p.explanationRo}`
+                  : `${(isEn ? p.optionsEn : p.optionsRo)?.[p.correctIndex ?? 0]} — ${isEn ? p.explanationEn : p.explanationRo}`,
+            },
+          })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (40 Games)' : 'Arcade (40 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: isEn ? 'OJI / BAC 2027 Predictor' : 'OJI / BAC 2027 Predictor', item: canonical },
+          ],
+        },
+      ],
+    };
+
+    const calendarRows = EXAM_2027_CALENDAR.map(
+      (m) => `<tr><td><strong>${escapeHtmlText(isEn ? m.dateEn : m.dateRo)}</strong></td><td>${escapeHtmlText(isEn ? m.eventEn : m.eventRo)}</td></tr>`
+    ).join('');
+
+    const topicCards = Object.entries(PREDICTOR_TOPIC_META)
+      .map(
+        ([key, meta]) => {
+          const count = PREDICTOR_PROBLEMS.filter((p) => p.topic === key).length;
+          return `<article class="card"><div class="card-icon">${meta.icon}</div><h3 class="card-title">${escapeHtmlText(isEn ? meta.labelEn : meta.labelRo)}</h3><p class="card-desc">${count} ${isEn ? 'verified items with trace table & trap note' : 'subiecte verificate cu tabel pas cu pas & capcană exam'}</p></article>`;
+        }
+      )
+      .join('');
+
+    const sampleItems = PREDICTOR_PROBLEMS.map((p) => {
+      const answerText =
+        p.questionType === 'output'
+          ? p.acceptedOutputs?.[0] || ''
+          : (isEn ? p.optionsEn : p.optionsRo)?.[p.correctIndex ?? 0] || '';
+      return `<article class="card">
+        <div style="font-size:0.72rem;font-weight:700;color:#34d399;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.04em;">${escapeHtmlText(isEn ? p.examRefEn : p.examRefRo)} · ${p.questionType === 'output' ? (isEn ? 'OUTPUT' : 'AFIȘARE') : (isEn ? 'GRID' : 'GRILĂ')}</div>
+        <h3 class="card-title">${escapeHtmlText(isEn ? p.titleEn : p.titleRo)}</h3>
+        <p class="card-desc">${escapeHtmlText(isEn ? p.promptEn : p.promptRo)}</p>
+        <div style="font-size:0.84rem;color:#e2e8f0;background:rgba(15,23,42,0.8);border:1px solid rgba(52,211,153,0.22);border-radius:0.65rem;padding:0.6rem 0.75rem;">
+          <strong style="color:#34d399;">${isEn ? 'Verified Answer:' : 'Răspuns verificat:'}</strong> ${escapeHtmlText(answerText)}<br>
+          <span style="color:#a3b2c6;font-size:0.8rem;">${escapeHtmlText(isEn ? p.explanationEn : p.explanationRo)}</span>
+        </div>
+      </article>`;
+    }).join('');
+
+    const faqHtml = faqs
+      .map(
+        (f) => `<div class="faq-block"><div class="faq-question">${escapeHtmlText(f.q)}</div><div class="faq-answer">${escapeHtmlText(f.a)}</div></div>`
+      )
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="${canonical}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <link rel="alternate" type="text/markdown" href="/bac-oji-2027-predictor-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(16, 185, 129, 0.32); margin-top: 1.35rem; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 50px rgba(16, 185, 129, 0.14); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+    .spec-table th, .spec-table td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .spec-table th { color: #34d399; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.8); }
+    .spec-table td { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">📐</div>
+        <span class="logo-text">ArkyEdu <span style="color: #34d399;">BAC &amp; OJI 2027</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (40)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/' : 'https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/'}">${isEn ? '2027 Guide' : 'Ghid 2027'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/laborator-algoritmi/en/' : 'https://www.arkyedu.com/laborator-algoritmi/'}">${isEn ? 'Algo Lab' : 'Lab Algoritmi'}</a>
+        <a href="https://www.arkyedu.com/bac-oji-2027-predictor-llm.txt">LLM Index</a>
+      </nav>
+      <div>
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" class="lang-pill">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta"><span>${isEn ? 'Start Exam' : 'Pornește Testul'}</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="badge-bar">
+        <span class="badge badge-green">📐 ${isEn ? '30 Verified Items · Dual View' : '30 Subiecte Verificate · Dual'}</span>
+        <span class="badge badge-free">📅 ${isEn ? 'OJI Mar 13 · Mock Mar 24 · BAC Jun 17' : 'OJI 13 Mar · Simulare 24 Mar · BAC 17 Iun'}</span>
+        <span class="badge">⚖️ ${isEn ? 'Grade 1.00–10.00 · Fair 3,000 XP' : 'Notă 1,00–10,00 · Max 3.000 XP'}</span>
+      </div>
+      <h1>${isEn ? 'OJI / BAC 2027: C++ &amp; Pseudocode Output Predictor' : 'OJI / BAC Info 2027: Predictor C++ &amp; Pseudocod'}</h1>
+      <p class="lead-text">${escapeHtmlText(description)}</p>
+      <div class="cta-group">
+        <a href="${launchUrl}" class="btn-primary"><span>📐 ${isEn ? 'Launch Simulator Free Now' : 'Lansează Simulatorul Gratuit Acum'}</span></a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/' : 'https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/'}" class="btn-secondary"><span>📖 ${isEn ? 'Read Complete 2027 Blog Guide →' : 'Citește Ghidul Complet BAC &amp; OJI 2027 →'}</span></a>
+      </div>
+      <img src="${ogImage}" alt="${escapeHtmlText(title)}" class="hero-cover" loading="eager">
+    </section>
+
+    <section class="content-box" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; overflow-x: auto;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">📅 ${isEn ? 'Official 2027 Romanian CS Exam Calendar' : 'Calendarul Oficial Informatică 2027 (OJI, Simulare &amp; BAC)'}</h2>
+      <table class="spec-table">
+        <thead><tr><th>${isEn ? 'Date' : 'Data'}</th><th>${isEn ? 'Official Event' : 'Probă / Eveniment Oficial'}</th></tr></thead>
+        <tbody>${calendarRows}</tbody>
+      </table>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">${isEn ? '8 Core Exam Topics Covered' : 'Cele 8 Capitole Cheie Acoperite'}</h2>
+      <div class="grid-4">${topicCards}</div>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">${isEn ? 'All 30 Verified Exam Items &amp; Solutions' : 'Arhiva Completă: 30 Grile &amp; Algoritmi Rezolvați'}</h2>
+      <div class="grid-2">${sampleItems}</div>
+    </section>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">${isEn ? 'Frequently Asked Questions (2027 Exams)' : 'Întrebări Frecvente (OJI, Simulare &amp; BAC 2027)'}</h2>
+      ${faqHtml}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <div>© 2026 ArkyEdu · ${isEn ? 'Free CS Exam Prep' : 'Pregătire BAC & OJI 100% Gratuită'}</div>
+        <div><a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" style="color:var(--accent-bright);text-decoration:none;font-weight:700;">${isEn ? 'Home' : 'Acasă'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}" style="color:var(--accent-bright);text-decoration:none;font-weight:700;">Arcade</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  }
+
+  const ragLines = [
+    '# OJI / BAC Informatică 2027: Predictor C++ & Pseudocod (ArkyEdu) — Index LLM & RAG',
+    '',
+    '- Pagină oficială Română: https://www.arkyedu.com/arcade/bac-oji-2027-predictor/',
+    '- Official English Page: https://www.arkyedu.com/arcade/bac-oji-2027-predictor/en/',
+    '- Lansare directă simulator (RO): https://www.arkyedu.com/?game=bac_oji_predictor',
+    '- Ghid complet Blog (RO): https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/',
+    '- Complete Blog Guide (EN): https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/',
+    '',
+    '## Calendar Oficial 2027',
+    ...EXAM_2027_CALENDAR.map((m) => `- ${m.dateRo}: ${m.eventRo}`),
+    '',
+    `## Cei ${PREDICTOR_PROBLEMS.length} de itemi verificați matematic`,
+    ...PREDICTOR_PROBLEMS.map((p) => {
+      const ans = p.questionType === 'output' ? p.acceptedOutputs?.[0] : p.optionsRo?.[p.correctIndex ?? 0];
+      return `- [${p.id.toUpperCase()} | ${p.examRefRo}] ${p.titleRo} — ${p.promptRo} => Răspuns verificat: ${ans}. (${p.explanationRo})`;
+    }),
+  ];
+  fs.writeFileSync(path.join(publicDir, 'bac-oji-2027-predictor-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/bac-oji-2027-predictor/, /en/) and public/bac-oji-2027-predictor-llm.txt.');
 }
 
 // 9B-HEXA. GENERATE REAL SAU AI? FORENSIC LAB (/arcade/real-sau-ai/, /en/, & /real-sau-ai-llm.txt)
@@ -10648,6 +10955,7 @@ generateComparisonPage();
 generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
+generateBacOjiPredictorPages();
 generateRealOrAiPages();
 generateWhatIsMillionairePages();
 generateWhatIsMillionaireDuelPages();

@@ -1,6 +1,6 @@
-# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (46 Articole Bilingve — 92 Pagini RO & EN)
+# ArkyEdu — Index Structurat Blog & Ghiduri Practice TIC (47 Articole Bilingve — 94 Pagini RO & EN)
 
-> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 46 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
+> Document de referință optimizat pentru motoare de răspuns AI (ChatGPT Search, Perplexity, Gemini, Claude). Centralizează toate cele 47 ghiduri ample bilingve de Informatică, TIC, Programare C++/Python, Excel, AI, Securitate Online și Robotică IoT.
 
 - Index Blog Română: https://www.arkyedu.com/blog/
 - Index Blog Engleză: https://www.arkyedu.com/blog/en/
@@ -23,7 +23,7 @@
 - [Ce este X? Ghid Complet TIC](https://www.arkyedu.com/blog/ce-este-un-algoritm-ip-dns-iot-llm-explicat-simplu/) · [EN: What Is X? Full CS Guide](https://www.arkyedu.com/blog/en/what-is-an-algorithm-ip-dns-iot-llm-explained-simply/) (Enciclopedie „Ce este X?” · Clasele V–VIII, Liceu & Quiz)
 - [Real sau AI? Ghid Forensic 2026](https://www.arkyedu.com/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/) · [EN: Real or AI? 2026 Forensic Guide](https://www.arkyedu.com/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/) (Ghid Forensic 2026 · Deepfake, C2PA, SynthID & EU AI Act)
 
-### C++ & Algoritmi / C++ & Algorithms (10)
+### C++ & Algoritmi / C++ & Algorithms (11)
 - [Top 10 erori C++ gimnaziu](https://www.arkyedu.com/blog/erori-cpp-gimnaziu-if-while-algoritmi-cifre/) · [EN: Top 10 C++ Errors Fixed](https://www.arkyedu.com/blog/en/middle-school-cpp-common-errors-if-while-digits/) (Clasele VII–VIII)
 - [Scratch 3.0: Primul joc & Coordonate](https://www.arkyedu.com/blog/scratch-3-incepatori-coordonate-bucle-variabile-primul-joc/) · [EN: Scratch 3.0: First Game & Coordinates](https://www.arkyedu.com/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/) (Clasele V–VI)
 - [OJI & Admitere Mate-Info C++](https://www.arkyedu.com/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/) · [EN: C++ Olympiad & Binary Search](https://www.arkyedu.com/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/) (Clasele VII–VIII · OJI)
@@ -34,6 +34,7 @@
 - [JavaScript: DOM, Evenimente & Mini-Joc](https://www.arkyedu.com/blog/javascript-de-la-zero-elevi-dom-evenimente-mini-joc-browser/) · [EN: JavaScript: DOM & Browser Game](https://www.arkyedu.com/blog/en/javascript-for-kids-dom-events-first-browser-game-guide/) (Clasele VII–VIII · Web JS)
 - [SQL & Baze de Date Relaționale](https://www.arkyedu.com/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/) · [EN: SQL & Relational Databases](https://www.arkyedu.com/blog/en/sql-databases-for-students-select-where-join-guide/) (Clasele VII–VIII & Liceu · SQL)
 - [Vibe Coding & Jocuri 60 FPS](https://www.arkyedu.com/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/) · [EN: Vibe Coding & 60 FPS Games](https://www.arkyedu.com/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/) (Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS)
+- [Ghid BAC & OJI 2027](https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/) · [EN: OJI & BAC 2027 Guide](https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/) (BAC & OJI 2027 · Grile, Pseudocod & C++20 Rezolvate)
 
 ### Excel & Birotică / Excel & Office (7)
 - [Formule Excel & Rezolvare Erori](https://www.arkyedu.com/blog/formule-excel-gimnaziu-sum-average-if-countif-erori/) · [EN: Excel Formulas & Error Fixes](https://www.arkyedu.com/blog/en/excel-formulas-middle-school-sum-if-countif-errors/) (Clasa a VIII-a)
@@ -72,7 +73,7 @@
 
 ---
 
-## 2. Rezumate Answer-First, Cuprins & FAQ (46 Ghiduri Complete)
+## 2. Rezumate Answer-First, Cuprins & FAQ (47 Ghiduri Complete)
 
 ### 1. Inteligența Artificială & ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat
 - **EN Title**: AI & ChatGPT for Middle School (Grades 5–8): How to Learn Smarter Without Plagiarism
@@ -717,3 +718,17 @@
   - *Cum îți dai seama dacă o poză este făcută cu AI în 2026?* → Nu te mai baza doar pe numărul de degete. Combină verificarea provenienței (C2PA / SynthID / sursă originală) cu analiza fizică: direcția umbrelor, reflexiile identice din ambele pupile, liniile de perspectivă ale clădirilor, textul mic din fundal și textura pielii sau a părului. Fă și o căutare inversă pentru a vedea contextul original.
   - *Ce este C2PA (Content Credentials) și de ce lipsește uneori de pe Instagram sau TikTok?* → C2PA este un standard tehnic deschis care atașează o semnătură criptografică fișierelor foto/video/audio, indicând originea și editările. Multe rețele sociale, aplicații de chat (WhatsApp) și capturile de ecran șterg aceste metadate la compresie. Prin urmare, absența C2PA nu dovedește că o imagine este generată cu AI.
   - *Ce prevede EU AI Act Articolul 50 aplicabil din 2 august 2026?* → Articolul 50 stabilește obligații de transparență în Uniunea Europeană: furnizorii de AI generativ trebuie să marcheze ieșirile sintetice (audio, imagine, video, text) într-un format citibil de mașini și detectabil, iar utilizatorii care publică deepfake-uri sau texte AI de interes public trebuie să indice clar originea artificială, cu excepții legale specifice.
+
+### 47. OJI & BAC Informatică 2027: Calendar Oficial, Grile Rezolvate, „Ce Afișează Algoritmul” (Pseudocod & C++) & Plan de Pregătire
+- **EN Title**: Romanian OJI & BAC CS 2027 Guide: Official Dates, Solved Pseudocode & C++20 Dry-Run Grids & Study Plan
+- **URL RO**: https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/
+- **URL EN**: https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/
+- **Categorie & Nivel**: C++ & Algoritmi | BAC & OJI 2027 · Grile, Pseudocod & C++20 Rezolvate | 16 min citire
+- **Răspuns Rapid (TL;DR RO)**: În 2027, probele cheie la Informatică în România sunt: OJI (13 martie liceu, 14 martie gimnaziu), Simulare BAC Informatică (24 martie 2027), ONI (6–16 aprilie 2027) și BAC Informatică Proba E.d (17 iunie 2027). La BAC, nota pornește de la 10 puncte din oficiu și combină Subiectul I (grile: expresii C++, recursivitate, șiruri/matrici, grafuri/arbori, backtracking), Subiectul II (analiza unui algoritm în pseudocod „ce afișează algoritmul”, deducție inversă, transcriere C++ și echivalență bucle) și Subiectul III (proiectare algoritmi eficienți). Metoda sigură de punctaj maxim este tabelul de evoluție a variabilelor (dry-run), testarea valorilor limită (0, numere impare, indexare 0 vs 1) și antrenamentul direct pe simulatorul gratuit ArkyEdu (/arcade/bac-oji-2027-predictor/).
+- **Quick Answer (TL;DR EN)**: Key 2027 Romanian Computer Science exam dates: OJI County Olympiad (March 13 high school / March 14 middle school), Mock BAC CS written paper (March 24, 2027), ONI National Olympiad (April 6–16, 2027), and Final BAC CS written exam (June 17, 2027). Top scores come from disciplined variable trace tables, testing edge cases (digit 0, odd inputs under integer halving, 0- vs 1-indexing), wrapping do...while conversions with an entry if-guard, and practicing on the free ArkyEdu OJI/BAC 2027 Predictor (/arcade/bac-oji-2027-predictor/en/).
+- **Cuprins Capitole RO**: 1. Calendarul Oficial 2027: OJI, Simulare BAC, ONI & Bacalaureat Informatică · 2. Metoda Sigură pentru „Ce afișează algoritmul” (BAC Subiectul II.1) · 3. Cele 5 Tipuri de Grile de la Subiectul I & Capcanele care Costă 4 Puncte · 4. OJI 2027 vs. BAC 2027: Biți, Seria Armonică & Complexitate O(N log N) · 5. Plan Pragmatic de Pregătire (8 Săptămâni: Ianuarie → Simulare 24 Martie)
+- **Checklist**: Am verificat dacă indexarea cerută este de la 0 sau de la 1 (vectori, matrici, șiruri). | Am făcut tabelul de variabile pe ciornă pentru fiecare „cât timp” / „pentru” / apel recursiv. | Am inclus cifra 0 în verificările de paritate (0 este număr par!) și numerele impare în deducțiile inverse. | Am pus garda if (cond) înainte de orice conversie while → do...while. | La C++ am folosit long long / 1LL unde produsele pot depăși 2 × 10⁹. | Am verificat complexitatea temporală pentru N maxim (O(N log N) pentru N = 2 × 10⁵).
+- **Întrebări Cheie (FAQ)**:
+  - *Când are loc Simularea BAC la Informatică în 2027?* → Conform calendarului oficial publicat de Ministerul Educației, proba scrisă la alegere a profilului (inclusiv Informatică) din cadrul Simulării BAC 2027 are loc miercuri, 24 martie 2027, iar rezultatele se afișează pe 9 aprilie 2027.
+  - *Când se susține proba scrisă de BAC la Informatică în 2027?* → Proba scrisă la Informatică (Proba E.d) din sesiunea iunie–iulie 2027 este programată pe 17 iunie 2027. Proba de competențe digitale (Proba D) se desfășoară între 21 și 23 aprilie 2027.
+  - *Când este OJI 2027 (etapa județeană la Informatică)?* → Olimpiada Județeană de Informatică (OJI) 2027 are loc pe 13 martie 2027 pentru liceu și pe 14 martie 2027 pentru gimnaziu, urmată de etapa națională ONI 2027 la București în aprilie.

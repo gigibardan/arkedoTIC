@@ -75,6 +75,7 @@ export interface ArcadeScores {
   battleworld_incursion?: number;
   what_is_millionaire?: number;
   real_or_ai?: number;
+  bac_oji_predictor?: number;
   totalArcade: number;
 }
 

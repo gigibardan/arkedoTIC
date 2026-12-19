@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 46,
+  blog: 47,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,23 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate",
+    "gradeTagRo": "BAC & OJI 2027 · Grile, Pseudocod & C++20 Rezolvate",
+    "gradeTagEn": "BAC & OJI 2027 · Solved Grids, Pseudocode & C++20",
+    "ro": {
+      "slug": "bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate",
+      "categoryLabel": "C++ & Algoritmi",
+      "breadcrumbLabel": "Ghid BAC & OJI 2027",
+      "metaDescription": "Calendar oficial OJI (13–14 martie), Simulare BAC (24 martie) și BAC Info (17 iunie 2027). Metodă pas cu pas pentru grile, pseudocod, capcane C++ și simulator gratuit."
+    },
+    "en": {
+      "slug": "bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar",
+      "categoryLabel": "C++ & Algorithms",
+      "breadcrumbLabel": "OJI & BAC 2027 Guide",
+      "metaDescription": "Official 2027 Romania CS calendar (OJI Mar 13–14, Mock BAC Mar 24, Final BAC Jun 17), step-by-step trace tables, top exam traps & free dual-view simulator."
+    }
+  },
   {
     "id": "real-sau-ai-c2pa-synthid-eu-ai-act-2026-ghid-complet",
     "gradeTagRo": "Ghid Forensic 2026 · Deepfake, C2PA, SynthID & EU AI Act",
@@ -156,23 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "Cyber Safety",
       "breadcrumbLabel": "Hacked Account Recovery",
       "metaDescription": "Step-by-step emergency playbook if your WhatsApp (\"Vote for my niece\" scam), Instagram, or TikTok gets hacked: kick out Linked Devices, reclaim email first, enable 2FA, and stop online blackmail."
-    }
-  },
-  {
-    "id": "prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme",
-    "gradeTagRo": "Clasele V–VIII & Profesori · Prompting AI",
-    "gradeTagEn": "Grades 5–8 & Teachers · AI Prompting",
-    "ro": {
-      "slug": "prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme",
-      "categoryLabel": "AI & Competențe Digitale",
-      "breadcrumbLabel": "Prompt Engineering pentru Școală",
-      "metaDescription": "Cum scrii prompturi avansate în ChatGPT, Gemini sau Claude fără halucinații: Zero-Shot vs Few-Shot, Chain-of-Thought, debugging C++ cu indicii și generare teste pentru profesori."
-    },
-    "en": {
-      "slug": "prompt-engineering-for-students-few-shot-study-prompts-guide",
-      "categoryLabel": "AI & Literacy",
-      "breadcrumbLabel": "Prompt Engineering for School",
-      "metaDescription": "Write high-precision AI prompts in ChatGPT, Gemini, or Claude without hallucinations: Zero-Shot vs Few-Shot, Socratic C++ debugging, Excel prompts, and teacher rubrics."
     }
   }
 ];

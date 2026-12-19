@@ -248,7 +248,54 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'real_or_ai') {
+    if (arcadeGame === 'bac_oji_predictor') {
+      title = isEn
+        ? 'OJI / BAC 2027: C++ & Pseudocode Predictor — 30 Solved Exam Items | ArkyEdu'
+        : 'OJI / BAC Info 2027: Predictor C++ & Pseudocod — Grile & Subiecte | ArkyEdu';
+      description = isEn
+        ? 'Practice 30 verified Romanian CS exam problems (BAC Sub. I & II, OJI) with dual Pseudocode/C++20 toggle, step-by-step variable trace tables & simulated 1.00–10.00 grade.'
+        : 'Antrenează-te pe 30 de grile și algoritmi pseudocod / C++20 după tiparele BAC și OJI (2022–2026) și predicții 2027. Tabel de execuție pas cu pas, calendar oficial & notă simulată!';
+      hreflangRoUrl = `${BASE_URL}/arcade/bac-oji-2027-predictor/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/bac-oji-2027-predictor/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: isEn ? 'OJI / BAC 2027: C++ & Pseudocode Predictor' : 'OJI / BAC Info 2027: Predictor C++ & Pseudocod',
+            alternateName: [
+              'Grile informatica BAC 2027',
+              'Ce afiseaza algoritmul pseudocod',
+              'Subiecte C++ pseudocod rezolvate',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-bac-oji-2027-predictor.jpg`,
+            genre: ['Educational', 'Quiz', 'Algorithm Simulation', 'Competitive Programming'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (40 Games)' : 'Arcade (40 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: isEn ? 'OJI / BAC 2027 Predictor' : 'OJI / BAC 2027 Predictor', item: canonicalUrl },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'real_or_ai') {
       title = isEn
         ? 'Real or AI? Deepfake, C2PA & SynthID Lab | ArkyEdu'
         : 'Real sau AI? Detectiv Deepfake, C2PA & SynthID | ArkyEdu';
@@ -1476,6 +1523,8 @@ export async function updateDynamicSeo(
       ? `${BASE_URL}/assets/og-real-or-ai-duel.jpg`
       : view === 'duel' && duelMode === 'what_is_millionaire_duel'
       ? `${BASE_URL}/assets/og-what-is-millionaire-duel.jpg`
+      : view === 'arcade' && arcadeGame === 'bac_oji_predictor'
+      ? `${BASE_URL}/assets/og-bac-oji-2027-predictor.jpg`
       : view === 'arcade' && arcadeGame === 'real_or_ai'
       ? `${BASE_URL}/assets/og-real-or-ai.jpg`
       : view === 'arcade' && arcadeGame === 'what_is_millionaire'

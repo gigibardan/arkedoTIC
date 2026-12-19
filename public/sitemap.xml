@@ -262,6 +262,32 @@
     <priority>0.93</priority>
   </url>
   <url>
+    <loc>https://www.arkyedu.com/arcade/bac-oji-2027-predictor/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.99</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-bac-oji-2027-predictor.jpg</image:loc>
+      <image:title>OJI / BAC Info 2027: Predictor C++ &amp; Pseudocod — 30 Grile &amp; Algoritmi Rezolvați</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/arcade/bac-oji-2027-predictor/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-bac-oji-2027-predictor.jpg</image:loc>
+      <image:title>OJI / BAC 2027: C++ &amp; Pseudocode Predictor — 30 Verified Exam Items</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/bac-oji-2027-predictor-llm.txt</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+  </url>
+  <url>
     <loc>https://www.arkyedu.com/arcade/ce-este-milionar-tic/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -2003,6 +2029,26 @@
     <image:image>
       <image:loc>https://www.arkyedu.com/assets/og-blog-real-or-ai.jpg</image:loc>
       <image:title>Real or AI in 2026? Complete Forensic Guide: Deepfakes, C2PA, SynthID, EU AI Act Art. 50 &amp; Verification Protocol</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-blog-bac-oji-2027.jpg</image:loc>
+      <image:title>OJI &amp; BAC Informatică 2027: Calendar Oficial, Grile Rezolvate, „Ce Afișează Algoritmul” (Pseudocod &amp; C++) &amp; Plan de Pregătire</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.arkyedu.com/assets/og-blog-bac-oji-2027.jpg</image:loc>
+      <image:title>Romanian OJI &amp; BAC CS 2027 Guide: Official Dates, Solved Pseudocode &amp; C++20 Dry-Run Grids &amp; Study Plan</image:title>
     </image:image>
   </url>
   <url>

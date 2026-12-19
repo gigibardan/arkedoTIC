@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:56:28 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 20:02:45 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -834,6 +834,24 @@
     <category>AI &amp; Media Literacy</category>
     <enclosure url="https://www.arkyedu.com/assets/og-blog-real-or-ai.jpg" length="773794" type="image/jpeg" />
     <description>In 2026, no single detector can reliably decide “Real or AI.” Sound verification combines 4 layers: (1) provenance signals (cryptographic C2PA / Content Credentials, Google SynthID watermarks, and transparency disclosures under EU AI Act Article 50, applicable from August 2, 2026), (2) physical &amp; contextual forensics (shadows, eye reflections, perspective lines, audio silence floors, hallucinated code packages), (3) lateral reading across independent sources (SIFT), and (4) the golden rule: missing C2PA or EXIF metadata never proves media is AI-generated, because social platforms and screenshots routinely strip it.</description>
+  </item>
+  <item>
+    <title>OJI &amp; BAC Informatică 2027: Calendar Oficial, Grile Rezolvate, „Ce Afișează Algoritmul” (Pseudocod &amp; C++) &amp; Plan de Pregătire</title>
+    <link>https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>
+    <category>C++ &amp; Algoritmi</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-bac-oji-2027.jpg" length="636205" type="image/jpeg" />
+    <description>În 2027, probele cheie la Informatică în România sunt: OJI (13 martie liceu, 14 martie gimnaziu), Simulare BAC Informatică (24 martie 2027), ONI (6–16 aprilie 2027) și BAC Informatică Proba E.d (17 iunie 2027). La BAC, nota pornește de la 10 puncte din oficiu și combină Subiectul I (grile: expresii C++, recursivitate, șiruri/matrici, grafuri/arbori, backtracking), Subiectul II (analiza unui algoritm în pseudocod „ce afișează algoritmul”, deducție inversă, transcriere C++ și echivalență bucle) și Subiectul III (proiectare algoritmi eficienți). Metoda sigură de punctaj maxim este tabelul de evoluție a variabilelor (dry-run), testarea valorilor limită (0, numere impare, indexare 0 vs 1) și antrenamentul direct pe simulatorul gratuit ArkyEdu (/arcade/bac-oji-2027-predictor/).</description>
+  </item>
+  <item>
+    <title>Romanian OJI &amp; BAC CS 2027 Guide: Official Dates, Solved Pseudocode &amp; C++20 Dry-Run Grids &amp; Study Plan</title>
+    <link>https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>
+    <category>C++ &amp; Algorithms</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-bac-oji-2027.jpg" length="636205" type="image/jpeg" />
+    <description>Key 2027 Romanian Computer Science exam dates: OJI County Olympiad (March 13 high school / March 14 middle school), Mock BAC CS written paper (March 24, 2027), ONI National Olympiad (April 6–16, 2027), and Final BAC CS written exam (June 17, 2027). Top scores come from disciplined variable trace tables, testing edge cases (digit 0, odd inputs under integer halving, 0- vs 1-indexing), wrapping do...while conversions with an entry if-guard, and practicing on the free ArkyEdu OJI/BAC 2027 Predictor (/arcade/bac-oji-2027-predictor/en/).</description>
   </item>
 </channel>
 </rss>
