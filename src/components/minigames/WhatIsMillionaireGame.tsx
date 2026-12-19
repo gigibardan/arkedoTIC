@@ -573,7 +573,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   // ==========================================================================
   if (screen === 'TITLE_MENU') {
     return (
-      <div className="min-h-[80vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl p-4 sm:p-7 text-slate-100 flex flex-col gap-6">
+      <div className="w-full min-w-0 overflow-x-hidden min-h-[80vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl p-3.5 sm:p-7 text-slate-100 flex flex-col gap-6">
         {/* Top Studio Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -585,15 +585,15 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
             <span>{isEn ? 'Back to Arcade' : 'Înapoi la Arcade'}</span>
           </button>
 
-          <div className="flex items-center gap-3 text-xs font-mono text-slate-300 tabular-nums">
-            <span className="text-amber-300 font-bold">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-mono text-slate-300 tabular-nums min-w-0">
+            <span className="text-amber-300 font-bold truncate max-w-[160px] sm:max-w-none">
               {studentAvatar} {studentName}
             </span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span aria-hidden="true" className="text-slate-600 hidden sm:inline">·</span>
             <span>
               {isEn ? 'Best:' : 'Record:'} <strong className="text-emerald-300">{save.bestPrizeMoney.toLocaleString()}</strong> BC
             </span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span aria-hidden="true" className="text-slate-600 hidden sm:inline">·</span>
             <span>
               XP: <strong className="text-sky-300">{currentLeaderboardXp} / 3.000</strong>
             </span>
@@ -601,7 +601,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
               type="button"
               onClick={() => setMuted((m) => !m)}
               aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-              className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 flex items-center justify-center text-slate-300 cursor-pointer"
+              className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 flex items-center justify-center text-slate-300 cursor-pointer shrink-0"
             >
               {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
             </button>
@@ -1059,7 +1059,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   const wasCorrect = isRevealed && !timedOut && selectedOption === activeQuestion.correctIndex;
 
   return (
-    <div className="min-h-[82vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#061028] via-[#040817] to-[#03050f] border-2 border-amber-400/40 shadow-2xl p-3.5 sm:p-6 text-slate-100 flex flex-col gap-4">
+    <div className="w-full min-w-0 overflow-x-hidden min-h-[82vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#061028] via-[#040817] to-[#03050f] border-2 border-amber-400/40 shadow-2xl p-3 sm:p-6 text-slate-100 flex flex-col gap-4">
       {/* Studio Top HUD */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 pb-3">
         <div className="flex items-center gap-2.5">
@@ -1085,7 +1085,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           {/* Walk Away Button (Safe Exit with Current Bank) */}
           {screen === 'PLAYING' && earnedSoFar > 0 && (
             !confirmWalkAway ? (
@@ -1139,7 +1139,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
       {/* Main Split Stage + Prize Ladder */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
         {/* LEFT/MAIN ARENA (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-4">
+        <div className="min-w-0 lg:col-span-8 flex flex-col gap-4">
           {/* 4 Lifelines Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button
@@ -1423,7 +1423,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
 
         {/* RIGHT: 15-STEP ASCENDING PRIZE LADDER */}
         <div
-          className={`lg:col-span-4 rounded-2xl bg-[#08122b] border border-amber-400/35 p-3.5 ${
+          className={`min-w-0 lg:col-span-4 rounded-2xl bg-[#08122b] border border-amber-400/35 p-3.5 ${
             showMobileLadder ? 'block' : 'hidden lg:block'
           }`}
         >

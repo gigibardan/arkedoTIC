@@ -1993,7 +1993,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
   const fairXp = Math.min(3000, Math.round(save.rankScore * 0.5));
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="w-full min-w-0 overflow-x-hidden min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Clean Single-Row Top Bar */}
       <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
@@ -2035,7 +2035,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
       {mode === 'TITLE_MENU' && (
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Hero & Active Squad Focal Panel */}
-          <section className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-5">
+          <section className="min-w-0 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-5">
             {/* Custom Inline Multiverse Convergence SVG Visual (Zero Broken Image Guaranteed) */}
             <div className="relative rounded-xl overflow-hidden border border-emerald-500/30 bg-gradient-to-br from-emerald-950/70 via-slate-950 to-sky-950/60 p-4">
               <svg viewBox="0 0 420 180" className="w-full h-36" aria-hidden="true">
@@ -2137,11 +2137,11 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
           </section>
 
           {/* Right Hangar Tabs (Sectors | Hero Roster | Achievements) */}
-          <section className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
-            <div className="flex items-center gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800">
+          <section className="min-w-0 lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+            <div className="flex items-center gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800 overflow-x-auto max-w-full scrollbar-none">
               <button
                 onClick={() => setHangarTab('sectors')}
-                className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2 px-2.5 sm:px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   hangarTab === 'sectors' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -2149,7 +2149,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
               </button>
               <button
                 onClick={() => setHangarTab('squad')}
-                className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2 px-2.5 sm:px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   hangarTab === 'squad' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -2157,7 +2157,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
               </button>
               <button
                 onClick={() => setHangarTab('achievements')}
-                className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2 px-2.5 sm:px-3 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   hangarTab === 'achievements' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -2402,7 +2402,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setAutoAim((v) => !v)}
                 className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer whitespace-nowrap"
@@ -2617,7 +2617,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
           {/* Squad Dock & Mobile Touch Controls */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             {/* Switchable 3-Hero Slots */}
-            <div className="md:col-span-7 grid grid-cols-3 gap-2">
+            <div className="min-w-0 md:col-span-7 grid grid-cols-3 gap-1.5 sm:gap-2">
               {save.squadHeroIds.map((hid, idx) => {
                 const h = BATTLEWORLD_HEROES.find((hero) => hero.id === hid) || BATTLEWORLD_HEROES[0];
                 const isActive = hud.activeSlot === idx;
@@ -2625,15 +2625,15 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
                   <button
                     key={hid}
                     onClick={() => switchHeroSlot(idx)}
-                    className={`min-h-[52px] px-3 py-2 rounded-xl border text-left flex items-center gap-2 cursor-pointer transition ${
+                    className={`min-w-0 min-h-[52px] px-2 sm:px-3 py-2 rounded-xl border text-left flex items-center gap-1.5 sm:gap-2 cursor-pointer transition ${
                       isActive
                         ? 'bg-slate-800 border-emerald-400 text-white'
                         : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
                     }`}
                   >
-                    <span className="text-xl shrink-0">{h.icon}</span>
+                    <span className="text-lg sm:text-xl shrink-0">{h.icon}</span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold truncate">
+                      <div className="text-[11px] sm:text-xs font-bold truncate">
                         [{idx + 1}] {h.codename}
                       </div>
                       <div className="text-[10px] font-mono truncate">{h.earth}</div>
@@ -2644,15 +2644,15 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
             </div>
 
             {/* Action & Virtual Mobile Controls */}
-            <div className="md:col-span-5 flex items-center justify-between gap-2">
+            <div className="min-w-0 md:col-span-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
               {/* Compact Touch Directional Pad for Mobile/Tablets */}
-              <div className="grid grid-cols-3 gap-1 sm:hidden" style={{ touchAction: 'none' }}>
+              <div className="grid grid-cols-3 gap-1 shrink-0 sm:hidden" style={{ touchAction: 'none' }}>
                 <div />
                 <button
                   onPointerDown={() => (simRef.current.joyY = -1)}
                   onPointerUp={() => (simRef.current.joyY = 0)}
                   onPointerLeave={() => (simRef.current.joyY = 0)}
-                  className="w-11 h-11 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
                 >
                   ▲
                 </button>
@@ -2661,7 +2661,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
                   onPointerDown={() => (simRef.current.joyX = -1)}
                   onPointerUp={() => (simRef.current.joyX = 0)}
                   onPointerLeave={() => (simRef.current.joyX = 0)}
-                  className="w-11 h-11 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
                 >
                   ◀
                 </button>
@@ -2669,7 +2669,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
                   onPointerDown={() => (simRef.current.joyY = 1)}
                   onPointerUp={() => (simRef.current.joyY = 0)}
                   onPointerLeave={() => (simRef.current.joyY = 0)}
-                  className="w-11 h-11 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
                 >
                   ▼
                 </button>
@@ -2677,33 +2677,35 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
                   onPointerDown={() => (simRef.current.joyX = 1)}
                   onPointerUp={() => (simRef.current.joyX = 0)}
                   onPointerLeave={() => (simRef.current.joyX = 0)}
-                  className="w-11 h-11 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg bg-slate-800 text-white font-bold flex items-center justify-center"
                 >
                   ▶
                 </button>
               </div>
 
-              <button
-                onClick={triggerDash}
-                disabled={hud.dashCooldownPct < 100}
-                className="flex-1 min-h-[52px] px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 border border-sky-400/40 text-sky-200 font-bold text-xs cursor-pointer whitespace-nowrap tabular-nums"
-              >
-                <Zap className="w-4 h-4 inline mr-1" />
-                Dash [Space] · {hud.dashCooldownPct}%
-              </button>
+              <div className="flex-1 min-w-0 flex flex-col sm:flex-row gap-2">
+                <button
+                  onClick={triggerDash}
+                  disabled={hud.dashCooldownPct < 100}
+                  className="flex-1 min-h-[46px] sm:min-h-[52px] px-2.5 sm:px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-50 border border-sky-400/40 text-sky-200 font-bold text-xs cursor-pointer sm:whitespace-nowrap tabular-nums"
+                >
+                  <Zap className="w-3.5 h-3.5 inline mr-1" />
+                  Dash [Space] · {hud.dashCooldownPct}%
+                </button>
 
-              <button
-                onClick={triggerUltimate}
-                disabled={hud.ultCharge < 100}
-                className={`flex-1 min-h-[52px] px-3 py-2 rounded-xl font-bold text-xs cursor-pointer whitespace-nowrap tabular-nums ${
-                  hud.ultCharge >= 100
-                    ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 shadow-lg'
-                    : 'bg-slate-900 border border-slate-800 text-slate-400'
-                }`}
-              >
-                <Swords className="w-4 h-4 inline mr-1" />
-                {isEn ? 'Ult [E]' : 'Ultimată [E]'} · {hud.ultCharge}%
-              </button>
+                <button
+                  onClick={triggerUltimate}
+                  disabled={hud.ultCharge < 100}
+                  className={`flex-1 min-h-[46px] sm:min-h-[52px] px-2.5 sm:px-3 py-2 rounded-xl font-bold text-xs cursor-pointer sm:whitespace-nowrap tabular-nums ${
+                    hud.ultCharge >= 100
+                      ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 shadow-lg'
+                      : 'bg-slate-900 border border-slate-800 text-slate-400'
+                  }`}
+                >
+                  <Swords className="w-3.5 h-3.5 inline mr-1" />
+                  {isEn ? 'Ult [E]' : 'Ultimată [E]'} · {hud.ultCharge}%
+                </button>
+              </div>
             </div>
           </div>
         </main>

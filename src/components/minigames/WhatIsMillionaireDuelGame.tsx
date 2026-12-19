@@ -720,7 +720,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   // =========================================================================
   if (phase === 'GAME_OVER') {
     return (
-      <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/45 shadow-2xl p-5 sm:p-8 text-slate-100 space-y-6">
+      <div className="w-full min-w-0 overflow-x-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/45 shadow-2xl p-4 sm:p-8 text-slate-100 space-y-6">
         <div className="text-center space-y-3">
           <div className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center border-2 ${
             wonMatch
@@ -819,9 +819,9 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
             <button
               type="button"
               onClick={handleRestartSolo}
-              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-lg whitespace-nowrap"
+              className="min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg text-center"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-4 h-4 shrink-0" />
               <span>{isEn ? 'Play New 12-Question Rematch' : 'Revanșă cu 12 Întrebări Noi'}</span>
             </button>
           )}
@@ -829,9 +829,9 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
             <button
               type="button"
               onClick={onBack}
-              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer text-center"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>{isEn ? 'Back to Duel Arena' : 'Înapoi la Arena Dueluri'}</span>
             </button>
           )}
@@ -846,7 +846,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   const labels = ['A', 'B', 'C', 'D'] as const;
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl overflow-hidden text-slate-100 flex flex-col">
+    <div className="w-full min-w-0 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl overflow-hidden text-slate-100 flex flex-col">
       {/* Studio Duel Arena Visual Header with Tug-of-War Meter */}
       <div className="relative overflow-hidden border-b border-slate-800">
         {!bannerFailed ? (
@@ -894,35 +894,35 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
 
           {/* 1v1 Head-to-Head Scoreboard + Tug-of-War Bar */}
           <div className="space-y-2">
-            <div className="grid grid-cols-3 items-center gap-2">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
               {/* Me */}
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-xl sm:text-2xl shrink-0">{studentAvatar}</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="text-lg sm:text-2xl shrink-0">{studentAvatar}</span>
                 <div className="min-w-0">
                   <div className="text-xs sm:text-sm font-black text-white truncate">{studentName}</div>
-                  <div className="text-xs font-mono font-black text-cyan-300 tabular-nums">
-                    {myScore.toLocaleString()} pts {myStreak >= 2 ? `· 🔥x${myStreak}` : ''}
+                  <div className="text-[11px] sm:text-xs font-mono font-black text-cyan-300 tabular-nums truncate">
+                    {myScore.toLocaleString()} pts{myStreak >= 2 ? ` · 🔥x${myStreak}` : ''}
                   </div>
                 </div>
               </div>
 
               {/* Center VS */}
-              <div className="text-center">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-950/90 border border-amber-400/50 text-[11px] font-black text-amber-300">
-                  <Swords className="w-3.5 h-3.5" />
+              <div className="text-center shrink-0">
+                <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-lg bg-slate-950/90 border border-amber-400/50 text-[10px] sm:text-[11px] font-black text-amber-300 whitespace-nowrap">
+                  <Swords className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   <span>1v1</span>
                 </span>
               </div>
 
               {/* Opponent */}
-              <div className="flex items-center justify-end gap-2 min-w-0 text-right">
+              <div className="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0 text-right">
                 <div className="min-w-0">
                   <div className="text-xs sm:text-sm font-black text-white truncate">{opponentName}</div>
-                  <div className="text-xs font-mono font-black text-rose-300 tabular-nums">
-                    {oppScore.toLocaleString()} pts · Q{Math.min(TOTAL_ROUNDS, oppRoundIdx)}/{TOTAL_ROUNDS}
+                  <div className="text-[11px] sm:text-xs font-mono font-black text-rose-300 tabular-nums truncate">
+                    {oppScore.toLocaleString()} · Q{Math.min(TOTAL_ROUNDS, oppRoundIdx)}/{TOTAL_ROUNDS}
                   </div>
                 </div>
-                <span className="text-xl sm:text-2xl shrink-0">{opponentAvatar}</span>
+                <span className="text-lg sm:text-2xl shrink-0">{opponentAvatar}</span>
               </div>
             </div>
 
@@ -1112,23 +1112,23 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
         {/* Tactical Lifelines + Live Sabotage Bar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-1">
           {/* Self Lifelines */}
-          <div className="lg:col-span-5 flex flex-wrap items-center gap-2">
+          <div className="min-w-0 lg:col-span-5 flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={phase !== 'PLAYING' || fiftyFiftyUsed}
               onClick={handleFiftyFifty}
-              className="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-xs font-bold text-sky-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+              className="flex-1 min-w-[120px] min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-xs font-bold text-sky-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
             >
-              <Sparkles className="w-4 h-4 text-sky-400" />
+              <Sparkles className="w-4 h-4 text-sky-400 shrink-0" />
               <span>50:50 {fiftyFiftyUsed ? (isEn ? '(Used)' : '(Folosit)') : ''}</span>
             </button>
             <button
               type="button"
               disabled={phase !== 'PLAYING' || !shieldAvailable}
               onClick={handleActivateShield}
-              className="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-xs font-bold text-emerald-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+              className="flex-1 min-w-[140px] min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-xs font-bold text-emerald-200 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
             >
-              <Shield className="w-4 h-4 text-emerald-400" />
+              <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>
                 {shieldActiveUntilRoundEnd
                   ? (isEn ? 'Shield ON' : 'Scut ACTIV')
@@ -1140,7 +1140,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
           </div>
 
           {/* Sabotage Arsenal */}
-          <div className="lg:col-span-7 flex flex-wrap items-center justify-end gap-2">
+          <div className="min-w-0 lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-2">
             <span className="text-xs font-mono font-bold text-amber-300 tabular-nums mr-1">
               ⚡ {charges} {isEn ? 'Charge' : 'Energie'}
             </span>

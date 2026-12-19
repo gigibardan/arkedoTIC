@@ -321,11 +321,11 @@ const AudioSpectrogram: React.FC<{
   }, [profile, isPlaying]);
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-3.5 sm:p-4 space-y-3">
+    <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950/90 p-3 sm:p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-slate-300 min-w-0">
           <Waves className="w-4 h-4 text-violet-300 shrink-0" />
-          <span>{profile.sampleRateLabel}</span>
+          <span className="break-words">{profile.sampleRateLabel}</span>
           <span className="text-slate-600">·</span>
           <span className="tabular-nums">{profile.durationSec.toFixed(1)}s</span>
         </div>
@@ -347,7 +347,7 @@ const AudioSpectrogram: React.FC<{
         ref={canvasRef}
         width={680}
         height={176}
-        className="w-full h-36 sm:h-44 rounded-xl border border-slate-800/90 block bg-[#090d16]"
+        className="w-full max-w-full h-36 sm:h-44 rounded-xl border border-slate-800/90 block bg-[#090d16]"
         aria-label={lang === 'en' ? 'Audio waveform spectrogram' : 'Spectrogramă formă de undă audio'}
       />
 
@@ -1021,7 +1021,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                       c.verdict === 'ai' ? 'border-rose-400 bg-rose-500/15' : 'border-emerald-400 bg-emerald-500/15'
                     }`}
                   />
-                  <span className="absolute -bottom-6 whitespace-nowrap px-2 py-0.5 rounded bg-slate-950/95 border border-slate-700 text-[10px] font-semibold text-white">
+                  <span className="absolute -bottom-6 max-w-[130px] sm:max-w-none leading-tight text-center sm:whitespace-nowrap px-2 py-0.5 rounded bg-slate-950/95 border border-slate-700 text-[10px] font-semibold text-white">
                     {hs.label[lang]}
                   </span>
                 </div>
@@ -1044,14 +1044,14 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
 
     if (c.category === 'text' && c.textPassage) {
       return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400 border-b border-slate-800 pb-3">
-            <span>{c.textSourceMeta?.[lang]}</span>
-            <span className="tabular-nums">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950/90 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 border-b border-slate-800 pb-3">
+            <span className="min-w-0 break-words">{c.textSourceMeta?.[lang]}</span>
+            <span className="tabular-nums shrink-0">
               {c.textPassage[lang].split(/\s+/).length} {lang === 'en' ? 'words' : 'cuvinte'}
             </span>
           </div>
-          <blockquote className="text-base sm:text-lg leading-relaxed text-slate-100 font-serif tracking-[0.005em]">
+          <blockquote className="text-sm sm:text-lg leading-relaxed text-slate-100 font-serif tracking-[0.005em] break-words">
             {c.textPassage[lang]}
           </blockquote>
         </div>
@@ -1061,22 +1061,22 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     if (c.category === 'code' && c.codeEvidence) {
       const lines = c.codeEvidence.snippet.split('\n');
       return (
-        <div className="rounded-2xl border border-slate-800 bg-[#070b12] overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
-            <span className="text-emerald-300 font-semibold">{c.codeEvidence.filename}</span>
-            <span className="text-slate-400 uppercase">{c.codeEvidence.language}</span>
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-[#070b12] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+            <span className="text-emerald-300 font-semibold truncate min-w-0">{c.codeEvidence.filename}</span>
+            <span className="text-slate-400 uppercase shrink-0">{c.codeEvidence.language}</span>
           </div>
-          <div className="p-4 sm:p-5 overflow-x-auto">
+          <div className="p-3 sm:p-5 overflow-x-auto max-w-full">
             <pre className="text-xs sm:text-sm leading-7 font-mono text-slate-100">
               {lines.map((line, i) => (
-                <div key={i} className="flex gap-4">
-                  <span className="w-5 text-right select-none text-slate-600 tabular-nums">{i + 1}</span>
+                <div key={i} className="flex gap-3 sm:gap-4">
+                  <span className="w-5 text-right select-none text-slate-600 tabular-nums shrink-0">{i + 1}</span>
                   <code className="whitespace-pre">{line || ' '}</code>
                 </div>
               ))}
             </pre>
           </div>
-          <div className="px-4 py-2.5 bg-slate-900/70 border-t border-slate-800 text-xs text-slate-300">
+          <div className="px-3.5 sm:px-4 py-2.5 bg-slate-900/70 border-t border-slate-800 text-xs text-slate-300 break-words">
             {c.codeEvidence.contextNote[lang]}
           </div>
         </div>
@@ -1085,22 +1085,22 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
 
     if (c.category === 'scam' && c.scamEvidence) {
       return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 sm:p-6 space-y-4">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950/90 p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="font-mono font-bold text-rose-300">{c.scamEvidence.channel}</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+              <span className="font-mono font-bold text-rose-300 shrink-0">{c.scamEvidence.channel}</span>
               <span className="text-slate-600">·</span>
-              <span className="text-slate-200 font-semibold">{c.scamEvidence.sender}</span>
+              <span className="text-slate-200 font-semibold break-all">{c.scamEvidence.sender}</span>
             </div>
-            <span className="text-slate-400 font-mono">{c.scamEvidence.timestamp}</span>
+            <span className="text-slate-400 font-mono shrink-0">{c.scamEvidence.timestamp}</span>
           </div>
           {c.scamEvidence.subject && (
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-white break-words">
               {lang === 'en' ? 'Subject: ' : 'Subiect: '}
               {c.scamEvidence.subject[lang]}
             </div>
           )}
-          <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm sm:text-base text-slate-100 leading-relaxed">
+          <div className="rounded-xl bg-slate-900 border border-slate-800 p-3.5 sm:p-4 text-sm sm:text-base text-slate-100 leading-relaxed break-words">
             {c.scamEvidence.body[lang]}
           </div>
           {c.scamEvidence.linkPreview && (
@@ -1115,25 +1115,25 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
 
     if (c.category === 'provenance' && c.provenanceEvidence) {
       return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 sm:p-6 space-y-4">
-          <div className="text-xs font-mono text-teal-300 font-semibold">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950/90 p-4 sm:p-6 space-y-4">
+          <div className="text-xs font-mono text-teal-300 font-semibold break-words">
             {c.provenanceEvidence.sourceLabel[lang]}
           </div>
-          <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-100 leading-relaxed break-words">
             {c.provenanceEvidence.scenario[lang]}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <div className="min-w-0 rounded-xl bg-slate-900 border border-slate-800 p-3">
               <div className="font-mono text-slate-400 mb-1">
                 {lang === 'en' ? 'Observed badge / state' : 'Stare observată'}
               </div>
-              <div className="text-slate-100 font-semibold">{c.provenanceEvidence.observedBadge[lang]}</div>
+              <div className="text-slate-100 font-semibold break-words">{c.provenanceEvidence.observedBadge[lang]}</div>
             </div>
-            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
+            <div className="min-w-0 rounded-xl bg-slate-900 border border-slate-800 p-3">
               <div className="font-mono text-slate-400 mb-1">
                 {lang === 'en' ? 'Distribution path' : 'Traseu de distribuire'}
               </div>
-              <div className="text-slate-100 font-semibold">{c.provenanceEvidence.distributionPath[lang]}</div>
+              <div className="text-slate-100 font-semibold break-words">{c.provenanceEvidence.distributionPath[lang]}</div>
             </div>
           </div>
         </div>
@@ -1150,19 +1150,19 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     const overallAcc = save.totalCasesResolved > 0 ? Math.round((save.totalCorrect / save.totalCasesResolved) * 100) : 0;
 
     return (
-      <div className="max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-6">
+      <div className="w-full min-w-0 max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-6 overflow-x-hidden">
         {renderTopBar()}
 
         {/* Hero Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-7 relative rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 min-h-[250px] sm:min-h-[300px] flex flex-col justify-end">
+          <div className="min-w-0 lg:col-span-7 relative rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 min-h-[250px] sm:min-h-[300px] flex flex-col justify-end">
             <img
               src="/assets/og-real-or-ai.jpg"
               alt={lang === 'en' ? 'Real or AI forensic inspection split scene' : 'Scenă forensic Real sau AI'}
               className="absolute inset-0 w-full h-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/20" />
-            <div className="relative p-5 sm:p-7 space-y-3">
+            <div className="relative p-4 sm:p-7 space-y-3">
               <div className="text-xs font-mono text-amber-300 font-semibold">
                 {lang === 'en'
                   ? 'Solo Investigation · December 2026 Standards'
@@ -1171,33 +1171,33 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
               <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
                 {lang === 'en' ? 'Real or AI? Spot the Synthetic Clue.' : 'Real sau AI? Prinde Indiciul Sintetic.'}
               </h1>
-              <p className="text-sm text-slate-200 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
                 {lang === 'en'
                   ? 'Audit images, LLM essays, hallucinated code, cloned voice spectrograms, phishing links, and real C2PA / SynthID / EU AI Act Article 50 cases.'
                   : 'Inspectează imagini, texte LLM, cod cu halucinații, spectrograme vocale, fraude SMS și scenarii reale C2PA, SynthID și EU AI Act Art. 50.'}
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => startRun('casefile')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors"
                 >
-                  <ScanSearch className="w-4 h-4" />
+                  <ScanSearch className="w-4 h-4 shrink-0" />
                   <span>{lang === 'en' ? 'Start 12-Case File' : 'Începe Dosarul (12 Cazuri)'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => startRun('blitz')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600/80 text-white font-semibold text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600/80 text-white font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
                 >
-                  <Zap className="w-4 h-4 text-amber-300" />
+                  <Zap className="w-4 h-4 text-amber-300 shrink-0" />
                   <span>{lang === 'en' ? 'Blitz 60s' : 'Blitz 60s'}</span>
                 </button>
                 <a
                   href={lang === 'en' ? '/duel/real-sau-ai-1v1/en/' : '/duel/real-sau-ai-1v1/'}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/50 text-teal-200 font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/50 text-teal-200 font-semibold text-xs sm:text-sm transition-colors"
                 >
-                  <Swords className="w-4 h-4 text-teal-300" />
+                  <Swords className="w-4 h-4 text-teal-300 shrink-0" />
                   <span>{lang === 'en' ? '1v1 Duel' : 'Duel 1v1'}</span>
                 </a>
                 <a
@@ -1206,16 +1206,16 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                       ? '/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/'
                       : '/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/'
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-colors"
                 >
-                  <BookOpen className="w-4 h-4 text-amber-300" />
+                  <BookOpen className="w-4 h-4 text-amber-300 shrink-0" />
                   <span>{lang === 'en' ? '2026 Guide' : 'Ghid 2026'}</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="min-w-0 lg:col-span-5 rounded-3xl border border-slate-800 bg-slate-900/75 p-4 sm:p-6 flex flex-col justify-between gap-5">
             <div className="space-y-1">
               <div className="text-xs font-mono text-slate-400">
                 {studentName
@@ -1265,7 +1265,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
         </div>
 
         {/* Lobby Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-800">
+        <div className="flex items-center gap-1 sm:gap-2 border-b border-slate-800 overflow-x-auto max-w-full scrollbar-none">
           {([
             { id: 'arena', label: lang === 'en' ? 'Game Modes' : 'Moduri de Joc', icon: ScanSearch },
             { id: 'vault', label: lang === 'en' ? `Case Vault (${unlockedCount}/${totalCases})` : `Arhivă Cazuri (${unlockedCount}/${totalCases})`, icon: BookOpen },
@@ -1278,13 +1278,13 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                 key={tab.id}
                 type="button"
                 onClick={() => setLobbyTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
                   active
                     ? 'border-amber-400 text-amber-300'
                     : 'border-transparent text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 shrink-0" />
                 <span>{tab.label}</span>
               </button>
             );
@@ -1405,7 +1405,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
         {lobbyTab === 'vault' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative flex-1 min-w-[220px]">
+              <div className="relative w-full min-w-0 sm:flex-1 sm:min-w-[220px]">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
@@ -1552,7 +1552,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     const rankTitle = getDetectiveRank(runAccuracy, lang);
     const pct = Math.round(runAccuracy * 100);
     return (
-      <div className="max-w-3xl mx-auto px-3 sm:px-5 py-6 space-y-6">
+      <div className="w-full min-w-0 max-w-3xl mx-auto px-3 sm:px-5 py-6 space-y-6 overflow-x-hidden">
         {renderTopBar()}
 
         <div className="rounded-3xl border border-slate-700/80 bg-slate-900/90 p-6 sm:p-8 space-y-6">
@@ -1643,12 +1643,12 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
   if (!currentCase || !currentCat) return null;
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <div className="w-full min-w-0 max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-hidden">
       {renderTopBar()}
 
       {/* Compact Run HUD */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-2.5 text-xs tabular-nums">
-        <div className="flex items-center gap-3 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 px-3.5 sm:px-4 py-2.5 text-xs tabular-nums">
+        <div className="flex items-center gap-x-2.5 gap-y-1 flex-wrap min-w-0">
           <span className="font-mono font-bold text-white">
             {mode === 'blitz'
               ? `${lang === 'en' ? 'Blitz Case' : 'Caz Blitz'} #${caseIndex + 1}`
@@ -1665,7 +1665,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <span className="text-emerald-300 font-bold">
             {lang === 'en' ? 'Streak' : 'Serie'} {streak}
           </span>
@@ -1686,8 +1686,8 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
       {/* Main Two-Column Investigative Desk */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left: Evidence Stage */}
-        <div className="lg:col-span-8 space-y-4">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3.5">
+        <div className="min-w-0 lg:col-span-8 space-y-4">
+          <div className="min-w-0 rounded-3xl border border-slate-800 bg-slate-900/70 p-3.5 sm:p-5 space-y-3.5">
             <div className="space-y-1">
               <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                 {currentCase.title[lang]}
@@ -1874,7 +1874,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
         </div>
 
         {/* Right: Forensic Toolkit Sidebar */}
-        <div className="lg:col-span-4 space-y-3.5">
+        <div className="min-w-0 lg:col-span-4 space-y-3.5">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-bold text-white flex items-center gap-2">

@@ -254,6 +254,7 @@ export function initAppAutoUpdater(): void {
         registration.update().catch(() => {});
       };
       window.addEventListener('focus', safeUpdate);
+      window.addEventListener('online', safeUpdate);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           safeUpdate();
@@ -311,6 +312,9 @@ export function initAppAutoUpdater(): void {
 
     void checkLiveVersion();
     window.addEventListener('focus', () => {
+      void checkLiveVersion();
+    });
+    window.addEventListener('online', () => {
       void checkLiveVersion();
     });
     document.addEventListener('visibilitychange', () => {

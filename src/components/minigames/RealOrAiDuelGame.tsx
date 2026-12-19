@@ -376,9 +376,9 @@ const CompactSpectrogram: React.FC<{
   }, [profile, isPlaying]);
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950 p-3 space-y-2.5">
+    <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950 p-3 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-mono text-slate-300">
+        <span className="font-mono text-slate-300 break-words min-w-0">
           {profile.noiseFloorDb} · {profile.pauseVarianceMs}
         </span>
         <button
@@ -394,8 +394,8 @@ const CompactSpectrogram: React.FC<{
           <span>{isPlaying ? (lang === 'en' ? 'Stop' : 'Oprește') : (lang === 'en' ? 'Play cue' : 'Redă')}</span>
         </button>
       </div>
-      <canvas ref={canvasRef} width={560} height={110} className="w-full h-24 sm:h-28 rounded-xl border border-slate-800 block" />
-      <p className="text-xs sm:text-sm text-slate-200 italic leading-relaxed">{profile.transcript[lang]}</p>
+      <canvas ref={canvasRef} width={560} height={110} className="w-full max-w-full h-24 sm:h-28 rounded-xl border border-slate-800 block" />
+      <p className="text-xs sm:text-sm text-slate-200 italic leading-relaxed break-words">{profile.transcript[lang]}</p>
     </div>
   );
 };
@@ -923,7 +923,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   // ==================== BOT SETUP ====================
   if (phase === 'BOT_SETUP') {
     return (
-      <div className="max-w-4xl mx-auto p-3 sm:p-5 space-y-5">
+      <div className="w-full min-w-0 max-w-4xl mx-auto p-3 sm:p-5 space-y-5 overflow-x-hidden">
         {renderHeader()}
 
         <div className="relative rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 min-h-[210px] flex flex-col justify-end">
@@ -991,7 +991,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
       (myScore === rivalScore && myCorrectCount === rivalCorrectCount && myAvg <= rivalAvg);
 
     return (
-      <div className="max-w-4xl mx-auto p-3 sm:p-5 space-y-5">
+      <div className="w-full min-w-0 max-w-4xl mx-auto p-3 sm:p-5 space-y-5 overflow-x-hidden">
         {renderHeader()}
 
         <div className="rounded-3xl border border-slate-700/80 bg-slate-900/95 p-6 sm:p-8 space-y-6">
@@ -1179,16 +1179,16 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
     if (currentCase.category === 'code' && currentCase.codeEvidence) {
       const lines = currentCase.codeEvidence.snippet.split('\n');
       return (
-        <div className="rounded-2xl border border-slate-800 bg-[#070b12] overflow-hidden">
-          <div className="flex justify-between px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono">
-            <span className="text-emerald-300 font-semibold">{currentCase.codeEvidence.filename}</span>
-            <span className="text-slate-400 uppercase">{currentCase.codeEvidence.language}</span>
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-[#070b12] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono">
+            <span className="text-emerald-300 font-semibold truncate min-w-0">{currentCase.codeEvidence.filename}</span>
+            <span className="text-slate-400 uppercase shrink-0">{currentCase.codeEvidence.language}</span>
           </div>
-          <pre className="p-3.5 overflow-x-auto text-xs sm:text-sm font-mono text-slate-100 leading-6">
+          <pre className="p-3 sm:p-3.5 overflow-x-auto max-w-full text-xs sm:text-sm font-mono text-slate-100 leading-6">
             {lines.map((line, i) => (
               <div key={i} className="flex gap-3">
-                <span className="w-4 text-right text-slate-600 tabular-nums select-none">{i + 1}</span>
-                <code>{line || ' '}</code>
+                <span className="w-4 text-right text-slate-600 tabular-nums select-none shrink-0">{i + 1}</span>
+                <code className="whitespace-pre">{line || ' '}</code>
               </div>
             ))}
           </pre>
@@ -1198,14 +1198,14 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
 
     if (currentCase.category === 'scam' && currentCase.scamEvidence) {
       return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-2.5 text-sm">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950 p-3.5 sm:p-4 space-y-2.5 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono border-b border-slate-800 pb-2">
-            <span className="text-rose-300 font-bold">
+            <span className="text-rose-300 font-bold break-all min-w-0">
               {currentCase.scamEvidence.channel} · {currentCase.scamEvidence.sender}
             </span>
-            <span className="text-slate-400">{currentCase.scamEvidence.timestamp}</span>
+            <span className="text-slate-400 shrink-0">{currentCase.scamEvidence.timestamp}</span>
           </div>
-          <p className="text-slate-100 leading-relaxed">{currentCase.scamEvidence.body[lang]}</p>
+          <p className="text-slate-100 leading-relaxed break-words">{currentCase.scamEvidence.body[lang]}</p>
           {currentCase.scamEvidence.linkPreview && (
             <div className="rounded-lg bg-slate-900 border border-amber-500/30 px-3 py-1.5 font-mono text-xs text-amber-200 break-all">
               {currentCase.scamEvidence.linkPreview}
@@ -1217,10 +1217,10 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
 
     if (currentCase.category === 'provenance' && currentCase.provenanceEvidence) {
       return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-2.5 text-sm">
-          <div className="text-xs font-mono text-teal-300 font-bold">{currentCase.provenanceEvidence.sourceLabel[lang]}</div>
-          <p className="text-slate-100 leading-relaxed">{currentCase.provenanceEvidence.scenario[lang]}</p>
-          <div className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-xs text-slate-300 font-mono">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-950 p-3.5 sm:p-4 space-y-2.5 text-sm">
+          <div className="text-xs font-mono text-teal-300 font-bold break-words">{currentCase.provenanceEvidence.sourceLabel[lang]}</div>
+          <p className="text-slate-100 leading-relaxed break-words">{currentCase.provenanceEvidence.scenario[lang]}</p>
+          <div className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-xs text-slate-300 font-mono break-words">
             {currentCase.provenanceEvidence.observedBadge[lang]}
           </div>
         </div>
@@ -1231,7 +1231,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-2.5 sm:p-5 space-y-4">
+    <div className="w-full min-w-0 max-w-5xl mx-auto p-2.5 sm:p-5 space-y-4 overflow-x-hidden">
       {renderHeader()}
 
       {toast && (
@@ -1241,24 +1241,24 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
       )}
 
       {/* Scoreboard & Live Tug-of-War Credibility Meter */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5 space-y-2.5 tabular-nums">
-        <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3 sm:p-3.5 space-y-2.5 tabular-nums">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-[11px] sm:text-sm">
           <div className="min-w-0">
             <div className="font-bold text-white truncate">{studentAvatar} {studentName}</div>
-            <div className="font-mono text-emerald-300 font-bold">{myScore} pts · {lang === 'en' ? 'Streak' : 'Serie'} {myStreak}</div>
+            <div className="font-mono text-emerald-300 font-bold truncate">{myScore} pts · {lang === 'en' ? 'Str' : 'Ser'} {myStreak}</div>
           </div>
-          <div className="text-center shrink-0">
+          <div className="text-center shrink-0 px-1">
             <div className="font-mono font-black text-amber-300 text-xs">
-              {roundIdx + 1} / {TOTAL_ROUNDS}
+              {roundIdx + 1}/{TOTAL_ROUNDS}
             </div>
-            <div className={`text-[11px] font-semibold ${currentCat.textClass} inline-flex items-center gap-1`}>
-              <CategoryIcon category={currentCase.category} className="w-3 h-3" />
+            <div className={`text-[10px] sm:text-[11px] font-semibold ${currentCat.textClass} inline-flex items-center gap-1 whitespace-nowrap`}>
+              <CategoryIcon category={currentCase.category} className="w-3 h-3 shrink-0" />
               <span>{currentCat.shortLabel[lang]}</span>
             </div>
           </div>
           <div className="text-right min-w-0">
             <div className="font-bold text-white truncate">{opponentName} {opponentAvatar}</div>
-            <div className="font-mono text-rose-300 font-bold">{rivalScore} pts · {lang === 'en' ? 'Streak' : 'Serie'} {rivalStreak}</div>
+            <div className="font-mono text-rose-300 font-bold truncate">{rivalScore} pts · {lang === 'en' ? 'Str' : 'Ser'} {rivalStreak}</div>
           </div>
         </div>
         <div className="h-2.5 w-full rounded-full bg-rose-500/35 overflow-hidden border border-slate-800">
@@ -1272,8 +1272,8 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
       {/* Main Arena Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Evidence & Verdict */}
-        <div className="lg:col-span-8 space-y-3.5">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5 space-y-3.5">
+        <div className="min-w-0 lg:col-span-8 space-y-3.5">
+          <div className="min-w-0 rounded-3xl border border-slate-800 bg-slate-900/75 p-3.5 sm:p-5 space-y-3.5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="text-base sm:text-lg font-bold text-white">{currentCase.title[lang]}</h3>
@@ -1418,16 +1418,16 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 text-xs font-mono tabular-nums">
-                  <div className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex justify-between">
-                    <span className="text-slate-300">{lang === 'en' ? 'You' : 'Tu'} ({lastRecap.myVerdict.toUpperCase()})</span>
-                    <span className={lastRecap.myCorrect ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono tabular-nums">
+                  <div className="min-w-0 rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-slate-300 truncate min-w-0">{lang === 'en' ? 'You' : 'Tu'} ({lastRecap.myVerdict.toUpperCase()})</span>
+                    <span className={`shrink-0 ${lastRecap.myCorrect ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}`}>
                       {lastRecap.myPoints >= 0 ? `+${lastRecap.myPoints}` : lastRecap.myPoints}
                     </span>
                   </div>
-                  <div className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex justify-between">
-                    <span className="text-slate-300 truncate">{opponentName} ({lastRecap.rivalVerdict.toUpperCase()})</span>
-                    <span className={lastRecap.rivalCorrect ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}>
+                  <div className="min-w-0 rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-slate-300 truncate min-w-0">{opponentName} ({lastRecap.rivalVerdict.toUpperCase()})</span>
+                    <span className={`shrink-0 ${lastRecap.rivalCorrect ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}`}>
                       {lastRecap.rivalPoints >= 0 ? `+${lastRecap.rivalPoints}` : lastRecap.rivalPoints}
                     </span>
                   </div>
@@ -1477,7 +1477,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
         </div>
 
         {/* Tactical Sabotage & Defense Panel */}
-        <div className="lg:col-span-4 space-y-3.5">
+        <div className="min-w-0 lg:col-span-4 space-y-3.5">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-4 space-y-3.5">
             <div className="flex items-center justify-between text-sm font-bold text-white">
               <span className="inline-flex items-center gap-1.5">

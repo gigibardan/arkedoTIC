@@ -1697,7 +1697,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="w-full min-w-0 overflow-x-hidden min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Compact Single-Row Top Bar */}
       <header className="border-b border-slate-800 bg-slate-900/90 px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -1742,7 +1742,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
           <>
             {/* Hero Cover Banner */}
             <section className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative min-h-[200px] bg-gradient-to-br from-slate-900 via-cyan-950/60 to-slate-950 flex items-center justify-center">
+              <div className="min-w-0 lg:col-span-5 relative min-h-[200px] bg-gradient-to-br from-slate-900 via-cyan-950/60 to-slate-950 flex items-center justify-center">
                 {!heroImgFailed ? (
                   <img
                     src="/assets/og-cyber-dash-beat-wave.jpg"
@@ -1759,7 +1759,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
                 )}
               </div>
 
-              <div className="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
+              <div className="min-w-0 lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
                 <div>
                   <div className="text-xs font-mono text-slate-400 mb-2 flex flex-wrap items-center gap-2">
                     <span>Geometry Dash × Roblox Obby</span>
@@ -1837,11 +1837,11 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
 
             {/* Sub-Navigation Tabs + Obby Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl">
+              <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto max-w-full scrollbar-none">
                 <button
                   type="button"
                   onClick={() => setHubTab('stages')}
-                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     hubTab === 'stages' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -1850,21 +1850,21 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
                 <button
                   type="button"
                   onClick={() => setHubTab('garage')}
-                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     hubTab === 'garage' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <Palette className="w-4 h-4" />
+                  <Palette className="w-4 h-4 shrink-0" />
                   <span>{isEn ? 'Garage & Synth' : 'Garaj & Synth'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setHubTab('vault')}
-                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     hubTab === 'vault' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <HelpCircle className="w-4 h-4" />
+                  <HelpCircle className="w-4 h-4 shrink-0" />
                   <span>{isEn ? 'Beat CS Vault' : 'Quiz TIC (+Shards)'}</span>
                 </button>
               </div>
