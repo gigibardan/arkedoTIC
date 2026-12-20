@@ -420,6 +420,17 @@ export const ALL_GAMES: GameDefinition[] = [
     gradeBadge: 'BAC & OJI 2027 · IX-XII',
   },
   {
+    id: 'phish_shield_2027',
+    titleRo: 'PhishShield 2027: Atacuri AI, Vishing & Inbox 🛡️',
+    titleEn: 'PhishShield 2027: AI Attacks, Vishing & Inbox 🛡️',
+    category: 'Phishing AI, Vishing, Smishing & QRishing',
+    categoryEn: 'AI Phishing, Vishing, Smishing & QRishing',
+    iconName: 'ShieldAlert',
+    descRo: 'Simulator SOC interactiv cu 24 de scenarii reale inspirate de datele DNSC: emailuri AI cu verificare SPF/DKIM, apeluri vocale clonate (vishing), SMS false, stickere QR și mesaje legitime. Plafon echitabil 3.000 XP.',
+    descEn: 'Interactive 24-case SOC simulator grounded in real cyber-fraud patterns: AI emails with SPF/DKIM checks, voice cloning vishing calls, smishing, QRishing, and legitimate checks. Fair 3,000 XP cap.',
+    gradeBadge: 'Cyber 2027 · V-XII',
+  },
+  {
     id: 'what_is_millionaire',
     titleRo: 'Milionarul TIC: Ce este X? (Show TV 63 Întrebări) 💰🧠',
     titleEn: 'Tech Millionaire: What Is X? (TV Quiz 63 Questions) 💰🧠',

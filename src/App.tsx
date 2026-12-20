@@ -134,6 +134,7 @@ function parseArcadeGameFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const qGame = params.get('game') || params.get('arcade');
   if (qGame) return qGame;
+  if (window.location.pathname.includes('phishing-ai-2027')) return 'phish_shield_2027';
   if (window.location.pathname.includes('bac-oji-2027-predictor')) return 'bac_oji_predictor';
   if (window.location.pathname.includes('real-sau-ai')) return 'real_or_ai';
   if (window.location.pathname.includes('ce-este-milionar-tic')) return 'what_is_millionaire';
@@ -523,7 +524,9 @@ function GameContent() {
               <ArcadeHub
                 studentName={studentName}
                 initialGame={
-                  initialArcadeGame === 'bac_oji_predictor'
+                  initialArcadeGame === 'phish_shield_2027'
+                    ? 'phish_shield_2027'
+                    : initialArcadeGame === 'bac_oji_predictor'
                     ? 'bac_oji_predictor'
                     : initialArcadeGame === 'real_or_ai'
                     ? 'real_or_ai'
@@ -554,7 +557,9 @@ function GameContent() {
                 onActiveGameChange={(nextGame) => {
                   const cleanGame = nextGame && nextGame !== 'hub' ? nextGame : null;
                   setInitialArcadeGame(cleanGame);
-                  if (cleanGame === 'bac_oji_predictor') {
+                  if (cleanGame === 'phish_shield_2027') {
+                    window.history.pushState({}, '', lang === 'en' ? '/arcade/phishing-ai-2027/en/' : '/arcade/phishing-ai-2027/');
+                  } else if (cleanGame === 'bac_oji_predictor') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/bac-oji-2027-predictor/en/' : '/arcade/bac-oji-2027-predictor/');
                   } else if (cleanGame === 'real_or_ai') {
                     window.history.pushState({}, '', lang === 'en' ? '/arcade/real-sau-ai/en/' : '/arcade/real-sau-ai/');

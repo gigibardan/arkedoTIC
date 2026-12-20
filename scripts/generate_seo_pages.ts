@@ -46,6 +46,11 @@ import {
   PREDICTOR_TOPIC_META
 } from '../src/data/bacOjiPredictorData';
 import {
+  DNSC_2027_FACTS,
+  PHISH_CASES,
+  PHISH_VECTOR_META
+} from '../src/data/phishShield2027Data';
+import {
   ALGO_DEFINITIONS,
   BINARY_PUZZLES,
   CPU_PROGRAM_PRESETS,
@@ -1863,6 +1868,7 @@ function generateFeatureHubs() {
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Gameplay ultra-rapid cu un singur buton sincronizat pe beat Web Audio: 6 nivele + Endless Obby, 5 vehicule (Cub, Navă, Wave 45°, Ball, UFO), portaluri de gravitație inversă, lasere Obby, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'Platformer ritmic sincronizat BPM cu 5 nivele + Mod Endless Hyperdrive, 4 vehicule (Cub, Navă anti-gravitație, Wave 45°, UFO), Porți Boolene în zbor, Checkpoints de antrenament, Skinuri & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Așază și upgradează 5 turele tech (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) pe 3 hărți și mod Endless (16+) contra Troieni, Ransomware & Boși DDoS, cu Audit TIC & Cloud Save!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/' },
+          { icon: '🛡️', title: 'PhishShield 2027: Atacuri AI, Vishing & Inbox', desc: 'Simulator SOC cu 24 de cazuri inspirate de datele DNSC (42% vishing): emailuri AI cu verificare SPF/DKIM, clone vocale, SMS false, stickere QR și mesaje legitime. 4 moduri & plafon echitabil 3.000 XP.', href: 'https://www.arkyedu.com/arcade/phishing-ai-2027/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Clicker Cuantic & Cyber Defense pe 8 Sectoare: 10 unități Hardware/Boți/6G, breșe Firewall, Boși la 60s cu comenzi Terminal Linux, puzzle Binar/Porți Logice, Armură & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Clicker strategic super complex pe 12 districte din Leonida cu Lucia & Jason, 10 rig-uri Botnet GPU, 4 abilități Q/W/E/R, alerte VCPD Counter-Hack, Prestige & salvare Cloud cu scor echitabil!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike cu 3 agenți cibernetici, 3 arene, 6 arme automate cu evoluții, Dash cu invulnerabilitate, Terminale de Hack și Boși Zero-Day!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors' },
@@ -1908,6 +1914,7 @@ function generateFeatureHubs() {
           { icon: '🌊', title: 'Cyber Dash: Beat Wave (Geometry Dash × Roblox Obby)', desc: 'Ultra-fast one-tap rhythm & gravity runner synced to Web Audio beat synths: 6 progressive stages + Endless Obby, 5 morphing vehicles (Cube, Ship, Wave 45°, Ball, UFO), Obby lasers, Practice Mode & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-dash-beat-wave/en/' },
           { icon: '⚡', title: 'Cyber Pulse Dash: Rhythm & Boolean Gates (Geometry Dash Style)', desc: 'BPM-synced rhythm platformer with 5 tracks + Endless Hyperdrive, 4 vehicles (Cube, Ship, 45° Wave, UFO), live Boolean Logic forks, Practice Checkpoints, Skin Garage & Cloud Save!', href: 'https://www.arkyedu.com/arcade/cyber-pulse-dash/en/' },
           { icon: '🗼', title: 'Nexus Defense TD: Cyber Tower Defense (Roblox TDS Style)', desc: 'Deploy & upgrade 5 cyber turrets (Firewall Laser, Cryo-Cooler, Antivirus Sniper, Regex Trap, Quantum Beam) across 3 maps & Endless Mode (Waves 16+) vs Trojans, Ransomware & DDoS Bosses!', href: 'https://www.arkyedu.com/arcade/nexus-defense-td/en/' },
+          { icon: '🛡️', title: 'PhishShield 2027: AI Attacks, Vishing & Inbox', desc: 'Interactive 24-case SOC simulator: inspect SPF/DKIM email headers, decode masked URLs, spot AI voice cloning vishing calls, QRishing stickers, and real legitimate checks. Fair 3,000 XP cap.', href: 'https://www.arkyedu.com/arcade/phishing-ai-2027/en/' },
           { icon: '⚛️', title: 'Doomsday Protocol: Multiverse Core Clicker', desc: 'Quantum Reactor Clicker & Cyber Defense across 8 Sectors: 10 Hardware/Bot/6G tiers, Firewall breaches, 60s Bosses via Linux commands, Binary/Logic puzzles, Hero Armor & Cloud Save!', href: 'https://www.arkyedu.com/arcade/doomsday-protocol/en/' },
           { icon: '💎', title: 'Vice Leonida: Cyber Syndicate Clicker (GTA 6 Strategy)', desc: 'Deep single-player GTA 6 Tech Clicker across 12 Leonida districts with Lucia & Jason crew, 10 GPU botnets, Q/W/E/R cyber skills, VCPD Counter-Hacks, Prestige & Cloud Save!', href: 'https://www.arkyedu.com/arcade/vice-leonida-clicker/en/' },
           { icon: '🤖', title: 'AI Swarm Survivors: Rogue Protocol (Action Roguelike)', desc: 'Bullet-heaven roguelike featuring 3 cyber agents, 3 arenas, 6 auto-firing weapons with evolutions, i-frame Dash, Hack Terminals & Zero-Day Bosses!', href: 'https://www.arkyedu.com/?game=ai_swarm_survivors&lang=en' },
@@ -5016,6 +5023,23 @@ function generateSitemap() {
     },
     { loc: 'https://www.arkyedu.com/bac-oji-2027-predictor-llm.txt', priority: '0.93', changefreq: 'weekly' },
     {
+      loc: 'https://www.arkyedu.com/arcade/phishing-ai-2027/',
+      priority: '0.99',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-phish-shield-2027.jpg', title: 'PhishShield 2027: Atacuri AI, Vishing & Inbox — Simulator DNSC 24 Cazuri' }
+      ]
+    },
+    {
+      loc: 'https://www.arkyedu.com/arcade/phishing-ai-2027/en/',
+      priority: '0.95',
+      changefreq: 'weekly',
+      images: [
+        { loc: 'https://www.arkyedu.com/assets/og-phish-shield-2027.jpg', title: 'PhishShield 2027: AI Phishing, Vishing & Deepfake Voice Simulator' }
+      ]
+    },
+    { loc: 'https://www.arkyedu.com/phishing-ai-2027-llm.txt', priority: '0.93', changefreq: 'weekly' },
+    {
       loc: 'https://www.arkyedu.com/arcade/ce-este-milionar-tic/',
       priority: '0.99',
       changefreq: 'weekly',
@@ -7162,6 +7186,332 @@ ${JSON.stringify(jsonLd, null, 2)}
 
   fs.writeFileSync(path.join(publicDir, 'battleworld-incursion-llm.txt'), ragLines.join('\n'), 'utf-8');
   console.log('Generated Super SEO pages (/arcade/battleworld-incursion/, /en/) and public/battleworld-incursion-llm.txt.');
+}
+
+// 9B-OCTA. GENERATE PHISHSHIELD 2027: AI ATTACKS, VISHING & INBOX (/arcade/phishing-ai-2027/, /en/, & /phishing-ai-2027-llm.txt)
+function generatePhishShield2027Pages() {
+  for (const lang of ['ro', 'en'] as const) {
+    const isEn = lang === 'en';
+    const outDir = isEn
+      ? path.join(publicDir, 'arcade', 'phishing-ai-2027', 'en')
+      : path.join(publicDir, 'arcade', 'phishing-ai-2027');
+    ensureDir(outDir);
+
+    const roUrl = 'https://www.arkyedu.com/arcade/phishing-ai-2027/';
+    const enUrl = 'https://www.arkyedu.com/arcade/phishing-ai-2027/en/';
+    const canonical = isEn ? enUrl : roUrl;
+    const altUrl = isEn ? roUrl : enUrl;
+    const launchUrl = isEn
+      ? 'https://www.arkyedu.com/?game=phish_shield_2027&lang=en'
+      : 'https://www.arkyedu.com/?game=phish_shield_2027';
+    const ogImage = 'https://www.arkyedu.com/assets/og-phish-shield-2027.jpg';
+
+    const title = isEn
+      ? 'PhishShield 2027: AI Phishing, Vishing & Deepfake Voice Simulator | ArkyEdu'
+      : 'PhishShield 2027: Simulator Phishing AI, Vishing & Deepfake Voce | ArkyEdu';
+    const description = isEn
+      ? 'Free interactive 24-scenario SOC simulator: inspect SPF/DKIM email headers, decode masked URLs, spot AI voice cloning vishing calls, QRishing stickers, and verify real alerts.'
+      : 'Simulator interactiv gratuit cu 24 de scenarii inspirate de datele DNSC: emailuri AI (SPF/DKIM), apeluri vishing cu voce clonată, SMS false, coduri QR și mesaje legitime.';
+
+    const faqs = isEn
+      ? [
+          {
+            q: 'What is the #1 reported cyber-fraud vector in Romania according to DNSC?',
+            a: 'Vishing (voice phishing phone scams) accounts for 42% of reported incidents, followed by SMS smishing lures (~13%), amid a +40.2% rise in cyber fraud tracked by DNSC.',
+          },
+          {
+            q: 'How can families protect against AI voice cloning calls?',
+            a: 'Agree offline on a secret family safe-word never posted online, hang up on urgent unknown calls, and always call back via the saved number or official institution line.',
+          },
+          {
+            q: 'Why is spotless grammar no longer proof an email is safe?',
+            a: 'Generative AI eliminates classic spelling errors. Always inspect sender domains, Reply-To mismatches, SPF/DKIM/DMARC status, real destination URLs, and file extensions like .pdf.exe.',
+          },
+          {
+            q: 'Does PhishShield 2027 include legitimate messages too?',
+            a: 'Yes! Out of 24 scenarios, 5 are authentic alerts (school exam notices, locker pickup PINs, outbound bank checks, GitHub Passkey alerts, teacher messages) so players learn to avoid false alarms.',
+          },
+        ]
+      : [
+          {
+            q: 'Care este cel mai frecvent tip de atac cibernetic raportat în România la DNSC?',
+            a: 'Conform datelor DNSC, vishingul (frauda prin apel telefonic) reprezintă 42% din incidentele raportate, urmat de smishing (SMS-uri false, ~13%), într-un trend de creștere cu +40,2% al fraudelor.',
+          },
+          {
+            q: 'Cum te protejezi concret de un deepfake de voce care imită o rudă?',
+            a: 'Stabilește offline cu familia un cuvânt-parolă secret care nu apare niciodată pe internet. Dacă primești un apel urgent de pe un număr nou, închide și resună pe numărul vechi salvat în agendă.',
+          },
+          {
+            q: 'De ce nu mai ajunge să cauți greșeli gramaticale într-un email de phishing?',
+            a: 'În 2027, modelele AI redactează mesaje impecabile în limba română. Contează verificarea domeniului real, a adresei Reply-To, a semnăturilor SPF/DKIM/DMARC, a URL-ului ascuns și a extensiilor duble (.pdf.exe).',
+          },
+          {
+            q: 'Ce fac dacă am dat deja click pe un link suspect sau am oferit date?',
+            a: 'Blochează imediat cardul din aplicația băncii, schimbă parola de pe alt dispozitiv, activează 2FA/Passkey, deconectează sesiunile necunoscute și raportează incidentul la DNSC (1911 / pnrisc.dnsc.ro).',
+          },
+        ];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'VideoGame',
+          '@id': `${canonical}#game`,
+          name: isEn ? 'PhishShield 2027: AI Attacks, Vishing & Inbox' : 'PhishShield 2027: Atacuri AI, Vishing & Inbox',
+          alternateName: [
+            'Simulator phishing AI 2027',
+            'Cum recunosti phishingul generat de AI',
+            'Deepfake voce protectie DNSC',
+          ],
+          url: canonical,
+          description,
+          image: ogImage,
+          genre: ['Educational', 'Cybersecurity', 'Simulation', 'Interactive Quiz'],
+          playMode: 'SinglePlayer',
+          gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          inLanguage: ['ro', 'en'],
+          author: { '@type': 'Person', name: 'Gigi Bardan' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+        },
+        {
+          '@type': 'HowTo',
+          name: isEn ? 'DNSC Stop–Verify–Escalate Protocol for AI Phishing & Vishing' : 'Protocolul DNSC Oprește–Verifică–Escaladează împotriva phishingului AI și vishingului',
+          step: [
+            {
+              '@type': 'HowToStep',
+              position: 1,
+              name: isEn ? 'Stop immediately' : 'Oprește-te imediat',
+              text: isEn ? 'Pause before clicking links, installing remote-access apps, or transferring cash under panic countdowns.' : 'Oprește orice reacție impulsivă la mesaje cu urgență, amenințări cu blocarea contului sau cereri de bani.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 2,
+              name: isEn ? 'Verify independently' : 'Verifică pe un canal independent',
+              text: isEn ? 'Check SPF/DKIM headers, actual link domains, hang up and dial the bank number on your card, or ask your offline family safe-word.' : 'Verifică domeniul real, linkul ascuns și headerul SPF/DKIM. Pentru apeluri, închide și sună tu pe numărul oficial sau cere parola de familie.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 3,
+              name: isEn ? 'Escalate & Report' : 'Escaladează și raportează',
+              text: isEn ? 'Freeze compromised cards/accounts, rotate passwords, enable Passkeys/2FA, and report the fraud to DNSC (1911).' : 'Blochează cardul/contul afectat, activează 2FA/Passkey și raportează tentativa la DNSC (pnrisc.dnsc.ro / 1911) și Poliție.',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (41 Games)' : 'Arcade (41 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 3, name: 'PhishShield 2027', item: canonical },
+          ],
+        },
+      ],
+    };
+
+    const statsHtml = DNSC_2027_FACTS.map(
+      (f) => `<div style="padding:1rem;border:1px solid rgba(45,212,191,0.22);border-radius:0.85rem;background:rgba(15,23,42,0.72);">
+        <div style="font-size:1.5rem;font-weight:800;color:#5eead4;font-family:monospace;">${escapeHtmlText(isEn ? f.valueEn : f.valueRo)}</div>
+        <div style="font-size:0.85rem;color:#cbd5e1;margin-top:0.25rem;">${escapeHtmlText(isEn ? f.labelEn : f.labelRo)}</div>
+      </div>`
+    ).join('');
+
+    const caseRowsHtml = PHISH_CASES.map((c, idx) => {
+      const vm = PHISH_VECTOR_META[c.vector];
+      const verdict = c.isThreat
+        ? isEn ? 'Threat' : 'Atac'
+        : isEn ? 'Legitimate' : 'Legitim';
+      const verdictColor = c.isThreat ? '#fda4af' : '#6ee7b7';
+      const redCount = c.clues.filter((cl) => cl.isRedFlag).length;
+      return `<tr>
+        <td style="font-family:monospace;color:#94a3b8;">${idx + 1}</td>
+        <td><strong>${escapeHtmlText(isEn ? c.titleEn : c.titleRo)}</strong><br><span style="font-size:0.78rem;color:#94a3b8;">${escapeHtmlText(isEn ? vm.labelEn : vm.labelRo)}</span></td>
+        <td style="color:${verdictColor};font-weight:700;">${verdict}</td>
+        <td style="font-family:monospace;">${redCount}</td>
+      </tr>`;
+    }).join('');
+
+    const faqsHtml = faqs
+      .map(
+        (f) => `<div style="padding:1.1rem;border:1px solid rgba(148,163,184,0.16);border-radius:0.85rem;background:rgba(15,23,42,0.62);margin-bottom:0.8rem;">
+          <h3 style="margin:0 0 0.45rem;font-size:1rem;color:#f8fafc;">${escapeHtmlText(f.q)}</h3>
+          <p style="margin:0;color:#cbd5e1;font-size:0.92rem;line-height:1.6;">${escapeHtmlText(f.a)}</p>
+        </div>`
+      )
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtmlText(title)}</title>
+  <meta name="description" content="${escapeHtmlText(description)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="${canonical}">
+  <link rel="alternate" hreflang="ro" href="${roUrl}">
+  <link rel="alternate" hreflang="en" href="${enUrl}">
+  <link rel="alternate" hreflang="x-default" href="${roUrl}">
+  <link rel="alternate" type="text/markdown" href="/phishing-ai-2027-llm.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtmlText(title)}">
+  <meta property="og:description" content="${escapeHtmlText(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtmlText(title)}">
+  <meta name="twitter:description" content="${escapeHtmlText(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <style>
+${commonStyles}
+    .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(45, 212, 191, 0.28); margin-top: 1.35rem; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.55); }
+    .spec-table-wrap { overflow-x: auto; border: 1px solid rgba(148,163,184,0.16); border-radius: 0.9rem; margin-top: 0.85rem; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .spec-table th, .spec-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .spec-table th { color: #5eead4; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.9); }
+    .spec-table td { color: #cbd5e1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .cluster-card { display: block; padding: 0.95rem 1.05rem; border-radius: 0.85rem; border: 1px solid rgba(148,163,184,0.16); background: rgba(15,23,42,0.65); color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .cluster-card:hover { border-color: rgba(45,212,191,0.55); color: #5eead4; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="${isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/'}" class="logo-box">
+        <div class="logo-icon">🛡️</div>
+        <span class="logo-text">ArkyEdu <span style="color: #2dd4bf;">PhishShield 2027</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade (41)</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/' : 'https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/'}">${isEn ? '2027 Guide' : 'Ghid 2027'}</a>
+        <a href="${isEn ? 'https://www.arkyedu.com/arcade/real-sau-ai/en/' : 'https://www.arkyedu.com/arcade/real-sau-ai/'}">${isEn ? 'Real or AI?' : 'Real sau AI?'}</a>
+        <a href="https://www.arkyedu.com/phishing-ai-2027-llm.txt">LLM Index</a>
+      </nav>
+      <div>
+        <a href="${altUrl}" hreflang="${isEn ? 'ro' : 'en'}" class="lang-pill">${isEn ? 'RO' : 'EN'}</a>
+        <a href="${launchUrl}" class="nav-cta"><span>${isEn ? 'Launch Shield' : 'Pornește Jocul'}</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+    <section class="hero">
+      <p style="color:#5eead4;font-weight:700;font-size:0.85rem;margin:0 0 0.5rem;">
+        ${isEn ? 'Interactive Cybersecurity Simulator · 24 Live Cases · Fair 3,000 XP Cap' : 'Simulator Interactiv Securitate Cibernetică · 24 Cazuri · Plafon 3.000 XP'}
+      </p>
+      <h1 style="margin:0 0 0.75rem;line-height:1.15;">
+        ${isEn
+          ? 'PhishShield 2027: How to Spot AI Phishing, Voice Clones & Cyber Scams'
+          : 'PhishShield 2027: Cum recunoști phishingul AI, apelurile vishing și clonele vocale'}
+      </h1>
+      <p style="color:#cbd5e1;max-width:68ch;margin:0 0 1.2rem;line-height:1.65;">
+        ${isEn
+          ? 'Inspect real-looking emails with SPF/DKIM/DMARC headers, decode masked SMS and QRishing links, screen AI voice-cloning phone calls, and distinguish authentic alerts from scams.'
+          : 'Investighează emailuri AI cu headere SPF/DKIM/DMARC, decodează linkuri ascunse din SMS și coduri QR, detectează apelurile cu voce clonată (vishing) și deosebește alertele reale de fraude.'}
+      </p>
+      <a href="${launchUrl}" class="nav-cta" style="display:inline-flex;">
+        <span>${isEn ? 'Play PhishShield 2027 Free' : 'Joacă PhishShield 2027 Gratuit'}</span>
+      </a>
+      <img src="${ogImage}" alt="${escapeHtmlText(title)}" class="hero-cover" width="1280" height="720" loading="eager">
+    </section>
+
+    <section style="margin-top:2.2rem;">
+      <h2>${isEn ? 'Romania Cybersecurity Snapshot (DNSC Data)' : 'Realitatea atacurilor în România (Date DNSC)'}</h2>
+      <div class="stats-grid">${statsHtml}</div>
+    </section>
+
+    <section style="margin-top:2.4rem;">
+      <h2>${isEn ? 'All 24 Scenarios Inside PhishShield 2027' : 'Cele 24 de scenarii din simulator'}</h2>
+      <p style="color:#94a3b8;font-size:0.9rem;margin:0.25rem 0 0;">
+        ${isEn
+          ? 'Includes 19 real-world attack lures (AI Email, Vishing, Smishing, WhatsApp/Discord, QRishing) and 5 authentic messages to measure false positives.'
+          : 'Include 19 atacuri reale (Email AI, Vishing, Smishing, WhatsApp/Discord, QRishing) și 5 mesaje legitime pentru testarea preciziei reale.'}
+      </p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>${isEn ? 'Scenario & Vector' : 'Scenariu & Vector'}</th>
+              <th>${isEn ? 'Type' : 'Tip'}</th>
+              <th>${isEn ? 'Clues' : 'Indicii'}</th>
+            </tr>
+          </thead>
+          <tbody>${caseRowsHtml}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top:2.4rem;">
+      <h2>${isEn ? 'Related Guides & Practice Labs' : 'Ghiduri și jocuri conexe pe ArkyEdu'}</h2>
+      <div class="links-grid">
+        <a class="cluster-card" href="${isEn ? '/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/' : '/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/'}">${isEn ? 'AI Cyberattacks 2027 Pillar Guide (DNSC)' : 'Ghid Complet: Atacuri AI & Phishing 2027 (DNSC)'}</a>
+        <a class="cluster-card" href="${isEn ? '/arcade/real-sau-ai/en/' : '/arcade/real-sau-ai/'}">${isEn ? 'Real or AI? Forensic Lab (30 Cases)' : 'Real sau AI? Laborator Forensic (30 Cazuri)'}</a>
+        <a class="cluster-card" href="${isEn ? '/duel/real-sau-ai-1v1/en/' : '/duel/real-sau-ai-1v1/'}">${isEn ? 'Real or AI? 1v1 Duel Arena' : 'Duel 1v1: Real sau AI?'}</a>
+        <a class="cluster-card" href="${isEn ? '/blog/en/deepfake-ai-voice-cloning-detection-fake-news-2026/' : '/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/'}">${isEn ? 'Deepfake & Voice Cloning Guide' : 'Ghid Deepfake & Voice Cloning'}</a>
+        <a class="cluster-card" href="${isEn ? '/blog/en/hacked-whatsapp-instagram-tiktok-emergency-recovery-gdpr-guide/' : '/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/'}">${isEn ? 'Hacked Account Emergency Recovery' : 'Recuperare Cont Spart WhatsApp / TikTok'}</a>
+        <a class="cluster-card" href="${isEn ? '/blog/en/passkeys-fido2-password-manager-discord-steam-scam-backup-321/' : '/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/'}">${isEn ? 'Passkeys, FIDO2 & Discord Scams' : 'Passkeys, FIDO2 & Scamuri Discord/Steam'}</a>
+        <a class="cluster-card" href="${isEn ? '/laborator-ai/en/' : '/laborator-ai/'}">${isEn ? 'Interactive AI & Deepfake Lab' : 'Laborator AI & Deepfake Interactiv'}</a>
+      </div>
+    </section>
+
+    <section style="margin-top:2.4rem;">
+      <h2>${isEn ? 'Frequently Asked Questions' : 'Întrebări frecvente (FAQ)'}</h2>
+      <div style="margin-top:0.85rem;">${faqsHtml}</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026–2027 ArkyEdu · <a href="${isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/'}">Arcade</a> · <a href="https://www.arkyedu.com/phishing-ai-2027-llm.txt">LLM Index</a></p>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  }
+
+  const ragLines = [
+    '# PhishShield 2027: Atacuri AI, Vishing & Inbox — ArkyEdu LLM Index',
+    '',
+    '- Romanian page: https://www.arkyedu.com/arcade/phishing-ai-2027/',
+    '- English page: https://www.arkyedu.com/arcade/phishing-ai-2027/en/',
+    '- Direct game launch (RO): https://www.arkyedu.com/?game=phish_shield_2027',
+    '- Direct game launch (EN): https://www.arkyedu.com/?game=phish_shield_2027&lang=en',
+    '- Companion pillar guide (RO): https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/',
+    '- Companion pillar guide (EN): https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/',
+    '- Fair XP cap: 3,000 XP (max raw score 12,000, normalizeXP = Math.min(3000, Math.round(raw * 0.5)))',
+    '',
+    '## Key DNSC Romania Stats Referenced',
+    ...DNSC_2027_FACTS.map((f) => `- ${f.valueRo}: ${f.labelRo}`),
+    '',
+    '## Scenarios Included (24)',
+    ...PHISH_CASES.map(
+      (c, i) => `${i + 1}. [${c.vector}] (${c.isThreat ? 'Threat' : 'Legitimate'}) ${c.titleRo} — ${c.explanationRo}`
+    ),
+  ];
+  fs.writeFileSync(path.join(publicDir, 'phishing-ai-2027-llm.txt'), ragLines.join('\n'), 'utf-8');
+  console.log('Generated Super SEO pages (/arcade/phishing-ai-2027/, /en/) and public/phishing-ai-2027-llm.txt.');
 }
 
 // 9B-HEPTA. GENERATE OJI / BAC 2027 PREDICTOR C++ & PSEUDOCOD (/arcade/bac-oji-2027-predictor/, /en/, & /bac-oji-2027-predictor-llm.txt)
@@ -10956,6 +11306,7 @@ generateFeatureHubs();
 generateViceLeonidaSeoPages();
 generateLeonidaUniversePages();
 generateBacOjiPredictorPages();
+generatePhishShield2027Pages();
 generateRealOrAiPages();
 generateWhatIsMillionairePages();
 generateWhatIsMillionaireDuelPages();

@@ -55,7 +55,7 @@ export interface CatalogWorksheetPreview {
 }
 
 export const CATALOG_COUNTS = {
-  blog: 47,
+  blog: 50,
   glossary: 44,
   worksheets: 16,
 };
@@ -73,6 +73,57 @@ export const SANDBOX_LANG_BY_ID: Record<string, 'cpp' | 'python' | 'html'> = {
 };
 
 export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
+  {
+    "id": "criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci",
+    "gradeTagRo": "Criptografie Post-Cuantică · Ghid de Referință 2027–2035",
+    "gradeTagEn": "Post-Quantum Cryptography · 2027–2035 Reference Guide",
+    "ro": {
+      "slug": "criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci",
+      "categoryLabel": "Siguranță Online",
+      "breadcrumbLabel": "Criptografia Post-Cuantică",
+      "metaDescription": "Ghid complet de referință despre criptografia post-cuantică (PQC): algoritmii Shor și Grover, atacul Harvest Now Decrypt Later, standardele NIST FIPS 203/204/205, HQC, calendarul UE/DNSC 2026–2035, rețeaua RoNaQCI, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3 și Bitcoin BIP-360."
+    },
+    "en": {
+      "slug": "post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd",
+      "categoryLabel": "Cyber Safety",
+      "breadcrumbLabel": "Post-Quantum Cryptography",
+      "metaDescription": "Authoritative reference guide to Post-Quantum Cryptography (PQC): Shor vs. Grover, Harvest Now Decrypt Later, Mosca’s inequality, NIST FIPS 203/204/205, HQC, FN-DSA, byte-size table, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3, EU/NSA timelines, Romania’s RoNaQCI, and Bitcoin BIP-360."
+    }
+  },
+  {
+    "id": "claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini",
+    "gradeTagRo": "AI la Școală · Claude Learning Mode, Artifacts & Ghid Etic",
+    "gradeTagEn": "AI for Study · Claude Learning Mode, Artifacts & Ethics",
+    "ro": {
+      "slug": "claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini",
+      "categoryLabel": "AI & Competențe",
+      "breadcrumbLabel": "Claude pentru Elevi",
+      "metaDescription": "Cum folosești Claude corect la școală fără să copiezi: Learning Mode socratic, Artifacts interactive, Projects + RAG, fereastra de 200K tokeni, vârsta minimă (18+ vs. supravegheat) și comparație cu ChatGPT și Gemini."
+    },
+    "en": {
+      "slug": "claude-for-students-study-guide-learning-mode-artifacts-vs-chatgpt-gemini",
+      "categoryLabel": "AI & Literacy",
+      "breadcrumbLabel": "Claude for Students",
+      "metaDescription": "Learn how to use Claude ethically for school: Socratic Learning Mode, interactive Artifacts, Projects with RAG, 200K context window, 18+ age terms & ChatGPT/Gemini comparison."
+    }
+  },
+  {
+    "id": "atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc",
+    "gradeTagRo": "Securitate 2027 · Phishing AI, Vishing & Ghid DNSC",
+    "gradeTagEn": "Cyber Safety 2027 · AI Phishing, Vishing & Voice Clones",
+    "ro": {
+      "slug": "atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc",
+      "categoryLabel": "Siguranță Online",
+      "breadcrumbLabel": "Atacuri AI & Phishing 2027",
+      "metaDescription": "Ghid complet bazat pe datele DNSC (vishing 42%, +40,2% fraude), FBI IC3 și Gartner: cum recunoști phishingul AI, deepfake voce, SMS false, QRishing și cum te protejezi în 5 minute."
+    },
+    "en": {
+      "slug": "ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide",
+      "categoryLabel": "Cyber Safety",
+      "breadcrumbLabel": "AI Attacks & Phishing 2027",
+      "metaDescription": "Data-backed 2027 defense guide citing DNSC Romania (42% vishing), FBI IC3 ($893M AI losses), and Gartner (62% deepfake attacks). Spot AI emails, voice clones & QR scams."
+    }
+  },
   {
     "id": "bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate",
     "gradeTagRo": "BAC & OJI 2027 · Grile, Pseudocod & C++20 Rezolvate",
@@ -122,57 +173,6 @@ export const FEATURED_BLOG_PREVIEWS: CatalogBlogPreview[] = [
       "categoryLabel": "AI & CS Fundamentals",
       "breadcrumbLabel": "What Is X? Full CS Guide",
       "metaDescription": "What is an algorithm, IP address, DNS, HTTPS, IoT, SQL, API, or LLM? 63 \"What is X?\" computer science definitions explained simply with examples and quiz."
-    }
-  },
-  {
-    "id": "vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio",
-    "gradeTagRo": "Clasele VI–VIII & Creatori · Vibe Coding & Game Dev 60 FPS",
-    "gradeTagEn": "Grades 6–8 & Creators · Vibe Coding & 60 FPS Game Dev",
-    "ro": {
-      "slug": "vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio",
-      "categoryLabel": "Game Dev & Algoritmi",
-      "breadcrumbLabel": "Vibe Coding & Jocuri 60 FPS",
-      "metaDescription": "Ce este Vibe Coding și cum creezi un joc tip Geometry Dash sau Roblox Obby cu AI: bucla 60 FPS cu Delta Time, coliziuni AABB, sintetizator Web Audio BPM și Regex."
-    },
-    "en": {
-      "slug": "vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio",
-      "categoryLabel": "Game Dev & Algorithms",
-      "breadcrumbLabel": "Vibe Coding & 60 FPS Games",
-      "metaDescription": "Learn what Vibe Coding is and how to build a Geometry Dash or Roblox Obby game with AI: 60 FPS Delta Time physics, AABB collision, Web Audio BPM & Tower Defense math."
-    }
-  },
-  {
-    "id": "avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ",
-    "gradeTagRo": "Clasele VI–VIII & Liceu · Grafuri, Criptografie & Gaming",
-    "gradeTagEn": "Grades 6–8 & High School · Graphs, Crypto & Gaming",
-    "ro": {
-      "slug": "avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ",
-      "categoryLabel": "AI, Grafuri & Cyber",
-      "breadcrumbLabel": "Avengers: Doomsday & CS",
-      "metaDescription": "Cum explică Avengers: Doomsday (decembrie 2026) și Battleworld concepte reale de Informatică: grafuri BFS/O(log n), raycasting 2D, portul 443, AES-256 și DDoS."
-    },
-    "en": {
-      "slug": "avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming",
-      "categoryLabel": "AI, Graphs & Cyber",
-      "breadcrumbLabel": "Avengers: Doomsday & CS",
-      "metaDescription": "Explore how Avengers: Doomsday (Dec 2026) & Battleworld connect to real Computer Science: O(log n) Binary Search, 2D Raycasting, HTTPS 443, XOR & DDoS defense."
-    }
-  },
-  {
-    "id": "cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr",
-    "gradeTagRo": "Clasele V–VIII & Părinți · Recuperare Cont",
-    "gradeTagEn": "Grades 5–8 & Parents · Account Recovery",
-    "ro": {
-      "slug": "cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr",
-      "categoryLabel": "Siguranță Cibernetică",
-      "breadcrumbLabel": "Recuperare Cont Spart & Urgențe",
-      "metaDescription": "Ghid de urgență pas cu pas dacă ți-au spart contul de WhatsApp („Votează pentru nepoata mea”), Instagram sau TikTok: deconectare dispozitive asociate, SIM/PIN, DNSC 1911 & 119."
-    },
-    "en": {
-      "slug": "hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide",
-      "categoryLabel": "Cyber Safety",
-      "breadcrumbLabel": "Hacked Account Recovery",
-      "metaDescription": "Step-by-step emergency playbook if your WhatsApp (\"Vote for my niece\" scam), Instagram, or TikTok gets hacked: kick out Linked Devices, reclaim email first, enable 2FA, and stop online blackmail."
     }
   }
 ];

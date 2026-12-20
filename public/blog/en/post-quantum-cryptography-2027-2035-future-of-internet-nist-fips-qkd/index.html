@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Quantum Cryptography (2027–2035): Complete Guide | ArkyEdu</title>
+  <meta name="description" content="Authoritative reference guide to Post-Quantum Cryptography (PQC): Shor vs. Grover, Harvest Now Decrypt Later, Mosca’s inequality, NIST FIPS 203/204/205, HQC, FN-DSA, byte-size table, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3, EU/NSA timelines, Romania’s RoNaQCI, and Bitcoin BIP-360.">
+  <meta name="keywords" content="post-quantum cryptography 2027 2035, pqc guide, shor algorithm rsa 2048, grover algorithm aes 256, harvest now decrypt later, mosca theorem, nist fips 203 ml-kem, fips 204 ml-dsa, fips 205 slh-dsa, hqc fips 206 fn-dsa, nist ir 8547, nsa cnsa 2.0, eu pqc roadmap enisa bsi anssi, ronaqci qkd, pqc vs qkd, x25519mlkem768 cloudflare, openssl 3.5 openssh 10.0, signal spqr apple pq3, bitcoin bip-360 quantum">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="article:section" content="Cyber Safety">
+  <meta property="og:title" content="Post-Quantum Cryptography (2027–2035): Complete Guide | ArkyEdu">
+  <meta property="og:description" content="Authoritative reference guide to Post-Quantum Cryptography (PQC): Shor vs. Grover, Harvest Now Decrypt Later, Mosca’s inequality, NIST FIPS 203/204/205, HQC, FN-DSA, byte-size table, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3, EU/NSA timelines, Romania’s RoNaQCI, and Bitcoin BIP-360.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Cyber Safety — Post-Quantum Cryptography">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Post-Quantum Cryptography (2027–2035): Complete Guide | ArkyEdu">
+  <meta name="twitter:description" content="Authoritative reference guide to Post-Quantum Cryptography (PQC): Shor vs. Grover, Harvest Now Decrypt Later, Mosca’s inequality, NIST FIPS 203/204/205, HQC, FN-DSA, byte-size table, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3, EU/NSA timelines, Romania’s RoNaQCI, and Bitcoin BIP-360.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/#article",
+      "headline": "Post-Quantum Cryptography (2027–2035): Complete Reference Guide — NIST FIPS 203/204/205, HQC, EU/US Timelines, RoNaQCI, PQC vs. QKD & Bitcoin BIP-360",
+      "description": "Authoritative reference guide to Post-Quantum Cryptography (PQC): Shor vs. Grover, Harvest Now Decrypt Later, Mosca’s inequality, NIST FIPS 203/204/205, HQC, FN-DSA, byte-size table, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3, EU/NSA timelines, Romania’s RoNaQCI, and Bitcoin BIP-360.",
+      "keywords": "post-quantum cryptography 2027 2035, pqc guide, shor algorithm rsa 2048, grover algorithm aes 256, harvest now decrypt later, mosca theorem, nist fips 203 ml-kem, fips 204 ml-dsa, fips 205 slh-dsa, hqc fips 206 fn-dsa, nist ir 8547, nsa cnsa 2.0, eu pqc roadmap enisa bsi anssi, ronaqci qkd, pqc vs qkd, x25519mlkem768 cloudflare, openssl 3.5 openssh 10.0, signal spqr apple pq3, bitcoin bip-360 quantum",
+      "articleSection": "Cyber Safety",
+      "inLanguage": "en",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/en/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ICT Blog & Guides",
+          "item": "https://www.arkyedu.com/blog/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Post-Quantum Cryptography",
+          "item": "https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Post-Quantum Cryptography (PQC)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PQC is classical software-based cryptography (such as NIST FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA) engineered to run on standard devices while resisting attacks from both classical and future fault-tolerant quantum computers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Grover’s algorithm break AES-256 or SHA-256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Grover’s algorithm only provides a quadratic speedup, halving effective key length. AES-128 drops to ~64 bits (phase out long-term), while AES-256 keeps ~128 bits and remains officially quantum-safe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between PQC and QKD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PQC uses math running as software over today’s internet; QKD (such as Romania’s RoNaQCI 1,500 km fiber network) uses specialized optical hardware and photons. Global agencies like NSA, BSI, and ANSSI treat PQC as the primary universal solution for securing the internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is X25519MLKEM768?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the hybrid TLS 1.3 key-exchange group pairing classical X25519 with NIST’s ML-KEM-768. Enabled by default in modern browsers, it already protects 71–73% of human HTTPS requests observed by Cloudflare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Bitcoin BIP-360 help against quantum computers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BIP-360 (Pay-to-Merkle-Root / P2MR) removes the vulnerable Taproot key-path spend so public keys are not permanently exposed on-chain, mitigating long-exposure risks and paving the way for future PQC signature upgrades."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #080c14;
+    --bg-elevated: #0d1320;
+    --card-bg: #101726;
+    --card-border: rgba(148, 163, 184, 0.14);
+    --card-border-hover: rgba(16, 185, 129, 0.42);
+    --text-primary: #f8fafc;
+    --text-secondary: #a3b2c6;
+    --text-muted: #7c8ea6;
+    --accent: #10b981;
+    --accent-bright: #34d399;
+    --accent-hover: #059669;
+    --accent-ink: #021a12;
+    --brand-cyan: #22d3ee;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(ellipse 85% 420px at 50% -60px, rgba(16, 185, 129, 0.085), transparent 72%);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.62;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; height: auto; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* GLOBAL STICKY HEADER */
+  header {
+    background: rgba(8, 12, 20, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.35rem;
+    height: 4.35rem;
+    min-width: 0;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    min-width: 0;
+    flex: 0 1 auto;
+    border-radius: 0.65rem;
+  }
+  .logo-box:hover .logo-icon {
+    border-color: rgba(52, 211, 153, 0.55);
+    transform: translateY(-1px);
+  }
+  .logo-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.1));
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    border-radius: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.08rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .logo-text > span {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.18;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    opacity: 0.95;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.855rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+  .nav-links a:hover {
+    color: #f8fafc;
+  }
+  header .header-content > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem !important;
+    flex-shrink: 0;
+  }
+  header .header-content > div a:not(.nav-cta),
+  header .lang-pill {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    height: 2.25rem;
+    padding: 0 0.6rem !important;
+    border-radius: 0.6rem !important;
+    background: rgba(30, 41, 59, 0.7) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    color: #e2e8f0 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  header .header-content > div a:not(.nav-cta):hover,
+  header .lang-pill:hover {
+    background: rgba(51, 65, 85, 0.85) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: #f8fafc !important;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: var(--accent-ink) !important;
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    height: 2.25rem;
+    padding: 0 1rem;
+    border-radius: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(16, 185, 129, 0.18);
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  .nav-cta span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 16px rgba(16, 185, 129, 0.28);
+  }
+  .nav-cta:active {
+    transform: translateY(0);
+    filter: brightness(0.98);
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3rem 0 2.25rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+  .badge {
+    padding: 0.28rem 0.68rem;
+    border-radius: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--brand-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    line-height: 1.25;
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.28);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  h1 {
+    font-size: clamp(1.65rem, 4.4vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    margin: 0 auto 0.9rem;
+    max-width: 920px;
+    text-wrap: balance;
+    background: linear-gradient(160deg, #ffffff 35%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead-text {
+    font-size: 1.06rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+    max-width: 760px;
+    margin: 0 auto 1.75rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: var(--accent-ink);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 0.82rem 1.55rem;
+    min-height: 46px;
+    border-radius: 0.8rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 20px rgba(16, 185, 129, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 26px rgba(16, 185, 129, 0.3);
+  }
+  .btn-secondary {
+    background: rgba(30, 41, 59, 0.72);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 0.82rem 1.45rem;
+    min-height: 46px;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+  }
+  .btn-secondary:hover {
+    background: rgba(51, 65, 85, 0.85);
+    border-color: rgba(148, 163, 184, 0.36);
+    transform: translateY(-1px);
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.45rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-border-hover);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+  .card-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    line-height: 1;
+  }
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.45rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.58;
+    margin-bottom: 1rem;
+  }
+  .card-link {
+    color: var(--accent-bright);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.75rem 0 2.5rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+  table.comp-table th {
+    padding: 0.95rem 1.15rem;
+    background: var(--bg-elevated);
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+  table.comp-table td {
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    vertical-align: top;
+  }
+  table.comp-table tr:last-child td {
+    border-bottom: none;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 0.95rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.95rem;
+    padding: 1.15rem 1.35rem;
+  }
+  .faq-question {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+  .faq-answer {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060910;
+    border-top: 1px solid var(--card-border);
+    padding: 3rem 0 2rem;
+    margin-top: 4rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .footer-col h4 {
+    color: #f1f5f9;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.45rem; }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.18s ease;
+  }
+  .footer-col a:hover { color: var(--accent-bright); }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* RESPONSIVE BREAKPOINTS */
+  @media (max-width: 1023px) {
+    .nav-links { display: none; }
+    .logo-box { flex: 1 1 auto; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0 1rem; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 0.7rem; }
+    header .container { padding: 0 0.65rem; }
+    .header-content {
+      height: 3.75rem;
+      min-height: 3.75rem;
+      gap: 0.5rem;
+    }
+    .logo-box { gap: 0.5rem; }
+    .logo-icon {
+      width: 2.12rem;
+      height: 2.12rem;
+      border-radius: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .logo-text {
+      font-size: 0.9rem;
+      gap: 0.06rem;
+    }
+    .logo-text > span {
+      font-size: 0.58rem;
+      letter-spacing: 0.045em;
+    }
+    header .header-content > div {
+      gap: 0.35rem !important;
+    }
+    header .header-content > div a:not(.nav-cta),
+    header .lang-pill {
+      min-width: 2rem;
+      height: 2.05rem;
+      padding: 0 0.46rem !important;
+      font-size: 0.68rem !important;
+      border-radius: 0.55rem !important;
+    }
+    .nav-cta {
+      height: 2.05rem;
+      padding: 0 0.72rem;
+      font-size: 0.76rem;
+      border-radius: 0.58rem;
+      max-width: 46vw;
+    }
+    .hero-section {
+      padding: 1.35rem 0 1.25rem;
+    }
+    .badge-bar {
+      gap: 0.32rem;
+      margin-bottom: 0.85rem;
+    }
+    .badge {
+      font-size: 0.64rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 0.42rem;
+      letter-spacing: 0.025em;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 6.2vw, 2rem);
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+    .lead-text {
+      font-size: 0.93rem;
+      line-height: 1.54;
+      margin-bottom: 1.15rem;
+    }
+    .cta-group {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      padding: 0.76rem 1rem;
+      font-size: 0.9rem;
+      min-height: 46px;
+      border-radius: 0.72rem;
+    }
+    .hero-cover {
+      border-radius: 0.75rem !important;
+      margin-top: 0.85rem !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    }
+    main section {
+      margin-bottom: 1.85rem !important;
+    }
+    main h2 {
+      font-size: 1.28rem !important;
+      line-height: 1.25 !important;
+    }
+    .grid-2, .grid-3, .grid-4 {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      padding: 1rem 0.92rem;
+      border-radius: 0.9rem;
+    }
+    .card-icon {
+      font-size: 1.55rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+    .content-box,
+    main section[style*="padding: 2rem"],
+    main section[style*="padding:2rem"],
+    main section[style*="padding: 2.5rem"],
+    main section[style*="padding:2.5rem"],
+    main section[style*="padding: 1.75rem"],
+    main div[style*="padding: 2rem"],
+    main div[style*="padding: 2.5rem"] {
+      padding: 1rem 0.88rem !important;
+      border-radius: 0.9rem !important;
+      margin-bottom: 1.35rem !important;
+    }
+    .table-wrapper {
+      border-radius: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    table.comp-table th,
+    table.comp-table td,
+    table.spec-table th,
+    table.spec-table td {
+      padding: 0.55rem 0.58rem !important;
+      font-size: 0.78rem !important;
+    }
+    .faq-block {
+      padding: 0.9rem 0.95rem;
+      border-radius: 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+    .faq-question { font-size: 0.96rem; }
+    .faq-answer { font-size: 0.88rem; }
+    footer {
+      padding: 2rem 0 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+    }
+  }
+  @media (max-width: 380px) {
+    .container { padding: 0 0.55rem; }
+    header .container { padding: 0 0.55rem; }
+    .logo-icon { width: 1.98rem; height: 1.98rem; font-size: 0.98rem; }
+    .logo-text { font-size: 0.84rem; }
+    .logo-text > span { font-size: 0.54rem; letter-spacing: 0.035em; }
+    .nav-cta { padding: 0 0.6rem; font-size: 0.72rem; }
+    header .header-content > div a:not(.nav-cta),
+    header .lang-pill { min-width: 1.85rem; padding: 0 0.4rem !important; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Grade 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Grade 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Grade 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Grade 8</a>
+        <a href="https://www.arkyedu.com/glosar/en/">Glossary (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (39)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/" class="lang-pill" title="Criptografia post-cuantică (2027–2035): Ghidul complet de referință — De ce contează pentru viitorul internetului, standarde NIST, RoNaQCI, PQC vs. QKD &amp; Bitcoin">RO</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/en/">ICT Blog & Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Cyber Safety</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Post-Quantum Cryptography</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">Cyber Safety</span>
+          <span aria-hidden="true">·</span>
+          <span>Post-Quantum Cryptography · 2027–2035 Reference Guide</span>
+          <span aria-hidden="true">·</span>
+          <span>22 min read</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-20">Updated 2026-12-20</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">Post-Quantum Cryptography (2027–2035): Complete Reference Guide — NIST FIPS 203/204/205, HQC, EU/US Timelines, RoNaQCI, PQC vs. QKD &amp; Bitcoin BIP-360</h1>
+        <p class="article-intro" itemprop="description">Every HTTPS site, banking login, SSH session, and end-to-end encrypted chat relies on public-key math from the 1970s. Once error-corrected quantum hardware matures, those locks break. This reference guide consolidates verified facts from NIST, ENISA, BSI, ANSSI, NSA CNSA 2.0, DNSC Romania, RoNaQCI, Google Quantum AI, IBM, Cloudflare, Signal, Apple, OpenSSL, OpenSSH, and Bitcoin BIP-360 into a single citation-ready blueprint for students, educators, parents, and engineers.</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-blog-pqc-quantum-2027.jpg" alt="Cyber Safety — Post-Quantum Cryptography" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=Post-Quantum%20Cryptography%20(2027%E2%80%932035)%3A%20Complete%20Reference%20Guide%20%E2%80%94%20NIST%20FIPS%20203%2F204%2F205%2C%20HQC%2C%20EU%2FUS%20Timelines%2C%20RoNaQCI%2C%20PQC%20vs.%20QKD%20%26%20Bitcoin%20BIP-360%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fen%2Fpost-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copy guide link</button>
+          <a href="https://www.arkyedu.com/blog/en/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← ICT Blog & Guides</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Executive Summary (TL;DR — Citation-Ready)</div>
+          <p class="tldr-text">Post-Quantum Cryptography (PQC) replaces quantum-vulnerable public-key math (RSA, Diffie-Hellman, ECC) — which a future fault-tolerant Cryptographically Relevant Quantum Computer (CRQC) can break exponentially faster via Shor’s algorithm (1994) — with quantum-resistant math (LWE lattices, stateless hashes, error-correcting codes). Symmetric encryption fares differently: Grover’s algorithm halves effective security bits, making AES-128 (~64-bit) weak long-term while keeping AES-256 (~128-bit) quantum-safe. The threat is active today through “Harvest Now, Decrypt Later” (HNDL). Between 2024 and 2026 deployment went mainstream: NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA), picked HQC as backup (2025), and issued NIST IR 8547 (Oct 2026: deprecating RSA/ECC after 2030, disallowing after 2035); the EU mandates CBOM inventories by late 2026 and critical-infrastructure migration by 2030; Romania deployed RoNaQCI (36 QKD links, &gt;1,500 km, &gt;20% of the EU’s terrestrial quantum fiber network); and 71–73% of human HTTPS traffic measured by Cloudflare already negotiates hybrid X25519MLKEM768.</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Table of Contents</div>
+          <ol class="toc-list">
+            <li><a href="#shor-vs-grover-internet-encryption">1. Why the Internet’s Lock Breaks: RSA (1977), Diffie-Hellman (1976), Shor (1994) &amp; Grover (1996)</a></li>
+            <li><a href="#q-day-hardware-gidney-willow-ibm">2. How Close Is Q-Day? Gidney’s Shrinking Estimates, Google Willow &amp; IBM’s Modular Roadmap</a></li>
+            <li><a href="#hndl-and-mosca-inequality">3. Harvest Now, Decrypt Later (HNDL) &amp; Mosca’s Theorem (X + Y &gt; Z)</a></li>
+            <li><a href="#nist-fips-203-204-205-hqc-sizes">4. NIST PQC Standards: FIPS 203/204/205, HQC, FN-DSA &amp; Exact Byte Sizes</a></li>
+            <li><a href="#real-world-adoption-cloudflare-os-messaging">5. Real-World Deployment: 71–73% of Human HTTPS Traffic Is Already Post-Quantum</a></li>
+            <li><a href="#eu-us-timelines-2026-2035">6. Global Regulatory Deadlines: EU (ENISA, BSI, ANSSI) vs. US (NIST IR 8547 &amp; NSA CNSA 2.0)</a></li>
+            <li><a href="#romania-ronaqci-and-pqc-vs-qkd">7. Romania’s RoNaQCI Quantum Network &amp; Why PQC Beats QKD for the Global Internet</a></li>
+            <li><a href="#bitcoin-ethereum-bip-360">8. Bitcoin, Ethereum &amp; Blockchain: Exposed P2PK Coins and BIP-360 (P2MR)</a></li>
+            <li><a href="#verify-pqc-today-cli">9. Hands-On Check: Verify Your Browser, OpenSSL 3.5 &amp; OpenSSH 10.0 Today</a></li>
+            <li><a href="#checklist-h">Post-Quantum Readiness Checklist (2027–2035)</a></li>
+            <li><a href="#labs-h">Explore Related ArkyEdu Security &amp; Networking Guides</a></li>
+            <li><a href="#faq-h">Frequently Asked Questions (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="shor-vs-grover-internet-encryption">
+            <h2>1. Why the Internet’s Lock Breaks: RSA (1977), Diffie-Hellman (1976), Shor (1994) &amp; Grover (1996)</h2>
+            <p>Modern TLS combines asymmetric key exchange/signatures (Diffie-Hellman, ECDH/X25519, RSA, ECDSA) with fast symmetric bulk encryption (AES-256, ChaCha20-Poly1305). Shor’s quantum algorithm (1994) destroys the first layer by solving prime factorization and discrete logarithms exponentially faster than any classical computer.</p>
+            <p>Grover’s algorithm (1996) only gives a quadratic speedup (O(√N)) for brute-force search — halving effective bit strength rather than shattering ciphers. That is why AES-256 remains safe (~128 bits post-quantum), whereas AES-128 drops toward ~64 bits and is being phased out for sensitive archives.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Quantum Impact Matrix: Shor’s Algorithm vs. Grover’s Algorithm</caption>
+                      <thead><tr><th>Algorithm</th><th>Primary Role</th><th>Quantum Threat</th><th>Classical Strength</th><th>Post-Quantum Strength</th><th>2027–2035 Action</th></tr></thead>
+                      <tbody><tr><td>RSA-2048 / 3072</td><td>Key exchange, certs, TLS</td><td>Shor’s algorithm</td><td>~112–128 bits</td><td>BROKEN</td><td>Replace with ML-KEM / ML-DSA</td></tr><tr><td>DH / ECDH / X25519</td><td>TLS/VPN/SSH key exchange</td><td>Shor’s algorithm</td><td>~128 bits</td><td>BROKEN</td><td>Move to hybrid X25519MLKEM768</td></tr><tr><td>ECDSA / Ed25519</td><td>Digital signatures, Bitcoin</td><td>Shor’s algorithm</td><td>~128 bits</td><td>BROKEN</td><td>Move to ML-DSA / SLH-DSA / FN-DSA</td></tr><tr><td>AES-128</td><td>Symmetric encryption</td><td>Grover’s algorithm</td><td>128 bits</td><td>~64 bits</td><td>Upgrade to AES-256</td></tr><tr><td>AES-256</td><td>Symmetric bulk encryption</td><td>Grover’s algorithm</td><td>256 bits</td><td>~128 bits</td><td>SAFE (CNSA 2.0 baseline)</td></tr><tr><td>SHA-256 / SHA-3-256</td><td>Hashing &amp; integrity</td><td>Grover’s algorithm</td><td>128–256 bits</td><td>~128 bits collision</td><td>SAFE (SHA-384/512 for top secret)</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="q-day-hardware-gidney-willow-ibm">
+            <h2>2. How Close Is Q-Day? Gidney’s Shrinking Estimates, Google Willow &amp; IBM’s Modular Roadmap</h2>
+            <p>No existing quantum computer can break RSA-2048 today. However, algorithmic progress dramatically lowered the hardware bar: Craig Gidney’s 2019 benchmark (with Martin Ekerå) estimated ~20 million noisy physical qubits for 8 hours; his 2025/2026 revision reduced that to fewer than 1 million physical qubits (~1,400 logical qubits) running under a week.</p>
+            <p>Meanwhile, Google’s Willow chip demonstrated below-threshold error correction where scaling code size exponentially suppresses logical errors, and IBM pivoted from its monolithic 1,121-qubit Condor (2023) to modular Nighthawk chips (120 qubits per module), targeting Starling (~2029, ~200 logical qubits, 100M gates) and larger 2030s systems.</p>
+            
+            
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="hndl-and-mosca-inequality">
+            <h2>3. Harvest Now, Decrypt Later (HNDL) &amp; Mosca’s Theorem (X + Y &gt; Z)</h2>
+            <p>Adversaries can record encrypted traffic today and decrypt it retroactively once a CRQC arrives. Michele Mosca captured the migration urgency in one inequality: X + Y &gt; Z, where X is data secrecy shelf-life, Y is migration time, and Z is years until a CRQC. For medical records (X = 25+ years) or state secrets (X = 30–50 years), X + Y already exceeds plausible Z values.</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">mosca_theorem.txt — Quantum Risk Formula</div>
+                    <pre><code>X = years data must remain confidential
+Y = years required to migrate IT infrastructure to PQC
+Z = years until a Cryptographically Relevant Quantum Computer (CRQC) arrives
+
+If (X + Y) &gt; Z  =&gt;  You are already too late to protect data sent today against HNDL.</code></pre>
+                    <div class="code-cap">Long-shelf-life records require hybrid PQC migration before Q-Day arrives.</div>
+                  </div>
+            
+            
+          </section>
+
+          <section class="art-section" id="nist-fips-203-204-205-hqc-sizes">
+            <h2>4. NIST PQC Standards: FIPS 203/204/205, HQC, FN-DSA &amp; Exact Byte Sizes</h2>
+            <p>In August 2024 NIST finalized FIPS 203 (ML-KEM, from Kyber), FIPS 204 (ML-DSA, from Dilithium), and FIPS 205 (SLH-DSA, from SPHINCS+). In March 2025 NIST selected code-based HQC (NIST IR 8545) as a backup KEM to diversify beyond lattices, while drafting FIPS 206 (FN-DSA / Falcon) for compact signatures. Classic McEliece remains a conservative code-based option with huge public keys (hundreds of KB to &gt;1 MB).</p>
+            <p>Why do lattices resist quantum attacks? Learning With Errors (LWE) injects deliberate random “noise” into high-dimensional linear equations — trivial to strip away with the secret trapdoor, intractable for both classical and quantum computers without it.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Exact Public Key, Ciphertext, and Signature Sizes (in Bytes)</caption>
+                      <thead><tr><th>Algorithm</th><th>Standard</th><th>Parameter Set</th><th>NIST Level</th><th>Public Key (B)</th><th>Ciphertext (B)</th><th>Signature (B)</th></tr></thead>
+                      <tbody><tr><td>X25519 (classic)</td><td>RFC 7748</td><td>Curve25519</td><td>~128-bit</td><td>32</td><td>32</td><td>—</td></tr><tr><td>Ed25519 (classic)</td><td>RFC 8032</td><td>Curve25519</td><td>~128-bit</td><td>32</td><td>—</td><td>64</td></tr><tr><td>RSA-2048 (legacy)</td><td>RFC 8017</td><td>RSA-2048</td><td>~112-bit</td><td>256</td><td>256</td><td>256</td></tr><tr><td>ML-KEM</td><td>FIPS 203</td><td>ML-KEM-768 ⭐</td><td>Cat 3 (~AES-192)</td><td>1,184</td><td>1,088</td><td>—</td></tr><tr><td>ML-KEM</td><td>FIPS 203</td><td>ML-KEM-1024</td><td>Cat 5 (~AES-256)</td><td>1,568</td><td>1,568</td><td>—</td></tr><tr><td>HQC (backup)</td><td>NIST IR 8545</td><td>HQC-128 / HQC-192</td><td>Cat 1 / Cat 3</td><td>2,241 / 4,514</td><td>4,433 / 8,978</td><td>—</td></tr><tr><td>ML-DSA</td><td>FIPS 204</td><td>ML-DSA-65 ⭐</td><td>Cat 3 (~AES-192)</td><td>1,952</td><td>—</td><td>3,309</td></tr><tr><td>SLH-DSA</td><td>FIPS 205</td><td>128s / 256f</td><td>Cat 1 / Cat 5</td><td>32 / 64</td><td>—</td><td>7,856 / 49,856</td></tr><tr><td>FN-DSA (draft)</td><td>FIPS 206</td><td>Falcon-512 / 1024</td><td>Cat 1 / Cat 5</td><td>897 / 1,793</td><td>—</td><td>666 / 1,280</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="real-world-adoption-cloudflare-os-messaging">
+            <h2>5. Real-World Deployment: 71–73% of Human HTTPS Traffic Is Already Post-Quantum</h2>
+            <p>Cloudflare telemetry shows human HTTPS traffic using hybrid X25519MLKEM768 jumped from ~3% in early 2024 to 38% in March 2025 and over 71–73% today — adding only ~4% median TLS handshake latency. Yet only ~18% of scanned origin servers support it natively, leaving a significant last-mile gap between CDN edges and customer backends.</p>
+            <p>Major ecosystems now ship PQC by default: Chrome &amp; Edge 131+, Firefox 132+ (Android 145+), Safari (macOS Tahoe+ / iOS 26+), Windows SymCrypt/Schannel, OpenSSL 3.5 (April 2025), OpenSSH 10.0 (mlkem768x25519-sha256, April 2025) and 10.6 hybrid signatures, AWS/Google Cloud KMS, Signal (PQXDH + SPQR Triple Ratchet), Apple iMessage PQ3 (iOS 17.4+), and WhatsApp beta preparations.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Post-Quantum Adoption by OS (Cloudflare Radar Human HTTPS Requests)</caption>
+                      <thead><tr><th>Operating System</th><th>Approx. PQC Share</th><th>Primary Stack</th></tr></thead>
+                      <tbody><tr><td>ChromeOS</td><td>~94.5%</td><td>Chrome 131+ X25519MLKEM768</td></tr><tr><td>Android</td><td>~93.7%</td><td>Chrome 131+ / Firefox 145+</td></tr><tr><td>Linux</td><td>~93.1%</td><td>Chrome / Firefox / OpenSSL 3.5</td></tr><tr><td>Windows</td><td>~92.2%</td><td>Edge/Chrome + SymCrypt/Schannel</td></tr><tr><td>macOS</td><td>~86.9%</td><td>Safari Tahoe+ / Chromium / Firefox</td></tr><tr><td>iOS</td><td>~83.0%</td><td>iOS 26+ Network.framework / corecrypto</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="eu-us-timelines-2026-2035">
+            <h2>6. Global Regulatory Deadlines: EU (ENISA, BSI, ANSSI) vs. US (NIST IR 8547 &amp; NSA CNSA 2.0)</h2>
+            <p>Both Europe and the United States converge on 2030 and 2035 cutoffs. The EU Coordinated PQC Roadmap (NIS Cooperation Group, ENISA, BSI TR-02102, ANSSI) asks Member States and NIS2/DORA entities to build Cryptographic Bills of Materials (CBOM) by late 2026, complete high-risk/critical-infrastructure migration by 2030, and finish medium/low-risk migration by 2035.</p>
+            <p>In the US, NIST IR 8547 (October 2026) deprecates RSA/ECDSA/EdDSA/DH after 2030 and disallows them after 2035, while NSA CNSA 2.0 mandates software/web compliance (2025), networking gear (2026), new OS/NSS (2027), legacy phase-out (2030), and full quantum-resistance (2035).</p>
+            
+            
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="romania-ronaqci-and-pqc-vs-qkd">
+            <h2>7. Romania’s RoNaQCI Quantum Network &amp; Why PQC Beats QKD for the Global Internet</h2>
+            <p>Under EuroQCI, Romania’s RoNaQCI network (led by Politehnica University of Bucharest and RoEduNet) deployed 36 quantum-secured QKD links spanning over 1,500 km across 6 metropolitan nodes (Bucharest, Cluj-Napoca, Iași, Timișoara, Craiova, Constanța) — representing over 20% of the EU’s operational terrestrial QKD infrastructure using WDM coexistence over existing fiber.</p>
+            <p>However, for the global internet, PQC wins decisively over QKD: agencies such as NSA formally advise against QKD for national security systems due to cost, distance limits, lack of built-in authentication, and denial-of-service vulnerability. BSI and ANSSI similarly treat software-based hybrid PQC as the primary universal solution.</p>
+            
+            
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="bitcoin-ethereum-bip-360">
+            <h2>8. Bitcoin, Ethereum &amp; Blockchain: Exposed P2PK Coins and BIP-360 (P2MR)</h2>
+            <p>While SHA-256 resists Grover’s attack, secp256k1 elliptic-curve signatures are vulnerable to Shor’s algorithm. Roughly 1.6 to 2 million BTC sit in legacy P2PK and exposed Taproot key-path outputs facing “long-exposure” risk. Bitcoin’s BIP-360 proposal (Pay-to-Merkle-Root / P2MR) removes the vulnerable key-path spend as a stepping stone to future post-quantum signature soft forks, while Ethereum’s roadmap targets hash-based and STARK-friendly quantum-resistant primitives.</p>
+            
+            
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="verify-pqc-today-cli">
+            <h2>9. Hands-On Check: Verify Your Browser, OpenSSL 3.5 &amp; OpenSSH 10.0 Today</h2>
+            <p>Test live hybrid post-quantum negotiation directly from your terminal or browser:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">check_pqc.sh — Test TLS 1.3 &amp; OpenSSH PQC Negotiation</div>
+                    <pre><code># Browser check: visit https://pq.cloudflareresearch.com/ and look for X25519MLKEM768
+openssl s_client -connect cloudflare.com:443 -groups X25519MLKEM768 -brief &lt;/dev/null
+ssh -G localhost | grep -i kexalgorithms   # OpenSSH 10.0 defaults to mlkem768x25519-sha256</code></pre>
+                    <div class="code-cap">Verify both client-edge and origin-server readiness to close the 18% origin gap.</div>
+                  </div>
+            
+            
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Post-Quantum Readiness Checklist (2027–2035)</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Keep browsers updated (Chrome/Edge 131+, Firefox 132+, Safari iOS 26+ / macOS Tahoe+) for automatic X25519MLKEM768.</li>
+            <li>Upgrade servers and dev tooling to OpenSSL 3.5+ and OpenSSH 10.0+.</li>
+            <li>Use AES-256 (not AES-128) for long-term backups and encrypted archives.</li>
+            <li>Use quantum-hardened messaging for sensitive threads (Signal PQXDH+SPQR or Apple iMessage PQ3).</li>
+            <li>For NIS2/DORA/enterprise teams: build a CBOM inventory, apply Mosca’s inequality (X + Y &gt; Z), and close the origin-server PQC gap.</li>
+            <li>Ignore “quantum antivirus” or “quantum-miracle coin” scams while protecting real accounts with Passkeys and 2FA.</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Explore Related ArkyEdu Security &amp; Networking Guides</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/arcade/phishing-ai-2027/en/" class="link-card">
+                <div class="link-card-title">PhishShield 2027 — AI Phishing &amp; Vishing Arcade Game →</div>
+                <div class="link-card-desc">Train on 24 realistic AI phishing, voice cloning, and SPF/DKIM/DMARC header scenarios.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/" class="link-card">
+                <div class="link-card-title">AI Cyberattacks 2027 Pillar Guide (DNSC, FBI IC3, Gartner) →</div>
+                <div class="link-card-desc">Defend against immediate threats: vishing, smishing, QRishing, and NIS2 reporting.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/" class="link-card">
+                <div class="link-card-title">How the Internet Works: IP, DNS, TCP/UDP &amp; Ping →</div>
+                <div class="link-card-desc">Understand the network layers beneath TLS 1.3 and post-quantum key exchange.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/" class="link-card">
+                <div class="link-card-title">VPN, HTTPS, Cookies &amp; Student Privacy →</div>
+                <div class="link-card-desc">How encrypted HTTPS tunnels work and what metadata remains visible.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/" class="link-card">
+                <div class="link-card-title">Passkeys (FIDO2), Password Managers &amp; 3-2-1 Backups →</div>
+                <div class="link-card-desc">Practical daily security against credential theft and ransomware.</div>
+              </a>
+            <a href="https://www.arkyedu.com/laborator-algoritmi/en/" class="link-card">
+                <div class="link-card-title">Visual Algorithms, Binary &amp; Logic Gates Lab →</div>
+                <div class="link-card-desc">Explore bitwise operators, binary math, logic gates, and Von Neumann CPU cycles.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/doomsday-protocol/en/" class="link-card">
+                <div class="link-card-title">Doomsday Protocol — Quantum Clicker &amp; Terminal Game →</div>
+                <div class="link-card-desc">Play with Linux terminal commands (sha256sum, iptables), binary puzzles, and AES-256.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/real-sau-ai/en/" class="link-card">
+                <div class="link-card-title">Real or AI? Forensic Lab (30 Cases) →</div>
+                <div class="link-card-desc">Spot deepfakes, synthetic audio, C2PA credentials, and AI hallucinations.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Frequently Asked Questions</h2>
+          <div class="faq-block">
+              <div class="faq-question">What is Post-Quantum Cryptography (PQC)?</div>
+              <div class="faq-answer">PQC is classical software-based cryptography (such as NIST FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA) engineered to run on standard devices while resisting attacks from both classical and future fault-tolerant quantum computers.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Does Grover’s algorithm break AES-256 or SHA-256?</div>
+              <div class="faq-answer">No. Grover’s algorithm only provides a quadratic speedup, halving effective key length. AES-128 drops to ~64 bits (phase out long-term), while AES-256 keeps ~128 bits and remains officially quantum-safe.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">What is the difference between PQC and QKD?</div>
+              <div class="faq-answer">PQC uses math running as software over today’s internet; QKD (such as Romania’s RoNaQCI 1,500 km fiber network) uses specialized optical hardware and photons. Global agencies like NSA, BSI, and ANSSI treat PQC as the primary universal solution for securing the internet.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">What is X25519MLKEM768?</div>
+              <div class="faq-answer">It is the hybrid TLS 1.3 key-exchange group pairing classical X25519 with NIST’s ML-KEM-768. Enabled by default in modern browsers, it already protects 71–73% of human HTTPS requests observed by Cloudflare.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">How does Bitcoin BIP-360 help against quantum computers?</div>
+              <div class="faq-answer">BIP-360 (Pay-to-Merkle-Root / P2MR) removes the vulnerable Taproot key-path spend so public keys are not permanently exposed on-chain, mitigating long-exposure risks and paving the way for future PQC signature upgrades.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">More Study Guides</h2>
+            <a href="https://www.arkyedu.com/blog/en/" class="card-link">← Back to Blog Index</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/" class="link-card">
+                  <div class="link-card-title">Online Safety: TikTok, Roblox &amp; Discord →</div>
+                  <div class="link-card-desc">Practical cyber safety guide for Grades 5–8 students and parents: spot Free Robux traps, WhatsApp voting scams, Discord malware, build strong passphrases, enable 2FA, and handle cyberbullying.</div>
+                </a>
+            <a href="/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/" class="link-card">
+                  <div class="link-card-title">Deepfakes &amp; Voice Cloning (2026) →</div>
+                  <div class="link-card-desc">Complete 2026 anti-deepfake guide for students, parents &amp; teachers: how voice cloning works, top 7 visual/audio artifacts, the C.R.I.F. method &amp; safety steps.</div>
+                </a>
+            <a href="/blog/en/how-the-internet-works-ip-dns-tcp-udp-gaming-ping-wifi-guide/" class="link-card">
+                  <div class="link-card-title">Internet: IP, DNS, TCP/UDP &amp; Wi-Fi →</div>
+                  <div class="link-card-desc">Complete networking guide for students &amp; parents: packet journey, IPv4 vs IPv6, DNS lookup, TCP vs UDP for gaming, 2.4/5/6 GHz Wi-Fi bands &amp; ping/traceroute tools.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Free ICT & Coding Education.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Home</a> • <a href="https://www.arkyedu.com/blog/en/" style="color: var(--accent);">ICT Blog & Guides</a> • <a href="https://www.arkyedu.com/glosar/en/" style="color: var(--accent);">Glossary (44)</a> • <a href="https://www.arkyedu.com/despre/en/" style="color: var(--accent);">About</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/en/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Spotted an error or broken link on this page?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Report an Issue
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>

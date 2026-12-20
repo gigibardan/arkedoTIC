@@ -76,6 +76,7 @@ export interface ArcadeScores {
   what_is_millionaire?: number;
   real_or_ai?: number;
   bac_oji_predictor?: number;
+  phish_shield_2027?: number;
   totalArcade: number;
 }
 

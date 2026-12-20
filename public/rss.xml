@@ -5,7 +5,7 @@
   <link>https://www.arkyedu.com/blog/</link>
   <description>Ghiduri practice bilingve pentru elevi (clasele V–VIII), părinți și profesori de TIC: C++, Excel, Scratch 3.0, Word, HTML5, Arduino Smart Home IoT și siguranță online.</description>
   <language>ro</language>
-  <lastBuildDate>Sat, 19 Dec 2026 20:02:45 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 22:01:27 GMT</lastBuildDate>
   <atom:link href="https://www.arkyedu.com/rss.xml" rel="self" type="application/rss+xml" />
   <item>
     <title>Inteligența Artificială &amp; ChatGPT la școală (V–VIII): Cum folosești AI-ul corect la teme fără plagiat</title>
@@ -852,6 +852,60 @@
     <category>C++ &amp; Algorithms</category>
     <enclosure url="https://www.arkyedu.com/assets/og-blog-bac-oji-2027.jpg" length="636205" type="image/jpeg" />
     <description>Key 2027 Romanian Computer Science exam dates: OJI County Olympiad (March 13 high school / March 14 middle school), Mock BAC CS written paper (March 24, 2027), ONI National Olympiad (April 6–16, 2027), and Final BAC CS written exam (June 17, 2027). Top scores come from disciplined variable trace tables, testing edge cases (digit 0, odd inputs under integer halving, 0- vs 1-indexing), wrapping do...while conversions with an entry if-guard, and practicing on the free ArkyEdu OJI/BAC 2027 Predictor (/arcade/bac-oji-2027-predictor/en/).</description>
+  </item>
+  <item>
+    <title>Atacuri cibernetice cu AI în 2027: Cum recunoști phishingul AI, vishingul și clonele vocale (+ Ghid DNSC &amp; 1911)</title>
+    <link>https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Siguranță Online</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-phish-vishing-2027.jpg" length="695878" type="image/jpeg" />
+    <description>În 2026–2027, cele mai frecvente atacuri cibernetice din România combină inteligența artificială cu ingineria socială: conform datelor DNSC, vishingul (frauda prin apel telefonic) reprezintă 42% din incidentele raportate, smishingul (SMS) ~13%, iar fraudele online per total au crescut cu +40,2%. Pentru a recunoaște phishingul generat de AI, nu mai căuta greșeli gramaticale — verifică domeniul real, adresa Reply-To, semnăturile SPF/DKIM/DMARC, extensiile duble (.pdf.exe) și linkul ascuns al codurilor QR. Împotriva clonării vocale (~3 secunde audio necesare), folosește un cuvânt-parolă secret de familie și protocolul DNSC „Oprește – Verifică – Escaladează” (raportare gratuită non-stop la 1911 / pnrisc.dnsc.ro). Exersează gratuit pe simulatorul interactiv PhishShield 2027 (/arcade/phishing-ai-2027/).</description>
+  </item>
+  <item>
+    <title>AI Cyberattacks in 2027: How to Spot AI Phishing, Vishing &amp; Voice Clones (+ DNSC 1911 Defense Guide)</title>
+    <link>https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-phish-vishing-2027.jpg" length="695878" type="image/jpeg" />
+    <description>In 2026–2027, generative AI supercharges social engineering: Romania’s DNSC reports vishing (phone scams) at 42% of logged incidents and smishing at ~13% amid a +40.2% fraud surge; the FBI IC3 recorded 22,364 AI-linked complaints totaling $893.3M in losses; and Gartner found 62% of organizations faced deepfake attacks in 12 months. Grammar checks no longer catch phishing — verify real domains, Reply-To mismatches, SPF/DKIM/DMARC headers, double extensions (.pdf.exe), and decoded QR URLs. Defeat voice clones (~3s of public audio) with an offline family safe-word and the Stop–Verify–Escalate rule. Practice free in PhishShield 2027 (/arcade/phishing-ai-2027/en/).</description>
+  </item>
+  <item>
+    <title>Claude pentru elevi și studenți (2027): Cum îl folosești corect la școală — Learning Mode, Artifacts, Projects &amp; Claude vs. ChatGPT vs. Gemini</title>
+    <link>https://www.arkyedu.com/blog/claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Competențe</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-claude-students-2027.jpg" length="721233" type="image/jpeg" />
+    <description>Claude (dezvoltat de Anthropic) este unul dintre cele mai eficiente instrumente AI pentru învățare profundă, eseuri structurate, sinteză de PDF-uri lungi și explicarea pas cu pas a codului, datorită ferestrei native de context de 200K tokeni (~500 pagini), funcției Learning Mode (tutor socratic care pune întrebări în loc să dea tema gata făcută), ferestrei laterale Artifacts (scheme, simulări HTML/SVG, quizuri interactive) și spațiilor Projects (cu RAG automat peste notițe). Detaliu esențial de conformitate: termenii Anthropic impun vârsta de 18+ ani pentru conturi individuale Claude, deci elevii de gimnaziu și liceu îl pot folosi corect doar asistat de părinte/profesor sau prin programe educaționale oficiale (Claude for Teachers / Education), spre deosebire de ChatGPT (13+ cu acord parental) și Gemini (integrat în conturi școlare Google Workspace).</description>
+  </item>
+  <item>
+    <title>Claude for Students (2027 Guide): Learning Mode, Artifacts, Projects, Age Rules &amp; Claude vs. ChatGPT vs. Gemini</title>
+    <link>https://www.arkyedu.com/blog/en/claude-for-students-study-guide-learning-mode-artifacts-vs-chatgpt-gemini/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/claude-for-students-study-guide-learning-mode-artifacts-vs-chatgpt-gemini/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>AI &amp; Literacy</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-claude-students-2027.jpg" length="721233" type="image/jpeg" />
+    <description>Claude (by Anthropic) shines for deep reading, nuanced essay critique, long PDF synthesis (200K token native context window — ~500 pages), Socratic tutoring via Learning Mode, interactive side-by-side Artifacts, and subject workspaces via Projects (with automatic RAG). Important compliance detail: Anthropic’s consumer Terms of Service require standalone account holders to be 18+, so students under 18 should use Claude only under parent/teacher supervision or through official institutional programs (Claude for Education / Teachers) — unlike ChatGPT (13+ with parental consent) and Gemini (personal or school Google Workspace accounts).</description>
+  </item>
+  <item>
+    <title>Criptografia post-cuantică (2027–2035): Ghidul complet de referință — De ce contează pentru viitorul internetului, standarde NIST, RoNaQCI, PQC vs. QKD &amp; Bitcoin</title>
+    <link>https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Siguranță Online</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg" length="804285" type="image/jpeg" />
+    <description>Criptografia post-cuantică (PQC) înlocuiește algoritmii clasici cu cheie publică (RSA, Diffie-Hellman, ECC) — care pot fi sparți exponențial de rapid de un viitor calculator cuantic tolerant la erori (CRQC) folosind algoritmul lui Shor (1994) — cu probleme matematice noi (latice/rețele LWE, funcții hash, coduri corectoare) ce rămân sigure atât față de calculatoarele clasice, cât și față de cele cuantice. Criptarea simetrică nu pică la fel: algoritmul lui Grover reduce securitatea efectivă la jumătate, deci AES-128 scade la ~64 biți (de evitat pe termen lung), în timp ce AES-256 păstrează ~128 biți și rămâne sigur. Pericolul este deja actual prin atacul „Harvest Now, Decrypt Later” (HNDL): date interceptate azi pot fi decriptate peste ani. Între 2024 și 2026 tranziția a devenit realitate: NIST a finalizat FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) și FIPS 205 (SLH-DSA), a ales HQC ca rezervă în 2025 și a publicat NIST IR 8547 (oct. 2026: depreciere RSA/ECC după 2030, interzicere după 2035); UE cere CBOM până la finalul lui 2026 și migrare critică până în 2030; România operează rețeaua cuantică RoNaQCI (36 legături, &gt;1.500 km, peste 20% din infrastructura terestră QKD a UE); iar peste 71–73% din traficul HTTPS uman măsurat de Cloudflare folosește deja schimbul hibrid X25519MLKEM768.</description>
+  </item>
+  <item>
+    <title>Post-Quantum Cryptography (2027–2035): Complete Reference Guide — NIST FIPS 203/204/205, HQC, EU/US Timelines, RoNaQCI, PQC vs. QKD &amp; Bitcoin BIP-360</title>
+    <link>https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/</link>
+    <guid isPermaLink="true">https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <category>Cyber Safety</category>
+    <enclosure url="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg" length="804285" type="image/jpeg" />
+    <description>Post-Quantum Cryptography (PQC) replaces quantum-vulnerable public-key math (RSA, Diffie-Hellman, ECC) — which a future fault-tolerant Cryptographically Relevant Quantum Computer (CRQC) can break exponentially faster via Shor’s algorithm (1994) — with quantum-resistant math (LWE lattices, stateless hashes, error-correcting codes). Symmetric encryption fares differently: Grover’s algorithm halves effective security bits, making AES-128 (~64-bit) weak long-term while keeping AES-256 (~128-bit) quantum-safe. The threat is active today through “Harvest Now, Decrypt Later” (HNDL). Between 2024 and 2026 deployment went mainstream: NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA), picked HQC as backup (2025), and issued NIST IR 8547 (Oct 2026: deprecating RSA/ECC after 2030, disallowing after 2035); the EU mandates CBOM inventories by late 2026 and critical-infrastructure migration by 2030; Romania deployed RoNaQCI (36 QKD links, &gt;1,500 km, &gt;20% of the EU’s terrestrial quantum fiber network); and 71–73% of human HTTPS traffic measured by Cloudflare already negotiates hybrid X25519MLKEM768.</description>
   </item>
 </channel>
 </rss>

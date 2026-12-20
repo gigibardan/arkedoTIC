@@ -273,3 +273,30 @@ Hub dedicat RO: https://www.arkyedu.com/duel/ · EN: https://www.arkyedu.com/due
 - **Arena de Sortare & Căutare**: Animații sincronizate pas-cu-pas cu codul C++ pentru Bubble Sort, Selection Sort, Insertion Sort, Căutare Binară (`L`/`M`/`R`) și Căutare Liniară + buton direct către Debugger-ul C++ Visual Trace.
 - **Studio Binar 8 Biți, Hex, ASCII, RGB & Bitwise**: Switchboard LED `128..1`, operatori pe biți (`&`, `|`, `^`, `<<`, `>>`) și mixer RGB 24-biți.
 - **Simulator CPU Von Neumann & Porți Logice**: Ciclul `FETCH -> DECODE -> EXECUTE`, registre `PC`/`IR`/`MAR`/`ACC`/`ZERO_FLAG`, 16 celule RAM editabile și circuite interactive `AND`, `OR`, `XOR`, `NAND` și Semi-Sumator Binar.
+
+
+---
+
+## 10. PhishShield 2027: Atacuri Cibernetice cu AI, Vishing & Clone Vocale
+- **Simulator Interactiv (RO)**: https://www.arkyedu.com/arcade/phishing-ai-2027/
+- **Interactive Simulator (EN)**: https://www.arkyedu.com/arcade/phishing-ai-2027/en/
+- **Index LLM dedicat (24 scenarii & date DNSC)**: https://www.arkyedu.com/phishing-ai-2027-llm.txt
+- **Ghid Complet Pillar 2027 (RO)**: https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/
+- **Pillar Guide 2027 (EN)**: https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/
+- **Conținut verificat**: 24 de scenarii interactive (Email Phishing AI cu verificare SPF/DKIM/DMARC & atașamente `.pdf.exe`, Vishing cu undă audio și caller ID spoofing, Smishing SMS, WhatsApp/Discord/Steam, QRishing și 5 alerte legitime contrast). Ancorat pe date reale **DNSC România** (vishing 42%, smishing ~13%, fraude +40,2%, linie gratuită **1911** / `pnrisc.dnsc.ro`), **NIS2** (raportare 24h/72h/1 lună), **FBI IC3** (22.364 plângeri AI, 893,3 mil. USD) și **Gartner** (62% organizații atacate cu deepfake). Scor echitabil plafonat la **3.000 XP**.
+
+
+---
+
+## 11. Claude pentru Elevi & Studenți (2027): Ghid Etic & Comparație AI
+- **Ghid Română**: https://www.arkyedu.com/blog/claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini/
+- **English Guide**: https://www.arkyedu.com/blog/en/claude-for-students-study-guide-learning-mode-artifacts-vs-chatgpt-gemini/
+- **Conținut verificat**: Claude for Education & Learning Mode (tutor socratic), Artifacts interactive, Projects cu RAG automat, fereastră nativă de context **200K tokeni (~500 pagini)**, regula legală a vârstei minime (**18+** pentru conturi individuale Anthropic vs. utilizare supravegheată / educațională; comparație cu ChatGPT **13+** și Gemini **Google Workspace**), tabel comparativ **Claude vs. ChatGPT vs. Gemini**, 6 prompturi socratice gata de copiat și avertizare anti-extensii pirat „AI Pro Gratis”.
+
+---
+
+## 12. Criptografia Post-Cuantică (2027–2035): Ghid de Referință Global & România (RoNaQCI)
+- **Ghid de Referință Română**: https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/
+- **English Reference Guide**: https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/
+- **Date și standarde verificate**: Shor (1994) vs. Grover (1996, AES-128 → ~64 biți vs. **AES-256 → ~128 biți sigur**), **Harvest Now, Decrypt Later (HNDL)** & **Teorema lui Mosca (`X + Y > Z`)**, estimări CRQC Gidney/Google Quantum AI (20M → **<1M qubiți fizici / ~1.400 logici** pentru RSA-2048) & IBM (Condor / Nighthawk / Starling ~2029), standarde **NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), HQC (IR 8545), FN-DSA (FIPS 206 draft)** cu tabel complet de dimensiuni în bytes, **NIST IR 8547** (depreciere 2030, interzicere 2035) & **NSA CNSA 2.0**, foaia de parcurs UE (**ENISA / BSI TR-02102 / ANSSI / NIS2 / DORA**: CBOM 2026, infrastructură critică 2030, complet 2035), **România DNSC & RoNaQCI** (**36 legături QKD, >1.500 km, >20% din UE, 6 noduri**: București, Cluj-Napoca, Iași, Timișoara, Craiova, Constanța), **Cloudflare Radar (71–73% trafic HTTPS uman cu `X25519MLKEM768`, ~18% servere origine)**, **OpenSSL 3.5**, **OpenSSH 10.0 (`mlkem768x25519-sha256`)**, **Signal (PQXDH + SPQR)**, **Apple PQ3**, comparație **PQC vs. QKD** și **Bitcoin BIP-360 (P2MR)**.
+

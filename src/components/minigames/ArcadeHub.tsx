@@ -41,6 +41,7 @@ import { BattleworldIncursionGame } from './BattleworldIncursionGame';
 import { WhatIsMillionaireGame } from './WhatIsMillionaireGame';
 import { RealOrAiGame } from './RealOrAiGame';
 import { BacOjiPredictorGame } from './BacOjiPredictorGame';
+import { PhishShield2027Game } from './PhishShield2027Game';
 import { GameLockedModal } from '../common/GameLockedModal';
 import { forceScrollToTop } from '../../utils/scrollHelper';
 import {
@@ -94,10 +95,11 @@ interface ArcadeHubProps {
   onOpenDuel?: () => void;
 }
 
-export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire' | 'real_or_ai' | 'bac_oji_predictor';
+export type ActiveGame = 'hub' | 'typing' | 'mouse' | 'mouse_v2' | '2048' | 'pcbuilder' | 'detective' | 'files' | 'binary_factory' | 'maze' | 'firewall' | 'rgb_pixel' | 'byte_slider' | 'file_drop' | 'virus_sweeper' | 'cyber_dino' | 'redstone_lab' | 'voxel_architect' | 'roblox_clicker' | 'page_craft' | 'hacker_defense' | 'cyber_snake' | 'circuit_master' | 'cyber_invaders' | 'cyber_pacman' | 'cyber_arkanoid' | 'cyber_frogger' | 'cyber_sokoban' | 'cyber_asteroids' | 'vice_leonida' | 'vice_leonida_world' | 'vice_leonida_clicker' | 'ai_swarm_survivors' | 'doomsday_protocol' | 'nexus_defense_td' | 'cyber_pulse_dash' | 'cyber_dash_beat_wave' | 'battleworld_incursion' | 'what_is_millionaire' | 'real_or_ai' | 'bac_oji_predictor' | 'phish_shield_2027';
 type ArcadeCategory = 'all' | 'retro' | 'logic' | 'cyber' | 'agility';
 
 const ARCADE_CARD_META: Record<Exclude<ActiveGame, 'hub'>, { cat: Exclude<ArcadeCategory, 'all'>; search: string }> = {
+  phish_shield_2027: { cat: 'cyber', search: 'phishing ai 2027 vishing deepfake voce clonata dnsc smishing qrishing atacuri cibernetice spf dkim dmarc inbox whatsapp discord steam anydesk' },
   bac_oji_predictor: { cat: 'logic', search: 'bac 2027 oji 2027 informatica grile ce afiseaza algoritmul pseudocod c++ recursivitate backtracking grafuri arbori complexitate simulare 24 martie 17 iunie' },
   real_or_ai: { cat: 'cyber', search: 'real sau ai deepfake c2pa synthid eu ai act articolul 50 halucinatii cod phishing voce clonata spectrograma forensic detectiv content credentials' },
   what_is_millionaire: { cat: 'logic', search: 'milionarul tic ce este x algoritm ip iot dns https firewall cloud ai llm quiz vreau sa fiu milionar milioner explicat simplu' },
@@ -263,6 +265,7 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
   const whatIsMillionaireHighScore = readHighScore('arkyedu_highscore_what_is_millionaire');
   const realOrAiHighScore = readHighScore('arkyedu_highscore_real_or_ai');
   const bacOjiPredictorHighScore = readHighScore('arkyedu_highscore_bac_oji_predictor');
+  const phishShieldHighScore = readHighScore('arkyedu_highscore_phish_shield_2027');
 
   const avatar = (() => {
     try {
@@ -331,6 +334,15 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
           customMessage={gameSettings.customMessage}
         />
       </div>
+    );
+  }
+
+  if (activeGame === 'phish_shield_2027') {
+    return (
+      <PhishShield2027Game
+        lang={lang}
+        onBack={() => setActiveGame('hub')}
+      />
     );
   }
 
@@ -1219,6 +1231,65 @@ export const ArcadeHub: React.FC<ArcadeHubProps> = ({ studentName, initialGame =
               'Apără Nucleul 🗼',
               'Defend Nexus 🗼',
               'bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 shadow-cyan-500/25'
+            )}
+          </div>
+        </div>
+        )}
+
+        {/* Position #7: PhishShield 2027: AI Attacks, Vishing & Inbox */}
+        {isArcadeCardVisible('phish_shield_2027') && (
+        <div className={`bg-gradient-to-br from-slate-900 via-teal-950/35 to-slate-900 border-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl flex flex-col justify-between gap-4 transition-all duration-300 group hover:-translate-y-1 relative overflow-hidden ${
+          isGameOpen(gameSettings, 'phish_shield_2027') ? 'border-teal-400/75 hover:border-teal-300 shadow-teal-500/15' : 'border-rose-500/40 opacity-95'
+        }`}>
+          <div>
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 border border-teal-300/40 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform shrink-0">
+                <ShieldAlert className="w-6 h-6" />
+              </div>
+              <div className="flex flex-col items-end gap-1 min-w-0">
+                {renderCardLockBadge('phish_shield_2027')}
+                {renderScoreBadges('phish_shield_2027', phishShieldHighScore, 'pts')}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2 flex-wrap text-[11px] font-mono text-slate-400">
+              <span className="font-bold text-teal-300">
+                {lang === 'en' ? 'NEW · CYBER 2027' : 'NOU · CYBER 2027'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{lang === 'en' ? '24 Live Scenarios' : '24 Scenarii Reale'}</span>
+            </div>
+
+            <h3 className="text-lg font-black text-white font-heading group-hover:text-teal-300 transition-colors">
+              PhishShield 2027: {lang === 'en' ? 'AI Attacks & Vishing' : 'Atacuri AI & Vishing'}
+            </h3>
+
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">
+              {lang === 'en'
+                ? 'Interactive SOC inbox, SMS, QR & AI voice-call simulator: inspect SPF/DKIM headers, decode hidden URLs, flag cloned voices, and stop real DNSC-style scams without blocking legit messages.'
+                : 'Simulator interactiv de inbox, SMS, QR & apeluri vocale AI: inspectează SPF/DKIM, decodează linkuri mascate, prinde clone vocale și aplică protocolul DNSC fără alarme false.'}
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] text-teal-300 font-mono font-bold">
+                {lang === 'en' ? '4 Modes · Max 3,000 XP' : '4 Moduri · Max 3.000 XP'}
+              </span>
+              <a
+                href={lang === 'en' ? '/arcade/phishing-ai-2027/en/' : '/arcade/phishing-ai-2027/'}
+                className="text-[10px] font-mono text-sky-300 hover:text-sky-200 underline underline-offset-2"
+              >
+                {lang === 'en' ? 'DNSC Guide & 24 Threats →' : 'Ghid DNSC & 24 Amenințări →'}
+              </a>
+            </div>
+            {renderGameActionButton(
+              'phish_shield_2027',
+              'PhishShield 2027: Atacuri AI & Vishing',
+              'PhishShield 2027: AI Attacks & Vishing',
+              'Pornește Scutul',
+              'Launch Shield',
+              'bg-gradient-to-r from-teal-500 to-sky-500 hover:from-teal-400 hover:to-sky-400 shadow-teal-500/20'
             )}
           </div>
         </div>

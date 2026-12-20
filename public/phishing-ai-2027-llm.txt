@@ -1,0 +1,40 @@
+# PhishShield 2027: Atacuri AI, Vishing & Inbox — ArkyEdu LLM Index
+
+- Romanian page: https://www.arkyedu.com/arcade/phishing-ai-2027/
+- English page: https://www.arkyedu.com/arcade/phishing-ai-2027/en/
+- Direct game launch (RO): https://www.arkyedu.com/?game=phish_shield_2027
+- Direct game launch (EN): https://www.arkyedu.com/?game=phish_shield_2027&lang=en
+- Companion pillar guide (RO): https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/
+- Companion pillar guide (EN): https://www.arkyedu.com/blog/en/ai-cyberattacks-2027-phishing-vishing-voice-cloning-dnsc-guide/
+- Fair XP cap: 3,000 XP (max raw score 12,000, normalizeXP = Math.min(3000, Math.round(raw * 0.5)))
+
+## Key DNSC Romania Stats Referenced
+- 42%: din incidentele raportate în România sunt apeluri tip vishing
+- +40,2%: creștere a tentativelor de fraudă cibernetică urmărite de DNSC
+- ~13%: sunt mesaje SMS false (smishing) cu linkuri de curierat sau bănci
+
+## Scenarios Included (24)
+1. [vishing_ai] (Threat) Apel „Departamentul Antifraudă Bancă” + AnyDesk — Acesta este scenariul #1 de vishing semnalat de DNSC în România: combină spoofing de Caller ID cu panică financiară și instalarea unui program de control la distanță (AnyDesk/TeamViewer).
+2. [email_ai] (Threat) Email AI perfect scris: „Rambursare ANAF 2027” — Phishingul AI elimină greșelile gramaticale clasice. Inspecția headerelor (SPF/DKIM FAIL), a domeniului și a extensiei reale `.pdf.exe` oprește atacul.
+3. [vishing_ai] (Threat) Clonă vocală de familie: „Mi s-a spart telefonul” — Clonarea vocală are nevoie azi de doar 3–10 secunde de voce din videouri publice. Cea mai simplă apărare gratuită pentru orice familie este un **cuvânt-parolă secret** stabilit față în față.
+4. [smishing] (Threat) SMS „Colet blocat la depozit — taxă 4,50 RON” — Smishingul reprezintă ~13% din incidentele raportate în România. Atacatorul mizează pe o taxă mică de relivrare și un domeniu `.top` ascuns în spatele unui text familiar.
+5. [email_ai] (Legitimate) Email de la Secretariat: Program Simulare BAC — Acest email trece toate verificările: `From` = `Reply-To` pe domeniu `.edu.ro`, SPF/DKIM/DMARC = PASS, link identic și nicio cerere de date sensibile.
+6. [social_chat] (Threat) WhatsApp: „Votează-mi nepoata la concurs!” — Una dintre cele mai răspândite fraude din România: un cont WhatsApp spart cere „un vot” pentru a fura codul SMS de asociere a unui dispozitiv nou.
+7. [qrishing] (Threat) Sticker QR lipit peste afișul oficial de parcare — QRishingul ascunde linkuri malițioase în coduri QR tipărite sau lipite peste panouri publice, trecând complet de filtrele de email.
+8. [social_chat] (Threat) Discord DM: „Invitație turneu & skin gratuit” — Atacul cu `rn` în loc de `m` (`steamcornmunity.com`) este un truc clasic de typosquatting. Adăugat peste cererea de oprire a 2FA, scopul este furtul complet al contului de gaming.
+9. [email_ai] (Threat) Compensație falsă ANRE: „Investiții garantate cu AI” — Acest model combină email fals în numele unei instituții de stat cu promisiunea nerealistă de câștig garantat cu AI și redirect către un server străin.
+10. [vishing_ai] (Threat) Notă vocală falsă de la „Director / Profesor”: Coduri cadou — Notele vocale generate cu AI (clonate din discursuri publice) sunt noua versiune a atacului clasic „CEO Fraud” — inclusiv în școli și firme mici.
+11. [smishing] (Legitimate) SMS curier: Cod PIN locker (zero link, zero plată) — Notificările reale de locker conțin un cod PIN local, termen normal de ridicare (24–72h) și nu cer plăți prin linkuri scurte.
+12. [email_ai] (Threat) Alertă falsă „Microsoft 365 / Classroom”: Parola expiră azi — Atacurile asupra conturilor școlare vizează adesea accesul la Google Drive/OneDrive pentru a trimite linkuri false și profesorilor sau colegilor.
+13. [vishing_ai] (Legitimate) Apel oficial verificat după ce AI SUNAT TU banca — Diferența decisivă dintre vishing și suport real: **cine a inițiat apelul** și **cum se face verificarea** (push în aplicația băncii vs. AnyDesk / cod SMS dictat).
+14. [email_ai] (Threat) Factură falsă cu arhivă parolată „ZIP” (bypass antivirus) — Scripturile `.js`, `.vbs` sau `.bat` ascunse în arhive ZIP cu parola scrisă chiar în email sunt create special pentru a evita scanarea automată de către serverele de mail.
+15. [email_ai] (Legitimate) Notificare GitHub: Ai activat o cheie SSH / Passkey — Notificările reale ale serviciilor moderne (`github.com`) confirmă schimbări inițiate de tine, trec SPF/DKIM/DMARC și nu te amenință cu blocări imediate.
+16. [smishing] (Threat) SMS „Contul tău a fost suspendat — reactivare PSD2” — Apelul la termeni oficiali („PSD2”) combinat cu un număr străin și cerere de PIN pe domeniu `.info` este semnul clar al unui atac smishing bancar.
+17. [vishing_ai] (Threat) Apel „Poliția Cibernetică”: Transferă banii într-un „cont sigur” — Poliția, BNR și DNSC au avertizat repetat: **nicio instituție publică nu îți cere să retragi bani sau să îi muți într-un „cont sigur” prin telefon**.
+18. [qrishing] (Legitimate) QR meniu restaurant către HTTPS local verificat — Un cod QR tipărit nativ pe suport oficial care duce pe `https://` exact către domeniul localului pentru simplă vizualizare este sigur.
+19. [social_chat] (Threat) Telegram: „Job part-time pentru elevi — 250 lei/zi cu AI” — „Task Scam”-ul promite câștiguri rapide din like-uri sau recenzii false, apoi blochează banii până când victima plătește „garanții VIP” din ce în ce mai mari.
+20. [vishing_ai] (Threat) Apel „Suport Microsoft”: Calculatorul tău trimite viruși — Apelurile de fals suport tehnic sunt periculoase în 2027 tocmai pentru că AI-ul traduce live vocea escrocului în română curată, iar atacul `Windows + R` (ClickFix) păcălește utilizatorul să își execute singur malware-ul.
+21. [vishing_ai] (Threat) Apel fals „Secretariatul Școlii”: Taxă excursie de urgență — Chiar dacă cineva știe numele copilului și clasa, asta **nu garantează autenticitatea**. Verificarea rapidă la diriginte elimină frauda în 20 de secunde.
+22. [smishing] (Threat) SMS „Instalează aplicația actualizată RO-ALERT (.apk)” — Alertele oficiale de urgență vin prin protocol Cell Broadcast (direct în sistemul de operare), nu prin fișiere `.apk` descărcate din SMS.
+23. [social_chat] (Legitimate) Mesaj profesor pe grupul clasei: Proiect HTML/CSS — Un mesaj de la administratorul real al grupului care te trimite pe platforma oficială (Classroom) fără linkuri externe sau date sensibile este complet legitim.
+24. [email_ai] (Threat) Email „Actualizare Cont AI Premium Gratis pe viață” — Una dintre cele mai profitabile momeli din 2026–2027 sunt extensiile pirat „AI Pro Gratis”: odată instalate, copiază cookie-urile active din browser și permit acces fără parolă și fără cod 2FA.

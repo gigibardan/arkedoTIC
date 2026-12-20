@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criptografia post-cuantică (2027–2035): Ghid complet | ArkyEdu</title>
+  <meta name="description" content="Ghid complet de referință despre criptografia post-cuantică (PQC): algoritmii Shor și Grover, atacul Harvest Now Decrypt Later, standardele NIST FIPS 203/204/205, HQC, calendarul UE/DNSC 2026–2035, rețeaua RoNaQCI, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3 și Bitcoin BIP-360.">
+  <meta name="keywords" content="criptografia post-cuantica, criptografie post cuantica romania, criptografie cuantica viitorul internetului, algoritmul lui shor explicat, algoritmul lui grover aes 256, harvest now decrypt later, teorema lui mosca, nist fips 203 ml-kem, nist fips 204 ml-dsa, nist fips 205 slh-dsa, hqc fn-dsa fips 206, nist ir 8547, cnsa 2.0, dnsc criptografie post cuantica, ronaqci romania qkd, pqc vs qkd, x25519mlkem768 cloudflare, signal pqxdh spqr, apple pq3 imessage, openssl 3.5 openssh 10 pqc, bitcoin bip-360 cuantic, q-day rsa 2048">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <link rel="alternate" hreflang="ro" href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <link rel="alternate" hreflang="en" href="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="article:section" content="Siguranță Online">
+  <meta property="og:title" content="Criptografia post-cuantică (2027–2035): Ghid complet | ArkyEdu">
+  <meta property="og:description" content="Ghid complet de referință despre criptografia post-cuantică (PQC): algoritmii Shor și Grover, atacul Harvest Now Decrypt Later, standardele NIST FIPS 203/204/205, HQC, calendarul UE/DNSC 2026–2035, rețeaua RoNaQCI, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3 și Bitcoin BIP-360.">
+  <meta property="og:url" content="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/">
+  <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Siguranță Online — Criptografia Post-Cuantică">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Criptografia post-cuantică (2027–2035): Ghid complet | ArkyEdu">
+  <meta name="twitter:description" content="Ghid complet de referință despre criptografia post-cuantică (PQC): algoritmii Shor și Grover, atacul Harvest Now Decrypt Later, standardele NIST FIPS 203/204/205, HQC, calendarul UE/DNSC 2026–2035, rețeaua RoNaQCI, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3 și Bitcoin BIP-360.">
+  <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg">
+  <link rel="help" type="text/markdown" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="ArkyEdu Blog LLM Digest" href="https://www.arkyedu.com/blog-llm.txt">
+  <link rel="alternate" type="application/rss+xml" title="ArkyEdu Blog &amp; Ghiduri TIC (RSS)" href="https://www.arkyedu.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/#article",
+      "headline": "Criptografia post-cuantică (2027–2035): Ghidul complet de referință — De ce contează pentru viitorul internetului, standarde NIST, RoNaQCI, PQC vs. QKD & Bitcoin",
+      "description": "Ghid complet de referință despre criptografia post-cuantică (PQC): algoritmii Shor și Grover, atacul Harvest Now Decrypt Later, standardele NIST FIPS 203/204/205, HQC, calendarul UE/DNSC 2026–2035, rețeaua RoNaQCI, Cloudflare 71–73%, OpenSSL 3.5, OpenSSH 10, Signal SPQR, Apple PQ3 și Bitcoin BIP-360.",
+      "keywords": "criptografia post-cuantica, criptografie post cuantica romania, criptografie cuantica viitorul internetului, algoritmul lui shor explicat, algoritmul lui grover aes 256, harvest now decrypt later, teorema lui mosca, nist fips 203 ml-kem, nist fips 204 ml-dsa, nist fips 205 slh-dsa, hqc fn-dsa fips 206, nist ir 8547, cnsa 2.0, dnsc criptografie post cuantica, ronaqci romania qkd, pqc vs qkd, x25519mlkem768 cloudflare, signal pqxdh spqr, apple pq3 imessage, openssl 3.5 openssh 10 pqc, bitcoin bip-360 cuantic, q-day rsa 2048",
+      "articleSection": "Siguranță Online",
+      "inLanguage": "ro",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": "https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/",
+      "isPartOf": {
+        "@id": "https://www.arkyedu.com/blog/#blog"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ArkyEdu — Educație TIC & Coding România",
+        "url": "https://www.arkyedu.com/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "ArkyEdu",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arkyedu.com/pwa-512x512.png"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.arkyedu.com/assets/og-blog-pqc-quantum-2027.jpg",
+        "width": 1376,
+        "height": 768
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Acasă",
+          "item": "https://www.arkyedu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog & Ghiduri TIC",
+          "item": "https://www.arkyedu.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Criptografia Post-Cuantică",
+          "item": "https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ce este criptografia post-cuantică (PQC) pe scurt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Criptografia post-cuantică (PQC) este o generație nouă de algoritmi matematici — standardizați de NIST în FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) și FIPS 205 (SLH-DSA) — proiectați să ruleze pe calculatoare obișnuite, dar să fie imposibil de spart atât de calculatoarele clasice, cât și de viitoarele calculatoare cuantice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Care este diferența dintre criptografia cuantică (QKD) și criptografia post-cuantică (PQC)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QKD (Quantum Key Distribution, folosită de exemplu în rețeaua românească RoNaQCI) folosește echipamente fizice speciale care transmit fotoni prin fibră optică pentru a distribui chei. PQC este software matematic pur care rulează pe telefoane, laptopuri și servere obișnuite, fără hardware nou, motiv pentru care PQC va securiza majoritatea internetului."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Când vor putea calculatoarele cuantice să spargă criptarea RSA-2048?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Astăzi niciun calculator cuantic nu poate sparge RSA-2048. Estimările recente (Craig Gidney / Google Quantum AI, 2025/2026) arată că ar fi necesari sub 1 milion de qubiți fizici (~1.400 logici) pentru a sparge RSA-2048 în mai puțin de o săptămână, însă sistemele actuale au doar sute până la ~1.000 de qubiți fizici zgomotoși. De aceea, standardele NIST și UE stabilesc tranziția între 2026 și 2030–2035."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce înseamnă atacul „Harvest Now, Decrypt Later” (HNDL)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Este strategia prin care atacatorii interceptează și arhivează astăzi trafic de internet criptat cu algoritmi clasici (RSA/ECC), pentru a-l decripta peste ani, când vor avea acces la un calculator cuantic suficient de puternic. Sunt vizate în special datele cu durată lungă de confidențialitate (sănătate, secrete de stat, date bancare)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Algoritmul lui Grover sparge AES-256 sau SHA-256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nu. Algoritmul lui Grover oferă doar o accelerare pătratică la căutare brută, reducând securitatea efectivă la jumătate. Astfel, AES-128 scade la ~64 biți (riscant pe termen lung), dar AES-256 păstrează ~128 biți de rezistență post-cuantică și rămâne complet sigur și recomandat oficial de NIST și NSA CNSA 2.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce este X25519MLKEM768 și cum știu dacă îl folosesc deja?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Este grupul hibrid standard din TLS 1.3 care combină curba clasică X25519 cu algoritmul post-cuantic ML-KEM-768 (FIPS 203). Este activ implicit în Chrome/Edge 131+, Firefox 132+, Safari (iOS 26+/macOS Tahoe+) și protejează deja peste 71–73% din traficul HTTPS uman măsurat de Cloudflare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum stă România la capitolul comunicații cuantice și DNSC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "România este lider regional prin rețeaua națională RoNaQCI (coordonată de Politehnica București și RoEduNet): 36 de legături securizate cuantic pe peste 1.500 km, conectând 6 noduri metropolitane (București, Cluj-Napoca, Iași, Timișoara, Craiova, Constanța) — peste 20% din infrastructura terestră QKD a UE. DNSC coordonează alinierea la foaia de parcurs UE PQC (CBOM și tranziție NIS2/DORA până în 2030)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce este Teorema lui Mosca (X + Y > Z)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Formulată de Michele Mosca, compară suma dintre anii cât trebuie să rămână secrete datele (X) și anii necesari migrării IT (Y) cu anii rămași până la apariția unui calculator cuantic relevant (Z). Dacă X + Y > Z, organizația trebuie să înceapă migrarea imediat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Este Bitcoin în pericol din cauza calculatoarelor cuantice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SHA-256 este sigur, dar adresele cu cheia publică expusă permanent on-chain (estimativ 1,6–2 milioane BTC în adrese vechi P2PK și unele scheme Taproot) ar fi vulnerabile în fața unui CRQC prin algoritmul lui Shor. Propunerea BIP-360 (P2MR) și planul Ethereum pentru semnături hash/STARK pregătesc tranziția."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De ce este atacul de phishing cu AI din 2027 mai urgent pentru un elev decât un calculator cuantic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pentru că browserele și aplicațiile moderne se actualizează automat la PQC, în timp ce atacurile de phishing AI, vishing (clone vocale) și furtul de parole/cookie-uri îți pot compromite conturile chiar azi. Studiază ambele: înțelege matematic viitorul cuantic, dar apără-ți activ conturile în prezent cu Passkeys, 2FA și atenție."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+  :root {
+    --bg-dark: #080c14;
+    --bg-elevated: #0d1320;
+    --card-bg: #101726;
+    --card-border: rgba(148, 163, 184, 0.14);
+    --card-border-hover: rgba(16, 185, 129, 0.42);
+    --text-primary: #f8fafc;
+    --text-secondary: #a3b2c6;
+    --text-muted: #7c8ea6;
+    --accent: #10b981;
+    --accent-bright: #34d399;
+    --accent-hover: #059669;
+    --accent-ink: #021a12;
+    --brand-cyan: #22d3ee;
+    --brand-blue: #3b82f6;
+    --brand-purple: #8b5cf6;
+    --brand-amber: #f59e0b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(ellipse 85% 420px at 50% -60px, rgba(16, 185, 129, 0.085), transparent 72%);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.62;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; height: auto; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* GLOBAL STICKY HEADER */
+  header {
+    background: rgba(8, 12, 20, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.35rem;
+    height: 4.35rem;
+    min-width: 0;
+  }
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    min-width: 0;
+    flex: 0 1 auto;
+    border-radius: 0.65rem;
+  }
+  .logo-box:hover .logo-icon {
+    border-color: rgba(52, 211, 153, 0.55);
+    transform: translateY(-1px);
+  }
+  .logo-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.1));
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    border-radius: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.08rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .logo-text > span {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.18;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    opacity: 0.95;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.855rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+  .nav-links a:hover {
+    color: #f8fafc;
+  }
+  header .header-content > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem !important;
+    flex-shrink: 0;
+  }
+  header .header-content > div a:not(.nav-cta),
+  header .lang-pill {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    height: 2.25rem;
+    padding: 0 0.6rem !important;
+    border-radius: 0.6rem !important;
+    background: rgba(30, 41, 59, 0.7) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    color: #e2e8f0 !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  header .header-content > div a:not(.nav-cta):hover,
+  header .lang-pill:hover {
+    background: rgba(51, 65, 85, 0.85) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: #f8fafc !important;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: var(--accent-ink) !important;
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    height: 2.25rem;
+    padding: 0 1rem;
+    border-radius: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(16, 185, 129, 0.18);
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  .nav-cta span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 16px rgba(16, 185, 129, 0.28);
+  }
+  .nav-cta:active {
+    transform: translateY(0);
+    filter: brightness(0.98);
+  }
+
+  /* HERO & MAIN */
+  .hero-section {
+    padding: 3rem 0 2.25rem;
+    text-align: center;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+  .badge {
+    padding: 0.28rem 0.68rem;
+    border-radius: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--brand-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    line-height: 1.25;
+  }
+  .badge-green {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.28);
+  }
+  .badge-free {
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  h1 {
+    font-size: clamp(1.65rem, 4.4vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    margin: 0 auto 0.9rem;
+    max-width: 920px;
+    text-wrap: balance;
+    background: linear-gradient(160deg, #ffffff 35%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lead-text {
+    font-size: 1.06rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+    max-width: 760px;
+    margin: 0 auto 1.75rem;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: var(--accent-ink);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 0.82rem 1.55rem;
+    min-height: 46px;
+    border-radius: 0.8rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 20px rgba(16, 185, 129, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 26px rgba(16, 185, 129, 0.3);
+  }
+  .btn-secondary {
+    background: rgba(30, 41, 59, 0.72);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 0.82rem 1.45rem;
+    min-height: 46px;
+    border-radius: 0.8rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+  }
+  .btn-secondary:hover {
+    background: rgba(51, 65, 85, 0.85);
+    border-color: rgba(148, 163, 184, 0.36);
+    transform: translateY(-1px);
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 1.45rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-border-hover);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+  .card-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    line-height: 1;
+  }
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.45rem;
+    color: #f1f5f9;
+  }
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.58;
+    margin-bottom: 1rem;
+  }
+  .card-link {
+    color: var(--accent-bright);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* COMPARISON TABLE */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.75rem 0 2.5rem;
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+  table.comp-table th {
+    padding: 0.95rem 1.15rem;
+    background: var(--bg-elevated);
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+  table.comp-table td {
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    vertical-align: top;
+  }
+  table.comp-table tr:last-child td {
+    border-bottom: none;
+  }
+  table.comp-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .check-icon { color: #34d399; font-weight: 900; }
+  .cross-icon { color: #f87171; font-weight: 900; }
+
+  /* ACCORDION FAQ */
+  .faq-block {
+    margin-bottom: 0.95rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.95rem;
+    padding: 1.15rem 1.35rem;
+  }
+  .faq-question {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+  .faq-answer {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060910;
+    border-top: 1px solid var(--card-border);
+    padding: 3rem 0 2rem;
+    margin-top: 4rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .footer-col h4 {
+    color: #f1f5f9;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.45rem; }
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.18s ease;
+  }
+  .footer-col a:hover { color: var(--accent-bright); }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* RESPONSIVE BREAKPOINTS */
+  @media (max-width: 1023px) {
+    .nav-links { display: none; }
+    .logo-box { flex: 1 1 auto; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0 1rem; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 0.7rem; }
+    header .container { padding: 0 0.65rem; }
+    .header-content {
+      height: 3.75rem;
+      min-height: 3.75rem;
+      gap: 0.5rem;
+    }
+    .logo-box { gap: 0.5rem; }
+    .logo-icon {
+      width: 2.12rem;
+      height: 2.12rem;
+      border-radius: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .logo-text {
+      font-size: 0.9rem;
+      gap: 0.06rem;
+    }
+    .logo-text > span {
+      font-size: 0.58rem;
+      letter-spacing: 0.045em;
+    }
+    header .header-content > div {
+      gap: 0.35rem !important;
+    }
+    header .header-content > div a:not(.nav-cta),
+    header .lang-pill {
+      min-width: 2rem;
+      height: 2.05rem;
+      padding: 0 0.46rem !important;
+      font-size: 0.68rem !important;
+      border-radius: 0.55rem !important;
+    }
+    .nav-cta {
+      height: 2.05rem;
+      padding: 0 0.72rem;
+      font-size: 0.76rem;
+      border-radius: 0.58rem;
+      max-width: 46vw;
+    }
+    .hero-section {
+      padding: 1.35rem 0 1.25rem;
+    }
+    .badge-bar {
+      gap: 0.32rem;
+      margin-bottom: 0.85rem;
+    }
+    .badge {
+      font-size: 0.64rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 0.42rem;
+      letter-spacing: 0.025em;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 6.2vw, 2rem);
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+    .lead-text {
+      font-size: 0.93rem;
+      line-height: 1.54;
+      margin-bottom: 1.15rem;
+    }
+    .cta-group {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      padding: 0.76rem 1rem;
+      font-size: 0.9rem;
+      min-height: 46px;
+      border-radius: 0.72rem;
+    }
+    .hero-cover {
+      border-radius: 0.75rem !important;
+      margin-top: 0.85rem !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    }
+    main section {
+      margin-bottom: 1.85rem !important;
+    }
+    main h2 {
+      font-size: 1.28rem !important;
+      line-height: 1.25 !important;
+    }
+    .grid-2, .grid-3, .grid-4 {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      padding: 1rem 0.92rem;
+      border-radius: 0.9rem;
+    }
+    .card-icon {
+      font-size: 1.55rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+    .content-box,
+    main section[style*="padding: 2rem"],
+    main section[style*="padding:2rem"],
+    main section[style*="padding: 2.5rem"],
+    main section[style*="padding:2.5rem"],
+    main section[style*="padding: 1.75rem"],
+    main div[style*="padding: 2rem"],
+    main div[style*="padding: 2.5rem"] {
+      padding: 1rem 0.88rem !important;
+      border-radius: 0.9rem !important;
+      margin-bottom: 1.35rem !important;
+    }
+    .table-wrapper {
+      border-radius: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    table.comp-table th,
+    table.comp-table td,
+    table.spec-table th,
+    table.spec-table td {
+      padding: 0.55rem 0.58rem !important;
+      font-size: 0.78rem !important;
+    }
+    .faq-block {
+      padding: 0.9rem 0.95rem;
+      border-radius: 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+    .faq-question { font-size: 0.96rem; }
+    .faq-answer { font-size: 0.88rem; }
+    footer {
+      padding: 2rem 0 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+    }
+  }
+  @media (max-width: 380px) {
+    .container { padding: 0 0.55rem; }
+    header .container { padding: 0 0.55rem; }
+    .logo-icon { width: 1.98rem; height: 1.98rem; font-size: 0.98rem; }
+    .logo-text { font-size: 0.84rem; }
+    .logo-text > span { font-size: 0.54rem; letter-spacing: 0.035em; }
+    .nav-cta { padding: 0 0.6rem; font-size: 0.72rem; }
+    header .header-content > div a:not(.nav-cta),
+    header .lang-pill { min-width: 1.85rem; padding: 0 0.4rem !important; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .breadcrumb a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .article-wrap { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+    .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.85rem; }
+    .meta-accent { color: #5eead4; font-weight: 700; }
+    .article-h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 768px) { .article-h1 { font-size: 2.45rem; } }
+    .article-intro { font-size: 1.08rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.25rem; }
+    .article-hero-cover { margin: 0 0 1.5rem; border-radius: 0.95rem; overflow: hidden; border: 1px solid rgba(51, 65, 85, 0.75); background: #020617; }
+    .article-hero-cover img { display: block; width: 100%; max-height: 310px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tldr-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 0.9rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tldr-title { font-size: 0.9rem; font-weight: 800; color: #5eead4; margin-bottom: 0.45rem; }
+    .tldr-text { font-size: 0.98rem; color: #f1f5f9; line-height: 1.65; }
+    .toc-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-title { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.25rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .toc-list a { color: #cbd5e1; text-decoration: none; }
+    .toc-list a:hover { color: #5eead4; text-decoration: underline; }
+    .art-section { margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .art-section h2 { font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 0.85rem; line-height: 1.3; }
+    .art-section p { font-size: 1rem; color: #e2e8f0; line-height: 1.72; margin-bottom: 0.85rem; }
+    .art-section ul, .art-section ol { padding-left: 1.4rem; margin-bottom: 1rem; color: #e2e8f0; line-height: 1.7; }
+    .art-section li { margin-bottom: 0.45rem; }
+    .code-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+    .code-head { padding: 0.65rem 1rem; background: #0f172a; border-bottom: 1px solid #1e293b; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .code-box pre { padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; color: #a7f3d0; }
+    .code-cap { padding: 0.55rem 1rem; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 0.85rem; margin: 1.15rem 0; background: #0f172a; }
+    table.seo-tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.seo-tbl caption { padding: 0.7rem 1rem; text-align: left; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid #1e293b; }
+    table.seo-tbl th { padding: 0.75rem 1rem; font-weight: 700; color: #ffffff; background: rgba(2, 6, 23, 0.7); border-bottom: 1px solid #1e293b; }
+    table.seo-tbl td { padding: 0.75rem 1rem; color: #e2e8f0; border-bottom: 1px solid rgba(30, 41, 59, 0.7); vertical-align: top; }
+    .callout-tip, .callout-warn {
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .callout-tip { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .callout-warn { background: rgba(69, 26, 3, 0.25); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .callout-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .callout-tip .callout-title { color: #5eead4; }
+    .callout-warn .callout-title { color: #fcd34d; }
+    .check-box, .links-box, .faq-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: #2dd4bf; }
+    .link-card-title { font-size: 0.95rem; font-weight: 700; color: #5eead4; margin-bottom: 0.3rem; }
+    .link-card-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
+    .filter-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #14b8a6; color: #020617; border-color: #14b8a6; font-weight: 800; }
+    .lang-pill {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+    }
+    .lang-pill:hover { border-color: #5eead4; color: #5eead4; }
+    .glos-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .glos-search-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0.85rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .glos-search-input:focus {
+      outline: 2px solid #2dd4bf;
+      border-color: #2dd4bf;
+    }
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .alpha-btn {
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .alpha-btn.active {
+      background: #06b6d4;
+      color: #020617;
+      border-color: #06b6d4;
+    }
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .glos-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+    }
+    .copy-code-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { border-color: #5eead4; color: #5eead4; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="https://www.arkyedu.com/" class="logo-box">
+        <div class="logo-icon">🚀</div>
+        <span class="logo-text">ArkyEdu <span style="color: var(--accent);">BLOG TIC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigare Principală">
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <a href="https://www.arkyedu.com/clasa-5/">Clasa 5</a>
+        <a href="https://www.arkyedu.com/clasa-6/">Clasa 6</a>
+        <a href="https://www.arkyedu.com/clasa-7/">Clasa 7</a>
+        <a href="https://www.arkyedu.com/clasa-8/">Clasa 8</a>
+        <a href="https://www.arkyedu.com/glosar/">Glosar (44)</a>
+        <a href="https://www.arkyedu.com/arcade/">Arcade (39)</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a href="https://www.arkyedu.com/blog/en/post-quantum-cryptography-2027-2035-future-of-internet-nist-fips-qkd/" class="lang-pill" title="Post-Quantum Cryptography (2027–2035): Complete Reference Guide — NIST FIPS 203/204/205, HQC, EU/US Timelines, RoNaQCI, PQC vs. QKD &amp; Bitcoin BIP-360">EN</a>
+        <a href="https://www.arkyedu.com/" class="nav-cta">Intră în Platformă</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="article-wrap">
+      <!-- Breadcrumbs returning straight back to Blog Index & Home -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.arkyedu.com/">Acasă</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.arkyedu.com/blog/">Blog & Ghiduri TIC</a>
+        <span aria-hidden="true">/</span>
+        <span>Siguranță Online</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Criptografia Post-Cuantică</span>
+      </nav>
+
+      <article itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="meta-line">
+          <span class="meta-accent">Siguranță Online</span>
+          <span aria-hidden="true">·</span>
+          <span>Criptografie Post-Cuantică · Ghid de Referință 2027–2035</span>
+          <span aria-hidden="true">·</span>
+          <span>24 min citire</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-20">Actualizat 2026-12-20</time>
+        </div>
+
+        <h1 class="article-h1" itemprop="headline">Criptografia post-cuantică (2027–2035): Ghidul complet de referință — De ce contează pentru viitorul internetului, standarde NIST, RoNaQCI, PQC vs. QKD &amp; Bitcoin</h1>
+        <p class="article-intro" itemprop="description">De fiecare dată când deschizi o pagină HTTPS, plătești cu cardul, te conectezi prin SSH la un server sau trimiți un mesaj pe Signal și iMessage, siguranța ta depinde de câteva probleme matematice inventate în anii ’70. Dar apariția calculatoarelor cuantice cu corecție de erori va face ca aceste lacăte invizibile să devină transparente. Acest ghid de referință adună la un loc — verificat din surse oficiale (NIST, ENISA, BSI, ANSSI, NSA CNSA 2.0, DNSC România, RoNaQCI, Google Quantum AI, IBM, Cloudflare, Signal, Apple, OpenSSL, OpenSSH și propunerea Bitcoin BIP-360) — tot ce trebuie să știe un elev, student, profesor, părinte sau inginer IT despre criptografia post-cuantică între 2027 și 2035.</p>
+        <figure class="article-hero-cover">
+          <img src="/assets/og-blog-pqc-quantum-2027.jpg" alt="Siguranță Online — Criptografia Post-Cuantică" width="1376" height="768" loading="eager" decoding="async">
+        </figure>
+
+        <!-- Compact Share Bar (WhatsApp & Copy Link) -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:1.5rem;">
+          <a href="https://wa.me/?text=Criptografia%20post-cuantic%C4%83%20(2027%E2%80%932035)%3A%20Ghidul%20complet%20de%20referin%C8%9B%C4%83%20%E2%80%94%20De%20ce%20conteaz%C4%83%20pentru%20viitorul%20internetului%2C%20standarde%20NIST%2C%20RoNaQCI%2C%20PQC%20vs.%20QKD%20%26%20Bitcoin%20%E2%80%94%20https%3A%2F%2Fwww.arkyedu.com%2Fblog%2Fcriptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.82rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
+          <button type="button" id="copy-share-btn" data-url="https://www.arkyedu.com/blog/criptografia-post-cuantica-2027-2035-viitorul-internetului-nist-fips-rona-qci/" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:0.55rem;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:0.82rem;font-weight:600;cursor:pointer;">🔗 Copiază link ghid</button>
+          <a href="https://www.arkyedu.com/blog/" style="font-size:0.82rem;color:#5eead4;text-decoration:none;font-weight:600;margin-left:0.25rem;">← Blog & Ghiduri TIC</a>
+        </div>
+
+        <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
+        <section class="tldr-box" aria-labelledby="tldr-h">
+          <div class="tldr-title" id="tldr-h">Sinteză Executivă (TL;DR — Citabil Instant)</div>
+          <p class="tldr-text">Criptografia post-cuantică (PQC) înlocuiește algoritmii clasici cu cheie publică (RSA, Diffie-Hellman, ECC) — care pot fi sparți exponențial de rapid de un viitor calculator cuantic tolerant la erori (CRQC) folosind algoritmul lui Shor (1994) — cu probleme matematice noi (latice/rețele LWE, funcții hash, coduri corectoare) ce rămân sigure atât față de calculatoarele clasice, cât și față de cele cuantice. Criptarea simetrică nu pică la fel: algoritmul lui Grover reduce securitatea efectivă la jumătate, deci AES-128 scade la ~64 biți (de evitat pe termen lung), în timp ce AES-256 păstrează ~128 biți și rămâne sigur. Pericolul este deja actual prin atacul „Harvest Now, Decrypt Later” (HNDL): date interceptate azi pot fi decriptate peste ani. Între 2024 și 2026 tranziția a devenit realitate: NIST a finalizat FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) și FIPS 205 (SLH-DSA), a ales HQC ca rezervă în 2025 și a publicat NIST IR 8547 (oct. 2026: depreciere RSA/ECC după 2030, interzicere după 2035); UE cere CBOM până la finalul lui 2026 și migrare critică până în 2030; România operează rețeaua cuantică RoNaQCI (36 legături, &gt;1.500 km, peste 20% din infrastructura terestră QKD a UE); iar peste 71–73% din traficul HTTPS uman măsurat de Cloudflare folosește deja schimbul hibrid X25519MLKEM768.</p>
+        </section>
+
+        <!-- Table of Contents -->
+        <nav class="toc-box" aria-labelledby="toc-h">
+          <div class="toc-title" id="toc-h">Cuprinsul articolului</div>
+          <ol class="toc-list">
+            <li><a href="#de-ce-cade-lacatul-internetului-shor-grover">1. De ce este în pericol lacătul internetului: RSA (1977), Diffie-Hellman (1976), Shor (1994) și Grover (1996)</a></li>
+            <li><a href="#q-day-cursa-hardware-google-willow-ibm-gidney">2. Cât de aproape este „Q-Day”? Estimările Gidney (20M → &lt;1M qubiți), Google Willow &amp; foaia de parcurs IBM</a></li>
+            <li><a href="#harvest-now-decrypt-later-teorema-mosca">3. Amenințarea care se întâmplă deja azi: „Harvest Now, Decrypt Later” (HNDL) &amp; Teorema lui Mosca (X + Y &gt; Z)</a></li>
+            <li><a href="#standarde-nist-fips-203-204-205-hqc-fn-dsa">4. Noii campioni ai matematicii: Latice (LWE), standardele NIST FIPS 203/204/205, HQC, FN-DSA &amp; dimensiuni exacte în bytes</a></li>
+            <li><a href="#adoptarea-reala-cloudflare-chrome-openssl-signal-apple">5. Internetul s-a schimbat deja: 71–73% din traficul HTTPS uman folosește PQC (date Cloudflare, browsere, OpenSSH &amp; chat)</a></li>
+            <li><a href="#calendar-european-enisa-bsi-anssi-nist-cnsa">6. Calendarul oficial 2026–2035: Uniunea Europeană (ENISA, BSI, ANSSI) vs. SUA (NIST IR 8547 &amp; NSA CNSA 2.0)</a></li>
+            <li><a href="#romania-dnsc-ronaqci-comunicatii-cuantice">7. România pe harta cuantică europeană: Rolul DNSC &amp; rețeaua națională RoNaQCI (peste 20% din UE)</a></li>
+            <li><a href="#pqc-vs-qkd-de-ce-software-bate-hardware">8. PQC vs. QKD: De ce nu punem „cabluri cuantice” în fiecare casă? (Pozițiile NSA, BSI și ANSSI)</a></li>
+            <li><a href="#bitcoin-ethereum-blockchain-bip-360">9. Ce se întâmplă cu Bitcoin, Ethereum și portofelele crypto? (~1,6–2 mil. BTC expuse &amp; BIP-360)</a></li>
+            <li><a href="#verificare-practica-openssl-openssh-browser">10. Laborator practic: Cum verifici chiar AZI dacă conexiunea ta este post-cuantică</a></li>
+            <li><a href="#ghid-actiune-elevi-parinti-programatori-companii">11. Ce ar trebui să faci concret în 2027 (după rolul tău)</a></li>
+            <li><a href="#mituri-si-escrocherii-cuantice">12. Top 5 mituri și escrocherii („scam cuantic”) de evitat în 2027</a></li>
+            <li><a href="#checklist-h">Checklist Practic: Pregătirea ta pentru Era Post-Cuantică (2027–2035)</a></li>
+            <li><a href="#labs-h">Continuă cercetarea în ecosistemul ArkyEdu (Rețea tematică completă)</a></li>
+            <li><a href="#faq-h">Întrebări frecvente (FAQ)</a></li>
+          </ol>
+        </nav>
+
+        <div itemprop="articleBody">
+          
+          <section class="art-section" id="de-ce-cade-lacatul-internetului-shor-grover">
+            <h2>1. De ce este în pericol lacătul internetului: RSA (1977), Diffie-Hellman (1976), Shor (1994) și Grover (1996)</h2>
+            <p>Internetul modern nu criptează întregul film sau mesaj direct cu RSA — ar fi mult prea lent. Folosește criptografie hibridă în doi pași: (1) un algoritm asimetric (cu cheie publică) precum Diffie-Hellman, ECDH/X25519 sau RSA pentru a negocia o cheie secretă temporară și a verifica identitatea serverului prin certificate digitale (ECDSA/RSA), urmat de (2) un algoritm simetric ultra-rapid precum AES-256 sau ChaCha20-Poly1305 care protejează efectiv datele.</p>
+            <p>Marea vulnerabilitate stă în primul pas. RSA (Rivest, Shamir, Adleman, 1977) se bazează pe dificultatea factorizării unui număr uriaș în două numere prime, iar Diffie-Hellman (1976) și curbele eliptice (ECC) se bazează pe logaritmul discret. Pentru un calculator clasic, spargerea lui RSA-2048 ar dura milioane sau miliarde de ani.</p>
+            <p>În 1994, matematicianul Peter Shor (Bell Labs) a demonstrat însă că un calculator cuantic suficient de mare poate găsi periodicitatea ascunsă a acestor funcții și poate sparge atât factorizarea numerelor prime, cât și logaritmul discret exponențial de rapid. În schimb, algoritmul lui Grover (1996) oferă doar o accelerare pătratică (O(√N)) la căutarea brută — ceea ce înseamnă că înjumătățește numărul efectiv de biți de securitate ai algoritmilor simetrici și ai funcțiilor hash, fără a-i „rupe” catastrofal.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Impactul real al algoritmilor cuantici (Shor vs. Grover) asupra criptografiei actuale</caption>
+                      <thead><tr><th>Algoritm / Familie</th><th>Rol pe internet</th><th>Atac cuantic</th><th>Securitate clasică</th><th>Securitate post-cuantică</th><th>Verdict 2027–2035</th></tr></thead>
+                      <tbody><tr><td>RSA-2048 / RSA-3072</td><td>Schimb chei, TLS, certificate, semnături</td><td>Algoritmul lui Shor</td><td>~112–128 biți</td><td>SPART (0 biți practici)</td><td>Înlocuire obligatorie (ML-KEM / ML-DSA)</td></tr><tr><td>DH / ECDH / X25519</td><td>Negociere chei TLS, VPN, SSH, E2EE</td><td>Algoritmul lui Shor</td><td>~128 biți</td><td>SPART (0 biți practici)</td><td>Tranziție la hibrid X25519MLKEM768</td></tr><tr><td>ECDSA / Ed25519</td><td>Semnături digitale, Bitcoin, autentificare</td><td>Algoritmul lui Shor</td><td>~128 biți</td><td>SPART (0 biți practici)</td><td>Înlocuire cu ML-DSA / SLH-DSA / FN-DSA</td></tr><tr><td>AES-128</td><td>Criptare simetrică rapidă a datelor</td><td>Algoritmul lui Grover</td><td>128 biți</td><td>~64 biți (prea slab)</td><td>Upgrade recomandat la AES-256</td></tr><tr><td>AES-256</td><td>Criptare simetrică fișiere, discuri, trafic</td><td>Algoritmul lui Grover</td><td>256 biți</td><td>~128 biți</td><td>SIGUR (standard CNSA 2.0)</td></tr><tr><td>SHA-256 / SHA-3-256</td><td>Hash parole, integritate, blockchain</td><td>Algoritmul lui Grover</td><td>128–256 biți</td><td>~128 biți coliziune</td><td>SIGUR (SHA-384/512 pentru secret maxim)</td></tr><tr><td>SHA-384 / SHA-512</td><td>Hash-uri pentru sisteme critice</td><td>Algoritmul lui Grover</td><td>192–256 biți</td><td>~192–256 biți</td><td>SIGUR pe termen foarte lung</td></tr></tbody>
+                    </table>
+                  </div>
+            <div class="callout-tip">
+                    <div class="callout-title">De reținut pentru elevi și părinți: parolele și pozele NU devin „publice” mâine</div>
+                    <p style="margin:0;">Chiar și în viitor, criptarea simetrică puternică (AES-256), funcțiile hash (SHA-256/384/512) și managerii moderni de parole nu sunt distruse de calculatoarele cuantice. Adevărata urgență este schimbarea modului în care browserul, serverele și aplicațiile negociază cheile de sesiune și semnează certificatele digitale.</p>
+                  </div>
+          </section>
+
+          <section class="art-section" id="q-day-cursa-hardware-google-willow-ibm-gidney">
+            <h2>2. Cât de aproape este „Q-Day”? Estimările Gidney (20M → &lt;1M qubiți), Google Willow &amp; foaia de parcurs IBM</h2>
+            <p>„Q-Day” desemnează momentul ipotetic în care va exista primul calculator cuantic relevant criptografic (CRQC — Cryptographically Relevant Quantum Computer), capabil să ruleze algoritmul lui Shor pe chei reale precum RSA-2048 sau ECC P-256. Important: niciun calculator cuantic existent astăzi nu poate sparge RSA-2048.</p>
+            <p>Ceea ce a schimbat radical urgența în 2025–2026 nu este un „atac secret” deja reușit, ci prăbușirea dramatică a numărului estimat de qubiți necesari și demonstrațiile de corecție de erori sub pragul critic (fault-tolerance threshold).</p>
+            <p>În studiul de referință din 2019, Craig Gidney (Google Quantum AI) și Martin Ekerå estimau că factorizarea unei chei RSA-2048 ar necesita aproximativ 20 de milioane de qubiți fizici zgomotoși timp de ~8 ore. În 2025/2026, optimizări algoritmice publicate de Gidney (valorificând reduceri ale numărului de porți Toffoli inspirate de lucrări recente) au coborât drastic estimarea: sub 1 milion de qubiți fizici (echivalentul a circa 1.400 de qubiți logici corectați) ar putea factoriza RSA-2048 în mai puțin de o săptămână.</p>
+            
+            <ul><li>Google Quantum AI (Willow): arhitectura Willow a demonstrat corecție cuantică de erori sub pragul critic — pe măsură ce mărești codul de corecție, rata de eroare logică scade exponențial, un pas esențial pe drumul către sisteme de ordinul milioanelor de qubiți fizici.</li><li>IBM Quantum (Condor → Nighthawk → Starling): după procesorul monolitic Condor de 1.121 de qubiți (2023), IBM a trecut la arhitecturi modulare cu cipuri interconectate — familia Nighthawk (module de 120 de qubiți axate pe adâncimea circuitelor) și obiectivul Starling (țintit pentru ~2029, cu ~200 de qubiți logici și 100 de milioane de porți), ca etapă intermediară către sisteme masive în anii 2030 (precum Blue Jay).</li><li>De ce contează distincția qubit fizic vs. qubit logic: qubiții reali sunt fragili și pierd coerența din cauza zgomotului termic sau electromagnetic. Un singur qubit logic stabil poate necesita sute până la mii de qubiți fizici dedicați doar corectării erorilor.</li><li>Estimare realistă: sistemele actuale operează la nivel de sute până la puțin peste o mie de qubiți fizici zgomotoși — suntem încă la câteva ordine de mărime distanță de un CRQC. Totuși, fereastra de migrare a internetului global durează 5–10 ani, motiv pentru care instituțiile acționează acum.</li></ul>
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="harvest-now-decrypt-later-teorema-mosca">
+            <h2>3. Amenințarea care se întâmplă deja azi: „Harvest Now, Decrypt Later” (HNDL) &amp; Teorema lui Mosca (X + Y &gt; Z)</h2>
+            <p>Dacă un CRQC apare abia peste 10 ani, de ce trebuie să migrăm traficul HTTPS și arhivele chiar acum? Răspunsul se numește Harvest Now, Decrypt Later (HNDL — „culege acum, decriptează mai târziu”). Un atacator cu resurse mari poate înregistra și stoca pasiv trafic criptat astăzi — fără să fie detectat — și îl poate decripta retroactiv imediat ce va avea acces la un calculator cuantic.</p>
+            <p>Pentru a decide matematic dacă o organizație este deja în întârziere, cercetătorul Michele Mosca a formulat celebra inegalitate cunoscută ca Teorema lui Mosca: X + Y &gt; Z.</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">teorema_mosca.txt — Formula riscului cuantic</div>
+                    <pre><code>X = cati ani trebuie sa ramana secrete datele tale (durata de confidentialitate)
+Y = cati ani dureaza migrarea completa a sistemelor tale la PQC (inventar, testare, HSM, TLS)
+Z = cati ani mai dureaza pana apare un calculator cuantic capabil sa sparga RSA/ECC (Q-Day)
+
+REGULA:
+Daca (X + Y) &gt; Z  =&gt;  ESTI DEJA IN INTARZIERE (datele transmise azi pot fi compromise inainte sa expire secretul lor!)
+
+Exemplu concret (Spital / Dosare medicale):
+  X = 25 de ani (dosar medical al unui elev/pacient)
+  Y =  4 ani (migrare retea spital + arhiva + furnizori)
+  X + Y = 29 de ani  &gt;&gt;  Z (indiferent daca Z este 10, 15 sau 20 de ani!)</code></pre>
+                    <div class="code-cap">Teorema lui Mosca explică de ce datele medicale, secretele de stat și arhivele bancare au prioritate imediată.</div>
+                  </div>
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Cine este expus la HNDL chiar din 2026–2027 (exemple concrete)</caption>
+                      <thead><tr><th>Tip de date / sistem</th><th>Durată secret (X)</th><th>Timp migrare (Y)</th><th>Expus la HNDL?</th><th>Acțiune corectă</th></tr></thead>
+                      <tbody><tr><td>Dosar medical / date genetice</td><td>30–80 ani</td><td>3–5 ani</td><td>DA — Critic</td><td>Criptare hibridă PQC + AES-256 imediat</td></tr><tr><td>Secrete guvernamentale &amp; apărare</td><td>25–50+ ani</td><td>5–10 ani</td><td>DA — Critic</td><td>CNSA 2.0 / standarde naționale + QKD unde e cazul</td></tr><tr><td>Proprietate intelectuală &amp; R&amp;D</td><td>10–20 ani</td><td>2–4 ani</td><td>DA — Ridicat</td><td>TLS hibrid end-to-end (client + origine)</td></tr><tr><td>Contracte bancare &amp; tranzacții financiare</td><td>7–15 ani</td><td>3–6 ani</td><td>DA — Ridicat</td><td>CBOM + migrare HSM conform DORA/NIS2</td></tr><tr><td>Mesaje private (Signal / iMessage)</td><td>5–30 ani</td><td>1–2 ani</td><td>Mitigat deja</td><td>Folosește Signal (PQXDH+SPQR) sau Apple PQ3</td></tr><tr><td>Firmware / Root CA de lungă durată</td><td>10–20 ani</td><td>3–5 ani</td><td>Risc de falsificare</td><td>Semnături SLH-DSA / ML-DSA pentru boot și update</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="standarde-nist-fips-203-204-205-hqc-fn-dsa">
+            <h2>4. Noii campioni ai matematicii: Latice (LWE), standardele NIST FIPS 203/204/205, HQC, FN-DSA &amp; dimensiuni exacte în bytes</h2>
+            <p>După o competiție internațională deschisă demarată în 2016, NIST (National Institute of Standards and Technology, SUA) a publicat în august 2024 primele trei standarde finale de criptografie post-cuantică: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) și FIPS 205 (SLH-DSA). Pentru a evita un punct unic de eșec (dacă vreodată s-ar găsi un atac surprinzător asupra laticelor), NIST a selectat în martie 2025 algoritmul HQC (NIST IR 8545) ca rezervă bazată pe coduri corectoare și pregătește FIPS 206 (FN-DSA / Falcon) pentru semnături compacte.</p>
+            <p>Cum funcționează pe înțelesul tuturor laticele și LWE (Learning With Errors)? Imaginează-ți un sistem uriaș de ecuații liniare în sute de dimensiuni în care adaugi intenționat un mic „zgomot” (eroare aleatorie) la fiecare rezultat. Dacă ai cheia privată (baza scurtă a grilei geometrice), elimini ușor zgomotul și găsești secretul exact. Fără cheie, încercarea de a separa semnalul de zgomot într-o grilă cu 500–1.000 de dimensiuni este imposibilă chiar și pentru algoritmul lui Shor.</p>
+            <p>Totuși, criptografia post-cuantică vine cu un cost tehnic real: cheile și semnăturile sunt de 10× până la peste 50× mai mari decât în RSA sau curbele eliptice X25519/Ed25519. Aceasta provoacă fragmentarea pachetelor TLS ClientHello peste pragul MTU (~1.500 bytes), necesitând actualizări de firewall-uri, proxy-uri și certificate X.509.</p>
+            
+            <ul><li>De ce există și Classic McEliece? Este o schemă bazată pe coduri Goppa extrem de conservatoare și studiată de decenii, însă are chei publice uriașe (sute de KB până la peste 1 MB) — nepotrivită pentru handshake-uri HTTPS frecvente, dar apreciată pentru arhive statice de maximă siguranță.</li><li>De ce preferă industria modul HIBRID (ex: X25519MLKEM768)? Combină o cheie clasică dovedită (X25519) cu o cheie post-cuantică standardizată (ML-KEM-768). Conexiunea rămâne sigură chiar dacă unul dintre cei doi algoritmi ar avea o breșă neprevăzută!</li><li>Runda 2 pentru semnături alternative (anunțată la mijlocul lui 2026): NIST continuă să evalueze noi scheme de semnătură digitală ca poliță de asigurare pe termen lung, complementare laticelor.</li></ul>
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Tabel de referință: Dimensiunile reale (în bytes) ale algoritmilor post-cuantici NIST vs. clasici</caption>
+                      <thead><tr><th>Algoritm</th><th>Standard / Statut</th><th>Tip / Familie matematică</th><th>Nivel securitate NIST</th><th>Cheie publică (B)</th><th>Text cifrat (B)</th><th>Semnătură (B)</th></tr></thead>
+                      <tbody><tr><td>X25519 (clasic)</td><td>RFC 7748</td><td>Curbe eliptice (KEM)</td><td>~128 biți (vulnerabil Q)</td><td>32</td><td>32</td><td>—</td></tr><tr><td>Ed25519 (clasic)</td><td>RFC 8032</td><td>Curbe eliptice (Sig)</td><td>~128 biți (vulnerabil Q)</td><td>32</td><td>—</td><td>64</td></tr><tr><td>RSA-2048 (clasic)</td><td>RFC 8017</td><td>Factorizare (Legacy)</td><td>~112 biți (vulnerabil Q)</td><td>256</td><td>256</td><td>256</td></tr><tr><td>ML-KEM-512</td><td>FIPS 203 (Final 2024)</td><td>Latice modulare (KEM)</td><td>Cat 1 (~AES-128)</td><td>800</td><td>768</td><td>—</td></tr><tr><td>ML-KEM-768 ⭐</td><td>FIPS 203 (Final 2024)</td><td>Latice modulare (KEM)</td><td>Cat 3 (~AES-192)</td><td>1.184</td><td>1.088</td><td>—</td></tr><tr><td>ML-KEM-1024</td><td>FIPS 203 (Final 2024)</td><td>Latice modulare (KEM)</td><td>Cat 5 (~AES-256)</td><td>1.568</td><td>1.568</td><td>—</td></tr><tr><td>HQC-128</td><td>Selectat NIST 2025 (IR 8545)</td><td>Coduri corectoare (KEM)</td><td>Cat 1 (~AES-128)</td><td>2.241</td><td>4.433</td><td>—</td></tr><tr><td>HQC-192</td><td>Selectat NIST 2025 (IR 8545)</td><td>Coduri corectoare (KEM)</td><td>Cat 3 (~AES-192)</td><td>4.514</td><td>8.978</td><td>—</td></tr><tr><td>HQC-256</td><td>Selectat NIST 2025 (IR 8545)</td><td>Coduri corectoare (KEM)</td><td>Cat 5 (~AES-256)</td><td>7.237</td><td>14.421</td><td>—</td></tr><tr><td>ML-DSA-44</td><td>FIPS 204 (Final 2024)</td><td>Latice modulare (Sig)</td><td>Cat 2 (~AES-128+)</td><td>1.312</td><td>—</td><td>2.420</td></tr><tr><td>ML-DSA-65 ⭐</td><td>FIPS 204 (Final 2024)</td><td>Latice modulare (Sig)</td><td>Cat 3 (~AES-192)</td><td>1.952</td><td>—</td><td>3.309</td></tr><tr><td>ML-DSA-87</td><td>FIPS 204 (Final 2024)</td><td>Latice modulare (Sig)</td><td>Cat 5 (~AES-256)</td><td>2.592</td><td>—</td><td>4.627</td></tr><tr><td>SLH-DSA-128s</td><td>FIPS 205 (Final 2024)</td><td>Funcții hash fără stare</td><td>Cat 1 (~AES-128)</td><td>32</td><td>—</td><td>7.856</td></tr><tr><td>SLH-DSA-128f</td><td>FIPS 205 (Final 2024)</td><td>Funcții hash fără stare</td><td>Cat 1 (~AES-128)</td><td>32</td><td>—</td><td>17.088</td></tr><tr><td>SLH-DSA-256f</td><td>FIPS 205 (Final 2024)</td><td>Funcții hash fără stare</td><td>Cat 5 (~AES-256)</td><td>64</td><td>—</td><td>49.856</td></tr><tr><td>FN-DSA (Falcon-512)</td><td>FIPS 206 (În lucru)</td><td>Latice NTRU compacte</td><td>Cat 1 (~AES-128)</td><td>897</td><td>—</td><td>666</td></tr><tr><td>FN-DSA (Falcon-1024)</td><td>FIPS 206 (În lucru)</td><td>Latice NTRU compacte</td><td>Cat 5 (~AES-256)</td><td>1.793</td><td>—</td><td>1.280</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="adoptarea-reala-cloudflare-chrome-openssl-signal-apple">
+            <h2>5. Internetul s-a schimbat deja: 71–73% din traficul HTTPS uman folosește PQC (date Cloudflare, browsere, OpenSSH &amp; chat)</h2>
+            <p>Contrar percepției că „criptografia post-cuantică e doar teorie din laboratoare”, tu probabil ai folosit deja algoritmul ML-KEM-768 chiar astăzi, citind acest articol! Conform telemetriei Cloudflare Radar, traficul uman HTTPS protejat printr-un schimb hibrid post-cuantic a sărit de la ~3% la începutul lui 2024 la 38% în martie 2025 și a depășit 71–73%!</p>
+            <p>Există însă un decalaj major pe „ultimul kilometru” (last-mile gap): doar aproximativ 18% dintre serverele de origine scanate de Cloudflare suportă nativ X25519MLKEM768. Asta înseamnă că traficul este adesea protejat cuantic între browser și CDN/edge, dar revine la criptare clasică între CDN și serverul final al companiei.</p>
+            <p>Impactul asupra vitezei? Măsurătorile reale arată doar ~4% creștere a latenței mediane TLS handshake — o penalizare practic invizibilă pentru utilizatorul obișnuit.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Adoptarea reală a criptografiei post-cuantice în software, sisteme de operare și aplicații de chat</caption>
+                      <thead><tr><th>Platformă / Produs</th><th>Versiune &amp; An</th><th>Algoritm / Protocol PQC</th><th>Status actual &amp; Detaliu cheie</th></tr></thead>
+                      <tbody><tr><td>Google Chrome &amp; Edge</td><td>v131+ (Desktop/Android)</td><td>X25519MLKEM768 (TLS 1.3 &amp; QUIC)</td><td>Activ implicit; ~93% din traficul Chrome PQC vine din v131+</td></tr><tr><td>Mozilla Firefox</td><td>Desktop v132+, Android v145+</td><td>X25519MLKEM768 (NSS)</td><td>Activ implicit în TLS 1.3</td></tr><tr><td>Apple Safari &amp; OS</td><td>macOS Tahoe+, iOS 26+</td><td>Network.framework / corecrypto</td><td>Suport nativ sistem pentru X25519MLKEM768 (~83–87% trafic)</td></tr><tr><td>Sisteme OS (Cloudflare)</td><td>Telemetrie trafic uman</td><td>X25519MLKEM768</td><td>ChromeOS ~94,5% · Android ~93,7% · Linux ~93,1% · Windows ~92,2%</td></tr><tr><td>Microsoft Windows</td><td>Win 11 / Server 2025</td><td>SymCrypt + Schannel + CNG</td><td>ML-KEM (FIPS 203) și ML-DSA (FIPS 204) integrate în nucleu</td></tr><tr><td>OpenSSL</td><td>v3.5 (aprilie 2025)</td><td>ML-KEM, ML-DSA, SLH-DSA</td><td>Activ implicit hibrid X25519MLKEM768 în TLS 1.3</td></tr><tr><td>OpenSSH</td><td>v10.0 (apr 2025) &amp; v10.6 (2026)</td><td>mlkem768x25519-sha256 &amp; ssh-mldsa44-ed25519</td><td>Schimb de chei PQC implicit în 10.0; semnături hibride în 10.6</td></tr><tr><td>Cloud KMS</td><td>AWS KMS &amp; Google Cloud KMS</td><td>ML-KEM &amp; ML-DSA</td><td>Suport enterprise în HSM / servicii de chei administrate</td></tr><tr><td>Signal (Messaging)</td><td>PQXDH (2023) + SPQR (2025+)</td><td>PQXDH + Sparse Post-Quantum Ratchet</td><td>Triple Ratchet continuu cu reînnoire periodică de chei PQC</td></tr><tr><td>Apple iMessage</td><td>PQ3 (iOS 17.4+, mar 2024)</td><td>PQ3 cu rekeying cuantic continuu</td><td>Auto-vindecare la compromitere pe tot parcursul conversației</td></tr><tr><td>WhatsApp</td><td>Beta Android (final 2026)</td><td>Integrare progresivă PQC</td><td>Teste în curs cu indicator vizual nativ pentru criptare cuantică</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="calendar-european-enisa-bsi-anssi-nist-cnsa">
+            <h2>6. Calendarul oficial 2026–2035: Uniunea Europeană (ENISA, BSI, ANSSI) vs. SUA (NIST IR 8547 &amp; NSA CNSA 2.0)</h2>
+            <p>Tranziția nu mai este opțională pentru infrastructura critică, bănci, spitale, energie și telecomunicații. Atât Uniunea Europeană (prin Grupul de Cooperare NIS, Comisia Europeană și ENISA), cât și Statele Unite (prin NIST IR 8547 publicat în octombrie 2026 și NSA CNSA 2.0) converg către două borne dure: 2030 (sisteme critice / depreciere clasică) și 2035 (eliminare totală a RSA/ECC).</p>
+            <p>În Europa, agenția germană BSI (ghidul tehnic BSI TR-02102) și agenția franceză ANSSI cer explicit implementări hibride (clasic + PQC) în perioada de tranziție și inventarierea imediată a tuturor activelor criptografice în cadrul NIS2 și DORA.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Timeline sincronizat de migrare post-cuantică (2025–2035)</caption>
+                      <thead><tr><th>An / Bornă</th><th>Uniunea Europeană (NIS / ENISA / BSI / ANSSI)</th><th>SUA — NIST IR 8547 (Federal)</th><th>SUA — NSA CNSA 2.0 (Sisteme Naționale)</th></tr></thead>
+                      <tbody><tr><td>2025</td><td>Publicarea foii de parcurs coordonate UE PQC.</td><td>Finalizare FIPS 203/204/205; selecție backup HQC (IR 8545).</td><td>Semnături noi software/firmware și servere web/cloud.</td></tr><tr><td>Final 2026</td><td>Statele membre aprobă planuri naționale; inventar criptografic CBOM &amp; piloți hibrizi (NIS2/DORA).</td><td>Publicare NIST IR 8547 (oct. 2026) cu ghid de tranziție pe niveluri de risc.</td><td>Echipamente clasice de rețea (VPN-uri, routere) conforme CNSA 2.0.</td></tr><tr><td>2027</td><td>Extinderea testelor hibride în bănci, energie, sănătate și administrație.</td><td>Accelerarea achizițiilor crypto-agile și a standardului FN-DSA.</td><td>Sistemele de operare și sistemele noi naționale folosesc PQC nativ.</td></tr><tr><td>2030</td><td>TERMEN-LIMITĂ: migrare completă a infrastructurii critice și cazurilor cu risc ridicat.</td><td>DEPRECIERE oficială pentru RSA, ECDSA, EdDSA și Diffie-Hellman.</td><td>Eliminarea completă a sistemelor legacy incompatibile CNSA 2.0.</td></tr><tr><td>2035</td><td>Finalizarea migrării și pentru sistemele cu risc mediu și scăzut.</td><td>INTERZICERE totală (disallowed) a algoritmilor vulnerabili clasici.</td><td>TERMEN-LIMITĂ DUR: rezistență cuantică 100% în toată infrastructura.</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="romania-dnsc-ronaqci-comunicatii-cuantice">
+            <h2>7. România pe harta cuantică europeană: Rolul DNSC &amp; rețeaua națională RoNaQCI (peste 20% din UE)</h2>
+            <p>Deși puțini elevi și chiar profesioniști IT știu acest lucru, România se numără printre cele mai avansate state europene în infrastructura fizică de comunicații cuantice! Prin proiectul național RoNaQCI (parte a inițiativei europene EuroQCI), coordonat de Universitatea Politehnica din București împreună cu institute de cercetare, consorții academice și rețeaua RoEduNet, țara noastră a pus în funcțiune una dintre cele mai mari rețele terestre QKD din Uniunea Europeană.</p>
+            <p>În paralel, DNSC (Directoratul Național de Securitate Cibernetică) aliniază ghidurile naționale la foaia de parcurs europeană pentru entitățile esențiale și importante vizate de directiva NIS2 și de regulamentul financiar DORA: realizarea unui CBOM (Cryptographic Bill of Materials) și demararea tranziției hibride către PQC până în 2030.</p>
+            
+            <ul><li>36 de legături securizate cuantic pe o distanță totală de peste 1.500 de kilometri — reprezentând peste 20% din întreaga infrastructură terestră de comunicații cuantice operațională în Uniunea Europeană.</li><li>6 noduri metropolitane majore conectate: București, Cluj-Napoca, Iași, Timișoara, Craiova și Constanța.</li><li>Instituții critice integrate: universități, centre de date, spitale, institute de cercetare și organisme strategice (inclusiv Ministerul Apărării și Autoritatea Navală Română).</li><li>Coexistență inteligentă pe fibra optică existentă: tehnologia QKD din RoNaQCI folosește multiplexare WDM (Wavelength Division Multiplexing) pentru a circula simultan cu traficul clasic de date pe aceeași fibră optică.</li></ul>
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="pqc-vs-qkd-de-ce-software-bate-hardware">
+            <h2>8. PQC vs. QKD: De ce nu punem „cabluri cuantice” în fiecare casă? (Pozițiile NSA, BSI și ANSSI)</h2>
+            <p>O confuzie frecventă în presă este amestecarea criptografiei post-cuantice (PQC) cu distribuția cuantică a cheilor (QKD). Ambele răspund la amenințarea cuantică, dar prin principii complet diferite: PQC este matematică pură care rulează pe servere și telefoane obișnuite; QKD este fizică cuantică aplicată pe fotoni trimiși prin fibră optică dedicată sau satelit.</p>
+            <p>De aceea, agenții precum NSA (SUA) nu recomandă QKD pentru sistemele naționale de securitate, invocând costuri enorme, limitări de distanță, lipsa autentificării native a sursei și vulnerabilitatea la atacuri DoS (tăierea sau bruierea fibrei optice). BSI (Germania) și ANSSI (Franța) adoptă o abordare prudentă similară: PQC este soluția principală universală pentru internet, iar QKD rămâne o tehnologie complementară de nișă pentru legături guvernamentale și bancare punct-la-punct.</p>
+            
+            
+            
+            <div class="table-wrap">
+                    <table class="seo-tbl">
+                      <caption>Comparație tehnică: PQC (Criptografie Post-Cuantică) vs. QKD (Distribuție Cuantică a Cheilor)</caption>
+                      <thead><tr><th>Criteriu</th><th>PQC (ex: ML-KEM, ML-DSA)</th><th>QKD (ex: BB84 / RoNaQCI)</th></tr></thead>
+                      <tbody><tr><td>Pe ce se bazează?</td><td>Probleme matematice grele (latice, hash, coduri)</td><td>Legile fizicii cuantice (măsurarea perturbă fotonii)</td></tr><tr><td>Hardware necesar</td><td>Niciunul nou — update software pe CPU/telefon existent</td><td>Echipamente optice dedicate, detectoare fotoni, noduri</td></tr><tr><td>Acoperire &amp; distanță</td><td>Globală (funcționează oriunde există internet/Wi-Fi/5G)</td><td>Limitată (de regulă &lt;100–150 km/legătură fără repetoare/noduri)</td></tr><tr><td>Autentificare &amp; semnături</td><td>DA — nativ (ML-DSA, SLH-DSA, FN-DSA)</td><td>NU — tot are nevoie de criptografie clasică/PQC pentru autentificare</td></tr><tr><td>Cost de implementare</td><td>Scăzut (update de librării OpenSSL, browsere, OS)</td><td>Foarte ridicat (infrastructură fizică specializată)</td></tr><tr><td>Risc principal</td><td>Teoretic: descoperirea unui atac matematic nou</td><td>Practic: atacuri pe hardware (side-channel), cost, DoS</td></tr><tr><td>Unde câștigă</td><td>Internet, bănci, aplicații mobile, e-mail, SSH, cloud</td><td>Legături strategice scurte/metropolitane (guvern, apărare, cercetare)</td></tr></tbody>
+                    </table>
+                  </div>
+            
+          </section>
+
+          <section class="art-section" id="bitcoin-ethereum-blockchain-bip-360">
+            <h2>9. Ce se întâmplă cu Bitcoin, Ethereum și portofelele crypto? (~1,6–2 mil. BTC expuse &amp; BIP-360)</h2>
+            <p>Rețelele blockchain sunt la fel de expuse la algoritmul lui Shor ca restul internetului, deoarece atât Bitcoin, cât și Ethereum folosesc semnături digitale pe curba eliptică secp256k1 (ECDSA / Schnorr). Deși funcția SHA-256 folosită la minarea Bitcoin și la generarea adreselor hash este rezistentă în fața lui Grover, semnăturile care dovedesc că ești proprietarul monedelor pot fi falsificate de un CRQC dacă cheia publică este vizibilă pe lanț.</p>
+            <p>Nu toate adresele Bitcoin au însă același risc: cercetătorii și analizele de piață (inclusiv avertismentele Deloitte privind urgența tranziției crypto-agile) disting între expunerea lungă (long exposure) — unde cheia publică stă direct în blockchain de ani de zile — și expunerea scurtă (short exposure), unde cheia apare abia în mempool în cele câteva minute cât durează confirmarea tranzacției.</p>
+            
+            <ul><li>~1,6 până la 2 milioane de BTC (inclusiv monede timpurii minate în primele zile ale rețelei) se află în adrese vechi P2PK (Pay-to-Public-Key) și în chei Taproot (P2TR key-path) cu cheia publică expusă permanent on-chain.</li><li>Reutilizarea adreselor agravează riscul: odată ce ai cheltuit o singură dată dintr-o adresă, cheia ta publică rămâne vizibilă public pentru totdeauna. Regula de igienă crypto este să nu reutilizezi niciodată aceeași adresă.</li><li>Apărarea Bitcoin — BIP-360 (Pay-to-Merkle-Root / P2MR): propusă de Hunter Beast, Ethan Heilman și Isabel Foxen Duke, BIP-360 introduce un nou tip de ieșire similar Taproot, dar elimină calea vulnerabilă „key-path spend”, ascunzând cheia publică și pregătind terenul pentru viitoare soft-fork-uri cu semnături post-cuantice (ML-DSA / SLH-DSA).</li><li>Foaia de parcurs Ethereum: Fundația Ethereum dezvoltă inițiative dedicate post-cuantice orientate spre semnături bazate pe hash și primitive prietenoase cu STARK pentru validatori și conturi de utilizatori până la finalul deceniului.</li></ul>
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="verificare-practica-openssl-openssh-browser">
+            <h2>10. Laborator practic: Cum verifici chiar AZI dacă conexiunea ta este post-cuantică</h2>
+            <p>Nu trebuie să crezi pe cuvânt! Dacă ești elev de liceu pasionat de Linux/rețele, student sau dezvoltator, poți verifica în 10 secunde dacă browserul, OpenSSL și OpenSSH negociază deja chei hibride X25519MLKEM768:</p>
+            
+            
+            <div class="code-box">
+                    <div class="code-head">verifica_pqc.sh — Teste reale TLS 1.3 &amp; SSH (OpenSSL 3.5+ / OpenSSH 10.0+)</div>
+                    <pre><code># 1. Verifica in browser: acceseaza https://www.cloudflare.com/ssl/encrypted-sni/
+#    sau https://pq.cloudflareresearch.com/ si cauta X25519MLKEM768
+
+# 2. Verifica versiunea OpenSSL (ai nevoie de 3.5+ pentru PQC nativ)
+openssl version
+openssl s_client -connect cloudflare.com:443 -groups X25519MLKEM768 -brief &lt;/dev/null
+
+# 3. Verifica algoritmul KEX negociat in OpenSSH (10.0+ foloseste implicit mlkem768x25519-sha256)
+ssh -V
+ssh -G localhost | grep -i kexalgorithms
+
+# 4. Pentru administratorii de servere: include X25519MLKEM768 in configuratia TLS 1.3
+#    (Nginx / Caddy / Cloudflare Origin CA) si mentine AES-256-GCM pentru trafic sensibil</code></pre>
+                    <div class="code-cap">În OpenSSH 10.0 (aprilie 2025), schimbul mlkem768x25519-sha256 a devenit standard implicit.</div>
+                  </div>
+            
+            
+          </section>
+
+          <section class="art-section" id="ghid-actiune-elevi-parinti-programatori-companii">
+            <h2>11. Ce ar trebui să faci concret în 2027 (după rolul tău)</h2>
+            <p>Migrarea la criptografia post-cuantică nu este doar treaba guvernelor. Fiecare utilizator poate lua măsuri simple care elimină riscurile majore fără costuri:</p>
+            
+            <ul><li>Elevi &amp; părinți: țineți sistemul de operare și browserul (Chrome 131+, Firefox 132+, Safari iOS 26+) mereu actualizate — așa primiți automat X25519MLKEM768! Folosiți Signal (PQXDH+SPQR) sau iMessage (PQ3) pentru conversații private importante, și AES-256 la backup-urile arhivate (7-Zip / BitLocker / FileVault).</li><li>Dezvoltatori &amp; pasionați de Informatică / Olimpiadă: construiți aplicații cu „crypto-agility” (nu scrieți algoritmul hardcodat prin tot codul!). Actualizați dependențele la OpenSSL 3.5+, OpenSSH 10.0+ și folosiți librării consacrate (liboqs, SymCrypt, Go crypto/mlkem), NU implementați niciodată singuri criptografie de la zero.</li><li>Companii, școli &amp; entități NIS2 / DNSC: începeți imediat cu un inventar criptografic complet (CBOM — unde folosiți RSA, ECC, TLS 1.2, VPN-uri, HSM-uri, certificate), calculați Teorema lui Mosca (X + Y &gt; Z) pentru bazele de date, înlocuiți AES-128 cu AES-256 acolo unde secretul durează &gt;5 ani și activați PQC hibrid atât la margine (CDN), cât și pe serverul de origine.</li></ul>
+            
+            
+            
+          </section>
+
+          <section class="art-section" id="mituri-si-escrocherii-cuantice">
+            <h2>12. Top 5 mituri și escrocherii („scam cuantic”) de evitat în 2027</h2>
+            <p>Ori de câte ori un termen tehnic devine popular, apar și dezinformările sau escrocheriile financiare care profită de teamă:</p>
+            
+            <ul><li>Mitul 1: „Google/China a spart deja RSA-2048 în secret.” — Fals: nu există nicio dovadă verificată a unui CRQC capabil să factorizeze chei reale de 2048 de biți.</li><li>Mitul 2: „Calculatoarele cuantice vor ghici instant orice parolă.” — Fals: parolele sunt protejate prin hash-uri lente (Argon2/bcrypt/scrypt) și limitări de încercări; algoritmul lui Grover oferă doar o accelerare pătratică, insuficientă în fața unei parole unice lungi sau a unui Passkey (FIDO2).</li><li>Mitul 3: „E nevoie să cumperi un VPN cuantic plătit sau un antivirus cuantic minune.” — Scam clasic! Multe reclame cu eticheta „quantum-proof” sunt doar marketing înșelător sau aplicații malware.</li><li>Mitul 4: „Cumpără moneda crypto X cuantică că Bitcoin moare mâine.” — Avertisment: rețelele mari au propuneri active de migrare (BIP-360, planul Ethereum), iar escrocheriile cu token-uri „quantum” vizează investitorii neatenți.</li><li>Mitul 5: „PQC face internetul inutilizabil de lent.” — Datele Cloudflare arată o creștere medie de doar ~4% la handshake-ul inițial TLS, iar odată negociată cheia, criptarea efectivă AES-256 merge la aceeași viteză maximă!</li></ul>
+            
+            
+            
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <section class="check-box" id="checklist-h">
+          <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ Checklist Practic: Pregătirea ta pentru Era Post-Cuantică (2027–2035)</h2>
+          <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
+            <li>Browser actualizat (Chrome 131+, Edge 131+, Firefox 132+ / Android 145+ sau Safari iOS 26+ / macOS Tahoe+).</li>
+            <li>Test practic efectuat pe pq.cloudflareresearch.com / openssl s_client pentru a vedea X25519MLKEM768 activ.</li>
+            <li>Backup-uri locale și arhive importante criptate cu AES-256 (nu AES-128 sau parole slabe ZIP).</li>
+            <li>Pentru mesaje sensibile: utilizare aplicații cu protecție post-cuantică activă (Signal PQXDH+SPQR sau iMessage PQ3).</li>
+            <li>Parole unice lungi + Manager de parole + 2FA / Passkeys (împotriva atacurilor reale de phishing AI din prezent!).</li>
+            <li>Servere și stații de dezvoltare migrate la OpenSSL 3.5+ și OpenSSH 10.0+ (mlkem768x25519-sha256).</li>
+            <li>Pentru organizații NIS2 / DORA / DNSC: inventar criptografic complet (CBOM) inițiat și evaluat cu Teorema lui Mosca (X + Y &gt; Z).</li>
+            <li>Serverul de origine configurat să accepte schimb hibrid PQC (eliminarea golului „last-mile” dintre CDN și origine).</li>
+            <li>Ignorarea criptomonedelor „quantum-miracle” și a aplicațiilor false de tip „antivirus cuantic”.</li>
+            <li>Monitorizarea termenelor cheie: sfârșit 2026 (CBOM UE), 2030 (infrastructură critică / depreciere NIST) și 2035 (cutoff complet).</li>
+          </ul>
+        </section>
+
+        <!-- Deep Internal Links into ArkyEdu Interactive Labs & Arcade -->
+        <section class="links-box" id="labs-h">
+          <h2 style="font-size:1.25rem;color:#fff;">Continuă cercetarea în ecosistemul ArkyEdu (Rețea tematică completă)</h2>
+          <div class="links-grid">
+            <a href="https://www.arkyedu.com/arcade/phishing-ai-2027/" class="link-card">
+                <div class="link-card-title">PhishShield 2027 — Joc Arcade Atacuri AI &amp; Vishing →</div>
+                <div class="link-card-desc">Antrenează-te pe 24 de scenarii reale de phishing AI, clone vocale și verificare SPF/DKIM/DMARC.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/atacuri-cibernetice-ai-2027-phishing-ai-vishing-deepfake-voce-dnsc/" class="link-card">
+                <div class="link-card-title">Ghid: Atacuri cibernetice cu AI în 2027 (DNSC &amp; NIS2) →</div>
+                <div class="link-card-desc">Amenințarea imediată de azi: statistici DNSC 1911, vishing 42% și protecție NIS2.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/" class="link-card">
+                <div class="link-card-title">Cum funcționează Internetul: IP, DNS, TCP/UDP &amp; Ping →</div>
+                <div class="link-card-desc">Înțelege exact straturile de rețea peste care rulează TLS 1.3 și schimbul de chei PQC.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/" class="link-card">
+                <div class="link-card-title">VPN, HTTPS, Cookie-uri &amp; Intimitate Online →</div>
+                <div class="link-card-desc">Cum te protejează tunelurile criptate HTTPS/TLS și ce date văd furnizorii tăi.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/" class="link-card">
+                <div class="link-card-title">Passkeys (FIDO2), Manager Parole &amp; Backup 3-2-1 →</div>
+                <div class="link-card-desc">Apărarea practică de zi cu zi împotriva compromiterii conturilor și a ransomware-ului.</div>
+              </a>
+            <a href="https://www.arkyedu.com/laborator-algoritmi/" class="link-card">
+                <div class="link-card-title">Laboratorul Vizual de Algoritmi, Binar &amp; Porți Logice →</div>
+                <div class="link-card-desc">Experimentează cu operatori pe biți (^, &amp;, |), XOR și arhitectura CPU Von Neumann.</div>
+              </a>
+            <a href="https://www.arkyedu.com/blog/sistem-binar-ascii-rgb-porti-logice-arhitectura-von-neumann/" class="link-card">
+                <div class="link-card-title">De la 0 și 1 la Procesor: Binar, ASCII &amp; Porți Logice →</div>
+                <div class="link-card-desc">Fundația matematică din spatele biților clasici (spre deosebire de qubiți).</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/doomsday-protocol/" class="link-card">
+                <div class="link-card-title">Doomsday Protocol — Clicker Cuantic &amp; Firewall →</div>
+                <div class="link-card-desc">Joc arcade interactiv cu terminal Linux (sha256sum, iptables), decodor binar și AES-256.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/nexus-defense-td/" class="link-card">
+                <div class="link-card-title">Nexus Defense TD — Cyber Tower Defense →</div>
+                <div class="link-card-desc">Apără rețeaua împotriva valurilor DDoS, Troienilor și Ransomware-ului cu Quantum Beam.</div>
+              </a>
+            <a href="https://www.arkyedu.com/cursuri/malware-securitate/" class="link-card">
+                <div class="link-card-title">Curs Clasa a VI-a: Securitate Cibernetică &amp; Malware →</div>
+                <div class="link-card-desc">Lecția interactivă completă cu test de evaluare și diplomă de merit 1–10.</div>
+              </a>
+            <a href="https://www.arkyedu.com/arcade/real-sau-ai/" class="link-card">
+                <div class="link-card-title">Real sau AI? Laborator Forensic (30 Cazuri) →</div>
+                <div class="link-card-desc">Detectează falsuri deepfake, C2PA, SynthID și dovezi digitale alterate.</div>
+              </a>
+            <a href="https://www.arkyedu.com/glosar/" class="link-card">
+                <div class="link-card-title">Glosar Bilingv Informatică &amp; TIC (A–Z) →</div>
+                <div class="link-card-desc">Definiții rapide pentru algoritmi, HTTPS, SSL, phishing, 2FA și arhitectură IT.</div>
+              </a>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-wrap" id="faq-h">
+          <h2 style="font-size:1.35rem;margin-bottom:1.1rem;color:#fff;">❓ Întrebări frecvente (FAQ)</h2>
+          <div class="faq-block">
+              <div class="faq-question">Ce este criptografia post-cuantică (PQC) pe scurt?</div>
+              <div class="faq-answer">Criptografia post-cuantică (PQC) este o generație nouă de algoritmi matematici — standardizați de NIST în FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) și FIPS 205 (SLH-DSA) — proiectați să ruleze pe calculatoare obișnuite, dar să fie imposibil de spart atât de calculatoarele clasice, cât și de viitoarele calculatoare cuantice.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Care este diferența dintre criptografia cuantică (QKD) și criptografia post-cuantică (PQC)?</div>
+              <div class="faq-answer">QKD (Quantum Key Distribution, folosită de exemplu în rețeaua românească RoNaQCI) folosește echipamente fizice speciale care transmit fotoni prin fibră optică pentru a distribui chei. PQC este software matematic pur care rulează pe telefoane, laptopuri și servere obișnuite, fără hardware nou, motiv pentru care PQC va securiza majoritatea internetului.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Când vor putea calculatoarele cuantice să spargă criptarea RSA-2048?</div>
+              <div class="faq-answer">Astăzi niciun calculator cuantic nu poate sparge RSA-2048. Estimările recente (Craig Gidney / Google Quantum AI, 2025/2026) arată că ar fi necesari sub 1 milion de qubiți fizici (~1.400 logici) pentru a sparge RSA-2048 în mai puțin de o săptămână, însă sistemele actuale au doar sute până la ~1.000 de qubiți fizici zgomotoși. De aceea, standardele NIST și UE stabilesc tranziția între 2026 și 2030–2035.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce înseamnă atacul „Harvest Now, Decrypt Later” (HNDL)?</div>
+              <div class="faq-answer">Este strategia prin care atacatorii interceptează și arhivează astăzi trafic de internet criptat cu algoritmi clasici (RSA/ECC), pentru a-l decripta peste ani, când vor avea acces la un calculator cuantic suficient de puternic. Sunt vizate în special datele cu durată lungă de confidențialitate (sănătate, secrete de stat, date bancare).</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Algoritmul lui Grover sparge AES-256 sau SHA-256?</div>
+              <div class="faq-answer">Nu. Algoritmul lui Grover oferă doar o accelerare pătratică la căutare brută, reducând securitatea efectivă la jumătate. Astfel, AES-128 scade la ~64 biți (riscant pe termen lung), dar AES-256 păstrează ~128 biți de rezistență post-cuantică și rămâne complet sigur și recomandat oficial de NIST și NSA CNSA 2.0.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce este X25519MLKEM768 și cum știu dacă îl folosesc deja?</div>
+              <div class="faq-answer">Este grupul hibrid standard din TLS 1.3 care combină curba clasică X25519 cu algoritmul post-cuantic ML-KEM-768 (FIPS 203). Este activ implicit în Chrome/Edge 131+, Firefox 132+, Safari (iOS 26+/macOS Tahoe+) și protejează deja peste 71–73% din traficul HTTPS uman măsurat de Cloudflare.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Cum stă România la capitolul comunicații cuantice și DNSC?</div>
+              <div class="faq-answer">România este lider regional prin rețeaua națională RoNaQCI (coordonată de Politehnica București și RoEduNet): 36 de legături securizate cuantic pe peste 1.500 km, conectând 6 noduri metropolitane (București, Cluj-Napoca, Iași, Timișoara, Craiova, Constanța) — peste 20% din infrastructura terestră QKD a UE. DNSC coordonează alinierea la foaia de parcurs UE PQC (CBOM și tranziție NIS2/DORA până în 2030).</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Ce este Teorema lui Mosca (X + Y &gt; Z)?</div>
+              <div class="faq-answer">Formulată de Michele Mosca, compară suma dintre anii cât trebuie să rămână secrete datele (X) și anii necesari migrării IT (Y) cu anii rămași până la apariția unui calculator cuantic relevant (Z). Dacă X + Y &gt; Z, organizația trebuie să înceapă migrarea imediat.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">Este Bitcoin în pericol din cauza calculatoarelor cuantice?</div>
+              <div class="faq-answer">SHA-256 este sigur, dar adresele cu cheia publică expusă permanent on-chain (estimativ 1,6–2 milioane BTC în adrese vechi P2PK și unele scheme Taproot) ar fi vulnerabile în fața unui CRQC prin algoritmul lui Shor. Propunerea BIP-360 (P2MR) și planul Ethereum pentru semnături hash/STARK pregătesc tranziția.</div>
+            </div>
+          <div class="faq-block">
+              <div class="faq-question">De ce este atacul de phishing cu AI din 2027 mai urgent pentru un elev decât un calculator cuantic?</div>
+              <div class="faq-answer">Pentru că browserele și aplicațiile moderne se actualizează automat la PQC, în timp ce atacurile de phishing AI, vishing (clone vocale) și furtul de parole/cookie-uri îți pot compromite conturile chiar azi. Studiază ambele: înțelege matematic viitorul cuantic, dar apără-ți activ conturile în prezent cu Passkeys, 2FA și atenție.</div>
+            </div>
+        </section>
+
+        <!-- Glossary Terms Explained in This Guide -->
+        
+
+        <!-- Related Articles + Back to Blog Index Link -->
+        <section style="border-top:1px solid #1e293b;padding-top:1.75rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;color:#fff;">Citește și alte ghiduri TIC</h2>
+            <a href="https://www.arkyedu.com/blog/" class="card-link">← Înapoi la Indexul Blogului</a>
+          </div>
+          <div class="links-grid">
+            <a href="/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/" class="link-card">
+                  <div class="link-card-title">Siguranța pe TikTok, Roblox &amp; Discord →</div>
+                  <div class="link-card-desc">Ghid practic pentru elevi și părinți (2025–2026): cum recunoști capcanele Free Robux, linkurile false pe WhatsApp, parolele sigure, activarea 2FA și numărul 119 pentru cyberbullying.</div>
+                </a>
+            <a href="/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/" class="link-card">
+                  <div class="link-card-title">Deepfake &amp; Voice Cloning (2026) →</div>
+                  <div class="link-card-desc">Ghid complet anti-deepfake pentru elevi, părinți și profesori: cum funcționează clonele vocale AI, top 7 artefacte vizuale, metoda C.R.I.F. și protecție legală GDPR.</div>
+                </a>
+            <a href="/blog/cum-functioneaza-internetul-ip-dns-tcp-udp-ping-wifi-router/" class="link-card">
+                  <div class="link-card-title">Internet: IP, DNS, TCP/UDP &amp; Wi-Fi →</div>
+                  <div class="link-card-desc">Ghid complet de rețelistică pentru elevi și părinți: călătoria unui pachet web, IPv4 vs IPv6, DNS, diferența TCP vs UDP la gaming, benzi Wi-Fi 2.4/5/6 GHz și comenzi ping/tracert.</div>
+                </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border: none;">
+        <div>© 2026 ArkyEdu — Educație TIC & Coding 100% Gratuită.</div>
+        <div><a href="https://www.arkyedu.com/" style="color: var(--accent);">Acasă</a> • <a href="https://www.arkyedu.com/blog/" style="color: var(--accent);">Blog & Ghiduri TIC</a> • <a href="https://www.arkyedu.com/glosar/" style="color: var(--accent);">Glosar TIC (44)</a> • <a href="https://www.arkyedu.com/despre/" style="color: var(--accent);">Despre</a></div>
+      </div>
+    </div>
+  
+    <div data-arky-report-bar="1" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.85rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <a href="https://www.arkyedu.com/despre/" style="color:#5eead4;font-weight:700;text-decoration:none;">❤️ Powered by Gigi Bardan</a>
+        <span style="color:#475569;">·</span>
+        <span style="color:#94a3b8;">Ai observat o eroare sau o problemă pe această pagină?</span>
+      </div>
+      <a href="https://www.arkyedu.com/?report=1" onclick="this.href='/?report=1&from='+encodeURIComponent(window.location.href)+'&ctx='+encodeURIComponent(document.title);" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;border-radius:0.65rem;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;text-decoration:none;">
+        &#9873; Raportează o problemă
+      </a>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      var btn = document.getElementById('copy-share-btn');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function() {
+        var u = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(u).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✓ Link copiat!';
+          setTimeout(function() { btn.textContent = orig; }, 2000);
+        }).catch(function() {});
+      });
+    })();
+  </script>
+</body>
+</html>

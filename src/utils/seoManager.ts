@@ -248,7 +248,54 @@ export async function updateDynamicSeo(
     canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
     hasPairedEnRoute = true;
   } else if (view === 'arcade') {
-    if (arcadeGame === 'bac_oji_predictor') {
+    if (arcadeGame === 'phish_shield_2027') {
+      title = isEn
+        ? 'PhishShield 2027: AI Phishing, Vishing & Deepfake Voice Game | ArkyEdu'
+        : 'PhishShield 2027: Joc Phishing AI, Vishing & Deepfake Voce | ArkyEdu';
+      description = isEn
+        ? 'Interactive 24-case SOC simulator: inspect SPF/DKIM email headers, decode masked URLs, spot AI voice cloning vishing calls, QRishing stickers, and real legitimate alerts.'
+        : 'Simulator interactiv cu 24 de scenarii inspirate de datele DNSC: emailuri AI, apeluri vishing cu voce clonată, SMS false, coduri QR și mesaje legitime. Antrenează-te gratuit!';
+      hreflangRoUrl = `${BASE_URL}/arcade/phishing-ai-2027/`;
+      hreflangEnUrl = `${BASE_URL}/arcade/phishing-ai-2027/en/`;
+      hreflangXDefaultUrl = hreflangRoUrl;
+      canonicalUrl = isEn ? hreflangEnUrl : hreflangRoUrl;
+      hasPairedEnRoute = true;
+      dynamicJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'VideoGame',
+            '@id': `${canonicalUrl}#game`,
+            name: isEn ? 'PhishShield 2027: AI Attacks, Vishing & Inbox' : 'PhishShield 2027: Atacuri AI, Vishing & Inbox',
+            alternateName: [
+              'Simulator phishing AI 2027',
+              'Detector vishing deepfake voce',
+              'Cum te protejezi de atacuri cibernetice',
+            ],
+            url: canonicalUrl,
+            description,
+            image: `${BASE_URL}/assets/og-phish-shield-2027.jpg`,
+            genre: ['Educational', 'Simulation', 'Cybersecurity', 'Strategy'],
+            playMode: 'SinglePlayer',
+            gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: ['ro', 'en'],
+            author: { '@type': 'Person', name: 'Gigi Bardan' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'RON' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? `${BASE_URL}/en/` : `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (41 Games)' : 'Arcade (41 Jocuri)', item: isEn ? `${BASE_URL}/arcade/en/` : `${BASE_URL}/arcade/` },
+              { '@type': 'ListItem', position: 3, name: 'PhishShield 2027', item: canonicalUrl },
+            ],
+          },
+        ],
+      };
+    } else if (arcadeGame === 'bac_oji_predictor') {
       title = isEn
         ? 'OJI / BAC 2027: C++ & Pseudocode Predictor — 30 Solved Exam Items | ArkyEdu'
         : 'OJI / BAC Info 2027: Predictor C++ & Pseudocod — Grile & Subiecte | ArkyEdu';
@@ -1523,6 +1570,8 @@ export async function updateDynamicSeo(
       ? `${BASE_URL}/assets/og-real-or-ai-duel.jpg`
       : view === 'duel' && duelMode === 'what_is_millionaire_duel'
       ? `${BASE_URL}/assets/og-what-is-millionaire-duel.jpg`
+      : view === 'arcade' && arcadeGame === 'phish_shield_2027'
+      ? `${BASE_URL}/assets/og-phish-shield-2027.jpg`
       : view === 'arcade' && arcadeGame === 'bac_oji_predictor'
       ? `${BASE_URL}/assets/og-bac-oji-2027-predictor.jpg`
       : view === 'arcade' && arcadeGame === 'real_or_ai'
