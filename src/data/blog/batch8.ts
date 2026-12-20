@@ -599,7 +599,7 @@ print(f"Original: {msg} -> Encrypted (+3): {secret}")`,
         },
         {
           label: 'Scratch 3.0 Basics: Bridging Blocks to Code',
-          url: '/blog/en/scratch-3-beginners-coordinates-loops-first-game/',
+          url: '/blog/en/scratch-3-beginners-coordinates-loops-variables-first-game/',
           description: 'Review loops and variables visually before jumping into Python.'
         }
       ]
@@ -704,7 +704,7 @@ print(f"Original: {msg} -> Encrypted (+3): {secret}")`,
       internalLinks: [
         {
           label: 'Securitate Web, Browser & Phishing (Clasa V)',
-          url: '/cursuri/internet2/',
+          url: '/cursuri/internet-siguranta/',
           missionId: 'internet2',
           description: 'Lecție interactivă despre HTTPS, parole și pericole web.'
         },

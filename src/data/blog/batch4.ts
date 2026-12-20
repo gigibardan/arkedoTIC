@@ -158,7 +158,7 @@ export const BLOG_BATCH_4: BlogArticle[] = [
         },
         {
           label: 'Glosar TIC: LLM & Halucinații AI',
-          url: '/glosar/llm-and-ai-hallucinations/',
+          url: '/glosar/inteligenta-artificiala-llm-halucinatii/',
           targetView: 'glossary',
           description: 'Explicație clară pe înțelesul elevilor despre cum funcționează modelele lingvistice și de ce inventează fapte.'
         }
@@ -313,7 +313,7 @@ export const BLOG_BATCH_4: BlogArticle[] = [
         },
         {
           label: 'ICT Glossary: LLMs & Hallucinations',
-          url: '/glosar/llm-and-ai-hallucinations/',
+          url: '/glosar/en/llm-and-ai-hallucinations/',
           targetView: 'glossary',
           description: 'Clear student definition of how language models work and why they hallucinate.'
         }
@@ -750,7 +750,7 @@ int lowerBoundIdx(int a[], int n, int x) {
         },
         {
           label: 'Grade 8 Arrays & Binary Search Worksheet',
-          url: '/fise/en/grade-8-cpp-high-school-entrance-arrays-sorting-binary-search/',
+          url: '/fise/en/grade-8-cpp-high-school-prep-arrays-sorting-binary-search-exam/',
           targetView: 'fise',
           description: 'Full 100-point rubric exam sheet with instant launch into C++ Visual Trace.'
         },
@@ -916,7 +916,7 @@ bool bitK = (n >> k) & 1;`,
         },
         {
           label: 'Glosar TIC: Bit & Byte',
-          url: '/glosar/bit-and-byte/',
+          url: '/glosar/bit-si-byte-octet/',
           targetView: 'glossary',
           description: 'Definiție rapidă, tabel de conversii și capcane de evitat la teste.'
         },

@@ -497,7 +497,7 @@ requestAnimationFrame(updatePhysics);`,
         },
         {
           label: 'Misiunea Scratch 3.0 & Primul Joc (Clasele V–VI)',
-          url: '/cursuri/scratch-algoritmi/',
+          url: '/cursuri/scratch/',
           missionId: 'g6_scratch1',
           description: 'Bazele coordonatelor X/Y, buclelor și detecției coliziunilor în Scratch.'
         },
@@ -652,7 +652,7 @@ requestAnimationFrame(updatePhysics);`,
         },
         {
           label: 'Scratch 3.0 & Decision Structures Mission (Grade 6)',
-          url: '/cursuri/scratch-algoritmi/',
+          url: '/cursuri/algoritmi-bucle-scratch-1/',
           missionId: 'g6_scratch1',
           description: 'Master X/Y coordinates, loops, and collision checks visually.'
         },

@@ -349,13 +349,16 @@ export async function updateStudentArcadeScore(
   const current = getActiveStudent();
   if (!current) return;
 
-  const currentBest = current.arcadeScores?.[gameKey] || 0;
-  if (newScore <= currentBest) return;
+  if (!Number.isFinite(newScore) || newScore <= 0) return;
+  const cleanScore = Math.round(newScore);
+
+  const currentBest = Number.isFinite(current.arcadeScores?.[gameKey]) ? (current.arcadeScores?.[gameKey] || 0) : 0;
+  if (cleanScore <= currentBest) return;
 
   const updatedArcade: ArcadeScores = {
     ...DEFAULT_ARCADE_SCORES,
     ...current.arcadeScores,
-    [gameKey]: newScore
+    [gameKey]: cleanScore
   };
   updatedArcade.totalArcade = computeTotalArcade(updatedArcade);
 
@@ -386,7 +389,7 @@ export async function updateStudentArcadeScore(
 
       try {
         await updateDoc(doc(db, STUDENTS_COLLECTION, studentId), {
-          [`arcadeScores.${gameKey}`]: newScore,
+          [`arcadeScores.${gameKey}`]: cleanScore,
           'arcadeScores.totalArcade': updatedArcade.totalArcade,
           totalXP,
           lastActiveAt: new Date().toISOString()
@@ -394,10 +397,10 @@ export async function updateStudentArcadeScore(
 
         const recordsCache = getInMemoryRecordsCache();
         const currentGlobalRecord = recordsCache?.[gameKey]?.bestScore || 0;
-        if (newScore > currentGlobalRecord) {
+        if (cleanScore > currentGlobalRecord) {
           const newRecord: GameRecord = {
             gameKey,
-            bestScore: newScore,
+            bestScore: cleanScore,
             holderName: current.username,
             holderAvatar: current.avatar || '🎓'
           };
@@ -1764,7 +1767,8 @@ export async function recordStudentDuelResult(
     pointsEarned = pointsEarnedParam || 0;
   }
 
-  const cappedPoints = Math.min(1000, Math.max(0, pointsEarned));
+  const safePoints = Number.isFinite(pointsEarned) ? Math.round(pointsEarned) : 0;
+  const cappedPoints = Math.min(1000, Math.max(0, safePoints));
   const awardAmount = isWinner ? cappedPoints : Math.round(cappedPoints / 4);
 
   const prevStats = current.duelStats || {

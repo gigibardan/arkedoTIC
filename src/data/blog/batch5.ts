@@ -146,7 +146,7 @@ export const BLOG_BATCH_5: BlogArticle[] = [
         },
         {
           label: 'Glosar TIC: Inginerie de Prompturi',
-          url: '/glosar/prompt-engineering-rccl/',
+          url: '/glosar/inginerie-prompturi-metoda-rccl/',
           targetView: 'glossary',
           description: 'Definiție rapidă și exemplu practic pentru construirea prompturilor clare.'
         },

@@ -683,13 +683,13 @@ export const BLOG_BATCH_10: BlogArticle[] = [
       internalLinks: [
         {
           label: 'Sisteme de Operare, Structură Arborescentă & Extensii (Clasa V)',
-          url: '/cursuri/files/',
+          url: '/cursuri/fisiere-so/',
           missionId: 'files',
           description: 'Misiune interactivă despre căi de fișiere, foldere și extensii reale.'
         },
         {
           label: 'Apărare Anti-Malware & Securitate (Clasa VI)',
-          url: '/cursuri/g6_malware/',
+          url: '/cursuri/malware-securitate/',
           missionId: 'g6_malware',
           description: 'Recunoaște troienii, ransomware-ul și ingineriile sociale.'
         },

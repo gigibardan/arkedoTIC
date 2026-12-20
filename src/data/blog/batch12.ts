@@ -271,7 +271,7 @@ HAVING COUNT(g.grade_id) >= 1;`,
         },
         {
           label: 'Grade 8 Excel & Error Fixing Worksheet',
-          url: '/fise/grade-8-excel-formulas-sum-average-if-countif-absolute-errors-worksheet/',
+          url: '/fise/en/grade-8-excel-formulas-sum-average-if-countif-absolute-errors-worksheet/',
           description: 'Printable 100-point rubric exam on spreadsheet logic.'
         },
         {
@@ -762,7 +762,7 @@ Create a Grade [6] ICT quiz on [Cybersecurity & Phishing] with 4 multiple-choice
         },
         {
           label: 'Hardware & Storage Units Worksheet',
-          url: '/fise/grade-5-hardware-ram-rom-storage-units-worksheet/',
+          url: '/fise/en/grade-5-hardware-ram-rom-storage-units-worksheet/',
           description: 'Practice hardware knowledge with a 100-point rubric quiz.'
         }
       ]

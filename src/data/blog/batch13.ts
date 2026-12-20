@@ -215,7 +215,7 @@ export const BLOG_BATCH_13: BlogArticle[] = [
         },
         {
           label: 'Grade 7 Word, Audio & Cloud Practical Sheet',
-          url: '/fise/grade-7-practical-sheet-word-typography-wavepad-audio-gis-maps/',
+          url: '/fise/en/grade-7-practical-sheet-word-typography-wavepad-audio-gis-maps/',
           description: 'Printable worksheet and 100-point rubric.'
         },
         {
@@ -441,7 +441,7 @@ export const BLOG_BATCH_13: BlogArticle[] = [
         },
         {
           label: 'Grade 6 Cybersecurity & Phishing Exam',
-          url: '/fise/grade-6-cybersecurity-phishing-2fa-email-bcc-exam/',
+          url: '/fise/en/grade-6-cybersecurity-phishing-2fa-email-bcc-exam/',
           description: 'Test your ability to spot scam links and protect accounts.'
         },
         {

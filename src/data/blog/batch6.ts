@@ -398,7 +398,7 @@ int main() {
         },
         {
           label: 'Grade 8 Arrays & Sorting Mock Exam',
-          url: '/fise/en/grade-8-cpp-high-school-prep-arrays-sorting-binary-search/',
+          url: '/fise/en/grade-8-cpp-high-school-prep-arrays-sorting-binary-search-exam/',
           targetView: 'fise',
           description: '100-point rubric sheet with step-by-step solutions.'
         },
@@ -559,7 +559,7 @@ nslookup www.arkyedu.com`,
         },
         {
           label: 'Glosar: Adresă IP, DNS & HTTP vs. HTTPS',
-          url: '/glosar/adresa-ip-si-dns/',
+          url: '/glosar/adresa-ip-si-server-dns/',
           targetView: 'glossary',
           description: 'Definiții scurte, comparații și exemple practice.'
         }
@@ -705,7 +705,7 @@ nslookup www.arkyedu.com`,
         },
         {
           label: 'Glossary: IP Address, DNS & HTTP vs. HTTPS',
-          url: '/glosar/en/ip-address-and-dns/',
+          url: '/glosar/en/ip-address-dns/',
           targetView: 'glossary',
           description: 'Concise definitions and real-world examples.'
         }
@@ -851,7 +851,7 @@ nslookup www.arkyedu.com`,
         },
         {
           label: 'Glosar: Referințe Relative vs. Absolute ($A$1)',
-          url: '/glosar/referinte-relative-absolute-excel/',
+          url: '/glosar/celula-domeniu-referinta-absoluta-excel/',
           targetView: 'glossary',
           description: 'Explicație rapidă și capcane frecvente la test.'
         }

@@ -492,7 +492,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Report impersonation attempts to local law enforcement / CERT.',
     ],
     relatedLinkRo: { label: 'Ghid Deepfake & Voice Cloning', href: '/blog/deepfake-ai-voice-cloning-detectare-stiri-false-2026/' },
-    relatedLinkEn: { label: 'Guide: Deepfake & Voice Cloning', href: '/blog/en/deepfake-ai-voice-cloning-detection-fake-news-2026/' },
+    relatedLinkEn: { label: 'Guide: Deepfake & Voice Cloning', href: '/blog/en/deepfake-ai-voice-cloning-detection-guide-2026/' },
   },
 
   // ===================== 4. SMISHING — COURIER .TOP =====================
@@ -596,7 +596,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Never submit card details via unsolicited SMS links.',
     ],
     relatedLinkRo: { label: 'Ghid Passkeys, Parole & Scam SMS', href: '/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/' },
-    relatedLinkEn: { label: 'Guide: Passkeys, Passwords & Scams', href: '/blog/en/passkeys-fido2-password-manager-discord-steam-scam-backup-321/' },
+    relatedLinkEn: { label: 'Guide: Passkeys, Passwords & Scams', href: '/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/' },
   },
 
   // ===================== 5. LEGITIMATE — REAL SCHOOL NEWSLETTER =====================
@@ -796,7 +796,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Call contacts directly if messages went out from your account.',
     ],
     relatedLinkRo: { label: 'Ghid Recuperare Cont Spart WhatsApp / TikTok', href: '/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/' },
-    relatedLinkEn: { label: 'Emergency Recovery: Hacked WhatsApp/TikTok', href: '/blog/en/hacked-whatsapp-instagram-tiktok-emergency-recovery-gdpr-guide/' },
+    relatedLinkEn: { label: 'Emergency Recovery: Hacked WhatsApp/TikTok', href: '/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/' },
   },
 
   // ===================== 7. QRISHING — PARKING / SCHOOL NOTICE =====================
@@ -901,7 +901,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Alert the venue or city staff to remove tampered QR stickers.',
     ],
     relatedLinkRo: { label: 'Ghid Siguranță HTTPS, VPN & Intimitate', href: '/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/' },
-    relatedLinkEn: { label: 'Guide: HTTPS, VPN & Online Privacy', href: '/blog/en/vpn-https-cookies-digital-footprint-online-privacy-students/' },
+    relatedLinkEn: { label: 'Guide: HTTPS, VPN & Online Privacy', href: '/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/' },
   },
 
   // ===================== 8. SOCIAL / DISCORD — STEAM LOOKALIKE =====================
@@ -1005,7 +1005,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Keep Steam Guard Mobile Authenticator active.',
     ],
     relatedLinkRo: { label: 'Siguranță pe Roblox, Discord & TikTok', href: '/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/' },
-    relatedLinkEn: { label: 'Kids Safety: Roblox, Discord & TikTok', href: '/blog/en/online-safety-kids-tiktok-roblox-discord-phishing-2fa/' },
+    relatedLinkEn: { label: 'Kids Safety: Roblox, Discord & TikTok', href: '/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/' },
   },
 
   // ===================== 9. EMAIL AI — ANRE ENERGY SCAM =====================
@@ -1217,7 +1217,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Warn colleagues when someone impersonates leadership.',
     ],
     relatedLinkRo: { label: 'Ghidul Prof. TIC & Securitate Școlară', href: '/blog/ghid-profesor-tic-catalog-digital-olimpiada-gimnaziu/' },
-    relatedLinkEn: { label: 'CS Teacher Digital Safety Guide', href: '/blog/en/cs-teacher-guide-digital-gradebook-olympiad-middle-school/' },
+    relatedLinkEn: { label: 'CS Teacher Digital Safety Guide', href: '/blog/en/ict-teacher-playbook-digital-gradebook-olympiad-prep-guide/' },
   },
 
   // ===================== 11. LEGITIMATE — REAL COURIER TRACKING =====================
@@ -1303,7 +1303,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Keep locker pickup PINs private until collection.',
     ],
     relatedLinkRo: { label: 'Ghid Passkeys & Securitate Conturi', href: '/blog/passkeys-fido2-manager-parole-scam-discord-steam-backup-321/' },
-    relatedLinkEn: { label: 'Guide: Passkeys & Account Defense', href: '/blog/en/passkeys-fido2-password-manager-discord-steam-scam-backup-321/' },
+    relatedLinkEn: { label: 'Guide: Passkeys & Account Defense', href: '/blog/en/passkeys-fido2-password-managers-discord-steam-scams-backup-321/' },
   },
 
   // ===================== 12. EMAIL AI — GITHUB / MICROSOFT OAUTH PHISH =====================
@@ -1408,7 +1408,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Notify your school IT coordinator promptly.',
     ],
     relatedLinkRo: { label: 'Ghid Google Drive, Permisiuni & Securitate', href: '/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/' },
-    relatedLinkEn: { label: 'Guide: Google Workspace Permissions', href: '/blog/en/google-drive-docs-sheets-forms-student-teacher-collaboration-guide/' },
+    relatedLinkEn: { label: 'Guide: Google Workspace Permissions', href: '/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/' },
   },
 
   // ===================== 13. VISHING AI — REAL BANK CALLBACK CHECK (LEGIT) =====================
@@ -1700,7 +1700,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Adopt Passkeys/FIDO2 wherever supported — they cryptographically defeat fake login pages.',
     ],
     relatedLinkRo: { label: 'Ghid Git & GitHub de la zero pentru elevi', href: '/blog/git-github-de-la-zero-elevi-repository-commit-portofoliu-github-pages/' },
-    relatedLinkEn: { label: 'Guide: Git & GitHub for Students', href: '/blog/en/git-github-from-scratch-students-repository-commit-pages-guide/' },
+    relatedLinkEn: { label: 'Guide: Git & GitHub for Students', href: '/blog/en/git-github-for-students-commits-branches-github-pages-guide/' },
   },
 
   // ===================== 16. SMISHING — BANK CARD BLOCKED =====================
@@ -1798,7 +1798,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Never type your card PIN into any web browser form.',
     ],
     relatedLinkRo: { label: 'Ghid Recuperare & Protecție Date GDPR', href: '/blog/cont-spart-whatsapp-instagram-tiktok-recuperare-urgenta-protectie-date-gdpr/' },
-    relatedLinkEn: { label: 'Guide: Account Recovery & Data Safety', href: '/blog/en/hacked-whatsapp-instagram-tiktok-emergency-recovery-gdpr-guide/' },
+    relatedLinkEn: { label: 'Guide: Account Recovery & Data Safety', href: '/blog/en/hacked-whatsapp-instagram-tiktok-recovery-emergency-privacy-guide/' },
   },
 
   // ===================== 17. VISHING AI — POLICE / CYBERCRIME IMPERSONATION =====================
@@ -1909,7 +1909,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Never send ID photos via chat apps to unverified callers.',
     ],
     relatedLinkRo: { label: 'Ghid Real sau AI: Semnele Deepfake 2026–2027', href: '/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/' },
-    relatedLinkEn: { label: 'Guide: Real or AI Detection & EU AI Act', href: '/blog/en/real-or-ai-deepfake-detection-c2pa-synthid-eu-ai-act-2026/' },
+    relatedLinkEn: { label: 'Guide: Real or AI Detection & EU AI Act', href: '/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/' },
   },
 
   // ===================== 18. QRISHING — RESTAURANT WIFI / MENU FAKE =====================
@@ -1997,7 +1997,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Keep checking physically for tampered overlay stickers.',
     ],
     relatedLinkRo: { label: 'Ghid Intimitate & Amprentă Digitală', href: '/blog/vpn-https-cookies-amprenta-digitala-intimitate-online-elevi/' },
-    relatedLinkEn: { label: 'Guide: Digital Footprint & Privacy', href: '/blog/en/vpn-https-cookies-digital-footprint-online-privacy-students/' },
+    relatedLinkEn: { label: 'Guide: Digital Footprint & Privacy', href: '/blog/en/vpn-https-cookies-digital-footprint-student-privacy-guide/' },
   },
 
   // ===================== 19. SOCIAL — FAKE AI JOB / INTERNSHIP FOR STUDENTS =====================
@@ -2094,7 +2094,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Keep screenshots and report the incident to authorities.',
     ],
     relatedLinkRo: { label: 'Ghid Cariere Reale în AI & Agenți', href: '/blog/competente-digitale-agenti-ai-rag-cariere-viitor-elevi-2026/' },
-    relatedLinkEn: { label: 'Real Careers in AI & Digital Skills', href: '/blog/en/digital-skills-ai-agents-rag-future-careers-students-2026/' },
+    relatedLinkEn: { label: 'Real Careers in AI & Digital Skills', href: '/blog/en/digital-skills-ai-agents-rag-future-tech-careers-students-2026/' },
   },
 
   // ===================== 20. VISHING AI — TECH SUPPORT POPUP CALL =====================
@@ -2203,7 +2203,7 @@ export const PHISH_CASES: PhishCase[] = [
       'If you ran any command, run an offline antivirus scan right away.',
     ],
     relatedLinkRo: { label: 'Ghid Windows Optimizare & Curățare Sigură', href: '/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/' },
-    relatedLinkEn: { label: 'Guide: Safe Windows Cleanup & Task Manager', href: '/blog/en/slow-laptop-pc-windows-optimization-task-manager-ssd-safe-cleanup/' },
+    relatedLinkEn: { label: 'Guide: Safe Windows Cleanup & Task Manager', href: '/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/' },
   },
 
   // ===================== 21. VISHING AI — SCHOOL / PARENT CALL =====================
@@ -2310,7 +2310,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Always verify trip/school fees directly with the teacher.',
     ],
     relatedLinkRo: { label: 'Ghid Control Parental & Protecție Copii', href: '/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/' },
-    relatedLinkEn: { label: 'Parental Controls & Child Safety Guide', href: '/blog/en/parental-controls-family-link-healthy-screen-time-kids-guide/' },
+    relatedLinkEn: { label: 'Parental Controls & Child Safety Guide', href: '/blog/en/parental-controls-family-link-healthy-screen-time-guide/' },
   },
 
   // ===================== 22. SMISHING — FAKE RO-ALERT / WEATHER APP .APK =====================
@@ -2400,7 +2400,7 @@ export const PHISH_CASES: PhishCase[] = [
       'If installed, reboot into Safe Mode and remove the app immediately.',
     ],
     relatedLinkRo: { label: 'Ghid Securitate Telefon & 2FA', href: '/blog/siguranta-copii-tiktok-roblox-discord-phishing-2fa/' },
-    relatedLinkEn: { label: 'Guide: Mobile Security & 2FA', href: '/blog/en/online-safety-kids-tiktok-roblox-discord-phishing-2fa/' },
+    relatedLinkEn: { label: 'Guide: Mobile Security & 2FA', href: '/blog/en/kids-online-safety-tiktok-roblox-discord-phishing/' },
   },
 
   // ===================== 23. LEGITIMATE — REAL TEACHER HOMEWORK FEEDBACK =====================
@@ -2473,7 +2473,7 @@ export const PHISH_CASES: PhishCase[] = [
       'Keep submitting work strictly through official school portals.',
     ],
     relatedLinkRo: { label: 'Ghid HTML5 & Primul Site Web', href: '/blog/primul-site-web-clasa-8-html5-https-google-sites/' },
-    relatedLinkEn: { label: 'Guide: Build Your First HTML5 Website', href: '/blog/en/first-website-grade-8-html5-https-google-sites/' },
+    relatedLinkEn: { label: 'Guide: Build Your First HTML5 Website', href: '/blog/en/first-school-website-grade-8-html5-https-google-sites/' },
   },
 
   // ===================== 24. EMAIL AI — AI ASSISTANT / PASSKEY PHISH =====================
@@ -2576,6 +2576,6 @@ export const PHISH_CASES: PhishCase[] = [
       'Sign out of active sessions and rotate passwords if a rogue extension was installed.',
     ],
     relatedLinkRo: { label: 'Ghid Prompt Engineering pentru Elevi (ChatGPT & Gemini)', href: '/blog/prompt-engineering-avansat-elevi-profesor-chatgpt-gemini-exemple-teme/' },
-    relatedLinkEn: { label: 'Prompt Engineering Guide for Students', href: '/blog/en/advanced-prompt-engineering-students-teachers-chatgpt-gemini-examples/' },
+    relatedLinkEn: { label: 'Prompt Engineering Guide for Students', href: '/blog/en/prompt-engineering-for-students-few-shot-study-prompts-guide/' },
   },
 ];

@@ -53,8 +53,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     icon: '💰',
     nameRo: 'Milionarul TIC: Ce este X?',
     nameEn: 'Tech Millionaire: What Is X?',
-    teacherNameRo: 'Milionarul TIC: Ce este X? (Quiz TV 45 Întrebări)',
-    teacherNameEn: 'Tech Millionaire: What Is X? (45-Q TV Quiz)',
+    teacherNameRo: 'Milionarul TIC: Ce este X? (Quiz TV 63 Întrebări)',
+    teacherNameEn: 'Tech Millionaire: What Is X? (63-Q TV Quiz)',
     badgeRo: 'NOU 🔥',
     badgeEn: 'NEW 🔥',
     category: 'logic',
@@ -313,7 +313,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'Roblox',
     category: 'agility',
     xpCap: 1000,
-    normalizeXP: (raw) => (raw > 1000 ? Math.round(raw / 5) : raw),
+    normalizeXP: (raw) => Math.min(1000, Math.max(0, Math.round(raw / 5))),
   },
   {
     scoreKey: 'voxel_architect',
@@ -370,7 +370,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'agility',
     unitLabel: 'WPM',
     xpCap: 2500,
-    normalizeXP: (raw) => (raw <= 250 ? raw * 25 : raw),
+    normalizeXP: (raw) => Math.min(2500, Math.max(0, Math.round(raw * 25))),
     suspiciousThreshold: 250,
   },
   {
@@ -411,7 +411,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: '2048 Bitwise Edition',
     category: 'logic',
     xpCap: 2500,
-    normalizeXP: (raw) => (raw > 2500 ? Math.round(raw / 10) : raw),
+    normalizeXP: (raw) => Math.min(2500, Math.max(0, Math.round(raw / 10))),
     suspiciousThreshold: 200000,
   },
   {
@@ -637,10 +637,11 @@ export function createDefaultArcadeScores(): ArcadeScores {
 export function computeNormalizedArcadeXP(scores: Partial<ArcadeScores>): number {
   let total = 0;
   for (const game of ARCADE_REGISTRY) {
-    const raw = Number((scores as Record<string, unknown>)[game.scoreKey] || 0);
-    if (raw <= 0) continue;
+    const raw = Number((scores as Record<string, unknown>)[game.scoreKey] ?? 0);
+    if (!Number.isFinite(raw) || raw <= 0) continue;
     const normalized = game.normalizeXP ? game.normalizeXP(raw) : raw;
-    total += Math.min(game.xpCap, Math.max(0, normalized));
+    if (!Number.isFinite(normalized) || normalized <= 0) continue;
+    total += Math.round(Math.min(game.xpCap, Math.max(0, normalized)));
   }
   return total;
 }

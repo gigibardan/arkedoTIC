@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { forceScrollToTop } from '../../utils/scrollHelper';
-import { getActiveStudent } from '../../lib/studentAuthService';
+import { getActiveStudent, updateStudentArcadeScore } from '../../lib/studentAuthService';
 
 interface CyberPacmanGameProps {
   onBack: () => void;
@@ -611,6 +611,13 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
           if (eatenBitsRef.current >= totalBitsRef.current) {
             setVictory(true);
             playVictoryJingle();
+            const victoryScore = score;
+            const nextBest = Math.max(highScore, victoryScore);
+            if (nextBest > highScore) setHighScore(nextBest);
+            try {
+              localStorage.setItem('arkyedu_highscore_cyber_pacman', String(nextBest));
+            } catch {}
+            updateStudentArcadeScore('cyber_pacman', nextBest);
             if (onAwardXP) {
               onAwardXP(500, lang === 'en' ? 'Cyber Pac-Man Board Cleared!' : 'Placă de Bază Curățată în Cyber Pac-Man!');
             }
@@ -774,10 +781,13 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
               if (newLives <= 0) {
                 setGameOver(true);
                 // Save highscore
+                const finalScore = score;
+                const nextBest = Math.max(highScore, finalScore);
+                if (nextBest > highScore) setHighScore(nextBest);
                 try {
-                  const finalScore = score;
-                  localStorage.setItem('arkyedu_highscore_cyber_pacman', String(Math.max(highScore, finalScore)));
+                  localStorage.setItem('arkyedu_highscore_cyber_pacman', String(nextBest));
                 } catch {}
+                updateStudentArcadeScore('cyber_pacman', nextBest);
               } else {
                 // Reset positions only
                 p.x = 10;
