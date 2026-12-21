@@ -22,6 +22,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 import { useArky } from '../../context/ArkyContext';
 import {
   findWorksheetBySlug,
@@ -354,11 +355,11 @@ export const WorksheetsHub: React.FC<WorksheetsHubProps> = ({
           </div>
 
           <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white font-heading leading-tight">
-            {loc.title}
+            {renderInlineText(loc.title)}
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/75 border border-slate-800 rounded-xl p-3.5">
-            {loc.directAnswerSummary}
+            {renderInlineText(loc.directAnswerSummary)}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -367,7 +368,7 @@ export const WorksheetsHub: React.FC<WorksheetsHubProps> = ({
                 <GraduationCap className="w-4 h-4 shrink-0" />
                 <span>{isEn ? 'Learning Objectives & Theory Snapshot' : 'Obiective & Sinteză Rapidă de Teorie'}</span>
               </div>
-              <p className="text-slate-300 leading-relaxed">{loc.theorySnapshot}</p>
+              <p className="text-slate-300 leading-relaxed">{renderInlineText(loc.theorySnapshot)}</p>
             </div>
 
             <div className="rounded-xl bg-slate-900/60 border border-slate-800 p-3.5 space-y-1.5">
@@ -500,7 +501,7 @@ export const WorksheetsHub: React.FC<WorksheetsHubProps> = ({
                 </div>
 
                 <h2 className="text-sm sm:text-base font-bold text-white print:text-black leading-snug">
-                  {prompt}
+                  {renderInlineText(prompt)}
                 </h2>
 
                 {q.codeSnippet && (
@@ -544,7 +545,7 @@ export const WorksheetsHub: React.FC<WorksheetsHubProps> = ({
                           <span className="font-mono font-bold text-teal-400 print:text-black shrink-0">
                             {letter})
                           </span>
-                          <span className="leading-snug">{opt}</span>
+                          <span className="leading-snug">{renderInlineText(opt)}</span>
                         </button>
                       );
                     })}
@@ -587,7 +588,7 @@ export const WorksheetsHub: React.FC<WorksheetsHubProps> = ({
                           } — `
                         : `${String(q.correctAnswer)} — `}
                     </span>
-                    <span>{solutionStep}</span>
+                    <span>{renderInlineText(solutionStep)}</span>
                   </div>
                 )}
               </article>

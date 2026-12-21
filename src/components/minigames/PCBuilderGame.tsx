@@ -257,8 +257,26 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
   const conveyorItems = currentLevel.requiredComponents.filter((id) => !placedSlots[id]);
   const isAllPlaced = conveyorItems.length === 0;
 
+  const isMountedRef = useRef<boolean>(true);
+  const shortCircuitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (shortCircuitTimerRef.current !== null) {
+        window.clearTimeout(shortCircuitTimerRef.current);
+        shortCircuitTimerRef.current = null;
+      }
+    };
+  }, []);
+
   // Initialize level
   const initLevel = () => {
+    if (shortCircuitTimerRef.current !== null) {
+      window.clearTimeout(shortCircuitTimerRef.current);
+      shortCircuitTimerRef.current = null;
+    }
     setPlacedSlots({});
     setSelectedConveyorItem(null);
     setShowHint(false);
@@ -369,7 +387,7 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
       sounds.playWrong();
       setShortCircuitSlot(targetSlot);
 
-      const targetDesc = ALL_COMPONENTS[targetSlot].nameRo;
+      const targetDesc = lang === 'en' ? ALL_COMPONENTS[targetSlot].nameEn : ALL_COMPONENTS[targetSlot].nameRo;
       const wrongMsg =
         lang === 'en'
           ? `⚡ SHORT CIRCUIT! Cannot install ${component.nameEn} into ${targetDesc} slot! Component bounced back!`
@@ -378,7 +396,11 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
       setShortCircuitMsg(wrongMsg);
 
       // Auto clear short circuit animation after 1.8s
-      setTimeout(() => {
+      if (shortCircuitTimerRef.current !== null) {
+        window.clearTimeout(shortCircuitTimerRef.current);
+      }
+      shortCircuitTimerRef.current = window.setTimeout(() => {
+        shortCircuitTimerRef.current = null;
         setShortCircuitSlot(null);
         setShortCircuitMsg(null);
       }, 1800);
@@ -406,10 +428,12 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
 
     for (let i = 0; i < steps.length; i++) {
       await new Promise((resolve) => setTimeout(resolve, 550));
+      if (!isMountedRef.current) return;
       setBootLog((prev) => [...prev, steps[i]]);
       sounds.playClick();
     }
 
+    if (!isMountedRef.current) return;
     sounds.playVictory();
     setIsBootSuccess(true);
     setIsBooting(false);

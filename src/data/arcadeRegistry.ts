@@ -341,7 +341,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: 'Minecraft',
     badgeEn: 'Minecraft',
     category: 'logic',
-    xpCap: 2500,
+    xpCap: 1630,
+    suspiciousThreshold: 2200,
   },
   {
     scoreKey: 'cyber_dino',
@@ -383,7 +384,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameRo: 'Maestrul Mouse-ului v1',
     teacherNameEn: 'Mouse Reflex Master v1',
     category: 'agility',
-    xpCap: 1000,
+    xpCap: 1500,
+    suspiciousThreshold: 2500,
   },
   {
     scoreKey: 'mouse_v2',
@@ -397,7 +399,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: 'PRO',
     badgeEn: 'PRO',
     category: 'agility',
-    xpCap: 1200,
+    xpCap: 1500,
+    suspiciousThreshold: 2500,
   },
   {
     scoreKey: 'game2048',
@@ -441,6 +444,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Virus Sweeper (Mines)',
     category: 'cyber',
     xpCap: 1800,
+    suspiciousThreshold: 2200,
   },
   {
     scoreKey: 'file_drop',
@@ -453,6 +457,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'File-Drop (Tetris)',
     category: 'agility',
     xpCap: 1800,
+    suspiciousThreshold: 2600,
   },
   {
     scoreKey: 'byte_slider',
@@ -465,6 +470,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Byte Slider (1024 KB)',
     category: 'logic',
     xpCap: 1500,
+    suspiciousThreshold: 2000,
   },
   {
     scoreKey: 'rgb_pixel',
@@ -477,7 +483,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameRo: 'Pixeli RGB & Culori Ecran',
     teacherNameEn: 'RGB Pixel Synthesis',
     category: 'agility',
-    xpCap: 2000,
+    xpCap: 2450,
+    suspiciousThreshold: 2800,
   },
   {
     scoreKey: 'pcbuilder',
@@ -490,6 +497,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'PC Builder Pro',
     category: 'cyber',
     xpCap: 2500,
+    suspiciousThreshold: 9000,
   },
   {
     scoreKey: 'detective',
@@ -503,6 +511,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Cyber Detective',
     category: 'cyber',
     xpCap: 1500,
+    suspiciousThreshold: 2000,
   },
   {
     scoreKey: 'files',
@@ -515,6 +524,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Folder Tree Architect',
     category: 'agility',
     xpCap: 1200,
+    suspiciousThreshold: 2000,
   },
   {
     scoreKey: 'binary_factory',
@@ -526,7 +536,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameRo: 'Fabrica Binară (0 & 1)',
     teacherNameEn: 'Binary Factory (0/1)',
     category: 'logic',
-    xpCap: 1500,
+    xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'maze',
@@ -539,6 +550,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Cyber Algorithm Maze',
     category: 'logic',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'firewall',
@@ -565,6 +577,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'U4B',
     category: 'agility',
     xpCap: 2000,
+    suspiciousThreshold: 2800,
   },
   {
     scoreKey: 'hacker_defense',
@@ -607,6 +620,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'IoT',
     category: 'cyber',
     xpCap: 2000,
+    suspiciousThreshold: 2800,
   },
 ];
 

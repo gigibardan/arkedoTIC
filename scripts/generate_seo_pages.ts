@@ -1064,9 +1064,9 @@ ${commonStyles}
       ${theorySections.map(sec => `
         <h3>${sec.heading}</h3>
         <ul>
-          ${sec.points.map(p => `<li>${p}</li>`).join('')}
+          ${sec.points.map(p => `<li>${formatInlineCodeHtml(p)}</li>`).join('')}
         </ul>
-        ${sec.tips ? `<div class="pro-tip">💡 <strong>Sfat de la Profesor:</strong> ${sec.tips}</div>` : ''}
+        ${sec.tips ? `<div class="pro-tip">💡 <strong>Sfat de la Profesor:</strong> ${formatInlineCodeHtml(sec.tips)}</div>` : ''}
       `).join('')}
     </div>
 
@@ -2584,6 +2584,29 @@ function escapeHtmlText(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function stripInlineMarkdown(str: string): string {
+  return str
+    .replace(/`([^`\n]+)`/g, '$1')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1');
+}
+
+function formatInlineCodeHtml(str: string): string {
+  return escapeHtmlText(str)
+    .replace(
+      /`([^`\n]+)`/g,
+      '<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">$1</code>'
+    )
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function safeJsonLdStringify(obj: unknown, indent = 2): string {
+  return JSON.stringify(
+    obj,
+    (_key, value) => (typeof value === 'string' ? stripInlineMarkdown(value) : value),
+    indent
+  );
+}
+
 const MISSION_TO_COURSE_SLUG: Record<string, string> = {
   files: 'fisiere-so',
   internet1: 'internet-siguranta',
@@ -3251,7 +3274,7 @@ ${blogBaseStyles}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtmlText(c.metaTitle)}</title>
-  <meta name="description" content="${escapeHtmlText(c.metaDescription)}">
+  <meta name="description" content="${escapeHtmlText(stripInlineMarkdown(c.metaDescription))}">
   <meta name="keywords" content="${escapeHtmlText(c.keywords)}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="${canonicalUrl}">
@@ -3263,8 +3286,8 @@ ${blogBaseStyles}
   <meta property="article:published_time" content="${article.publishedAt}">
   <meta property="article:modified_time" content="${article.updatedAt}">
   <meta property="article:section" content="${escapeHtmlText(c.categoryLabel)}">
-  <meta property="og:title" content="${escapeHtmlText(c.metaTitle)}">
-  <meta property="og:description" content="${escapeHtmlText(c.metaDescription)}">
+  <meta property="og:title" content="${escapeHtmlText(stripInlineMarkdown(c.metaTitle))}">
+  <meta property="og:description" content="${escapeHtmlText(stripInlineMarkdown(c.metaDescription))}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:site_name" content="ArkyEdu TIC & Arcade">
   <meta property="og:locale" content="${isEn ? 'en_US' : 'ro_RO'}">
@@ -3274,8 +3297,8 @@ ${blogBaseStyles}
   <meta property="og:image:height" content="768">
   <meta property="og:image:alt" content="${escapeHtmlText(`${c.categoryLabel} — ${c.breadcrumbLabel}`)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtmlText(c.metaTitle)}">
-  <meta name="twitter:description" content="${escapeHtmlText(c.metaDescription)}">
+  <meta name="twitter:title" content="${escapeHtmlText(stripInlineMarkdown(c.metaTitle))}">
+  <meta name="twitter:description" content="${escapeHtmlText(stripInlineMarkdown(c.metaDescription))}">
   <meta name="twitter:image" content="${ogImageUrl}">
   <link rel="help" type="text/markdown" href="/llms.txt">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -3285,7 +3308,7 @@ ${blogBaseStyles}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${safeJsonLdStringify(jsonLd)}
   </script>
   <style>
 ${commonStyles}
@@ -3339,8 +3362,8 @@ ${blogBaseStyles}
           <time datetime="${article.updatedAt}">${isEn ? `Updated ${article.updatedAt}` : `Actualizat ${article.updatedAt}`}</time>
         </div>
 
-        <h1 class="article-h1" itemprop="headline">${escapeHtmlText(c.title)}</h1>
-        <p class="article-intro" itemprop="description">${escapeHtmlText(c.intro)}</p>
+        <h1 class="article-h1" itemprop="headline">${formatInlineCodeHtml(c.title)}</h1>
+        <p class="article-intro" itemprop="description">${formatInlineCodeHtml(c.intro)}</p>
         <figure class="article-hero-cover">
           <img src="${ogImageRel}" alt="${escapeHtmlText(`${c.categoryLabel} — ${c.breadcrumbLabel}`)}" width="1376" height="768" loading="eager" decoding="async">
         </figure>
@@ -3355,14 +3378,14 @@ ${blogBaseStyles}
         <!-- Answer-First TL;DR for Google Featured Snippets & AI Engines -->
         <section class="tldr-box" aria-labelledby="tldr-h">
           <div class="tldr-title" id="tldr-h">${escapeHtmlText(c.tldrTitle)}</div>
-          <p class="tldr-text">${escapeHtmlText(c.tldr)}</p>
+          <p class="tldr-text">${formatInlineCodeHtml(c.tldr)}</p>
         </section>
 
         <!-- Table of Contents -->
         <nav class="toc-box" aria-labelledby="toc-h">
           <div class="toc-title" id="toc-h">${isEn ? 'Table of Contents' : 'Cuprinsul articolului'}</div>
           <ol class="toc-list">
-            ${c.sections.map((s) => `<li><a href="#${s.id}">${escapeHtmlText(s.heading)}</a></li>`).join('\n            ')}
+            ${c.sections.map((s) => `<li><a href="#${s.id}">${formatInlineCodeHtml(s.heading)}</a></li>`).join('\n            ')}
             <li><a href="#checklist-h">${escapeHtmlText(c.checklistTitle)}</a></li>
             <li><a href="#labs-h">${escapeHtmlText(c.internalLinksTitle)}</a></li>
             <li><a href="#faq-h">${isEn ? 'Frequently Asked Questions (FAQ)' : 'Întrebări frecvente (FAQ)'}</a></li>
@@ -3374,16 +3397,16 @@ ${blogBaseStyles}
             .map(
               (sec) => `
           <section class="art-section" id="${sec.id}">
-            <h2>${escapeHtmlText(sec.heading)}</h2>
-            ${sec.paragraphs.map((p) => `<p>${escapeHtmlText(p)}</p>`).join('\n            ')}
+            <h2>${formatInlineCodeHtml(sec.heading)}</h2>
+            ${sec.paragraphs.map((p) => `<p>${formatInlineCodeHtml(p)}</p>`).join('\n            ')}
             ${
               sec.numberedSteps && sec.numberedSteps.length > 0
-                ? `<ol>${sec.numberedSteps.map((st) => `<li>${escapeHtmlText(st)}</li>`).join('')}</ol>`
+                ? `<ol>${sec.numberedSteps.map((st) => `<li>${formatInlineCodeHtml(st)}</li>`).join('')}</ol>`
                 : ''
             }
             ${
               sec.bulletPoints && sec.bulletPoints.length > 0
-                ? `<ul>${sec.bulletPoints.map((bp) => `<li>${escapeHtmlText(bp)}</li>`).join('')}</ul>`
+                ? `<ul>${sec.bulletPoints.map((bp) => `<li>${formatInlineCodeHtml(bp)}</li>`).join('')}</ul>`
                 : ''
             }
             ${
@@ -3391,7 +3414,7 @@ ${blogBaseStyles}
                 ? `<div class="code-box">
                     <div class="code-head">${escapeHtmlText(sec.codeBlock.title)}</div>
                     <pre><code>${escapeHtmlText(sec.codeBlock.code)}</code></pre>
-                    ${sec.codeBlock.caption ? `<div class="code-cap">${escapeHtmlText(sec.codeBlock.caption)}</div>` : ''}
+                    ${sec.codeBlock.caption ? `<div class="code-cap">${formatInlineCodeHtml(sec.codeBlock.caption)}</div>` : ''}
                   </div>`
                 : ''
             }
@@ -3399,10 +3422,10 @@ ${blogBaseStyles}
               sec.table
                 ? `<div class="table-wrap">
                     <table class="seo-tbl">
-                      ${sec.table.caption ? `<caption>${escapeHtmlText(sec.table.caption)}</caption>` : ''}
-                      <thead><tr>${sec.table.headers.map((h) => `<th>${escapeHtmlText(h)}</th>`).join('')}</tr></thead>
+                      ${sec.table.caption ? `<caption>${formatInlineCodeHtml(sec.table.caption)}</caption>` : ''}
+                      <thead><tr>${sec.table.headers.map((h) => `<th>${formatInlineCodeHtml(h)}</th>`).join('')}</tr></thead>
                       <tbody>${sec.table.rows
-                        .map((r) => `<tr>${r.map((cell) => `<td>${escapeHtmlText(cell)}</td>`).join('')}</tr>`)
+                        .map((r) => `<tr>${r.map((cell) => `<td>${formatInlineCodeHtml(cell)}</td>`).join('')}</tr>`)
                         .join('')}</tbody>
                     </table>
                   </div>`
@@ -3411,8 +3434,8 @@ ${blogBaseStyles}
             ${
               sec.callout
                 ? `<div class="${sec.callout.variant === 'warning' ? 'callout-warn' : 'callout-tip'}">
-                    <div class="callout-title">${escapeHtmlText(sec.callout.title)}</div>
-                    <p style="margin:0;">${escapeHtmlText(sec.callout.text)}</p>
+                    <div class="callout-title">${formatInlineCodeHtml(sec.callout.title)}</div>
+                    <p style="margin:0;">${formatInlineCodeHtml(sec.callout.text)}</p>
                   </div>`
                 : ''
             }
@@ -3425,7 +3448,7 @@ ${blogBaseStyles}
         <section class="check-box" id="checklist-h">
           <h2 style="font-size:1.2rem;margin-bottom:0.75rem;color:#fff;">✅ ${escapeHtmlText(c.checklistTitle)}</h2>
           <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
-            ${c.checklist.map((item) => `<li>${escapeHtmlText(item)}</li>`).join('\n            ')}
+            ${c.checklist.map((item) => `<li>${formatInlineCodeHtml(item)}</li>`).join('\n            ')}
           </ul>
         </section>
 
@@ -3450,8 +3473,8 @@ ${blogBaseStyles}
           ${c.faqs
             .map(
               (f) => `<div class="faq-block">
-              <div class="faq-question">${escapeHtmlText(f.question)}</div>
-              <div class="faq-answer">${escapeHtmlText(f.answer)}</div>
+              <div class="faq-question">${formatInlineCodeHtml(f.question)}</div>
+              <div class="faq-answer">${formatInlineCodeHtml(f.answer)}</div>
             </div>`
             )
             .join('\n          ')}
@@ -7645,7 +7668,7 @@ function generateBacOjiPredictorPages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (40 Games)' : 'Arcade (40 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (41 Games)' : 'Arcade (41 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: isEn ? 'OJI / BAC 2027 Predictor' : 'OJI / BAC 2027 Predictor', item: canonical },
           ],
         },
@@ -7672,11 +7695,11 @@ function generateBacOjiPredictorPages() {
           : (isEn ? p.optionsEn : p.optionsRo)?.[p.correctIndex ?? 0] || '';
       return `<article class="card">
         <div style="font-size:0.72rem;font-weight:700;color:#34d399;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.04em;">${escapeHtmlText(isEn ? p.examRefEn : p.examRefRo)} · ${p.questionType === 'output' ? (isEn ? 'OUTPUT' : 'AFIȘARE') : (isEn ? 'GRID' : 'GRILĂ')}</div>
-        <h3 class="card-title">${escapeHtmlText(isEn ? p.titleEn : p.titleRo)}</h3>
-        <p class="card-desc">${escapeHtmlText(isEn ? p.promptEn : p.promptRo)}</p>
+        <h3 class="card-title">${formatInlineCodeHtml(isEn ? p.titleEn : p.titleRo)}</h3>
+        <p class="card-desc">${formatInlineCodeHtml(isEn ? p.promptEn : p.promptRo)}</p>
         <div style="font-size:0.84rem;color:#e2e8f0;background:rgba(15,23,42,0.8);border:1px solid rgba(52,211,153,0.22);border-radius:0.65rem;padding:0.6rem 0.75rem;">
-          <strong style="color:#34d399;">${isEn ? 'Verified Answer:' : 'Răspuns verificat:'}</strong> ${escapeHtmlText(answerText)}<br>
-          <span style="color:#a3b2c6;font-size:0.8rem;">${escapeHtmlText(isEn ? p.explanationEn : p.explanationRo)}</span>
+          <strong style="color:#34d399;">${isEn ? 'Verified Answer:' : 'Răspuns verificat:'}</strong> ${formatInlineCodeHtml(answerText)}<br>
+          <span style="color:#a3b2c6;font-size:0.8rem;">${formatInlineCodeHtml(isEn ? p.explanationEn : p.explanationRo)}</span>
         </div>
       </article>`;
     }).join('');
@@ -7714,7 +7737,7 @@ function generateBacOjiPredictorPages() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${safeJsonLdStringify(jsonLd)}
   </script>
   <style>
 ${commonStyles}
@@ -7903,7 +7926,7 @@ function generateRealOrAiPages() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Acasă', item: isEn ? 'https://www.arkyedu.com/en/' : 'https://www.arkyedu.com/' },
-            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (39 Games)' : 'Arcade (39 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
+            { '@type': 'ListItem', position: 2, name: isEn ? 'Arcade (41 Games)' : 'Arcade (41 Jocuri)', item: isEn ? 'https://www.arkyedu.com/arcade/en/' : 'https://www.arkyedu.com/arcade/' },
             { '@type': 'ListItem', position: 3, name: isEn ? 'Real or AI? Forensic Lab' : 'Real sau AI? Laborator Forensic', item: canonical },
           ],
         },
@@ -7914,7 +7937,7 @@ function generateRealOrAiPages() {
       (cat) => `
       <div class="card">
         <h3>${escapeHtmlText(cat.label[lang])}</h3>
-        <p>${escapeHtmlText(cat.description[lang])}</p>
+        <p>${formatInlineCodeHtml(cat.description[lang])}</p>
       </div>`
     ).join('');
 
@@ -7923,9 +7946,9 @@ function generateRealOrAiPages() {
       return `
       <article class="case">
         <div class="meta">${escapeHtmlText(cat?.shortLabel[lang] || '')} · ${isEn ? `Tier ${c.tier}` : `Nivel ${c.tier}`} · ${escapeHtmlText(c.rule2026.tag)}</div>
-        <h3>${escapeHtmlText(c.title[lang])}</h3>
-        <p>${escapeHtmlText(c.subtitle[lang])}</p>
-        <p><strong>${isEn ? 'Takeaway:' : 'Lecție 2026:'}</strong> ${escapeHtmlText(c.rule2026.text[lang])}</p>
+        <h3>${formatInlineCodeHtml(c.title[lang])}</h3>
+        <p>${formatInlineCodeHtml(c.subtitle[lang])}</p>
+        <p><strong>${isEn ? 'Takeaway:' : 'Lecție 2026:'}</strong> ${formatInlineCodeHtml(c.rule2026.text[lang])}</p>
       </article>`;
     }).join('');
 
@@ -7933,8 +7956,8 @@ function generateRealOrAiPages() {
       .map(
         (f) => `
       <div class="faq">
-        <h3>${escapeHtmlText(f.q)}</h3>
-        <p>${escapeHtmlText(f.a)}</p>
+        <h3>${formatInlineCodeHtml(f.q)}</h3>
+        <p>${formatInlineCodeHtml(f.a)}</p>
       </div>`
       )
       .join('');
@@ -7961,7 +7984,7 @@ function generateRealOrAiPages() {
   <meta name="twitter:title" content="${escapeHtmlText(title)}">
   <meta name="twitter:description" content="${escapeHtmlText(description)}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-real-or-ai.jpg">
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script type="application/ld+json">${safeJsonLdStringify(jsonLd, 0)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -8202,7 +8225,7 @@ ${commonStyles}
     .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(245, 158, 11, 0.16); }
   </style>
   <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${safeJsonLdStringify(jsonLd)}
   </script>
 </head>
 <body>
@@ -8262,8 +8285,8 @@ ${JSON.stringify(jsonLd, null, 2)}
             (q) => `
           <article class="card">
             <div style="font-size:0.76rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">Tier ${q.tier} · ${escapeHtmlText(isEn ? q.termEn : q.termRo)}</div>
-            <h3 class="card-title">${escapeHtmlText(isEn ? q.questionEn : q.questionRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${escapeHtmlText(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
+            <h3 class="card-title">${formatInlineCodeHtml(isEn ? q.questionEn : q.questionRo)}</h3>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${formatInlineCodeHtml(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
           </article>`
           )
           .join('')}
@@ -8461,7 +8484,7 @@ ${commonStyles}
     .hero-cover { width: 100%; border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.45); margin-top: 1.5rem; aspect-ratio: 1200/630; object-fit: cover; box-shadow: 0 20px 55px rgba(245, 158, 11, 0.16); }
   </style>
   <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${safeJsonLdStringify(jsonLd)}
   </script>
 </head>
 <body>
@@ -8533,8 +8556,8 @@ ${JSON.stringify(jsonLd, null, 2)}
             (q) => `
           <article class="card">
             <div style="font-size:0.76rem;color:#38bdf8;font-weight:800;margin-bottom:0.35rem;">Tier ${q.tier} · ${escapeHtmlText(isEn ? q.termEn : q.termRo)}</div>
-            <h3 class="card-title">${escapeHtmlText(isEn ? q.questionEn : q.questionRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${escapeHtmlText(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
+            <h3 class="card-title">${formatInlineCodeHtml(isEn ? q.questionEn : q.questionRo)}</h3>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}<br><br><strong style="color:#34d399;">${formatInlineCodeHtml(isEn ? q.realExampleEn : q.realExampleRo)}</strong></p>
           </article>`
           )
           .join('')}
@@ -10210,7 +10233,7 @@ function generateAlgoLabPages() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-${JSON.stringify(jsonLd, null, 2)}
+${safeJsonLdStringify(jsonLd)}
   </script>
   <style>
 ${commonStyles}
@@ -10271,7 +10294,7 @@ ${commonStyles}
           <article class="card">
             <div style="font-size:0.78rem;color:#34d399;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? algo.gradeLabelEn : algo.gradeLabelRo)} · ${escapeHtmlText(algo.complexityWorst)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? algo.nameEn : algo.nameRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? algo.summaryEn : algo.summaryRo)}</p>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? algo.summaryEn : algo.summaryRo)}</p>
           </article>
         `).join('')}
       </div>
@@ -10298,7 +10321,7 @@ ${commonStyles}
           <article class="card">
             <div style="font-size:0.78rem;color:#22d3ee;font-weight:700;margin-bottom:0.35rem;">CPU ASSEMBLY PRESET · +${prog.rewardCoins} ByteCoins</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? prog.nameEn : prog.nameRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? prog.descriptionEn : prog.descriptionRo)}</p>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? prog.descriptionEn : prog.descriptionRo)}</p>
           </article>
         `).join('')}
       </div>
@@ -10313,7 +10336,7 @@ ${commonStyles}
           <div class="card">
             <div style="font-size:0.78rem;color:#fbbf24;font-weight:700;margin-bottom:0.35rem;font-family:monospace;">${escapeHtmlText(gate.formula)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? gate.nameEn : gate.nameRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? gate.descriptionEn : gate.descriptionRo)}</p>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? gate.descriptionEn : gate.descriptionRo)}</p>
           </div>
         `).join('')}
       </div>
@@ -10321,8 +10344,8 @@ ${commonStyles}
         ${ALGO_CURRICULUM_BRIDGES.map((br) => `
           <div class="card">
             <div style="font-size:0.78rem;color:#34d399;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? br.gradeEn : br.gradeRo)}</div>
-            <h3 class="card-title">${escapeHtmlText(isEn ? br.titleEn : br.titleRo)}</h3>
-            <p class="card-desc">${escapeHtmlText(isEn ? br.descriptionEn : br.descriptionRo)}</p>
+            <h3 class="card-title">${formatInlineCodeHtml(isEn ? br.titleEn : br.titleRo)}</h3>
+            <p class="card-desc">${formatInlineCodeHtml(isEn ? br.descriptionEn : br.descriptionRo)}</p>
             <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(br.missionId)}/" class="card-link">${isEn ? 'Open Curriculum Lesson →' : 'Deschide Lecția TIC →'}</a>
           </div>
         `).join('')}
@@ -10333,8 +10356,8 @@ ${commonStyles}
       <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">${isEn ? 'Frequently Asked Questions — Algorithms &amp; CPU Lab' : 'Întrebări Frecvente — Laborator Algoritmi, Binar &amp; CPU'}</h2>
       ${ALGO_LAB_FAQS.map((f) => `
         <div class="faq-block" style="margin-bottom: 1rem;">
-          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${escapeHtmlText(isEn ? f.qEn : f.qRo)}</div>
-          <div class="faq-answer" style="color: var(--text-secondary);">${escapeHtmlText(isEn ? f.aEn : f.aRo)}</div>
+          <div class="faq-question" style="font-weight: 800; margin-bottom: 0.35rem;">${formatInlineCodeHtml(isEn ? f.qEn : f.qRo)}</div>
+          <div class="faq-answer" style="color: var(--text-secondary);">${formatInlineCodeHtml(isEn ? f.aEn : f.aRo)}</div>
         </div>
       `).join('')}
     </section>
@@ -10499,7 +10522,7 @@ function generateWorksheetsPages() {
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="text/markdown" href="/fise-llm.txt">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script type="application/ld+json">${safeJsonLdStringify(jsonLd, 0)}</script>
   <style>${commonStyles}</style>
 </head>
 <body>
@@ -10540,8 +10563,8 @@ function generateWorksheetsPages() {
         return `
         <article class="card">
           <div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:0.4rem;">${escapeHtmlText(gLabel)} · ${escapeHtmlText(kLabel)} · ${w.maxPoints}p</div>
-          <h2 class="card-title" style="font-size:1.05rem;">${escapeHtmlText(wLoc.title)}</h2>
-          <p class="card-desc" style="font-size:0.86rem;">${escapeHtmlText(wLoc.directAnswerSummary)}</p>
+          <h2 class="card-title" style="font-size:1.05rem;">${formatInlineCodeHtml(wLoc.title)}</h2>
+          <p class="card-desc" style="font-size:0.86rem;">${formatInlineCodeHtml(wLoc.directAnswerSummary)}</p>
           <a href="${href}" class="card-link">${isEn ? 'Open Sheet & Rubric →' : 'Deschide Fișa & Baremul →'}</a>
         </article>`;
       }).join('')}
@@ -10639,8 +10662,8 @@ function generateWorksheetsPages() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtmlText(loc.metaTitle)}</title>
-  <meta name="description" content="${escapeHtmlText(loc.metaDescription)}">
+  <title>${escapeHtmlText(stripInlineMarkdown(loc.metaTitle))}</title>
+  <meta name="description" content="${escapeHtmlText(stripInlineMarkdown(loc.metaDescription))}">
   <meta name="keywords" content="${escapeHtmlText(loc.keywords.join(', '))}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="${canonicalUrl}">
@@ -10649,19 +10672,19 @@ function generateWorksheetsPages() {
   <link rel="alternate" hreflang="x-default" href="${roUrl}">
   <meta name="theme-color" content="#090d16">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${escapeHtmlText(loc.metaTitle)}">
-  <meta property="og:description" content="${escapeHtmlText(loc.metaDescription)}">
+  <meta property="og:title" content="${escapeHtmlText(stripInlineMarkdown(loc.metaTitle))}">
+  <meta property="og:description" content="${escapeHtmlText(stripInlineMarkdown(loc.metaDescription))}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="https://www.arkyedu.com/assets/og-worksheets.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtmlText(loc.metaTitle)}">
-  <meta name="twitter:description" content="${escapeHtmlText(loc.metaDescription)}">
+  <meta name="twitter:title" content="${escapeHtmlText(stripInlineMarkdown(loc.metaTitle))}">
+  <meta name="twitter:description" content="${escapeHtmlText(stripInlineMarkdown(loc.metaDescription))}">
   <meta name="twitter:image" content="https://www.arkyedu.com/assets/og-worksheets.jpg">
   <link rel="help" type="text/markdown" href="/llms.txt">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="text/markdown" href="/fise-llm.txt">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script type="application/ld+json">${safeJsonLdStringify(jsonLd, 0)}</script>
   <style>
     ${commonStyles}
     .ws-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.25rem; }
@@ -10700,11 +10723,11 @@ function generateWorksheetsPages() {
     <div style="font-size:0.85rem;color:var(--accent);font-weight:700;margin-bottom:0.5rem;">
       ${escapeHtmlText(gLabel)} · ${escapeHtmlText(kLabel)} · ${ws.estimatedMinutes} min · ${ws.maxPoints}p (${ws.exOfficioPoints}p ${isEn ? 'ex officio' : 'din oficiu'})
     </div>
-    <h1 style="font-size:2rem;line-height:1.25;margin-bottom:1rem;">${escapeHtmlText(loc.title)}</h1>
+    <h1 style="font-size:2rem;line-height:1.25;margin-bottom:1rem;">${formatInlineCodeHtml(loc.title)}</h1>
     <div class="ws-box">
       <strong>${isEn ? 'Quick Summary & Key Points:' : 'Rezumat Direct & Punctaj:'}</strong>
-      <p style="margin-top:0.5rem;color:#cbd5e1;">${escapeHtmlText(loc.directAnswerSummary)}</p>
-      <p style="margin-top:0.6rem;font-size:0.92rem;color:#94a3b8;"><strong>${isEn ? 'Theory Snapshot:' : 'Sinteză Teorie:'}</strong> ${escapeHtmlText(loc.theorySnapshot)}</p>
+      <p style="margin-top:0.5rem;color:#cbd5e1;">${formatInlineCodeHtml(loc.directAnswerSummary)}</p>
+      <p style="margin-top:0.6rem;font-size:0.92rem;color:#94a3b8;"><strong>${isEn ? 'Theory Snapshot:' : 'Sinteză Teorie:'}</strong> ${formatInlineCodeHtml(loc.theorySnapshot)}</p>
       <div class="no-print" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
         <a href="https://www.arkyedu.com/#fise/${encodeURIComponent(loc.slug)}" class="btn-primary"><span>${isEn ? 'Solve & Auto-Grade (1–10)' : 'Rezolvă Online cu Notă Automată 1–10'}</span></a>
         <button type="button" onclick="window.print()" class="btn-secondary" style="cursor:pointer;"><span>🖨️ ${isEn ? 'Print A4 Sheet' : 'Tipărește A4'}</span></button>
@@ -10721,14 +10744,14 @@ function generateWorksheetsPages() {
       return `
       <article class="ws-box">
         <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--brand-cyan);font-weight:700;margin-bottom:0.4rem;">
-          <span>${idx + 1}. ${escapeHtmlText(isEn ? q.partLabelEn : q.partLabelRo)}</span>
+          <span>${idx + 1}. ${formatInlineCodeHtml(isEn ? q.partLabelEn : q.partLabelRo)}</span>
           <span>(${q.points}p)</span>
         </div>
-        <h2 style="font-size:1.08rem;margin-bottom:0.65rem;">${escapeHtmlText(isEn ? q.promptEn : q.promptRo)}</h2>
+        <h2 style="font-size:1.08rem;margin-bottom:0.65rem;">${formatInlineCodeHtml(isEn ? q.promptEn : q.promptRo)}</h2>
         ${q.codeSnippet ? `<pre class="ws-pre"><code>${escapeHtmlText(q.codeSnippet)}</code></pre>` : ''}
-        ${opts ? `<ul style="list-style:none;padding-left:0;margin:0.5rem 0 0.75rem;">${opts.map((o, i) => `<li style="margin-bottom:0.35rem;color:#e2e8f0;"><strong>${String.fromCharCode(65 + i)})</strong> ${escapeHtmlText(o)}</li>`).join('')}</ul>` : ''}
+        ${opts ? `<ul style="list-style:none;padding-left:0;margin:0.5rem 0 0.75rem;">${opts.map((o, i) => `<li style="margin-bottom:0.35rem;color:#e2e8f0;"><strong>${String.fromCharCode(65 + i)})</strong> ${formatInlineCodeHtml(o)}</li>`).join('')}</ul>` : ''}
         <p style="margin-top:0.6rem;font-size:0.9rem;color:#86efac;">
-          <strong>${isEn ? 'Answer & Explanation:' : 'Rezolvare & Barem:'}</strong> ${escapeHtmlText(ansLabel)} — ${escapeHtmlText(isEn ? q.solutionStepEn : q.solutionStepRo)}
+          <strong>${isEn ? 'Answer & Explanation:' : 'Rezolvare & Barem:'}</strong> ${formatInlineCodeHtml(ansLabel)} — ${formatInlineCodeHtml(isEn ? q.solutionStepEn : q.solutionStepRo)}
         </p>
       </article>`;
     }).join('')}
@@ -10746,8 +10769,8 @@ function generateWorksheetsPages() {
         <tbody>
           ${ws.rubricRows.map((r) => `
             <tr>
-              <td>${escapeHtmlText(isEn ? r.itemEn : r.itemRo)}</td>
-              <td>${escapeHtmlText(isEn ? r.competencyEn : r.competencyRo)}</td>
+              <td>${formatInlineCodeHtml(isEn ? r.itemEn : r.itemRo)}</td>
+              <td>${formatInlineCodeHtml(isEn ? r.competencyEn : r.competencyRo)}</td>
               <td style="text-align:right;font-weight:700;">${r.points}p</td>
             </tr>`).join('')}
           <tr>
@@ -10764,7 +10787,7 @@ function generateWorksheetsPages() {
         ${related.map((r) => {
           const rLoc = isEn ? r.en : r.ro;
           const rHref = isEn ? `https://www.arkyedu.com/fise/en/${r.en.slug}/` : `https://www.arkyedu.com/fise/${r.ro.slug}/`;
-          return `<a href="${rHref}" class="card" style="text-decoration:none;"><div style="font-weight:700;color:#fff;font-size:0.95rem;">${escapeHtmlText(rLoc.breadcrumbLabel)}</div><div style="font-size:0.8rem;color:var(--accent);margin-top:0.35rem;">${isEn ? 'Open sheet →' : 'Deschide fișa →'}</div></a>`;
+          return `<a href="${rHref}" class="card" style="text-decoration:none;"><div style="font-weight:700;color:#fff;font-size:0.95rem;">${formatInlineCodeHtml(rLoc.breadcrumbLabel)}</div><div style="font-size:0.8rem;color:var(--accent);margin-top:0.35rem;">${isEn ? 'Open sheet →' : 'Deschide fișa →'}</div></a>`;
         }).join('')}
       </div>
     </section>
@@ -10773,7 +10796,7 @@ function generateWorksheetsPages() {
   <footer>
     <div class="container">
       <div class="footer-bottom" style="border:none;">
-        <div>© 2026 ArkyEdu · ${escapeHtmlText(ws.curriculumRef)}</div>
+        <div>© 2026 ArkyEdu · ${formatInlineCodeHtml(ws.curriculumRef)}</div>
         <div><a href="${isEn ? 'https://www.arkyedu.com/fise/en/' : 'https://www.arkyedu.com/fise/'}" style="color:var(--accent);">${isEn ? 'All Worksheets' : 'Toate Fișele'}</a> · <a href="${isEn ? 'https://www.arkyedu.com/despre/en/' : 'https://www.arkyedu.com/despre/'}" style="color:var(--accent);">${isEn ? 'About' : 'Despre'}</a></div>
       </div>
     </div>

@@ -86,12 +86,18 @@ export const BinaryFactoryGame: React.FC<BinaryFactoryGameProps> = ({ onBack, st
     setBits(new Array(diff === 'easy' ? 4 : 8).fill(false));
   };
 
-  // Init challenge on mount or difficulty change
+  // Init challenge and cleanly reset session on difficulty change
   useEffect(() => {
+    setRound(1);
+    setScore(0);
+    setCombo(0);
+    setMaxCombo(0);
+    setIsCompleted(false);
     generateNewTarget(difficulty, 1);
   }, [difficulty]);
 
   const toggleBit = (index: number) => {
+    if (isCompleted) return;
     sounds.playClick();
     setBits((prev) => {
       const next = [...prev];
@@ -101,6 +107,7 @@ export const BinaryFactoryGame: React.FC<BinaryFactoryGameProps> = ({ onBack, st
   };
 
   const handleCheckAnswer = () => {
+    if (isCompleted) return;
     if (currentSum === targetNumber) {
       sounds.playCorrect();
       const newCombo = combo + 1;

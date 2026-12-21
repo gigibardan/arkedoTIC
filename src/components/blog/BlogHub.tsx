@@ -15,6 +15,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
@@ -227,7 +228,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl" itemProp="description">
-            {content.intro}
+            {renderInlineText(content.intro)}
           </p>
 
           <figure className="overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-950/70">
@@ -307,7 +308,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           <h2 id="tldr-heading" className="text-sm font-bold text-teal-300 tracking-tight">
             {content.tldrTitle}
           </h2>
-          <p className="text-sm sm:text-base text-slate-100 leading-relaxed">{content.tldr}</p>
+          <p className="text-sm sm:text-base text-slate-100 leading-relaxed">{renderInlineText(content.tldr)}</p>
         </section>
 
         {/* Table of Contents */}
@@ -371,7 +372,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
               <div className="space-y-3">
                 {section.paragraphs.map((p, idx) => (
                   <p key={idx} className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
-                    {p}
+                    {renderInlineText(p)}
                   </p>
                 ))}
               </div>
@@ -380,7 +381,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 <ol className="space-y-2.5 pl-5 list-decimal text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl marker:text-teal-300 marker:font-bold">
                   {section.numberedSteps.map((step, idx) => (
                     <li key={idx} className="pl-1">
-                      {step}
+                      {renderInlineText(step)}
                     </li>
                   ))}
                 </ol>
@@ -390,7 +391,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 <ul className="space-y-2.5 pl-5 list-disc text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl marker:text-teal-400">
                   {section.bulletPoints.map((item, idx) => (
                     <li key={idx} className="pl-1">
-                      {item}
+                      {renderInlineText(item)}
                     </li>
                   ))}
                 </ul>
@@ -456,7 +457,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                                 cIdx === 0 ? 'font-semibold text-white tabular-nums' : 'text-slate-200'
                               }`}
                             >
-                              {cell}
+                              {renderInlineText(cell)}
                             </td>
                           ))}
                         </tr>
@@ -481,7 +482,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                   >
                     {section.callout.title}
                   </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed">{section.callout.text}</p>
+                  <p className="text-sm text-slate-200 leading-relaxed">{renderInlineText(section.callout.text)}</p>
                 </div>
               )}
             </section>
@@ -498,7 +499,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             {content.checklist.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{item}</span>
+                <span>{renderInlineText(item)}</span>
               </li>
             ))}
           </ul>
@@ -543,8 +544,8 @@ export const BlogHub: React.FC<BlogHubProps> = ({
           <div className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/50">
             {content.faqs.map((faq, idx) => (
               <div key={idx} className="p-4 sm:p-5 space-y-1.5">
-                <h3 className="text-sm sm:text-base font-bold text-white">{faq.question}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+                <h3 className="text-sm sm:text-base font-bold text-white">{renderInlineText(faq.question)}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{renderInlineText(faq.answer)}</p>
               </div>
             ))}
           </div>

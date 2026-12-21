@@ -337,21 +337,29 @@ export const CyberSafeDetective: React.FC<CyberSafeDetectiveProps> = ({ onBack, 
     });
   };
 
+  const PERFECT_RUN_BONUS = 250;
+
   const handleNextScenario = () => {
+    if (isCompleted || answeredState === null) return;
     sounds.playClick();
     if (currentIndex + 1 < SCENARIOS.length) {
       setCurrentIndex((prev) => prev + 1);
       setShowClues(false);
       setAnsweredState(null);
     } else {
-      // Finished all scenarios
+      // Finished all scenarios — award +250 perfection bonus for 9/9 (exact 1500 XP cap)
+      const isPerfect = correctAnswers === SCENARIOS.length;
+      const finalScore = score + (isPerfect ? PERFECT_RUN_BONUS : 0);
+      if (isPerfect) {
+        setScore(finalScore);
+      }
       setIsCompleted(true);
       sounds.playVictory();
-      if (score > highScore) {
-        setHighScore(score);
+      if (finalScore > highScore) {
+        setHighScore(finalScore);
         try {
-          localStorage.setItem('arkyedu_highscore_cyber', String(score));
-          updateActiveArcadeScore('detective', score);
+          localStorage.setItem('arkyedu_highscore_cyber', String(finalScore));
+          updateActiveArcadeScore('detective', finalScore);
         } catch {
           // Ignore
         }
@@ -359,8 +367,8 @@ export const CyberSafeDetective: React.FC<CyberSafeDetectiveProps> = ({ onBack, 
 
       arky.triggerFinished(
         lang === 'en'
-          ? `Investigation complete! Detective Score: ${score} points! 🛡️🔍`
-          : `Ancheta s-a încheiat! Scor de Detectiv: ${score} puncte! Ești pregătit să navighezi în siguranță! 🛡️🔍`
+          ? `Investigation complete! Detective Score: ${finalScore} points${isPerfect ? ' (includes +250 Perfect Bonus!)' : ''}! 🛡️🔍`
+          : `Ancheta s-a încheiat! Scor de Detectiv: ${finalScore} puncte${isPerfect ? ' (include +250 Bonus Perfecțiune!)' : ''}! Ești pregătit să navighezi în siguranță! 🛡️🔍`
       );
     }
   };
@@ -644,6 +652,15 @@ export const CyberSafeDetective: React.FC<CyberSafeDetectiveProps> = ({ onBack, 
                 ? (lang === 'en' ? 'Skillful Cyber Detective! 🔍' : 'Detectiv Cibernetic Vigilent! 🔍')
                 : (lang === 'en' ? 'Cadet - Keep Investigating! 🔰' : 'Cadet - Continuă Antrenamentul! 🔰')}
             </h2>
+            {correctAnswers === SCENARIOS.length && (
+              <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                <span>
+                  {lang === 'en'
+                    ? 'Perfect 9/9 Bonus: +250 XP included!'
+                    : 'Bonus Perfecțiune 9/9: +250 XP inclus!'}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Results Grid */}

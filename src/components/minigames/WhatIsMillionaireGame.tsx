@@ -23,6 +23,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 import type { WhatIsMillionaireCloudSave } from '../../types';
 import {
   computeMillionaireRankScore,
@@ -135,6 +136,19 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
     const loaded = loadBestWhatIsMillionaireSave();
     return loaded || createInitialMillionaireSave();
   });
+  const saveRef = useRef<WhatIsMillionaireCloudSave>(save);
+  const lockInTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    saveRef.current = save;
+  }, [save]);
+  useEffect(() => {
+    return () => {
+      if (lockInTimerRef.current !== null) {
+        window.clearTimeout(lockInTimerRef.current);
+        lockInTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // UI Navigation
   const [screen, setScreen] = useState<ScreenState>('TITLE_MENU');
@@ -208,27 +222,31 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
     [muted]
   );
 
-  // Persist save state cleanly
+  // Persist save state cleanly (side effects kept outside React state updater)
   const commitSaveUpdate = useCallback((updater: (prev: WhatIsMillionaireCloudSave) => WhatIsMillionaireCloudSave, forceCloud = false) => {
-    setSave((prev) => {
-      const nextRaw = updater(prev);
-      const nextRank = computeMillionaireRankScore(nextRaw);
-      const next: WhatIsMillionaireCloudSave = {
-        ...nextRaw,
-        rankScore: Math.max(prev.rankScore, nextRank),
-        lastSavedAt: Date.now(),
-      };
-      void saveWhatIsMillionaireProgress(next, { forceCloud });
-      if (next.rankScore > prev.rankScore) {
-        void updateStudentArcadeScore('what_is_millionaire', next.rankScore);
-      }
-      return next;
-    });
+    const prev = saveRef.current;
+    const nextRaw = updater(prev);
+    const nextRank = computeMillionaireRankScore(nextRaw);
+    const next: WhatIsMillionaireCloudSave = {
+      ...nextRaw,
+      rankScore: Math.max(prev.rankScore, nextRank),
+      lastSavedAt: Date.now(),
+    };
+    saveRef.current = next;
+    setSave(next);
+    void saveWhatIsMillionaireProgress(next, { forceCloud });
+    if (next.rankScore > prev.rankScore) {
+      void updateStudentArcadeScore('what_is_millionaire', next.rankScore);
+    }
   }, []);
 
   // Start a new run with progressive anti-repeat selection
   const startRun = useCallback(
     (mode: MillionaireGameMode, category?: MillionaireCategoryId) => {
+      if (lockInTimerRef.current !== null) {
+        window.clearTimeout(lockInTimerRef.current);
+        lockInTimerRef.current = null;
+      }
       const chosenDeck = pickProgressiveMillionaireRun(save.seenQuestionIds, mode, category);
       const firstSecs = mode === 'blitz' ? MILLIONAIRE_TIERS[0].blitzSeconds : MILLIONAIRE_TIERS[0].seconds;
       setSelectedMode(mode);
@@ -385,7 +403,11 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
       setScreen('LOCKED_REVEAL');
       playSfx('playLockIn');
 
-      window.setTimeout(() => {
+      if (lockInTimerRef.current !== null) {
+        window.clearTimeout(lockInTimerRef.current);
+      }
+      lockInTimerRef.current = window.setTimeout(() => {
+        lockInTimerRef.current = null;
         resolveAnswer(idx, false);
       }, 650);
     },
@@ -891,14 +913,14 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
                         {isUnlocked ? (isEn ? 'UNLOCKED ✓' : 'DEBLOCAT ✓') : isEn ? 'LOCKED' : 'NEVĂZUT'}
                       </span>
                     </div>
-                    <h3 className="text-sm font-black text-white">{isEn ? q.questionEn : q.questionRo}</h3>
+                    <h3 className="text-sm font-black text-white">{renderInlineText(isEn ? q.questionEn : q.questionRo)}</h3>
                     {isUnlocked ? (
                       <div className="mt-2 space-y-1.5 text-xs text-slate-300 leading-relaxed">
                         <p className="text-emerald-200 font-semibold">
-                          ✓ {(isEn ? q.optionsEn : q.optionsRo)[q.correctIndex]}
+                          ✓ {renderInlineText((isEn ? q.optionsEn : q.optionsRo)[q.correctIndex])}
                         </p>
-                        <p>{isEn ? q.simpleAnswerEn : q.simpleAnswerRo}</p>
-                        <p className="text-sky-300/90 italic">{isEn ? q.realExampleEn : q.realExampleRo}</p>
+                        <p>{renderInlineText(isEn ? q.simpleAnswerEn : q.simpleAnswerRo)}</p>
+                        <p className="text-sky-300/90 italic">{renderInlineText(isEn ? q.realExampleEn : q.realExampleRo)}</p>
                       </div>
                     ) : (
                       <p className="mt-2 text-xs text-slate-500 italic">
@@ -949,7 +971,10 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   // RENDER: FINISHED SUMMARY SCREEN
   // ==========================================================================
   if (screen === 'FINISHED') {
-    const accuracy = deck.length > 0 ? Math.round((runCorrectCount / Math.max(1, questionIdx + (wonGrandPrize ? 0 : 1))) * 100) : 0;
+    const answeredTotal = walkedAway
+      ? Math.max(1, questionIdx)
+      : Math.max(1, questionIdx + (wonGrandPrize ? 0 : 1));
+    const accuracy = deck.length > 0 ? Math.min(100, Math.round((runCorrectCount / answeredTotal) * 100)) : 0;
     return (
       <div className="min-h-[75vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#08132d] via-[#050a18] to-[#040712] border-2 border-amber-400/60 shadow-2xl p-3 sm:p-8 text-slate-100 flex flex-col items-center justify-center text-center gap-5 sm:gap-6">
         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/30">
@@ -1248,7 +1273,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
             </div>
 
             <h2 className="text-lg sm:text-2xl font-black text-white font-heading leading-snug">
-              {isEn ? activeQuestion.base.questionEn : activeQuestion.base.questionRo}
+              {renderInlineText(isEn ? activeQuestion.base.questionEn : activeQuestion.base.questionRo)}
             </h2>
           </div>
 
@@ -1389,11 +1414,11 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
               <div className="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                 <p>
                   <strong className="text-amber-300">{isEn ? 'Explained Simply:' : 'Explicat simplu:'}</strong>{' '}
-                  {isEn ? activeQuestion.simpleAnswerEn : activeQuestion.simpleAnswerRo}
+                  {renderInlineText(isEn ? activeQuestion.simpleAnswerEn : activeQuestion.simpleAnswerRo)}
                 </p>
                 <p className="text-sky-200/95">
                   <HelpCircle className="w-3.5 h-3.5 inline mr-1.5 text-sky-400" />
-                  {isEn ? activeQuestion.realExampleEn : activeQuestion.realExampleRo}
+                  {renderInlineText(isEn ? activeQuestion.realExampleEn : activeQuestion.realExampleRo)}
                 </p>
               </div>
 

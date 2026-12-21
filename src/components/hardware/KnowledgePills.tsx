@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Lightbulb, X, Sparkles, BookOpen, ChevronRight, Filter, Search } from 'lucide-react';
 import { sounds } from '../../utils/audio';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 
 export interface PillFact {
   id: string;
@@ -1078,7 +1079,7 @@ export const KnowledgePills: React.FC = () => {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed my-3 bg-slate-900/70 p-3.5 sm:p-4 rounded-xl border border-slate-800">
-              {selectedPill.content}
+              {renderInlineText(selectedPill.content)}
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
@@ -1088,7 +1089,7 @@ export const KnowledgePills: React.FC = () => {
                   <strong className="text-amber-300 font-bold block mb-0.5">
                     {lang === 'en' ? 'Teacher Pro Tip:' : 'Sfatul Profesorului:'}
                   </strong>
-                  <span className="leading-relaxed">{selectedPill.proTip}</span>
+                  <span className="leading-relaxed">{renderInlineText(selectedPill.proTip)}</span>
                 </div>
               </div>
 
@@ -1098,7 +1099,7 @@ export const KnowledgePills: React.FC = () => {
                   <strong className="text-emerald-300 font-bold block mb-0.5">
                     {lang === 'en' ? 'Did you know? (Textbook):' : 'Știați că? (Manual TIC):'}
                   </strong>
-                  <span className="leading-relaxed">{selectedPill.didYouKnow}</span>
+                  <span className="leading-relaxed">{renderInlineText(selectedPill.didYouKnow)}</span>
                 </div>
               </div>
             </div>

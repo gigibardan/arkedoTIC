@@ -424,6 +424,8 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
   // Active Tab
   const [activeTab, setActiveTab] = useState<GameTab>('rgb_mixer');
 
+  const MAX_RGB_PIXEL_SCORE = 2450;
+
   // Overall Score
   const [score, setScore] = useState<number>(() => {
     try {
@@ -432,6 +434,22 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
       return 0;
     }
   });
+  const scoreRef = useRef<number>(score);
+  scoreRef.current = score;
+  const solvedMixerIdsRef = useRef<Set<number>>(new Set());
+  const solvedModelIdsRef = useRef<Set<number>>(new Set());
+  const solvedQuizIdsRef = useRef<Set<number>>(new Set());
+
+  const awardFairPoints = (points: number) => {
+    const next = Math.min(MAX_RGB_PIXEL_SCORE, scoreRef.current + points);
+    if (next <= scoreRef.current) return;
+    scoreRef.current = next;
+    setScore(next);
+    try {
+      localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
+      updateActiveArcadeScore('rgb_pixel', next);
+    } catch {}
+  };
 
   // Global Hint state (explicit hint button requested by user)
   const [showHint, setShowHint] = useState<boolean>(false);
@@ -470,23 +488,25 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
   };
 
   const handleMixerCheck = () => {
+    if (mixerCompleted) return;
     if (matchPercentage >= 90) {
       sounds.playVictory();
       setMixerCompleted(true);
-      const points = matchPercentage === 100 ? 150 : 100;
-      setScore((prev) => {
-        const next = prev + points;
-        try {
-          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
-          updateActiveArcadeScore('rgb_pixel', next);
-        } catch {}
-        return next;
-      });
-      setStreakCount((prev) => prev + 1);
+      const alreadySolved = solvedMixerIdsRef.current.has(targetIdx);
+      if (!alreadySolved) {
+        solvedMixerIdsRef.current.add(targetIdx);
+        const points = matchPercentage === 100 ? 150 : 100;
+        awardFairPoints(points);
+        setStreakCount((prev) => prev + 1);
+      }
       arky.triggerSuccess(
         lang === 'en'
-          ? `Spectacular! ${matchPercentage}% color match! You mastered the RGB light synthesis!`
-          : `Spectaculos! Potrivire de ${matchPercentage}%! Ai stăpânit sinteza luminii RGB!`
+          ? alreadySolved
+            ? `Great match (${matchPercentage}%)! You already claimed XP for this color.`
+            : `Spectacular! ${matchPercentage}% color match! You mastered the RGB light synthesis!`
+          : alreadySolved
+            ? `Potrivire grozavă (${matchPercentage}%)! Ai colectat deja XP pentru această culoare.`
+            : `Spectaculos! Potrivire de ${matchPercentage}%! Ai stăpânit sinteza luminii RGB!`
       );
     } else {
       sounds.playWrong();
@@ -576,21 +596,23 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
   };
 
   const checkPixelArtVictory = () => {
+    if (artCompleted) return;
     if (artAccuracy === 100) {
       sounds.playVictory();
       setArtCompleted(true);
-      setScore((prev) => {
-        const next = prev + 200;
-        try {
-          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
-          updateActiveArcadeScore('rgb_pixel', next);
-        } catch {}
-        return next;
-      });
+      const alreadySolved = solvedModelIdsRef.current.has(modelIdx);
+      if (!alreadySolved) {
+        solvedModelIdsRef.current.add(modelIdx);
+        awardFairPoints(200);
+      }
       arky.triggerSuccess(
         lang === 'en'
-          ? `Masterpiece complete! 100% pixel-perfect accuracy on ${currentModel.nameEn}!`
-          : `Capodoperă finalizată! 100% precizie pe ${currentModel.nameRo}!`
+          ? alreadySolved
+            ? `Masterpiece complete! You already claimed XP for ${currentModel.nameEn}.`
+            : `Masterpiece complete! 100% pixel-perfect accuracy on ${currentModel.nameEn}!`
+          : alreadySolved
+            ? `Capodoperă finalizată! Ai colectat deja XP pentru ${currentModel.nameRo}.`
+            : `Capodoperă finalizată! 100% precizie pe ${currentModel.nameRo}!`
       );
     } else {
       sounds.playClick();
@@ -624,14 +646,10 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
     if (selectedOption === currentQuestion.correctIndex) {
       sounds.playCorrect();
       setQuizScore((prev) => prev + 1);
-      setScore((prev) => {
-        const next = prev + 50;
-        try {
-          localStorage.setItem('arkyedu_highscore_rgb_pixels', String(next));
-          updateActiveArcadeScore('rgb_pixel', next);
-        } catch {}
-        return next;
-      });
+      if (!solvedQuizIdsRef.current.has(quizIdx)) {
+        solvedQuizIdsRef.current.add(quizIdx);
+        awardFairPoints(50);
+      }
       arky.triggerSuccess(
         lang === 'en' ? 'Correct answer! Fantastic!' : 'Răspuns corect! Excelent!'
       );

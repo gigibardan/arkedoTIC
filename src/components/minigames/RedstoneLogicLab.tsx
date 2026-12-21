@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Cpu, 
   Zap, 
@@ -586,19 +586,30 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
 
   const { out1, out2, signalPower } = computeOutputs();
 
+  const completedLevelsRef = useRef(completedLevels);
+  completedLevelsRef.current = completedLevels;
+  const totalDiamondsRef = useRef(totalDiamonds);
+  totalDiamondsRef.current = totalDiamonds;
+  const totalScoreRef = useRef(totalScore);
+  totalScoreRef.current = totalScore;
+  const soundMutedRef = useRef(soundMuted);
+  soundMutedRef.current = soundMuted;
+  const onGameCompleteRef = useRef(onGameComplete);
+  onGameCompleteRef.current = onGameComplete;
+
   // Victory evaluation
   useEffect(() => {
     if (isSandboxMode) return;
-    if (levelInputs.length > 0) {
+    if (levelInputs.length > 0 && levelInputs.length === level.inputs.length) {
       const solved = level.targetCondition(levelInputs, repeaterTicks, memoryBit);
       if (solved && !isLevelSolved) {
         setIsLevelSolved(true);
-        if (!soundMuted) sounds.playCorrect();
+        if (!soundMutedRef.current) sounds.playCorrect();
 
-        if (!completedLevels.includes(level.id)) {
-          const newCompleted = [...completedLevels, level.id];
-          const newDiamonds = totalDiamonds + level.rewardDiamonds;
-          const newScore = totalScore + level.xpPoints;
+        if (!completedLevelsRef.current.includes(level.id)) {
+          const newCompleted = [...completedLevelsRef.current, level.id];
+          const newDiamonds = totalDiamondsRef.current + level.rewardDiamonds;
+          const newScore = Math.min(1630, totalScoreRef.current + level.xpPoints);
 
           setCompletedLevels(newCompleted);
           setTotalDiamonds(newDiamonds);
@@ -613,13 +624,13 @@ export const RedstoneLogicLab: React.FC<RedstoneLogicLabProps> = ({ onBack, onGa
             console.error(e);
           }
 
-          if (onGameComplete) onGameComplete(newScore);
+          if (onGameCompleteRef.current) onGameCompleteRef.current(newScore);
         }
       } else if (!solved && isLevelSolved) {
         setIsLevelSolved(false);
       }
     }
-  }, [levelInputs, repeaterTicks, memoryBit, isSandboxMode]);
+  }, [levelInputs, repeaterTicks, memoryBit, isSandboxMode, level, isLevelSolved]);
 
   const toggleInput = (index: number) => {
     const updated = [...levelInputs];

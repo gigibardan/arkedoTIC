@@ -20,6 +20,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 import { sounds } from '../../utils/audio';
 import {
   EXAM_2027_CALENDAR,
@@ -308,6 +309,7 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
   );
 
   const handleNext = useCallback(() => {
+    if (phase !== 'playing' || !submitted) return;
     sounds.playClick();
     if (currentIndex + 1 >= deck.length) {
       finishSession(records, score);
@@ -320,7 +322,7 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
     setSubmitted(false);
     setLastResultCorrect(false);
     setQuestionStartedAt(Date.now());
-  }, [currentIndex, deck.length, finishSession, records, score]);
+  }, [phase, submitted, currentIndex, deck.length, finishSession, records, score]);
 
   const correctTotal = records.filter((r) => r.correct).length;
   const accuracyPct = records.length > 0 ? Math.round((correctTotal / records.length) * 100) : 0;
@@ -809,7 +811,7 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
 
         {/* Prompt */}
         <p className="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">
-          {isEn ? currentProblem.promptEn : currentProblem.promptRo}
+          {renderInlineText(isEn ? currentProblem.promptEn : currentProblem.promptRo)}
         </p>
 
         {/* Code Display */}
@@ -969,14 +971,14 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
               </div>
 
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                {isEn ? currentProblem.explanationEn : currentProblem.explanationRo}
+                {renderInlineText(isEn ? currentProblem.explanationEn : currentProblem.explanationRo)}
               </p>
 
               <div className="rounded-xl bg-slate-950/65 border border-amber-500/25 px-3 py-2 text-xs text-amber-200 flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-amber-300">{isEn ? 'Exam Trap: ' : 'Capcana la examen: '}</strong>
-                  {isEn ? currentProblem.trapNoteEn : currentProblem.trapNoteRo}
+                  {renderInlineText(isEn ? currentProblem.trapNoteEn : currentProblem.trapNoteRo)}
                 </span>
               </div>
             </div>

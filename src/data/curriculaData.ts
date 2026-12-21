@@ -282,7 +282,7 @@ export const CURRICULA_MODULES: CurriculaModule[] = [
         content: [
           'Internetul este rețeaua globală uriașă de calculatoare interconectate din întreaga lume.',
           'WWW (World Wide Web) este serviciul grafic de pagini web legate prin hiperlegături (link-uri).',
-          'Adresa URL (Uniform Resource Locator) reprezintă adresa unică a unei pagini web (ex: `https://arkedu.ro`).',
+          'Adresa URL (Uniform Resource Locator) reprezintă adresa unică a unei pagini web (ex: `https://www.arkyedu.com`).',
           'Protocolul `https://` (HyperText Transfer Protocol Secure) cu lacăt verde arată că datele sunt criptate și protejate.'
         ]
       },

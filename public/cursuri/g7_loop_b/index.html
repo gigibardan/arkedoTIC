@@ -901,9 +901,9 @@
       
         <h3>Algoritmi Fundamentali: Cifrele Unui Număr & Palindrom</h3>
         <ul>
-          <li>Cum accesăm cifrele unui număr în baza 10? Prin repetarea a două operații fundamentale până când numărul devine 0:</li><li>1. Extragerea ultimei cifre: cifra = n % 10;</li><li>2. Tăierea ultimei cifre: n = n / 10;</li><li>Calculul sumei cifrelor unui număr:</li><li>int suma = 0;</li><li>while (n > 0) { suma = suma + n % 10; n = n / 10; }</li><li>Determinarea cifrei minime dintr-un număr (pag. 84): inițializăm min = 9 (cea mai mare cifră posibilă) și la fiecare pas dacă (cifra < min) min = cifra;</li><li>Construirea numărului oglindit (inversat): ogl = ogl * 10 + n % 10; Un număr este Palindrom dacă este egal cu oglinditul său (ex: 12321, 5005).</li>
+          <li>Cum accesăm cifrele unui număr în baza 10? Prin repetarea a două operații fundamentale până când numărul devine 0:</li><li>1. Extragerea ultimei cifre: cifra = n % 10;</li><li>2. Tăierea ultimei cifre: n = n / 10;</li><li>Calculul sumei cifrelor unui număr:</li><li>int suma = 0;</li><li>while (n &gt; 0) { suma = suma + n % 10; n = n / 10; }</li><li>Determinarea cifrei minime dintr-un număr (pag. 84): inițializăm min = 9 (cea mai mare cifră posibilă) și la fiecare pas dacă (cifra &lt; min) min = cifra;</li><li>Construirea numărului oglindit (inversat): ogl = ogl * 10 + n % 10; Un număr este Palindrom dacă este egal cu oglinditul său (ex: 12321, 5005).</li>
         </ul>
-        <div class="pro-tip">💡 <strong>Sfat de la Profesor:</strong> Atenție: algoritmul while (n > 0) distruge valoarea lui n, lăsând-o 0 la final! Dacă ai nevoie de numărul inițial pentru verificarea de palindrom, salvează o copie a lui înainte de buclă într-o variabilă clona = n!</div>
+        <div class="pro-tip">💡 <strong>Sfat de la Profesor:</strong> Atenție: algoritmul while (n &gt; 0) distruge valoarea lui n, lăsând-o 0 la final! Dacă ai nevoie de numărul inițial pentru verificarea de palindrom, salvează o copie a lui înainte de buclă într-o variabilă clona = n!</div>
       
     </div>
 

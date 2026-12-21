@@ -31,6 +31,7 @@ import {
   Grid3x3,
   BookOpen,
 } from 'lucide-react';
+import { renderInlineText } from '../../utils/renderInlineText';
 import {
   AudioProfile,
   REAL_OR_AI_ACHIEVEMENTS,
@@ -391,6 +392,8 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     soundRef.current = createSoundEngine();
   }
   const stopAudioRef = useRef<(() => void) | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const finalizedRef = useRef<boolean>(false);
 
   const [save, setSave] = useState<RealOrAiCloudSave>(() => loadBestRealOrAiSave() ?? createInitialRealOrAiSave());
   const [screen, setScreen] = useState<ScreenState>('TITLE_MENU');
@@ -449,10 +452,19 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     setIsAudioPlaying(false);
   }, []);
 
-  useEffect(() => () => stopSample(), [stopSample]);
+  useEffect(() => {
+    return () => {
+      stopSample();
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, [stopSample]);
 
   const startRun = useCallback(
     (nextMode: RealOrAiMode, labCat?: RealOrAiCategoryId) => {
+      finalizedRef.current = false;
       stopSample();
       if (!muted) soundRef.current?.click();
       const chosenCat = labCat ?? selectedLabCat;
@@ -503,6 +515,8 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
       finalBoldTier3: boolean;
       activeMode: RealOrAiMode;
     }) => {
+      if (finalizedRef.current) return;
+      finalizedRef.current = true;
       stopSample();
       if (!muted) soundRef.current?.finish();
 
@@ -851,13 +865,18 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
 
   const handleCopySummary = () => {
     const rank = getDetectiveRank(runAccuracy, lang);
+    const fairXp = Math.min(3000, Math.round(runRankScore * 0.5));
     const text =
       lang === 'en'
-        ? `Real or AI? Forensic Lab — ${rank} | ${correctCount}/${answeredCount} (${Math.round(runAccuracy * 100)}%) | Streak ${runBestStreak} | Fair Rank: ${runRankScore}/6000 XP | ArkyEdu.com/arcade/real-sau-ai/en/`
-        : `Real sau AI? Laborator Forensic — ${rank} | ${correctCount}/${answeredCount} (${Math.round(runAccuracy * 100)}%) | Serie ${runBestStreak} | Scor echitabil: ${runRankScore}/6000 | ArkyEdu.com/arcade/real-sau-ai/`;
+        ? `Real or AI? Forensic Lab — ${rank} | ${correctCount}/${answeredCount} (${Math.round(runAccuracy * 100)}%) | Streak ${runBestStreak} | Fair Rank: ${runRankScore}/6000 (${fairXp}/3000 XP) | ArkyEdu.com/arcade/real-sau-ai/en/`
+        : `Real sau AI? Laborator Forensic — ${rank} | ${correctCount}/${answeredCount} (${Math.round(runAccuracy * 100)}%) | Serie ${runBestStreak} | Scor echitabil: ${runRankScore}/6000 (${fairXp}/3000 XP) | ArkyEdu.com/arcade/real-sau-ai/`;
     void navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedSummary(true);
-    window.setTimeout(() => setCopiedSummary(false), 2200);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedSummary(false);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   const timerMax = mode === 'blitz' ? REAL_OR_AI_BLITZ_SECONDS : currentCase?.timeLimitSec ?? 32;
@@ -1491,7 +1510,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                           <ul className="space-y-1.5 pt-2 border-t border-slate-800 text-xs text-slate-300">
                             {c.clues.map((clue, idx) => (
                               <li key={idx} className="leading-relaxed">
-                                {idx + 1}. {clue[lang]}
+                                {idx + 1}. {renderInlineText(clue[lang])}
                               </li>
                             ))}
                           </ul>
@@ -1815,7 +1834,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                   {currentCase.clues.map((clue, i) => (
                     <li key={i} className="leading-relaxed">
                       <span className="font-mono font-bold text-amber-300 mr-1.5">{i + 1}.</span>
-                      {clue[lang]}
+                      {renderInlineText(clue[lang])}
                     </li>
                   ))}
                 </ul>
@@ -1952,7 +1971,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
                 </button>
                 {(revealedTools.hint || screen === 'DEBRIEF') && (
                   <div className="pt-2 border-t border-slate-800 text-xs text-amber-200/90 leading-relaxed">
-                    {currentCase.metadata.expertHint[lang]}
+                    {renderInlineText(currentCase.metadata.expertHint[lang])}
                   </div>
                 )}
               </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useArky } from '../../context/ArkyContext';
 import { sounds } from '../../utils/audio';
@@ -207,8 +207,34 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
     }
   });
 
+  const isMountedRef = useRef<boolean>(true);
+  const runTokenRef = useRef<number>(0);
+  const resetTimerRef = useRef<number | null>(null);
+  const scoredLevelsRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      runTokenRef.current += 1;
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const clearPendingReset = () => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+  };
+
   // Level Reset
   const resetToLevelStart = () => {
+    runTokenRef.current += 1;
+    clearPendingReset();
     setRobotPos(currentLevel.startPos);
     setRobotDir(currentLevel.startDir);
     setCommands([]);
@@ -221,6 +247,8 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
 
   // Reset only robot position (keep commands for fixing!)
   const resetRobotPositionOnly = () => {
+    runTokenRef.current += 1;
+    clearPendingReset();
     setRobotPos(currentLevel.startPos);
     setRobotDir(currentLevel.startDir);
     setIsRunning(false);
@@ -355,6 +383,8 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
   const executeAlgorithm = async () => {
     if (commands.length === 0 || isRunning) return;
 
+    const myToken = ++runTokenRef.current;
+    clearPendingReset();
     sounds.playClick();
     setIsRunning(true);
     setExecutionResult(null);
@@ -373,6 +403,7 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
       setActiveStepIdx(step.sourceCmdIdx);
 
       await new Promise((resolve) => setTimeout(resolve, stepDelay));
+      if (!isMountedRef.current || runTokenRef.current !== myToken) return;
 
       if (step.cmd === 'FORWARD') {
         const nextPos = getForwardCell(curPos, curDir);
@@ -391,7 +422,10 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
           arky.triggerIdle();
 
           // AUTO-RESET ROBOT AFTER DELAY so student is ready for the next try
-          setTimeout(() => {
+          clearPendingReset();
+          resetTimerRef.current = window.setTimeout(() => {
+            resetTimerRef.current = null;
+            if (!isMountedRef.current || runTokenRef.current !== myToken) return;
             setRobotPos(currentLevel.startPos);
             setRobotDir(currentLevel.startDir);
             setCollectedStars([]);
@@ -411,7 +445,10 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
           arky.triggerIdle();
 
           // AUTO-RESET ROBOT AFTER DELAY
-          setTimeout(() => {
+          clearPendingReset();
+          resetTimerRef.current = window.setTimeout(() => {
+            resetTimerRef.current = null;
+            if (!isMountedRef.current || runTokenRef.current !== myToken) return;
             setRobotPos(currentLevel.startPos);
             setRobotDir(currentLevel.startDir);
             setCollectedStars([]);
@@ -452,12 +489,16 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
       sounds.playVictory();
       setExecutionResult('success');
 
-      // Score calculation: 200 base + 75 per star + bonus for saving command slots
-      const starBonus = curStars.length * 75;
-      const memoryBonus = (currentLevel.maxCommands - commands.length) * 20;
-      const levelScore = 200 + starBonus + Math.max(0, memoryBonus);
-      const newScore = score + levelScore;
-      setScore(newScore);
+      // Score calculation: 200 base + 75 per star + bonus for saving command slots (awarded ONCE per level!)
+      let newScore = score;
+      if (!scoredLevelsRef.current.has(currentLevelIdx)) {
+        scoredLevelsRef.current.add(currentLevelIdx);
+        const starBonus = curStars.length * 75;
+        const memoryBonus = (currentLevel.maxCommands - commands.length) * 20;
+        const levelScore = 200 + starBonus + Math.max(0, memoryBonus);
+        newScore = score + levelScore;
+        setScore(newScore);
+      }
 
       arky.triggerSuccess(
         lang === 'en'
@@ -489,7 +530,10 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
       arky.triggerIdle();
 
       // AUTO-RESET ROBOT TO START AFTER 2 SECONDS SO IT DOESN'T STAY STUCK
-      setTimeout(() => {
+      clearPendingReset();
+      resetTimerRef.current = window.setTimeout(() => {
+        resetTimerRef.current = null;
+        if (!isMountedRef.current || runTokenRef.current !== myToken) return;
         setRobotPos(currentLevel.startPos);
         setRobotDir(currentLevel.startDir);
         setCollectedStars([]);
@@ -506,6 +550,7 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
 
   const handleRestartGame = () => {
     sounds.playClick();
+    scoredLevelsRef.current.clear();
     setCurrentLevelIdx(0);
     setScore(0);
     setIsCompletedAll(false);
@@ -953,7 +998,9 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
                         <div>
                           <div>{lang === 'en' ? 'Robot left the circuit grid!' : 'Robotul a părăsit perimetrul plăcii de circuite!'}</div>
                           <div className="text-[11px] text-rose-300 font-normal">
-                            Robotul s-a resetat la poziția inițială. Verifică numărul de pași înainte de viraj!
+                            {lang === 'en'
+                              ? 'The robot reset to its starting position. Double-check the step count before turning!'
+                              : 'Robotul s-a resetat la poziția inițială. Verifică numărul de pași înainte de viraj!'}
                           </div>
                         </div>
                       </>
@@ -964,7 +1011,9 @@ export const AlgorithmMazeGame: React.FC<AlgorithmMazeGameProps> = ({ onBack, st
                         <div>
                           <div>{lang === 'en' ? 'Commands finished before reaching target.' : 'Comenzile s-au terminat înainte de destinație!'}</div>
                           <div className="text-[11px] text-rose-300 font-normal">
-                            Robotul s-a resetat la start. Mai adaugă pași sau bucle pentru a atinge steagul!
+                            {lang === 'en'
+                              ? 'The robot reset to start. Add more steps or loops to reach the flag!'
+                              : 'Robotul s-a resetat la start. Mai adaugă pași sau bucle pentru a atinge steagul!'}
                           </div>
                         </div>
                       </>

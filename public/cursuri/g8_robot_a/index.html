@@ -918,7 +918,7 @@
       
         <h3>Actuatori: Servomotoare și Motoare DC cu Punte H</h3>
         <ul>
-          <li>• Servomotorul (ex: TowerPro SG90): motor cu reductor de turație și potențiometru intern de feedback ce permite poziționarea exactă a axului la orice unghi între 0° și 180°:</li><li>  #include <Servo.h> Servo serv; serv.attach(9); serv.write(90); // poziție centrală</li><li>• Motorul de curent continuu (DC): se rotește continuu; viteza sa este controlată prin semnal PWM (0..255 cu analogWrite), iar sensul este dictat de o punte H (circuit integrat L298N sau L293D).</li><li>• Puntea H permite inversarea polarității curentului prin motor fără comutare mecanică: când IN1 = HIGH și IN2 = LOW motorul merge înainte, iar când IN1 = LOW și IN2 = HIGH merge înapoi.</li>
+          <li>• Servomotorul (ex: TowerPro SG90): motor cu reductor de turație și potențiometru intern de feedback ce permite poziționarea exactă a axului la orice unghi între 0° și 180°:</li><li>  #include &lt;Servo.h&gt; Servo serv; serv.attach(9); serv.write(90); // poziție centrală</li><li>• Motorul de curent continuu (DC): se rotește continuu; viteza sa este controlată prin semnal PWM (0..255 cu analogWrite), iar sensul este dictat de o punte H (circuit integrat L298N sau L293D).</li><li>• Puntea H permite inversarea polarității curentului prin motor fără comutare mecanică: când IN1 = HIGH și IN2 = LOW motorul merge înainte, iar când IN1 = LOW și IN2 = HIGH merge înapoi.</li>
         </ul>
         <div class="pro-tip">💡 <strong>Sfat de la Profesor:</strong> Nu alimenta niciodată motoarele DC direct din pinul 5V al plăcii Arduino; motoarele consumă curent mare și pot distruge placa! Folosește întotdeauna un pack extern de baterii cu masă comună (GND comun).</div>
       

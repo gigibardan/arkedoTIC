@@ -149,12 +149,12 @@
         {
           "@type": "HowToStep",
           "position": 2,
-          "text": "Cere AI-ului să folosească exclusiv requestAnimationFrame cu Delta Time `dt` limitat la 0.05s și coliziuni AABB cu hitbox mai mic cu 20% decât sprite-ul vizual (face jocul mult mai corect și plăcut!)."
+          "text": "Cere AI-ului să folosească exclusiv requestAnimationFrame cu Delta Time dt limitat la 0.05s și coliziuni AABB cu hitbox mai mic cu 20% decât sprite-ul vizual (face jocul mult mai corect și plăcut!)."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "text": "Adaugă scor echitabil plafonat și salvare în `localStorage` + un mini-sistem educațional integrat (ex: porți logice Boolean în zbor sau expresii Regex pe turele în Tower Defense)."
+          "text": "Adaugă scor echitabil plafonat și salvare în localStorage + un mini-sistem educațional integrat (ex: porți logice Boolean în zbor sau expresii Regex pe turele în Tower Defense)."
         },
         {
           "@type": "HowToStep",
@@ -1090,7 +1090,7 @@
           <div class="toc-title" id="toc-h">Cuprinsul articolului</div>
           <ol class="toc-list">
             <li><a href="#ce-este-vibe-coding-reguli-inginerie">1. Ce este „Vibe Coding” &amp; De ce AI-ul are nevoie de Baze Solide de Algoritmi</a></li>
-            <li><a href="#bucla-60fps-delta-time-gravitate-inversa">2. Motorul de Fizică 60 FPS cu Delta Time (`dt`) &amp; Portal de Gravitație Inversă</a></li>
+            <li><a href="#bucla-60fps-delta-time-gravitate-inversa">2. Motorul de Fizică 60 FPS cu Delta Time (<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">dt</code>) &amp; Portal de Gravitație Inversă</a></li>
             <li><a href="#web-audio-bpm-si-publicare-joc">3. Sunete Web Audio Sync pe Beat (BPM) &amp; Cum Publici Primul Tău Joc Online</a></li>
             <li><a href="#checklist-h">Checklist Tehnic înainte să publici un joc creat prin Vibe Coding</a></li>
             <li><a href="#labs-h">Testează Jocurile 60 FPS &amp; Scrie Cod Live pe ArkyEdu</a></li>
@@ -1118,8 +1118,8 @@
           </section>
 
           <section class="art-section" id="bucla-60fps-delta-time-gravitate-inversa">
-            <h2>2. Motorul de Fizică 60 FPS cu Delta Time (`dt`) &amp; Portal de Gravitație Inversă</h2>
-            <p>De ce sar unele jocuri de două ori mai sus pe un laptop de gaming cu ecran de 144 Hz decât pe un Chromebook de 60 Hz? Pentru că programatorul a scris `y += vy` fără să înmulțească cu `dt` (timpul scurs între două cadre, în secunde)! Mai jos ai șablonul curat pe care îl poți testa direct în Sandbox-ul HTML5/JS de pe ArkyEdu:</p>
+            <h2>2. Motorul de Fizică 60 FPS cu Delta Time (<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">dt</code>) &amp; Portal de Gravitație Inversă</h2>
+            <p>De ce sar unele jocuri de două ori mai sus pe un laptop de gaming cu ecran de 144 Hz decât pe un Chromebook de 60 Hz? Pentru că programatorul a scris <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">y += vy</code> fără să înmulțească cu <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">dt</code> (timpul scurs între două cadre, în secunde)! Mai jos ai șablonul curat pe care îl poți testa direct în Sandbox-ul HTML5/JS de pe ArkyEdu:</p>
             
             
             <div class="code-box">
@@ -1154,8 +1154,8 @@ requestAnimationFrame(updatePhysics);</code></pre>
 
           <section class="art-section" id="web-audio-bpm-si-publicare-joc">
             <h2>3. Sunete Web Audio Sync pe Beat (BPM) &amp; Cum Publici Primul Tău Joc Online</h2>
-            <p>Jocurile moderne din browser precum Cyber Dash: Beat Wave sau Cyber Pulse Dash nu încarcă zeci de fișiere MP3 lente: ele generează tobe kick, snare și note synth matematic în Web Audio API pe baza tempo-ului BPM (`beatIntervalSec = 60 / bpm`). Astfel, fiecare obstacol și pulsație neon este sincronizată exact cu muzica, indiferent de conexiunea la internet.</p>
-            <ol><li>Definește clar într-un singur paragraf regula de bază a jocului (ex: „Runner 2D cu 5 forme — Cub, Navă, Wave 45°, Ball, UFO — controlat cu Space/Click, 6 nivele + Practice Mode”).</li><li>Cere AI-ului să folosească exclusiv requestAnimationFrame cu Delta Time `dt` limitat la 0.05s și coliziuni AABB cu hitbox mai mic cu 20% decât sprite-ul vizual (face jocul mult mai corect și plăcut!).</li><li>Adaugă scor echitabil plafonat și salvare în `localStorage` + un mini-sistem educațional integrat (ex: porți logice Boolean în zbor sau expresii Regex pe turele în Tower Defense).</li><li>Publică proiectul gratuit online urcând fișierele pe GitHub și activând GitHub Pages în 2 minute.</li></ol>
+            <p>Jocurile moderne din browser precum Cyber Dash: Beat Wave sau Cyber Pulse Dash nu încarcă zeci de fișiere MP3 lente: ele generează tobe kick, snare și note synth matematic în Web Audio API pe baza tempo-ului BPM (<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">beatIntervalSec = 60 / bpm</code>). Astfel, fiecare obstacol și pulsație neon este sincronizată exact cu muzica, indiferent de conexiunea la internet.</p>
+            <ol><li>Definește clar într-un singur paragraf regula de bază a jocului (ex: „Runner 2D cu 5 forme — Cub, Navă, Wave 45°, Ball, UFO — controlat cu Space/Click, 6 nivele + Practice Mode”).</li><li>Cere AI-ului să folosească exclusiv requestAnimationFrame cu Delta Time <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">dt</code> limitat la 0.05s și coliziuni AABB cu hitbox mai mic cu 20% decât sprite-ul vizual (face jocul mult mai corect și plăcut!).</li><li>Adaugă scor echitabil plafonat și salvare în <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">localStorage</code> + un mini-sistem educațional integrat (ex: porți logice Boolean în zbor sau expresii Regex pe turele în Tower Defense).</li><li>Publică proiectul gratuit online urcând fișierele pe GitHub și activând GitHub Pages în 2 minute.</li></ol>
             
             
             

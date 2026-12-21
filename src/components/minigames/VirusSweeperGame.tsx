@@ -623,6 +623,7 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
 
   // Handle Victory Logic
   const handleVictory = (finalGrid: CellState[][]) => {
+    if (hasWon) return;
     sounds.playLevelUp();
     setHasWon(true);
     setIsGameOver(false);
@@ -663,7 +664,10 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
     );
 
     setAlertBanner({
-      text: `🎉 VICTORIE TOTALĂ! Ai dezinfectat întreaga rețea "${currentDiff.nameRo}" cu scorul de ${finalScore} XP!`,
+      text:
+        langRef.current === 'en'
+          ? `🎉 TOTAL VICTORY! You disinfected "${currentDiff.nameEn}" with a score of ${finalScore} XP!`
+          : `🎉 VICTORIE TOTALĂ! Ai dezinfectat întreaga rețea "${currentDiff.nameRo}" cu scorul de ${finalScore} XP!`,
       type: 'success',
     });
   };

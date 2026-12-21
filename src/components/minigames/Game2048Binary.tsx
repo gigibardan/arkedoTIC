@@ -287,8 +287,10 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
         setHighestTile(maxTileFound);
 
         // Synthesis milestone bonuses
+        let hitMilestone = false;
         if (maxTileFound >= 512 && !milestonesRef.current.has(512)) {
           milestonesRef.current.add(512);
+          hitMilestone = true;
           newScore += 200;
           setBonusToast({
             text: '+200 PUNCTE BONUS!',
@@ -299,6 +301,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
         // 1024 B / 1 KB Milestone!
         if (maxTileFound >= 1024 && !milestonesRef.current.has(1024)) {
           milestonesRef.current.add(1024);
+          hitMilestone = true;
           newScore += 500;
           sounds.playLevelUp();
           setBonusToast({
@@ -314,6 +317,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
 
         // 2048 B / 2 KB Grand Victory Milestone (+3000 EXTRA POINTS BONUS)
         if (maxTileFound >= 2048 && !hasReceived2048Bonus) {
+          hitMilestone = true;
           newScore += 3000;
           setHasReceived2048Bonus(true);
           setHasWon(true);
@@ -333,18 +337,23 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
         setBoard(newBoard);
         setScore(newScore);
 
+        const isNowGameOver = checkGameOver(newBoard);
         if (newScore > highScore) {
           setHighScore(newScore);
           try {
             localStorage.setItem('arkyedu_highscore_2048', String(newScore));
-            updateActiveArcadeScore('game2048', newScore);
           } catch {
             // Ignore
           }
+          if (hitMilestone || isNowGameOver) {
+            updateActiveArcadeScore('game2048', newScore);
+          }
+        } else if (isNowGameOver && newScore > 0) {
+          updateActiveArcadeScore('game2048', newScore);
         }
 
         // Check if game is over (no moves left)
-        if (checkGameOver(newBoard)) {
+        if (isNowGameOver) {
           setIsGameOver(true);
           sounds.playWrong();
         }

@@ -1191,20 +1191,47 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     }
   };
 
+  const totalModesCount = MODES_CONFIG.length;
+  const selectedModeConfig = MODES_CONFIG.find((m) => m.key === selectedMode) || MODES_CONFIG[0];
+  const filteredModes = MODES_CONFIG.filter((m) => isModeInCategory(m.key, activeCategory));
+  const categoryOptions: { id: 'all' | 'precision' | 'speed' | 'algo' | 'hardware'; labelRo: string; labelEn: string }[] = [
+    { id: 'all', labelRo: `Toate (${totalModesCount})`, labelEn: `All (${totalModesCount})` },
+    {
+      id: 'precision',
+      labelRo: `🎯 Precizie & Mouse (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'precision')).length})`,
+      labelEn: `🎯 Precision & Mouse (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'precision')).length})`,
+    },
+    {
+      id: 'speed',
+      labelRo: `⚡ Viteză, Quiz & Sabotaj (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'speed')).length})`,
+      labelEn: `⚡ Speed, Quiz & Sabotage (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'speed')).length})`,
+    },
+    {
+      id: 'algo',
+      labelRo: `🧠 Algoritmi & Logică (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'algo')).length})`,
+      labelEn: `🧠 Algorithms & Logic (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'algo')).length})`,
+    },
+    {
+      id: 'hardware',
+      labelRo: `⚔️ Strategie, Cyber & Hardware (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'hardware')).length})`,
+      labelEn: `⚔️ Strategy, Cyber & Hardware (${MODES_CONFIG.filter((m) => isModeInCategory(m.key, 'hardware')).length})`,
+    },
+  ];
+
   return (
     <div className="w-full max-w-5xl mx-auto px-0 py-1 sm:p-6 select-none font-sans">
       {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 sm:mb-6 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
-        <div className="flex items-start sm:items-center gap-3">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/20 ring-2 ring-amber-400/30 shrink-0">
-            <Swords className="w-6 h-6" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-5 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/20 ring-2 ring-amber-400/30 shrink-0">
+            <Swords className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight font-heading text-balance">
+              <h2 className="text-base sm:text-xl font-black text-white tracking-tight font-heading text-balance">
                 {lang === 'en' ? 'ARKYEDU DUEL ARENA 1v1' : 'ARENA DUELURILOR TIC 1v1'}
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-black border border-rose-500/40 uppercase tracking-wider inline-flex items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-black border border-rose-500/40 uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0">
                 <Wifi className="w-3 h-3 text-emerald-400" />
                 Live Cloud Sync
               </span>
@@ -1227,9 +1254,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               }
               handleBack();
             }}
-            className="self-start sm:self-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 border border-slate-700 hover:border-rose-500 text-slate-200 hover:text-white transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
+            className="self-start sm:self-center min-h-[38px] sm:min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 border border-slate-700 hover:border-rose-500 text-slate-200 hover:text-white transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95 shrink-0 whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4 text-rose-400" />
+            <ArrowLeft className="w-4 h-4 text-rose-400 shrink-0" />
             <span className="sm:hidden">{lang === 'en' ? 'Back' : 'Înapoi'}</span>
             <span className="hidden sm:inline">{lang === 'en' ? 'Back to Courses' : 'Înapoi la Cursuri'}</span>
           </button>
@@ -1238,23 +1265,25 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
 
       {/* VIEW 1: LOBBY (Create / Join) */}
       {viewState === 'lobby' && (
-        <>
+        <div className="space-y-4 sm:space-y-5">
           {/* Mobile Tab Switcher (Create vs Join with Code) */}
-          <div className="lg:hidden flex items-center bg-slate-950 p-1.5 rounded-2xl border border-slate-800 mb-4 shadow-lg gap-1">
+          <div className="lg:hidden flex items-center bg-slate-950 p-1.5 rounded-2xl border border-slate-800 shadow-lg gap-1">
             <button
               type="button"
               onClick={() => {
                 sounds.playClick();
                 setMobileLobbyTab('create');
               }}
-              className={`flex-1 min-h-[40px] py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
+              className={`flex-1 min-h-[42px] py-2 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mobileLobbyTab === 'create'
                   ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md font-black'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
               <Swords className="w-4 h-4 shrink-0" />
-              <span>{lang === 'en' ? '1. Host a Duel (22 Modes)' : '1. Alege & Creează Meci'}</span>
+              <span className="truncate">
+                {lang === 'en' ? `1. Create (${totalModesCount})` : `1. Creează Meci (${totalModesCount})`}
+              </span>
             </button>
             <button
               type="button"
@@ -1262,282 +1291,330 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                 sounds.playClick();
                 setMobileLobbyTab('join');
               }}
-              className={`flex-1 min-h-[40px] py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
+              className={`flex-1 min-h-[42px] py-2 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mobileLobbyTab === 'join'
                   ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md font-black'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
               <Users className="w-4 h-4 shrink-0" />
-              <span>{lang === 'en' ? '2. Join with Code' : '2. Intră cu Cod'}</span>
+              <span className="truncate">{lang === 'en' ? '2. Join with Code' : '2. Intră cu Cod'}</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-            {/* Game Mode Selection Column */}
-            <div className={`lg:col-span-7 space-y-4 ${mobileLobbyTab === 'join' ? 'hidden lg:block' : 'block'}`}>
-              <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg">
-                {/* Prominent Top Quick-Action Hero (Instant Create without scrolling) */}
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/90 via-indigo-950/80 to-slate-900 border-2 border-purple-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 sm:mb-5">
-                  <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-purple-600/30 border border-purple-400/50 flex items-center justify-center text-xl shrink-0 shadow-inner">
-                      🎯
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider block">
-                        {lang === 'en' ? 'Selected Battle Mode:' : 'Mod de Duel Selectat:'}
+          {/* Balanced Above-the-Fold Action Deck: Create Selected Mode + Join with Code */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            {/* LEFT: Selected Mode Quick-Create Card */}
+            <div
+              className={`lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-950/90 via-indigo-950/80 to-slate-900 border border-purple-500/40 shadow-xl flex-col justify-between gap-4 min-w-0 ${
+                mobileLobbyTab === 'join' ? 'hidden lg:flex' : 'flex'
+              }`}
+            >
+              <div className="space-y-3 min-w-0">
+                <div className="flex items-start gap-3 min-w-0">
+                  <div className={`w-11 h-11 rounded-xl ${selectedModeConfig.iconBg} border border-white/15 flex items-center justify-center shrink-0 shadow-lg`}>
+                    {selectedModeConfig.icon}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                      <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider">
+                        {lang === 'en' ? 'Selected Duel Mode' : 'Mod de Duel Selectat'}
                       </span>
-                      <h4 className="text-sm sm:text-base font-black text-white text-balance">
-                        {getModeTitle(selectedMode)}
-                      </h4>
+                      {selectedModeConfig.badgeRo && (
+                        <span className={`px-1.5 py-0.5 rounded ${selectedModeConfig.badgeClass || 'bg-purple-500/20 text-purple-300'} text-[9px] font-mono uppercase font-black`}>
+                          {lang === 'en' ? selectedModeConfig.badgeEn : selectedModeConfig.badgeRo}
+                        </span>
+                      )}
                     </div>
+                    <h3 className="text-base sm:text-lg font-black text-white leading-snug text-balance break-words">
+                      {getModeTitle(selectedMode)}
+                    </h3>
+                    <p className="text-xs text-indigo-200/80 mt-1 line-clamp-2">
+                      {lang === 'en' ? selectedModeConfig.subtitleEn : selectedModeConfig.subtitleRo}
+                    </p>
                   </div>
+                </div>
+              </div>
 
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <button
-                      type="button"
-                      onClick={handleCreateRoom}
-                      disabled={isCreating}
-                      className="flex-1 sm:flex-none min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-colors duration-200 active:scale-95 cursor-pointer disabled:opacity-50 whitespace-nowrap"
-                    >
-                      <Sparkles className="w-4 h-4 shrink-0" />
-                      <span>{isCreating ? (lang === 'en' ? 'Creating...' : 'Se creează...') : (lang === 'en' ? 'Create Duel Room 🚀' : 'Creează Cameră Acum 🚀')}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playClick();
-                        setMobileLobbyTab('join');
-                        setTimeout(() => {
-                          joinBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }, 50);
-                      }}
-                      aria-label={lang === 'en' ? 'Jump to Join Room with code' : 'Sari direct la conectare cu cod'}
-                      className="min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 hover:text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                      title={lang === 'en' ? 'Jump to Join Room with code' : 'Sari direct la conectare cu cod'}
-                    >
-                      <Users className="w-4 h-4" />
-                      <span className="hidden sm:inline">{lang === 'en' ? 'Enter Code' : 'Am un Cod'}</span>
-                    </button>
+              <div className="pt-3 border-t border-purple-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-lg ring-2 ring-purple-500/40 shrink-0">
+                    {resolvedAvatar || '⚡'}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] text-slate-400 block leading-tight">
+                      {lang === 'en' ? 'Playing as:' : 'Joci ca:'}
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-white truncate block">
+                      {resolvedStudentName || (lang === 'en' ? 'ICT Champion' : 'Campion TIC')}
+                    </span>
                   </div>
                 </div>
 
-                {/* Category Filter Pills (Avoid infinite scrolling) */}
-                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-4">
-                  <span className="text-[11px] font-mono font-bold text-slate-400 flex items-center gap-1 shrink-0 mr-1">
-                    <Filter className="w-3.5 h-3.5 text-cyan-400" />
-                    {lang === 'en' ? 'Filter:' : 'Filtru:'}
-                  </span>
-                  {[
-                    { id: 'all', labelRo: 'Toate (22)', labelEn: 'All (22)' },
-                    { id: 'precision', labelRo: '🎯 Precizie & Mouse (4)', labelEn: '🎯 Precision & Mouse (4)' },
-                    { id: 'speed', labelRo: '⚡ Viteză, Quiz & Sabotaj (7)', labelEn: '⚡ Speed, Quiz & Sabotage (7)' },
-                    { id: 'algo', labelRo: '🧠 Algoritmi & Logică (3)', labelEn: '🧠 Algorithms & Logic (3)' },
-                    { id: 'hardware', labelRo: '⚔️ Strategie, Cyber & Hardware (8)', labelEn: '⚔️ Strategy, Cyber & Hardware (8)' },
-                  ].map(cat => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveCategory(cat.id as 'all' | 'precision' | 'speed' | 'algo' | 'hardware');
-                        sounds.playClick();
-                      }}
-                      className={`min-h-[36px] px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
-                        activeCategory === cat.id
-                          ? 'bg-cyan-500 text-slate-950 font-black shadow-sm'
-                          : 'bg-slate-950/80 text-slate-400 hover:text-white border border-slate-800'
-                      }`}
-                    >
-                      {lang === 'en' ? cat.labelEn : cat.labelRo}
-                    </button>
-                  ))}
-                </div>
-
-                <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-amber-400" />
-                  {lang === 'en' ? '1. Select Duel Battle Mode:' : '1. Alege Tipul de Duel:'}
-                </h3>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {MODES_CONFIG.filter((m) => isModeInCategory(m.key, activeCategory)).map((mode) => {
-                    const isSelected = selectedMode === mode.key;
-                    return (
-                      <div
-                        key={mode.key}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => {
-                          sounds.playClick();
-                          setSelectedMode(mode.key);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            sounds.playClick();
-                            setSelectedMode(mode.key);
-                          }
-                        }}
-                        className={`p-4 rounded-xl text-left border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-purple-400 ${
-                          isSelected
-                            ? mode.selectedGradient
-                            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-400'
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center gap-2.5 mb-2">
-                            <div className={`w-8 h-8 rounded-lg ${mode.iconBg} flex items-center justify-center shrink-0 shadow-md`}>
-                              {mode.icon}
-                            </div>
-                            <div className="min-w-0">
-                              <h4 className="text-sm font-black text-white flex items-center gap-1.5 flex-wrap">
-                                <span>{lang === 'en' ? mode.titleEn : mode.titleRo}</span>
-                                {mode.badgeRo && (
-                                  <span className={`px-1.5 py-0.5 rounded ${mode.badgeClass || 'bg-purple-500/20 text-purple-300'} text-[9px] font-mono uppercase font-black`}>
-                                    {lang === 'en' ? mode.badgeEn : mode.badgeRo}
-                                  </span>
-                                )}
-                              </h4>
-                              <span className={`text-[10px] font-medium block truncate ${isSelected ? 'text-indigo-200 font-semibold' : 'text-slate-400'}`}>
-                                {lang === 'en' ? mode.subtitleEn : mode.subtitleRo}
-                              </span>
-                            </div>
-                          </div>
-                          <p className={`text-xs leading-relaxed ${isSelected ? 'text-slate-200' : 'text-slate-400'}`}>
-                            {lang === 'en' ? mode.descEn : mode.descRo}
-                          </p>
-                        </div>
-
-                        {/* Instant Action on Selected Card */}
-                        {isSelected && (
-                          <div className="mt-3 pt-2.5 border-t border-purple-500/30 flex items-center justify-between gap-2 animate-fadeIn">
-                            <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              {lang === 'en' ? 'Selected' : 'Selectat'}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleCreateRoom();
-                              }}
-                              className="min-h-[36px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
-                            >
-                              <Sparkles className="w-3 h-3" />
-                              <span>{lang === 'en' ? 'Create Room 🚀' : 'Creează Cameră 🚀'}</span>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Host / Create Button */}
-                <div className="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl ring-2 ring-purple-500/50 shrink-0">
-                      {resolvedAvatar || '⚡'}
-                    </div>
-                    <div className="min-w-0">
-                      <span className="text-xs text-slate-400 block">{lang === 'en' ? 'Playing as:' : 'Joci ca:'}</span>
-                      <span className="text-sm font-bold text-white truncate block">{resolvedStudentName || (lang === 'en' ? 'ICT Champion' : 'Campion TIC')}</span>
-                    </div>
-                  </div>
-
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={handleCreateRoom}
                     disabled={isCreating}
-                    className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-black text-sm tracking-wide shadow-lg shadow-indigo-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                    className="min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2 transition-colors duration-200 active:scale-95 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
                     <Sparkles className="w-4 h-4 shrink-0" />
-                    {isCreating
-                      ? (lang === 'en' ? 'Creating Room...' : 'Se creează camera...')
-                      : (lang === 'en' ? 'Create Duel Room (Host)' : 'Creează Cameră de Meci')}
+                    <span>
+                      {isCreating
+                        ? (lang === 'en' ? 'Creating...' : 'Se creează...')
+                        : (lang === 'en' ? 'Create Duel Room 🚀' : 'Creează Cameră Acum 🚀')}
+                    </span>
                   </button>
                 </div>
               </div>
-
-              {/* Error Banner if any */}
-              {errorMessage && (
-                <div className="p-3.5 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs flex items-center gap-2 animate-shake">
-                  <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
             </div>
 
-            {/* Join Room Box */}
+            {/* RIGHT: Join Room with Code Card (Button immediately below input!) */}
             <div
               ref={joinBoxRef}
-              className={`lg:col-span-5 space-y-4 ${mobileLobbyTab === 'create' ? 'hidden lg:block' : 'block'}`}
+              className={`lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-slate-900/95 border border-cyan-500/30 shadow-xl flex-col min-w-0 ${
+                mobileLobbyTab === 'create' ? 'hidden lg:flex' : 'flex'
+              }`}
             >
-              <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg flex flex-col justify-between h-full">
-                <div>
-                  {mobileLobbyTab === 'join' && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playClick();
-                        setMobileLobbyTab('create');
-                      }}
-                      className="lg:hidden w-full min-h-[40px] mb-3 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center gap-2 border border-slate-700 transition cursor-pointer"
-                    >
-                      <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-                      <span>{lang === 'en' ? 'Back to Mode Selection (21 Modes)' : 'Înapoi la Lista de Dueluri (21 Moduri)'}</span>
-                    </button>
-                  )}
-
-                  <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-cyan-400" />
-                    {lang === 'en' ? '2. Or Join an Existing Duel:' : '2. Sau Conectează-te la un Coleg:'}
-                  </h3>
-                  <p className="text-xs text-slate-400 mb-5">
+              {mobileLobbyTab === 'join' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setMobileLobbyTab('create');
+                  }}
+                  className="lg:hidden w-full min-h-[38px] mb-3 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center gap-2 border border-slate-700 transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                  <span>
                     {lang === 'en'
-                      ? 'Ask your classmate for their 4-character room code and enter the arena directly!'
-                      : 'Cere-i colegului de bancă codul camerei create de el (4 caractere) și intră direct în arenă!'}
-                  </p>
+                      ? `Back to Modes (${totalModesCount})`
+                      : `Înapoi la Dueluri (${totalModesCount} Moduri)`}
+                  </span>
+                </button>
+              )}
 
-                  <div className="space-y-3">
-                    <label className="block text-xs font-semibold text-slate-400">
-                      {lang === 'en' ? 'Room Code (e.g., 8X4B):' : 'Cod Cameră (Ex: 8X4B):'}
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        maxLength={6}
-                        value={inputRoomCode}
-                        onChange={(e) => setInputRoomCode(e.target.value.toUpperCase())}
-                        placeholder="ABCD"
-                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border-2 border-indigo-500/40 focus:border-indigo-400 text-center font-mono text-2xl font-black text-amber-300 tracking-widest placeholder-slate-600 outline-none uppercase transition-all shadow-inner"
-                      />
-                    </div>
-                  </div>
+              <div className="mb-3">
+                <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                  <Users className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <span>{lang === 'en' ? '2. Join with Room Code' : '2. Intră cu Cod de Cameră'}</span>
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  {lang === 'en'
+                    ? 'Enter your classmate’s 4-character room code to jump straight in.'
+                    : 'Introdu codul primit de la coleg (4 caractere) și intră direct în arenă.'}
+                </p>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (inputRoomCode.trim() && !isJoining) {
+                    handleJoinRoom();
+                  }
+                }}
+                className="flex flex-col gap-3 mt-auto"
+              >
+                <div>
+                  <label
+                    htmlFor="duel-room-code-input"
+                    className="block text-[11px] font-semibold text-slate-300 mb-1.5"
+                  >
+                    {lang === 'en' ? 'Room Code (e.g., 8X4B)' : 'Cod Cameră (Ex: 8X4B)'}
+                  </label>
+                  <input
+                    id="duel-room-code-input"
+                    type="text"
+                    maxLength={6}
+                    autoComplete="off"
+                    value={inputRoomCode}
+                    onChange={(e) => setInputRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                    placeholder="ABCD"
+                    className="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-slate-950 border-2 border-cyan-500/40 focus:border-cyan-400 text-center font-mono text-2xl font-black text-amber-300 tracking-[0.25em] placeholder-slate-600 outline-none uppercase transition-all shadow-inner"
+                  />
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-800">
-                  <button
-                    type="button"
-                    onClick={handleJoinRoom}
-                    disabled={isJoining || !inputRoomCode.trim()}
-                    className="w-full min-h-[48px] py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black text-sm tracking-wide shadow-lg shadow-cyan-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
-                  >
-                    <Play className="w-4 h-4 fill-white" />
+                <button
+                  type="submit"
+                  disabled={isJoining || !inputRoomCode.trim()}
+                  className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black text-sm tracking-wide shadow-lg shadow-cyan-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <Play className="w-4 h-4 fill-white shrink-0" />
+                  <span>
                     {isJoining
                       ? (lang === 'en' ? 'Connecting...' : 'Se conectează...')
                       : (lang === 'en' ? 'Join Duel Match' : 'Intră în Meci')}
-                  </button>
-                </div>
-              </div>
+                  </span>
+                </button>
+
+                <p className="text-[11px] text-slate-500 text-center leading-tight">
+                  {lang === 'en'
+                    ? 'Tip: Press Enter after typing the code.'
+                    : 'Sfat: Poți apăsa și Enter după ce scrii codul.'}
+                </p>
+              </form>
             </div>
           </div>
-        </>
+
+          {/* Shared Error Banner (visible on BOTH desktop and mobile Create/Join tabs) */}
+          {errorMessage && (
+            <div className="p-3.5 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs flex items-center gap-2 animate-shake">
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
+          {/* Full-Width Duel Mode Catalog */}
+          <div
+            ref={createSectionRef}
+            className={`p-3.5 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg ${
+              mobileLobbyTab === 'join' ? 'hidden lg:block' : 'block'
+            }`}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                <Zap className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>
+                  {lang === 'en'
+                    ? `1. Select Duel Mode (${filteredModes.length}/${totalModesCount}):`
+                    : `1. Alege Tipul de Duel (${filteredModes.length}/${totalModesCount}):`}
+                </span>
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                {lang === 'en' ? 'Click a card to select it, then create a room.' : 'Apasă pe un mod pentru a-l selecta și creează camera.'}
+              </span>
+            </div>
+
+            {/* Category Filter Pills (Dynamic counts) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3 sm:mb-4">
+              <span className="text-[11px] font-mono font-bold text-slate-400 flex items-center gap-1 shrink-0 mr-1">
+                <Filter className="w-3.5 h-3.5 text-cyan-400" />
+                {lang === 'en' ? 'Filter:' : 'Filtru:'}
+              </span>
+              {categoryOptions.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(cat.id);
+                    sounds.playClick();
+                  }}
+                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    activeCategory === cat.id
+                      ? 'bg-cyan-500 text-slate-950 font-black shadow-sm'
+                      : 'bg-slate-950/80 text-slate-400 hover:text-white border border-slate-800'
+                  }`}
+                >
+                  {lang === 'en' ? cat.labelEn : cat.labelRo}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {filteredModes.map((mode) => {
+                const isSelected = selectedMode === mode.key;
+                return (
+                  <div
+                    key={mode.key}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      sounds.playClick();
+                      setSelectedMode(mode.key);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        sounds.playClick();
+                        setSelectedMode(mode.key);
+                      }
+                    }}
+                    className={`p-3.5 sm:p-4 rounded-xl text-left border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between min-w-0 focus:outline-none focus:ring-2 focus:ring-purple-400 ${
+                      isSelected
+                        ? mode.selectedGradient
+                        : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-400'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-start gap-2.5 mb-2">
+                        <div className={`w-8 h-8 rounded-lg ${mode.iconBg} flex items-center justify-center shrink-0 shadow-md mt-0.5`}>
+                          {mode.icon}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-sm font-black text-white flex items-center gap-1.5 flex-wrap leading-snug">
+                            <span>{lang === 'en' ? mode.titleEn : mode.titleRo}</span>
+                            {mode.badgeRo && (
+                              <span className={`px-1.5 py-0.5 rounded ${mode.badgeClass || 'bg-purple-500/20 text-purple-300'} text-[9px] font-mono uppercase font-black`}>
+                                {lang === 'en' ? mode.badgeEn : mode.badgeRo}
+                              </span>
+                            )}
+                          </h4>
+                          <span className={`text-[10px] font-medium block truncate mt-0.5 ${isSelected ? 'text-indigo-200 font-semibold' : 'text-slate-400'}`}>
+                            {lang === 'en' ? mode.subtitleEn : mode.subtitleRo}
+                          </span>
+                        </div>
+                      </div>
+                      <p className={`text-xs leading-relaxed ${isSelected ? 'text-slate-200' : 'text-slate-400'}`}>
+                        {lang === 'en' ? mode.descEn : mode.descRo}
+                      </p>
+                    </div>
+
+                    {/* Instant Action on Selected Card */}
+                    {isSelected && (
+                      <div className="mt-3 pt-2.5 border-t border-purple-500/30 flex items-center justify-between gap-2 animate-fadeIn">
+                        <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 shrink-0">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          {lang === 'en' ? 'Selected' : 'Selectat'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCreateRoom();
+                          }}
+                          className="min-h-[34px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-black text-xs shadow-md flex items-center gap-1.5 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap"
+                        >
+                          <Sparkles className="w-3 h-3 shrink-0" />
+                          <span>{lang === 'en' ? 'Create 🚀' : 'Creează 🚀'}</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Host Convenience Bar */}
+            <div className="mt-5 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl ring-2 ring-purple-500/50 shrink-0">
+                  {resolvedAvatar || '⚡'}
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs text-slate-400 block">{lang === 'en' ? 'Ready to host:' : 'Pregătit să creezi:'}</span>
+                  <span className="text-sm font-bold text-white truncate block">{getModeTitle(selectedMode)}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCreateRoom}
+                disabled={isCreating}
+                className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-black text-sm tracking-wide shadow-lg shadow-indigo-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 whitespace-nowrap"
+              >
+                <Sparkles className="w-4 h-4 shrink-0" />
+                {isCreating
+                  ? (lang === 'en' ? 'Creating Room...' : 'Se creează camera...')
+                  : (lang === 'en' ? 'Create Duel Room (Host)' : 'Creează Cameră de Meci')}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* VIEW 2: ROOM LOBBY (Waiting for 2nd Player / Countdown) */}
       {viewState === 'room' && currentRoom && (
-        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/95 border border-purple-500/40 shadow-2xl relative overflow-hidden">
+        <div className="p-4 sm:p-8 rounded-3xl bg-slate-900/95 border border-purple-500/40 shadow-2xl relative overflow-hidden">
           {/* Animated Background Glow */}
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -1559,17 +1636,17 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
 
           {/* Header with Room Code */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-800">
-            <div>
+            <div className="text-center sm:text-left min-w-0">
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                 {getModeTitle(currentRoom.mode)}
               </span>
-              <h3 className="text-2xl font-black text-white font-heading text-balance">
+              <h3 className="text-xl sm:text-2xl font-black text-white font-heading text-balance">
                 {lang === 'en' ? '1v1 Match Preparation Lobby' : 'Lobby Pregătire Meci 1v1'}
               </h3>
             </div>
 
             {/* Room Code Display Badge */}
-            <div className="flex items-center gap-3 bg-slate-950 px-4 py-2.5 rounded-2xl border-2 border-indigo-500/60 shadow-lg">
+            <div className="flex items-center gap-3 bg-slate-950 px-4 py-2.5 rounded-2xl border-2 border-indigo-500/60 shadow-lg shrink-0">
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block text-right">
                   {lang === 'en' ? 'Room Code:' : 'Cod Cameră:'}
@@ -1589,10 +1666,10 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
           </div>
 
           {/* 1v1 Versus Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center my-8">
+          <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center my-6 sm:my-8">
             {/* Host Card */}
-            <div className="md:col-span-5 p-5 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border-2 border-indigo-500/40 flex items-center gap-4 shadow-xl">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/50 flex items-center justify-center text-3xl shadow-md">
+            <div className="md:col-span-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border-2 border-indigo-500/40 flex items-center gap-4 shadow-xl min-w-0">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/50 flex items-center justify-center text-3xl shadow-md shrink-0">
                 {currentRoom.host.avatar || '⚡'}
               </div>
               <div className="min-w-0 flex-1">
@@ -1604,9 +1681,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                     <span className="text-[10px] text-amber-400 font-bold">{lang === 'en' ? '(You)' : '(Tu)'}</span>
                   )}
                 </div>
-                <h4 className="text-lg font-black text-white break-words">{currentRoom.host.name}</h4>
+                <h4 className="text-base sm:text-lg font-black text-white break-words">{currentRoom.host.name}</h4>
                 <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold mt-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                   {lang === 'en' ? 'Ready for Battle' : 'Pregătit de Luptă'}
                 </div>
               </div>
@@ -1620,14 +1697,14 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
             </div>
 
             {/* Guest Card */}
-            <div className={`md:col-span-5 p-5 rounded-2xl border-2 flex items-center gap-4 shadow-xl transition-all ${
+            <div className={`md:col-span-5 p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-4 shadow-xl transition-all min-w-0 ${
               currentRoom.guest
                 ? 'bg-gradient-to-br from-cyan-950/60 to-slate-900 border-cyan-500/40'
                 : 'bg-slate-950/40 border-dashed border-slate-800 text-slate-500'
             }`}>
               {currentRoom.guest ? (
                 <>
-                  <div className="w-16 h-16 rounded-2xl bg-cyan-600/30 border border-cyan-400/50 flex items-center justify-center text-3xl shadow-md">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cyan-600/30 border border-cyan-400/50 flex items-center justify-center text-3xl shadow-md shrink-0">
                     {currentRoom.guest.avatar || '🚀'}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -1639,9 +1716,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                         <span className="text-[10px] text-amber-400 font-bold">{lang === 'en' ? '(You)' : '(Tu)'}</span>
                       )}
                     </div>
-                    <h4 className="text-lg font-black text-white break-words">{currentRoom.guest.name}</h4>
+                    <h4 className="text-base sm:text-lg font-black text-white break-words">{currentRoom.guest.name}</h4>
                     <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold mt-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                       {lang === 'en' ? 'Connected' : 'Conectat'}
                     </div>
                   </div>
@@ -1664,7 +1741,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
           </div>
 
           {/* Action Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800">
+          <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center justify-between gap-3 pt-4 border-t border-slate-800">
             <button
               type="button"
               onClick={() => {
@@ -1673,13 +1750,13 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                 setCurrentRoom(null);
                 setViewState('lobby');
               }}
-              className="w-full sm:w-auto min-h-[42px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
+              className="w-full md:w-auto min-h-[42px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
             >
               {lang === 'en' ? 'Cancel / Leave Room' : 'Anulează / Ieși din Cameră'}
             </button>
 
             {isHost ? (
-              <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-end gap-2.5 w-full md:w-auto">
                 {!currentRoom.guest && (
                   <button
                     type="button"
@@ -1697,7 +1774,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                   type="button"
                   onClick={() => startDuelMatch(currentRoom.roomCode)}
                   disabled={!currentRoom.guest}
-                  className="w-full sm:w-auto min-h-[42px] px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-black text-sm tracking-wider shadow-xl shadow-emerald-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[42px] px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-black text-sm tracking-wider shadow-xl shadow-emerald-500/25 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
                 >
                   <Play className="w-4 h-4 fill-white shrink-0" />
                   {currentRoom.guest
@@ -1706,8 +1783,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="text-xs text-indigo-300 font-semibold bg-indigo-950/60 px-4 py-2.5 rounded-xl border border-indigo-500/30 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <div className="text-xs text-indigo-300 font-semibold bg-indigo-950/60 px-4 py-2.5 rounded-xl border border-indigo-500/30 flex items-center justify-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
                 {lang === 'en'
                   ? 'The room host will start the match in a few moments...'
                   : 'Gazda camerei va porni meciul în câteva momente...'}

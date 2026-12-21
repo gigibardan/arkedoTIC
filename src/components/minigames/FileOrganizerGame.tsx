@@ -111,8 +111,22 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
     return FILE_ITEMS[randomIndex];
   }, []);
 
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isTransitioningRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
+
   const startGame = () => {
     sounds.playClick();
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+      feedbackTimerRef.current = null;
+    }
+    isTransitioningRef.current = false;
     setIsPlaying(true);
     setIsFinished(false);
     setTimeLeft(45);
@@ -125,13 +139,25 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
     arky.triggerIdle();
   };
 
-  // Timer countdown
+  // Stable countdown interval (never interrupted by scoring)
   useEffect(() => {
-    if (isPlaying && timeLeft > 0) {
-      timerRef.current = setTimeout(() => {
-        setTimeLeft((prev) => prev - 1);
-      }, 1000);
-    } else if (isPlaying && timeLeft === 0) {
+    if (!isPlaying) return;
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isPlaying]);
+
+  // Finish session cleanly when countdown hits 0
+  useEffect(() => {
+    if (isPlaying && timeLeft === 0) {
+      if (feedbackTimerRef.current) {
+        clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = null;
+      }
+      isTransitioningRef.current = false;
       setIsPlaying(false);
       setIsFinished(true);
       sounds.playVictory();
@@ -150,14 +176,11 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
           : `Sesiunea s-a încheiat! Ai organizat ${sortedCount} fișiere! Scor: ${score} puncte! 📁✨`
       );
     }
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
   }, [isPlaying, timeLeft, score, highScore, sortedCount, arky, lang]);
 
   const handleSelectFolder = (category: FileCategory) => {
-    if (!isPlaying || !currentFile) return;
+    if (!isPlaying || !currentFile || isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
 
     const isCorrect = currentFile.category === category;
 
@@ -198,8 +221,11 @@ export const FileOrganizerGame: React.FC<FileOrganizerGameProps> = ({ onBack, st
       });
     }
 
-    // Next random file after brief delay
-    setTimeout(() => {
+    // Next random file after brief locked delay
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => {
+      feedbackTimerRef.current = null;
+      isTransitioningRef.current = false;
       setFeedback(null);
       setCurrentFile(getRandomFile());
     }, 400);

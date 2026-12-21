@@ -599,8 +599,18 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
   // Shuffled blitz tickets with dynamically randomized option positions
   const [ticketsList, setTicketsList] = useState<BlitzTicket[]>(() => prepareShuffledBlitzTickets());
 
-  // Timer reference
+  const MAX_PAGE_CRAFT_SCORE = 2000;
+
+  // Timer references
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const blitzFeedbackTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const tabelResetTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const isTabelTransitioningRef = useRef<boolean>(false);
+  const blitzEndedRef = useRef<boolean>(false);
+  const blitzScoreRef = useRef<number>(blitzScore);
+  blitzScoreRef.current = blitzScore;
+  const highScoreRef = useRef<number>(highScore);
+  highScoreRef.current = highScore;
 
   // Flash border feedback
   const [screenFlash, setScreenFlash] = useState<'green' | 'red' | null>(null);
@@ -707,26 +717,46 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
     else if (type === 'click') sounds.playClick();
   };
 
-  // Blitz Timer Effect
-  useEffect(() => {
-    if (blitzActive && blitzTimeLeft > 0) {
-      timerRef.current = setInterval(() => {
-        setBlitzTimeLeft((prev) => {
-          if (prev <= 1) {
-            handleBlitzEnd();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+  const commitHighScore = (candidateScore: number) => {
+    const capped = Math.min(MAX_PAGE_CRAFT_SCORE, Math.max(0, candidateScore));
+    if (capped > highScoreRef.current) {
+      highScoreRef.current = capped;
+      setHighScore(capped);
+      try {
+        localStorage.setItem('arkyedu_highscore_page_craft', String(capped));
+      } catch {
+        // Ignore
+      }
+      updateActiveArcadeScore('page_craft', capped);
     }
+    return capped;
+  };
+
+  // Unmount cleanup for timers
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (blitzFeedbackTimerRef.current) clearTimeout(blitzFeedbackTimerRef.current);
+      if (tabelResetTimerRef.current) clearTimeout(tabelResetTimerRef.current);
+    };
+  }, []);
+
+  // Blitz Timer Effect (pure interval)
+  useEffect(() => {
+    if (!blitzActive || blitzGameOver) return;
+    timerRef.current = setInterval(() => {
+      setBlitzTimeLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [blitzActive, blitzTimeLeft]);
+  }, [blitzActive, blitzGameOver]);
 
   const handleStartBlitz = () => {
     playSound('click');
+    if (blitzFeedbackTimerRef.current) clearTimeout(blitzFeedbackTimerRef.current);
+    blitzEndedRef.current = false;
+    blitzScoreRef.current = 0;
     setBlitzScore(0);
     setBlitzTimeLeft(60);
     setBlitzActive(true);
@@ -744,26 +774,26 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
   };
 
   const handleBlitzEnd = () => {
+    if (blitzEndedRef.current) return;
+    blitzEndedRef.current = true;
     setBlitzActive(false);
     setBlitzGameOver(true);
     playSound('success');
 
-    // Update high scores
-    if (blitzScore > highScore) {
-      setHighScore(blitzScore);
-      try {
-        localStorage.setItem('arkyedu_highscore_page_craft', String(blitzScore));
-      } catch {
-        // Ignore
-      }
-    }
-    updateActiveArcadeScore('page_craft', blitzScore);
+    const finalScore = commitHighScore(blitzScoreRef.current);
     arky.triggerSuccess(
       lang === 'en'
-        ? `🏁 Blitz Finished! You scored ${blitzScore} pts in PageCraft!`
-        : `🏁 Blitz Încheiat! Ai obținut ${blitzScore} puncte de arhitect în PageCraft!`
+        ? `🏁 Blitz Finished! You scored ${finalScore} pts in PageCraft!`
+        : `🏁 Blitz Încheiat! Ai obținut ${finalScore} puncte de arhitect în PageCraft!`
     );
   };
+
+  // Trigger Blitz end cleanly when timer hits 0
+  useEffect(() => {
+    if (blitzActive && !blitzGameOver && blitzTimeLeft <= 0) {
+      handleBlitzEnd();
+    }
+  }, [blitzActive, blitzGameOver, blitzTimeLeft]);
 
   const handleSelectBlitzOption = (correct: boolean, expRo: string, expEn: string) => {
     if (!blitzActive || blitzGameOver || blitzFeedback !== null) return;
@@ -772,7 +802,6 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
       const basePoints = 50;
       const streakBonus = blitzStreak * 15;
       const earned = (basePoints + streakBonus) * blitzMultiplier;
-      const newScore = blitzScore + earned;
       const newStreak = blitzStreak + 1;
       const newMult = newStreak >= 6 ? 4 : newStreak >= 4 ? 3 : newStreak >= 2 ? 2 : 1;
 
@@ -781,6 +810,8 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
         setBlitzTimeLeft((t) => Math.min(90, t + 5));
       }
 
+      const newScore = Math.min(MAX_PAGE_CRAFT_SCORE, blitzScoreRef.current + earned);
+      blitzScoreRef.current = newScore;
       setBlitzScore(newScore);
       setBlitzStreak(newStreak);
       setBlitzMultiplier(newMult);
@@ -806,7 +837,8 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
       });
     }
 
-    setTimeout(() => {
+    if (blitzFeedbackTimerRef.current) clearTimeout(blitzFeedbackTimerRef.current);
+    blitzFeedbackTimerRef.current = setTimeout(() => {
       setScreenFlash(null);
       setBlitzFeedback(null);
       setBlitzTicketIdx((prev) => (prev + 1) % ticketsList.length);
@@ -829,6 +861,7 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
   };
 
   const handleValidateTabel = () => {
+    if (isTabelTransitioningRef.current) return;
     playSound('click');
     const isRowMatch = userGridRows === gridTarget.rows;
     const isColMatch = userGridCols === gridTarget.cols;
@@ -836,9 +869,10 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
     const isColorMatch = userGridColor === gridTarget.headerColor;
 
     if (isRowMatch && isColMatch && isMergeMatch && isColorMatch) {
+      isTabelTransitioningRef.current = true;
       playSound('correct');
       const roundEarned = 100;
-      const nextScore = tabelScore + roundEarned;
+      const nextScore = Math.min(MAX_PAGE_CRAFT_SCORE, tabelScore + roundEarned);
       setTabelScore(nextScore);
       setTabelRound((r) => r + 1);
       setTabelFeedback(
@@ -846,17 +880,11 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
           ? `🎉 Perfect Table Match! +${roundEarned} pts`
           : `🎉 Potrivire Perfectă a Tabelului! +${roundEarned} puncte`
       );
-      if (nextScore > highScore) {
-        setHighScore(nextScore);
-        try {
-          localStorage.setItem('arkyedu_highscore_page_craft', String(nextScore));
-        } catch {
-          // Ignore
-        }
-      }
-      updateActiveArcadeScore('page_craft', nextScore);
-      setTimeout(() => {
+      commitHighScore(nextScore);
+      if (tabelResetTimerRef.current) clearTimeout(tabelResetTimerRef.current);
+      tabelResetTimerRef.current = setTimeout(() => {
         generateNewTabelTarget();
+        isTabelTransitioningRef.current = false;
       }, 1400);
     } else {
       playSound('wrong');
@@ -871,20 +899,13 @@ export const PageCraftArcadeGame: React.FC<PageCraftArcadeGameProps> = ({ onBack
 
   // Inspector check
   const handleSolveInspectorCase = (optionCorrect: boolean) => {
+    if (inspectorSolved[inspectorIdx]) return;
     if (optionCorrect) {
       playSound('correct');
-      const newScore = inspectorScore + 100;
+      const newScore = Math.min(MAX_PAGE_CRAFT_SCORE, inspectorScore + 100);
       setInspectorScore(newScore);
       setInspectorSolved((prev) => ({ ...prev, [inspectorIdx]: true }));
-      if (newScore > highScore) {
-        setHighScore(newScore);
-        try {
-          localStorage.setItem('arkyedu_highscore_page_craft', String(newScore));
-        } catch {
-          // Ignore
-        }
-      }
-      updateActiveArcadeScore('page_craft', newScore);
+      commitHighScore(newScore);
     } else {
       playSound('wrong');
     }

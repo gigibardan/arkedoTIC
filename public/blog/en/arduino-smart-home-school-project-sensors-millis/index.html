@@ -162,7 +162,7 @@
         {
           "@type": "HowToStep",
           "position": 3,
-          "text": "Use Serial Monitor (`Serial.begin(9600)`): Print raw LDR and MQ-2 readings to calibrate thresholds to actual classroom lighting."
+          "text": "Use Serial Monitor (Serial.begin(9600)): Print raw LDR and MQ-2 readings to calibrate thresholds to actual classroom lighting."
         },
         {
           "@type": "HowToStep",
@@ -1128,7 +1128,7 @@
           <section class="art-section" id="millis-vs-delay">
             <h2>2. Why delay() Breaks Smart Systems—and How millis() Fixes Multitasking</h2>
             <p>Calling delay(5000) to hold a gate open freezes the entire Arduino chip for five seconds. If the MQ-2 sensor detects gas during that pause, the alarm will not fire until delay() finishes!</p>
-            <p>Using millis()—which counts milliseconds since boot—lets you check elapsed time non-blockingly (`if (now - previousTime &gt;= interval)`), keeping gas sensors responsive thousands of times per second.</p>
+            <p>Using millis()—which counts milliseconds since boot—lets you check elapsed time non-blockingly (<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">if (now - previousTime &gt;= interval)</code>), keeping gas sensors responsive thousands of times per second.</p>
             
             
             <div class="code-box">
@@ -1175,7 +1175,7 @@ void loop() {
           <section class="art-section" id="breadboard-troubleshooting">
             <h2>3. Fast Hardware Debugging Checklist When a Circuit Doesn’t Respond</h2>
             <p>In school labs, four out of five circuit issues come from breadboard wiring rather than C++ syntax:</p>
-            <ol><li>Check Common Ground (GND): Every sensor, LED, and external motor battery pack must share a common GND rail with the Arduino.</li><li>Verify LED Polarity: Long leg (Anode +) connects toward the resistor and signal pin; short leg / flat edge (Cathode -) goes to GND.</li><li>Use Serial Monitor (`Serial.begin(9600)`): Print raw LDR and MQ-2 readings to calibrate thresholds to actual classroom lighting.</li><li>I2C LCD Lit Blue With No Text? Gently turn the small contrast potentiometer on the back of the I2C backpack and verify address 0x27 vs 0x3F.</li></ol>
+            <ol><li>Check Common Ground (GND): Every sensor, LED, and external motor battery pack must share a common GND rail with the Arduino.</li><li>Verify LED Polarity: Long leg (Anode +) connects toward the resistor and signal pin; short leg / flat edge (Cathode -) goes to GND.</li><li>Use Serial Monitor (<code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">Serial.begin(9600)</code>): Print raw LDR and MQ-2 readings to calibrate thresholds to actual classroom lighting.</li><li>I2C LCD Lit Blue With No Text? Gently turn the small contrast potentiometer on the back of the I2C backpack and verify address 0x27 vs 0x3F.</li></ol>
             
             
             

@@ -33,6 +33,7 @@ import {
 } from '../../data/phishShield2027Data';
 import { updateStudentArcadeScore } from '../../lib/studentAuthService';
 import { sounds } from '../../utils/audio';
+import { renderInlineText } from '../../utils/renderInlineText';
 
 interface PhishShield2027GameProps {
   onBack: () => void;
@@ -63,7 +64,7 @@ interface CaseRecord {
 
 const SAVE_KEY = 'arkyedu_phish_shield_save_v1';
 const HIGHSCORE_KEY = 'arkyedu_highscore_phish_shield_2027';
-const MAX_RAW_SCORE = 12000;
+const MAX_RAW_SCORE = 6000; // maps to 3,000 XP fair cap via * 0.5
 const HERO_IMG = '/assets/og-phish-shield-2027.jpg';
 const VISHING_IMG = '/assets/og-phish-vishing-2027.jpg';
 
@@ -260,6 +261,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
     setCaseStartedAt(Date.now());
     if (audioTimerRef.current) {
       window.clearTimeout(audioTimerRef.current);
+      audioTimerRef.current = null;
     }
   }, []);
 
@@ -420,6 +422,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
   );
 
   const handleNext = useCallback(() => {
+    if (phase !== 'playing' || !submitted) return;
     sounds.playClick();
     const outOfShields = usesShields && shields <= 0;
     if (outOfShields || currentIndex + 1 >= deck.length) {
@@ -428,7 +431,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
     }
     setCurrentIndex((i) => i + 1);
     resetCaseState();
-  }, [usesShields, shields, currentIndex, deck.length, finishSession, records, score, resetCaseState]);
+  }, [phase, submitted, usesShields, shields, currentIndex, deck.length, finishSession, records, score, resetCaseState]);
 
   // =================== MENU VIEW ===================
   if (phase === 'menu') {
@@ -1299,7 +1302,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
               </div>
 
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                {isEn ? chosenAction.feedbackEn : chosenAction.feedbackRo}
+                {renderInlineText(isEn ? chosenAction.feedbackEn : chosenAction.feedbackRo)}
               </p>
 
               {/* All Clues Revealed */}
@@ -1321,7 +1324,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
                         )}
                         <div className="min-w-0">
                           <strong className="text-slate-100">{isEn ? clue.labelEn : clue.labelRo}: </strong>
-                          {isEn ? clue.detailEn : clue.detailRo}
+                          {renderInlineText(isEn ? clue.detailEn : clue.detailRo)}
                         </div>
                       </div>
                     );

@@ -118,7 +118,16 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
     }
   });
 
+  const MAX_CIRCUIT_MASTER_SCORE = 2000;
+  const MAX_OHM_CHALLENGES = 5;
+
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
+  const [ohmSolvedCount, setOhmSolvedCount] = useState<number>(0);
+  const scoreRef = useRef<number>(score);
+  scoreRef.current = score;
+  const highScoreRef = useRef<number>(highScore);
+  highScoreRef.current = highScore;
+  const finalizedRef = useRef<boolean>(false);
   const [activeWireColor, setActiveWireColor] = useState<WireColor>('yellow');
   const [terminalLogs, setTerminalLogs] = useState<string[]>([
     'BOOT: Circuit Master 80s Hardware BIOS v4.2...',
@@ -232,6 +241,7 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
 
   // Handle Connecting a Pin
   const handleConnectPin = (arduinoPinId: string) => {
+    if (stage !== 'wiring') return;
     if (!selectedCompPin) {
       if (!soundMuted) sounds.playWrong();
       addLog('EROARE: Alege mai intai un pin de pe componenta din stanga!');
@@ -241,6 +251,12 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
     const { compId, pinId } = selectedCompPin;
     const targetComp = components.find((c) => c.id === compId);
     if (!targetComp) return;
+
+    const existingPin = targetComp.pins.find((p) => p.id === pinId);
+    if (!existingPin || existingPin.connectedTo !== null) {
+      setSelectedCompPin(null);
+      return;
+    }
 
     const req = targetComp.requiredConnections.find((r) => r.pinId === pinId);
     if (!req) return;
@@ -305,11 +321,20 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
   });
 
   const handleSelectOhm = (val: number) => {
+    if (stage !== 'oscilloscope' || ohmSolvedCount >= MAX_OHM_CHALLENGES) return;
     if (val === targetOhmChallenge.correctOhm) {
       if (!soundMuted) sounds.playLevelUp();
       const earned = 80 * multiplier;
-      setScore((s) => s + earned);
-      addLog(`LEGEA LUI OHM VALIDATA: R = (5V - 2V) / 0.015A = ${val} Ohmi! LED-ul este protejat.`);
+      setScore((s) => Math.min(MAX_CIRCUIT_MASTER_SCORE, s + earned));
+      const nextCount = ohmSolvedCount + 1;
+      setOhmSolvedCount(nextCount);
+      addLog(`LEGEA LUI OHM VALIDATA (${nextCount}/${MAX_OHM_CHALLENGES}): R = ${val} Ohmi! LED-ul este protejat.`);
+
+      if (nextCount >= MAX_OHM_CHALLENGES) {
+        addLog('ETAPA 2 COMPLETA! Trecem la Multitasking millis().');
+        setStage('multitask');
+        return;
+      }
 
       // Generate next challenge
       const challenges = [
@@ -441,22 +466,52 @@ export const CircuitMasterGame: React.FC<CircuitMasterGameProps> = ({
   };
 
   // Save Final Highscore
-  const finalizeGame = useCallback(() => {
+  const finalizeGame = useCallback((bonusPoints = 0) => {
+    if (finalizedRef.current) return;
+    finalizedRef.current = true;
+    const finalScore = Math.min(MAX_CIRCUIT_MASTER_SCORE, Math.max(0, scoreRef.current + bonusPoints));
+    scoreRef.current = finalScore;
+    setScore(finalScore);
     setStage('game_over');
     if (!soundMuted) sounds.playVictory();
 
     // Check personal best
-    if (score > highScore) {
-      setHighScore(score);
+    if (finalScore > highScoreRef.current) {
+      highScoreRef.current = finalScore;
+      setHighScore(finalScore);
       try {
-        localStorage.setItem('arkyedu_highscore_circuit_master', String(score));
+        localStorage.setItem('arkyedu_highscore_circuit_master', String(finalScore));
       } catch {}
+      // Sync to student profile in Cloud & Local
+      updateStudentArcadeScore('circuit_master', finalScore);
     }
 
-    // Sync to student profile in Cloud & Local
-    updateStudentArcadeScore('circuit_master', score);
-    onSaveScore?.(score);
-  }, [score, highScore, soundMuted, onSaveScore]);
+    onSaveScore?.(finalScore);
+  }, [soundMuted, onSaveScore]);
+
+  const resetGame = useCallback(() => {
+    finalizedRef.current = false;
+    scoreRef.current = 0;
+    setScore(0);
+    setHealth(100);
+    setStageTimer(60);
+    setTaskTimer(30);
+    setOhmSolvedCount(0);
+    setSelectedCompPin(null);
+    setSelectedComponentId('ldr_light');
+    setArduinoPins(ARDUINO_PINS_DEF);
+    setComponents((prev) =>
+      prev.map((c) => ({
+        ...c,
+        isComplete: false,
+        pins: c.pins.map((p) => ({ ...p, connectedTo: null }))
+      }))
+    );
+    setActiveEvents([]);
+    setCityGridStability(100);
+    setSubsystems({ streetlight: true, parking: true, gasVent: false, weatherLcd: true });
+    setStage('menu');
+  }, []);
 
   // Timers and game loops
   useEffect(() => {
@@ -1325,10 +1380,7 @@ if (acum - anterior >= interval) {
             </span>
             <button
               type="button"
-              onClick={() => {
-                setScore((s) => s + 250);
-                finalizeGame();
-              }}
+              onClick={() => finalizeGame(250)}
               className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-amber-500/20"
             >
               Finalizează Misiunea Smart City 🏁
@@ -1378,9 +1430,7 @@ if (acum - anterior >= interval) {
               type="button"
               onClick={() => {
                 sounds.playClick();
-                setScore(0);
-                setHealth(100);
-                setStage('menu');
+                resetGame();
               }}
               className="flex-1 py-3 min-h-[44px] rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer transition flex items-center justify-center gap-2 border border-slate-700"
             >

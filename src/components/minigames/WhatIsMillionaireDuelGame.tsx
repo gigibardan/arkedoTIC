@@ -23,6 +23,7 @@ import {
   Play,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { renderInlineText } from '../../utils/renderInlineText';
 import {
   WHAT_IS_QUESTIONS,
   WhatIsQuestion,
@@ -975,7 +976,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white font-heading text-balance leading-snug">
-              {isEn ? activeQuestion.base.questionEn : activeQuestion.base.questionRo}
+              {renderInlineText(isEn ? activeQuestion.base.questionEn : activeQuestion.base.questionRo)}
             </h2>
           </div>
         )}
@@ -1094,7 +1095,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
                   {isEn ? 'Explained Simply' : 'Explicat Simplu'}
                 </div>
                 <p className="text-slate-100 leading-relaxed">
-                  {isEn ? activeQuestion.base.simpleAnswerEn : activeQuestion.base.simpleAnswerRo}
+                  {renderInlineText(isEn ? activeQuestion.base.simpleAnswerEn : activeQuestion.base.simpleAnswerRo)}
                 </p>
               </div>
               <div className="rounded-xl bg-slate-950/75 border border-slate-800 p-3">
@@ -1102,7 +1103,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
                   {isEn ? 'Concrete Example' : 'Exemplu Concret'}
                 </div>
                 <p className="text-slate-200 leading-relaxed">
-                  {isEn ? activeQuestion.base.realExampleEn : activeQuestion.base.realExampleRo}
+                  {renderInlineText(isEn ? activeQuestion.base.realExampleEn : activeQuestion.base.realExampleRo)}
                 </p>
               </div>
             </div>

@@ -69,6 +69,17 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
   });
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const focusTimerRef = useRef<number | null>(null);
+  const finishedSavedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Shuffle words for a new session
   const generateWords = () => {
@@ -78,6 +89,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
   };
 
   const startGame = () => {
+    finishedSavedRef.current = false;
     sounds.playClick();
     setWordsQueue(generateWords());
     setCurrentWordIndex(0);
@@ -92,31 +104,35 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
     setGameState('playing');
     arky.triggerIdle();
 
-    setTimeout(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+    }
+    focusTimerRef.current = window.setTimeout(() => {
+      focusTimerRef.current = null;
       inputRef.current?.focus();
     }, 50);
   };
 
-  // Timer countdown
+  // Timer countdown (stable interval while playing)
   useEffect(() => {
     if (gameState !== 'playing') return;
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [gameState]);
 
-    if (timeLeft <= 0) {
+  useEffect(() => {
+    if (gameState === 'playing' && timeLeft <= 0) {
       setGameState('finished');
       sounds.playVictory();
-      return;
     }
-
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
   }, [gameState, timeLeft]);
 
   // Handle Game Over stats & High Score
   useEffect(() => {
-    if (gameState === 'finished') {
+    if (gameState === 'finished' && !finishedSavedRef.current) {
+      finishedSavedRef.current = true;
       const elapsedMinutes = duration / 60;
       const finalWpm = Math.round((correctChars / 5) / elapsedMinutes) || 0;
       if (finalWpm > highScore) {
@@ -149,7 +165,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
 
   // Keystroke handler
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (gameState !== 'playing') return;
+    if (gameState !== 'playing' || !currentTargetWord) return;
 
     const value = e.target.value;
     setTotalKeystrokes((prev) => prev + 1);

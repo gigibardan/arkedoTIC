@@ -127,21 +127,20 @@ export const MouseAgilityGame: React.FC<MouseAgilityGameProps> = ({ onBack, stud
     spawnTarget();
   };
 
-  // Timer
+  // Timer (stable interval while playing)
   useEffect(() => {
     if (gameState !== 'playing') return;
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [gameState]);
 
-    if (timeLeft <= 0) {
+  useEffect(() => {
+    if (gameState === 'playing' && timeLeft <= 0) {
       setGameState('finished');
       sounds.playVictory();
-      return;
     }
-
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
   }, [gameState, timeLeft]);
 
   // High score check at game end
@@ -233,6 +232,7 @@ export const MouseAgilityGame: React.FC<MouseAgilityGameProps> = ({ onBack, stud
 
   const handleDropOnFolder = (e: React.DragEvent) => {
     e.preventDefault();
+    if (gameState !== 'playing') return;
     if (currentTarget?.type === 'drag') {
       // Drag & drop file into folder (balanced 55 pts)
       sounds.playCorrect();
@@ -557,9 +557,9 @@ export const MouseAgilityGame: React.FC<MouseAgilityGameProps> = ({ onBack, stud
               </span>
               <h2 className="text-2xl sm:text-4xl font-black text-white font-heading mt-2 text-balance">
                 {studentName ? `${studentName}, ` : ''}
-                {score >= 1200
+                {score >= 1000
                   ? (lang === 'en' ? 'Master of the Mouse! 🖱️⚡' : 'Maestru al Mouse-ului! 🖱️⚡')
-                  : score >= 700
+                  : score >= 650
                   ? (lang === 'en' ? 'Sharpshooter Cadet! 🎯' : 'Cadet cu Țintă Precisă! 🎯')
                   : (lang === 'en' ? 'Good Start! Keep Practicing! 👏' : 'Start Bun! Continuă antrenamentul! 👏')}
               </h2>

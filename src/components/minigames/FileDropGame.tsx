@@ -391,10 +391,20 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
     }
   });
 
+  const MAX_FILE_DROP_SCORE = 1800;
+
   // Timers & Animation Frame Refs
   const gameLoopRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
   const slowMoTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const clearLaneTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (slowMoTimeoutRef.current) clearTimeout(slowMoTimeoutRef.current);
+      if (clearLaneTimerRef.current) clearTimeout(clearLaneTimerRef.current);
+    };
+  }, []);
 
   // Stable references to prevent stale closures
   const isPlayingRef = useRef(isPlaying);
@@ -473,8 +483,12 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
   // Start / Reset Game
   const startGame = useCallback(() => {
     sounds.playClick();
+    if (slowMoTimeoutRef.current) clearTimeout(slowMoTimeoutRef.current);
+    if (clearLaneTimerRef.current) clearTimeout(clearLaneTimerRef.current);
     setScore(0);
+    scoreRef.current = 0;
     setLevel(1);
+    levelRef.current = 1;
     setLives(INITIAL_LIVES);
     setStreak(0);
     setMaxStreak(0);
@@ -546,16 +560,15 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
       const basePoints = activeFile.isThreat ? 50 : 25;
       const pointsEarned = Math.round(basePoints * multiplier);
 
-      setScore((prev) => {
-        const newScore = prev + pointsEarned;
-        // Check level progression
-        const newLevel = Math.min(8, Math.floor(newScore / 300) + 1);
-        if (newLevel > levelRef.current) {
-          setLevel(newLevel);
-          sounds.playLevelUp();
-        }
-        return newScore;
-      });
+      let updatedScore = scoreRef.current + pointsEarned;
+      scoreRef.current = updatedScore;
+      const newLevel = Math.min(8, Math.floor(updatedScore / 300) + 1);
+      if (newLevel > levelRef.current) {
+        levelRef.current = newLevel;
+        setLevel(newLevel);
+        sounds.playLevelUp();
+      }
+      setScore(updatedScore);
 
       setFilesSortedCount((prev) => prev + 1);
 
@@ -569,20 +582,29 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
         currentStacks[landedLaneIndex] = 0;
         setClearedFoldersCount((c) => c + 1);
         setRecentlyClearedLane(landedLaneIndex);
-        setTimeout(() => setRecentlyClearedLane(null), 1200);
+        if (clearLaneTimerRef.current) clearTimeout(clearLaneTimerRef.current);
+        clearLaneTimerRef.current = setTimeout(() => setRecentlyClearedLane(null), 1200);
 
         // Balanced bonus for line clear!
         const clearBonus = 100;
-        setScore((prev) => prev + clearBonus);
+        updatedScore = scoreRef.current + clearBonus;
+        scoreRef.current = updatedScore;
+        setScore(updatedScore);
 
         setFeedbackMessage({
-          text: `🎉 BACKUP COMPLET! Folderul "${targetLane.title}" a fost curățat și arhivat! (+${clearBonus} XP Bonus)`,
+          text:
+            langRef.current === 'en'
+              ? `🎉 FULL BACKUP! Folder "${targetLane.title}" was archived and cleared! (+${clearBonus} XP Bonus)`
+              : `🎉 BACKUP COMPLET! Folderul "${targetLane.title}" a fost curățat și arhivat! (+${clearBonus} XP Bonus)`,
           isError: false,
         });
       } else {
         currentStacks[landedLaneIndex] = newCount;
         setFeedbackMessage({
-          text: `Corect! ${activeFile.name}${activeFile.extension} salvat în ${targetLane.title}! (+${pointsEarned} XP)`,
+          text:
+            langRef.current === 'en'
+              ? `Correct! ${activeFile.name}${activeFile.extension} saved in ${targetLane.title}! (+${pointsEarned} XP)`
+              : `Corect! ${activeFile.name}${activeFile.extension} salvat în ${targetLane.title}! (+${pointsEarned} XP)`,
           isError: false,
         });
       }
@@ -597,9 +619,14 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
       setLives(newLives);
 
       const correctLane = LANES.find((l) => l.category === activeFile.category);
-      const explanation = activeFile.isThreat
-        ? `⚠️ ATENȚIE! '${activeFile.name}${activeFile.extension}' este un fișier malițios / executabil suspect! Trebuia plasat în Carantină Antivirus!`
-        : `Greșit! Fișierul '${activeFile.name}${activeFile.extension}' are extensia ${activeFile.extension} și trebuia pus în "${correctLane?.title}"!`;
+      const explanation =
+        langRef.current === 'en'
+          ? activeFile.isThreat
+            ? `⚠️ WARNING! '${activeFile.name}${activeFile.extension}' is a malicious/suspicious executable! It belonged in Antivirus Quarantine!`
+            : `Wrong! '${activeFile.name}${activeFile.extension}' has extension ${activeFile.extension} and belonged in "${correctLane?.title}"!`
+          : activeFile.isThreat
+            ? `⚠️ ATENȚIE! '${activeFile.name}${activeFile.extension}' este un fișier malițios / executabil suspect! Trebuia plasat în Carantină Antivirus!`
+            : `Greșit! Fișierul '${activeFile.name}${activeFile.extension}' are extensia ${activeFile.extension} și trebuia pus în "${correctLane?.title}"!`;
 
       setFeedbackMessage({
         text: explanation,
@@ -612,8 +639,8 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
         setIsGameOver(true);
         sounds.playWrong();
 
-        // Final score check & save
-        const finalScore = scoreRef.current;
+        // Final score check & save (capped fairly to registry xpCap)
+        const finalScore = Math.min(MAX_FILE_DROP_SCORE, Math.max(0, scoreRef.current));
         if (finalScore > highScore) {
           setHighScore(finalScore);
           try {
@@ -621,14 +648,13 @@ export const FileDropGame: React.FC<FileDropGameProps> = ({ onBack, studentName 
           } catch {
             // Local fallback
           }
+          updateActiveArcadeScore('file_drop', finalScore);
         }
-
-        updateActiveArcadeScore('file_drop', finalScore);
 
         arkyRef.current.triggerFinished(
           langRef.current === 'en'
-            ? `Game Over! You sorted ${filesSortedCount + 1} files with a score of ${finalScore} pts! Keep practicing file extensions! 💾⚡`
-            : `Joc Încheiat! Ai sortat cu succes ${filesSortedCount + 1} fișiere și ai obținut ${finalScore} puncte! Continuă să exersezi extensiile TIC! 💾⚡`
+            ? `Game Over! You sorted ${filesSortedCount} files with a score of ${finalScore} pts! Keep practicing file extensions! 💾⚡`
+            : `Joc Încheiat! Ai sortat cu succes ${filesSortedCount} fișiere și ai obținut ${finalScore} puncte! Continuă să exersezi extensiile TIC! 💾⚡`
         );
         return;
       }

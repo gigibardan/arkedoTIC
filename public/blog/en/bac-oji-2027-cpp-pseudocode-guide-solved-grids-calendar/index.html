@@ -120,7 +120,7 @@
         },
         {
           "@type": "Question",
-          "name": "What is the time complexity of `for (i=1..n) for (j=i; j<=n; j+=i)`?",
+          "name": "What is the time complexity of for (i=1..n) for (j=i; j<=n; j+=i)?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "O(n log n), because the inner loop totals n · (1 + 1/2 + ... + 1/n) ≈ n ln(n) iterations (the harmonic series)."
@@ -1116,7 +1116,7 @@ cout &lt;&lt; y; // Prints 531 (not 135!)</code></pre>
             <h2>3. Five High-Frequency Exam Traps (BAC &amp; OJI)</h2>
             <p>Whether preparing for BAC multiple-choice grids or OJI automated grading, these five patterns account for the majority of lost points:</p>
             
-            <ul><li>Operator precedence: In C++, 17 / 5 * 2 evaluates left-to-right as 3 * 2 = 6; and + binds tighter than ^ and &lt;&lt;, so always parenthesize bitwise ops.</li><li>LIFO recursion unwinding: Statements after a recursive call execute in reverse order on return (g(3) prints 321123, never 321321).</li><li>while → do...while equivalence: Always add an entry `if (cond)` guard before converting a pre-test loop to post-test.</li><li>Graph &amp; tree bounds: Max edges in a disconnected 8-vertex graph is K₇ + isolated vertex = 21 (not 4+4 = 12). Tree leaves are vertices absent from the parent array.</li><li>Harmonic loop complexity: `for i=1..n; for j=i; j&lt;=n; j+=i` runs in O(n log n), NOT O(n²).</li></ul>
+            <ul><li>Operator precedence: In C++, 17 / 5 * 2 evaluates left-to-right as 3 * 2 = 6; and + binds tighter than ^ and &lt;&lt;, so always parenthesize bitwise ops.</li><li>LIFO recursion unwinding: Statements after a recursive call execute in reverse order on return (g(3) prints 321123, never 321321).</li><li>while → do...while equivalence: Always add an entry <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">if (cond)</code> guard before converting a pre-test loop to post-test.</li><li>Graph &amp; tree bounds: Max edges in a disconnected 8-vertex graph is K₇ + isolated vertex = 21 (not 4+4 = 12). Tree leaves are vertices absent from the parent array.</li><li>Harmonic loop complexity: <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">for i=1..n; for j=i; j&lt;=n; j+=i</code> runs in O(n log n), NOT O(n²).</li></ul>
             
             
             
@@ -1129,7 +1129,7 @@ cout &lt;&lt; y; // Prints 531 (not 135!)</code></pre>
           <ul style="padding-left:1.35rem;color:#e2e8f0;line-height:1.7;">
             <li>Verify 0-based vs 1-based indexing before applying diagonal or prefix-sum formulas.</li>
             <li>Include digit 0 as even and test odd boundary inputs on floor-division loops.</li>
-            <li>Wrap bitwise expressions in parentheses and cast products modulo 10⁹+7 to `long long`.</li>
+            <li>Wrap bitwise expressions in parentheses and cast products modulo 10⁹+7 to <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">long long</code>.</li>
             <li>Check worst-case operation count (~10⁸ ops/sec in C++) against N limits.</li>
           </ul>
         </section>
@@ -1169,7 +1169,7 @@ cout &lt;&lt; y; // Prints 531 (not 135!)</code></pre>
               <div class="faq-answer">Thursday, June 17, 2027 (initial results June 23, final results July 1, 2027).</div>
             </div>
           <div class="faq-block">
-              <div class="faq-question">What is the time complexity of `for (i=1..n) for (j=i; j&lt;=n; j+=i)`?</div>
+              <div class="faq-question">What is the time complexity of <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;padding:0.1em 0.35em;border-radius:0.32em;font-size:0.88em;">for (i=1..n) for (j=i; j&lt;=n; j+=i)</code>?</div>
               <div class="faq-answer">O(n log n), because the inner loop totals n · (1 + 1/2 + ... + 1/n) ≈ n ln(n) iterations (the harmonic series).</div>
             </div>
           <div class="faq-block">

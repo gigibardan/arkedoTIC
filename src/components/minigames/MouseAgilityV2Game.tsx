@@ -524,24 +524,16 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   // Main Timer loop
   useEffect(() => {
     if (gameState !== 'playing') return;
-
-    if (timeLeft <= 0) {
-      endGame();
-      return;
-    }
-
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          endGame();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
-
     return () => clearInterval(timer);
+  }, [gameState]);
+
+  useEffect(() => {
+    if (gameState === 'playing' && timeLeft <= 0) {
+      endGame();
+    }
   }, [gameState, timeLeft]);
 
   // Target drift & expiration timer
@@ -683,6 +675,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
 
   // Complete Campaign Stage
   const completeStage = () => {
+    if (gameState !== 'playing') return;
     sounds.playVictory();
     setGameState('stage_cleared');
 
@@ -697,10 +690,11 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
 
     // Award stage bonus
     const stageClearBonus = 50 + currentStage * 10;
-    setScore((prev) => prev + stageClearBonus);
+    const cappedFinal = Math.min(1500, Math.max(0, Math.round(score + stageClearBonus)));
+    setScore(cappedFinal);
 
     // Sync score to arcade profile
-    syncFinalScore(score + stageClearBonus);
+    syncFinalScore(cappedFinal);
 
     arky.triggerSuccess(
       lang === 'en'
@@ -711,6 +705,7 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
 
   // End Game (Finished Time)
   const endGame = () => {
+    if (gameState !== 'playing') return;
     sounds.playVictory();
     setGameState('game_over');
     syncFinalScore(score);
@@ -724,15 +719,16 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
     }
   };
 
-  // Sync highscore with safety cap
+  // Sync highscore with real safety cap aligned to 1500 XP
   const syncFinalScore = (finalScore: number) => {
-    if (finalScore > highScore) {
-      setHighScore(finalScore);
+    const safeScore = Math.min(1500, Math.max(0, Math.round(finalScore)));
+    if (safeScore > highScore) {
+      setHighScore(safeScore);
       try {
-        localStorage.setItem('arkyedu_highscore_mouse_v2', String(finalScore));
+        localStorage.setItem('arkyedu_highscore_mouse_v2', String(safeScore));
       } catch {}
     }
-    updateActiveArcadeScore('mouse_v2', finalScore);
+    updateActiveArcadeScore('mouse_v2', safeScore);
   };
 
   // Left click on target
@@ -851,6 +847,15 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
   };
 
   // EMP Nanoclicker active power (Spacebar)
+  const empTimerRef = useRef<number | null>(null);
+  const empFeedbackTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    return () => {
+      if (empTimerRef.current !== null) window.clearTimeout(empTimerRef.current);
+      if (empFeedbackTimerRef.current !== null) window.clearTimeout(empFeedbackTimerRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' && gameState === 'playing' && upgrades.empNanoclicker > 0 && empReady) {
@@ -858,9 +863,11 @@ export const MouseAgilityV2Game: React.FC<MouseAgilityV2GameProps> = ({ onBack, 
         sounds.playVictory();
         setEmpReady(false);
         setFeedbackEffect({ text: '⚡ EMP PULSE ACTIVATED!' });
-        setTimeout(() => setFeedbackEffect(null), 900);
+        if (empFeedbackTimerRef.current !== null) window.clearTimeout(empFeedbackTimerRef.current);
+        empFeedbackTimerRef.current = window.setTimeout(() => setFeedbackEffect(null), 900);
         registerSuccess(25, 'EMP CLEAR!');
-        setTimeout(() => setEmpReady(true), 25000);
+        if (empTimerRef.current !== null) window.clearTimeout(empTimerRef.current);
+        empTimerRef.current = window.setTimeout(() => setEmpReady(true), 25000);
       }
     };
     window.addEventListener('keydown', handleKeyDown);

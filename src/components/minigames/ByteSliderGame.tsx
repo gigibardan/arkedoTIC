@@ -320,8 +320,11 @@ export const ByteSliderGame: React.FC<ByteSliderProps> = ({ onBack, studentName 
       setIsPlaying(false);
       sounds.playVictory();
 
-      // Calculate score: Base 1200 - moves*15 - seconds*5 with guaranteed minimum
-      const calculatedScore = Math.max(300, 1500 - newMoves * 15 - seconds * 5) + (newMoves <= 25 ? 250 : 100);
+      // Calculate score: Base 1500 - moves*15 - seconds*5 + move bonus, capped fairly at 1500 XP
+      const calculatedScore = Math.min(
+        1500,
+        Math.max(300, 1500 - newMoves * 15 - seconds * 5) + (newMoves <= 25 ? 250 : 100)
+      );
 
       if (calculatedScore > highScore) {
         setHighScore(calculatedScore);
