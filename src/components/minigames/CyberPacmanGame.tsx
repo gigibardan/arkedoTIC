@@ -1058,7 +1058,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
       </div>
 
       {/* Main Canvas & Game Container */}
-      <div className="relative bg-slate-950 border-2 border-slate-800 rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-center shadow-2xl overflow-hidden">
+      <div className="relative bg-slate-950 border-2 border-slate-800 rounded-3xl p-2 sm:p-5 flex flex-col items-center justify-center shadow-2xl overflow-hidden">
         {/* Ambient Neon PCB Background Glow */}
         <div className="absolute top-0 left-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -1083,7 +1083,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
 
         {/* Canvas Display */}
         <div
-          className="relative rounded-2xl overflow-hidden border border-cyan-500/40 shadow-2xl shadow-cyan-950/50 bg-[#030712] touch-none"
+          className="relative w-full max-w-[360px] sm:max-w-[420px] rounded-2xl overflow-hidden border border-cyan-500/40 shadow-2xl shadow-cyan-950/50 bg-[#030712] touch-none"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -1096,7 +1096,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
 
           {/* Overlay: Game Start / Menu */}
           {!isPlaying && !gameOver && !victory && (
-            <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6 text-center animate-in fade-in duration-300 overflow-y-auto">
+            <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 text-center animate-in fade-in duration-300 overflow-y-auto">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-4xl shadow-xl shadow-amber-500/30 mb-3 shrink-0">
                 🟡
               </div>

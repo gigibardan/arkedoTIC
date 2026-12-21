@@ -62,7 +62,7 @@
 
 ## 6. Punți Tehnologice GTA 6 -> Programa Școlară TIC (Clasele V–VIII)
 - **Streaming Asset-uri & SSD NVMe** (Clasa a V-a · Hardware: SSD vs HDD, RAM & Bus de Date): Harta uriașă din Leonida încarcă instantaneu clădirile din Vice City și vegetația din Grassrivers fără ecrane de încărcare datorită vitezelor de citire de peste 5.000 MB/s. -> https://www.arkyedu.com/cursuri/hardware/
-- **Grafică 3D, Pixeli RGB & Iluminare Neon** (Clasa a VI-a · Paint 3D, Pixeli, Rezoluție & RGB): Reflexiile apusului pe asfaltul umed din Ocean Drive combină canale RGB (0–255) și calcul vectorial în timp real pe placa video (GPU). -> https://www.arkyedu.com/cursuri/g6_paint3d/
+- **Grafică 3D, Pixeli RGB & Iluminare Neon** (Clasa a VI-a · Paint 3D, Pixeli, Rezoluție & RGB): Reflexiile apusului pe asfaltul umed din Ocean Drive combină canale RGB (0–255) și calcul vectorial în timp real pe placa video (GPU). -> https://www.arkyedu.com/cursuri/paint-3d/
 - **Algoritmi Pathfinding & Decizii if/else pentru Trafic** (Clasa a VII-a · C++ Decizii if/else & Bucle while): Fiecare mașină VCPD și ambarcațiune din Leonida evaluează distanța, semafoarele și poziția jucătorului în bucle rapide cu condiții logice (&&, ||). -> https://www.arkyedu.com/cursuri/g7_decision_a/
 - **Sincronizare Rețea, DNS & Securitate Cont** (Clasa a VI-a & VIII · HTTPS, Rețele & Siguranță 2FA): Sesiunile online și duelurile 1v1 sincronizează pozițiile la fiecare cadru prin conexiuni securizate și protejează profilurile cu 2FA anti-phishing. -> https://www.arkyedu.com/cursuri/g8_web_a/
 

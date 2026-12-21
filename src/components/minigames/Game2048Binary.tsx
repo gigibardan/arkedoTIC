@@ -616,7 +616,7 @@ export const Game2048Binary: React.FC<Game2048Props> = ({ onBack, studentName })
               userSelect: 'none',
               WebkitUserSelect: 'none',
             }}
-            className="w-full max-w-[380px] aspect-square bg-slate-950/90 border-4 border-slate-800 rounded-3xl p-3 sm:p-4 grid grid-cols-4 gap-2.5 sm:gap-3 shadow-2xl relative overflow-hidden"
+            className="w-full max-w-[380px] aspect-square bg-slate-950/90 border-4 border-slate-800 rounded-3xl p-2 sm:p-4 grid grid-cols-4 gap-2 sm:gap-3 shadow-2xl relative overflow-hidden"
           >
             {board.map((row, r) =>
               row.map((cellValue, c) => {

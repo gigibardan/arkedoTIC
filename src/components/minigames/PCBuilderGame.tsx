@@ -615,7 +615,7 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
             </div>
 
             {/* Left/Center: The Motherboard (PCB Stage) */}
-            <div className="lg:col-span-8 flex flex-col bg-slate-950/95 border-2 border-slate-800 rounded-3xl p-3 sm:p-5 shadow-2xl relative overflow-hidden">
+            <div className="lg:col-span-8 flex flex-col bg-slate-950/95 border-2 border-slate-800 rounded-3xl p-2 sm:p-5 shadow-2xl relative overflow-hidden">
               {/* Motherboard Header & Status */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
                 <div className="flex items-center gap-2">
@@ -630,8 +630,8 @@ export const PCBuilderGame: React.FC<PCBuilderGameProps> = ({ onBack, studentNam
               </div>
 
               {/* Visual Motherboard Layout */}
-              <div className="overflow-x-auto pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
-                <div className="relative w-full min-w-[290px] min-h-[430px] sm:min-h-0 sm:aspect-[4/3] max-w-[620px] mx-auto bg-emerald-950/20 border-2 border-emerald-500/30 rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between shadow-inner">
+              <div className="overflow-x-auto pb-1">
+                <div className="relative w-full min-w-0 sm:min-w-[290px] min-h-[430px] sm:min-h-0 sm:aspect-[4/3] max-w-[620px] mx-auto bg-emerald-950/20 border-2 border-emerald-500/30 rounded-2xl p-2 sm:p-4 flex flex-col justify-between shadow-inner">
                   {/* Motherboard Trace Lines Background Decoration */}
                   <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
 

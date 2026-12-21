@@ -1407,7 +1407,7 @@ export const CyberPulseDashGame: React.FC<CyberPulseDashGameProps> = ({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Top Bar */}
-      <header className="border-b border-slate-800 bg-slate-900/90 px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <header className="border-b border-slate-800 bg-slate-900/90 px-2 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -1454,7 +1454,7 @@ export const CyberPulseDashGame: React.FC<CyberPulseDashGameProps> = ({
 
       {/* TITLE MENU */}
       {screen === 'TITLE_MENU' && (
-        <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+        <main className="flex-1 max-w-6xl w-full mx-auto px-0.5 sm:px-4 py-3 sm:py-6 flex flex-col gap-4 sm:gap-6">
           {/* Hero Showcase Split */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6">
             <div className="lg:col-span-7 flex flex-col justify-between gap-4">
@@ -1787,7 +1787,7 @@ export const CyberPulseDashGame: React.FC<CyberPulseDashGameProps> = ({
 
       {/* GAME CANVAS VIEWPORT */}
       {screen !== 'TITLE_MENU' && (
-        <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col gap-3 justify-center">
+        <main className="flex-1 max-w-6xl w-full mx-auto px-0.5 sm:px-6 py-2 sm:py-4 flex flex-col gap-3 justify-center">
           {/* HUD Bar */}
           <div className="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono tabular-nums">
             <div className="flex items-center gap-3 flex-wrap">

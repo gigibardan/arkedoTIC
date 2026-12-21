@@ -140,6 +140,16 @@ void loop() {
       internalLinksTitle: 'Simulează Robotică & Smart City Gratuit pe ArkyEdu',
       internalLinks: [
         {
+          label: 'ESP32 Wi-Fi, MQTT & Stație Meteo IoT (DHT22 + OLED I2C)',
+          url: '/blog/esp32-wifi-mqtt-statie-meteo-iot-dht22-oled-dashboard-web/',
+          description: 'Conectează senzorii la Wi-Fi și afișează datele live într-un dashboard web local.'
+        },
+        {
+          label: 'Proiect Smart Home cu Arduino Uno (PIR, HC-SR04, MQ-2 & millis)',
+          url: '/blog/proiect-arduino-smart-home-gimnaziu-senzori-millis/',
+          description: 'Construiește o casă inteligentă completă cu Legea lui Ohm și multitasking non-blocant.'
+        },
+        {
           label: 'ArkyEdu Smart City — Simulator IoT Interactiv',
           url: '/oras/',
           targetView: 'city',
@@ -292,6 +302,16 @@ void loop() {
       ],
       internalLinksTitle: 'Simulate Robotics & Smart City IoT Free on ArkyEdu',
       internalLinks: [
+        {
+          label: 'ESP32 Wi-Fi, MQTT & IoT Weather Station (DHT22 + OLED)',
+          url: '/blog/en/esp32-wifi-mqtt-iot-weather-station-dht22-oled-guide/',
+          description: 'Build a live Wi-Fi weather station with MQTT and an OLED screen.'
+        },
+        {
+          label: 'Arduino Smart Home School Project: Sensors & millis()',
+          url: '/blog/en/arduino-smart-home-school-project-sensors-millis/',
+          description: 'Hands-on Smart Home build with PIR, ultrasonic, gas sensor, and millis().'
+        },
         {
           label: 'ArkyEdu Smart City — Live IoT Simulator',
           url: '/oras/',

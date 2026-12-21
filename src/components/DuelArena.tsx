@@ -1192,9 +1192,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-2.5 sm:p-6 select-none font-sans">
+    <div className="w-full max-w-5xl mx-auto px-0 py-1 sm:p-6 select-none font-sans">
       {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 sm:mb-6 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 border border-purple-500/30 shadow-xl backdrop-blur-sm">
         <div className="flex items-start sm:items-center gap-3">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/20 ring-2 ring-amber-400/30 shrink-0">
             <Swords className="w-6 h-6" />

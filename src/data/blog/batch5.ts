@@ -714,6 +714,11 @@ print(s)`,
       internalLinksTitle: 'Testează live C++, Python 3 & Scratch în browser pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Python de la Zero pentru Copii: Liste, Dicționare & Mini-Jocuri',
+          url: '/blog/python-de-la-zero-copii-liste-dictionare-bucle-mini-jocuri/',
+          description: 'Ghid practic pentru 10–15 ani cu f-strings, bucle și 2 proiecte gata de rulat.'
+        },
+        {
           label: 'Code Sandbox Lab (C++ · Python 3 · HTML5)',
           url: '/sandbox/',
           targetView: 'sandbox',
@@ -868,6 +873,11 @@ print(s)`,
       ],
       internalLinksTitle: 'Try C++, Python 3 & Scratch Live on ArkyEdu',
       internalLinks: [
+        {
+          label: 'Python from Scratch for Kids: Lists, Loops & Mini-Projects',
+          url: '/blog/en/python-from-scratch-kids-lists-loops-mini-projects/',
+          description: 'Beginner-friendly Python guide with 2 runnable mini-games.'
+        },
         {
           label: 'Live Code Sandbox (C++ · Python 3 · HTML5)',
           url: '/sandbox/en/',

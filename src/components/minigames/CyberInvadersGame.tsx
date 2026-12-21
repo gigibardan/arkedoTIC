@@ -1323,7 +1323,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col items-center select-none font-sans">
       {/* Top Header Bar */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl backdrop-blur">
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-3 sm:mb-4 p-2.5 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl backdrop-blur">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -1386,7 +1386,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
       </div>
 
       {/* Main Game Frame Container */}
-      <div className="relative w-full max-w-[800px] aspect-[4/3] max-h-[640px] rounded-3xl bg-slate-950 border-2 border-cyan-500/30 shadow-2xl overflow-hidden flex flex-col justify-between">
+      <div className={`relative w-full max-w-[800px] aspect-[4/3] ${gameState !== 'playing' ? 'min-h-[440px] sm:min-h-0' : ''} max-h-[640px] rounded-3xl bg-slate-950 border-2 border-cyan-500/30 shadow-2xl overflow-hidden flex flex-col justify-between`}>
         {/* Optional CRT Scanlines Overlay */}
         {scanlines && (
           <div
@@ -1483,7 +1483,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
         {/* OVERLAY: START MENU */}
         {gameState === 'menu' && (
-          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-4 sm:p-6 flex flex-col items-center justify-between gap-4 text-center animate-fadeIn overflow-y-auto">
+          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex flex-col items-center justify-start sm:justify-between gap-3 sm:gap-4 text-center animate-fadeIn overflow-y-auto">
             <div>
               <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs uppercase font-black tracking-widest inline-block mb-2">
                 ArkyEdu Space Arcade 1980s
@@ -1549,7 +1549,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
         {/* OVERLAY: MICRO-QUIZ TERMINAL (Educational Lightning Boost) */}
         {gameState === 'quiz' && activeQuiz && (
-          <div className="absolute inset-0 z-40 bg-slate-950/95 backdrop-blur-md p-4 sm:p-6 flex flex-col items-center justify-center text-center animate-fadeIn overflow-y-auto">
+          <div className="absolute inset-0 z-40 bg-slate-950/95 backdrop-blur-md p-3 sm:p-6 flex flex-col items-center justify-start sm:justify-center text-center animate-fadeIn overflow-y-auto">
             <div className="max-w-md w-full bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl" />
 
@@ -1593,7 +1593,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
         {/* OVERLAY: GAME OVER */}
         {gameState === 'gameover' && (
-          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-4 sm:p-6 flex flex-col items-center justify-center text-center animate-fadeIn overflow-y-auto">
+          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex flex-col items-center justify-start sm:justify-center text-center animate-fadeIn overflow-y-auto">
             <div className="max-w-md w-full bg-slate-900 border-2 border-rose-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl">
               <span className="text-4xl block mb-2">💥</span>
               <h2 className="text-2xl sm:text-3xl font-black text-rose-400 font-heading text-balance">
@@ -1648,7 +1648,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
 
         {/* OVERLAY: VICTORY (Beat All 9 Waves) */}
         {gameState === 'victory' && (
-          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-4 sm:p-6 flex flex-col items-center justify-center text-center animate-fadeIn overflow-y-auto">
+          <div className="absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex flex-col items-center justify-start sm:justify-center text-center animate-fadeIn overflow-y-auto">
             <div className="max-w-md w-full bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-5 sm:p-6 shadow-2xl">
               <span className="text-5xl block mb-2">🏆</span>
               <h2 className="text-2xl sm:text-3xl font-black text-emerald-400 font-heading text-balance">

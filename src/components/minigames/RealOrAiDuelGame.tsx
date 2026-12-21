@@ -923,7 +923,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   // ==================== BOT SETUP ====================
   if (phase === 'BOT_SETUP') {
     return (
-      <div className="w-full min-w-0 max-w-4xl mx-auto p-3 sm:p-5 space-y-5 overflow-x-hidden">
+      <div className="w-full min-w-0 max-w-4xl mx-auto p-1 sm:p-5 space-y-4 sm:space-y-5 overflow-x-hidden">
         {renderHeader()}
 
         <div className="relative rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 min-h-[210px] flex flex-col justify-end">
@@ -991,7 +991,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
       (myScore === rivalScore && myCorrectCount === rivalCorrectCount && myAvg <= rivalAvg);
 
     return (
-      <div className="w-full min-w-0 max-w-4xl mx-auto p-3 sm:p-5 space-y-5 overflow-x-hidden">
+      <div className="w-full min-w-0 max-w-4xl mx-auto p-1 sm:p-5 space-y-4 sm:space-y-5 overflow-x-hidden">
         {renderHeader()}
 
         <div className="rounded-3xl border border-slate-700/80 bg-slate-900/95 p-6 sm:p-8 space-y-6">
@@ -1231,7 +1231,7 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   };
 
   return (
-    <div className="w-full min-w-0 max-w-5xl mx-auto p-2.5 sm:p-5 space-y-4 overflow-x-hidden">
+    <div className="w-full min-w-0 max-w-5xl mx-auto p-1 sm:p-5 space-y-3 sm:space-y-4 overflow-x-hidden">
       {renderHeader()}
 
       {toast && (

@@ -747,7 +747,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
   const oppProgress = Math.min(100, Math.round((opponentBlox / TARGET_GOAL) * 100));
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 select-none font-sans relative overflow-hidden bg-slate-950 rounded-3xl border-2 border-indigo-500/40 shadow-2xl text-white">
+    <div className="w-full max-w-5xl mx-auto p-2 sm:p-5 select-none font-sans relative overflow-hidden bg-slate-950 rounded-3xl border-2 border-indigo-500/40 shadow-2xl text-white">
       {/* Background Roblox Grid Lines */}
       <div className="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
 

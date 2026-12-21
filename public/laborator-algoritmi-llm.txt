@@ -5,7 +5,7 @@
 - Hub Română: https://www.arkyedu.com/laborator-algoritmi/
 - Hub Engleză: https://www.arkyedu.com/laborator-algoritmi/en/
 - Debugger C++ Visual Trace & Arena Olimpiadă: https://www.arkyedu.com/sandbox/
-- Glosar CPU, Bit/Byte & Vectori C++: https://www.arkyedu.com/glosar/cpu-processor/
+- Glosar CPU, Bit/Byte & Vectori C++: https://www.arkyedu.com/glosar/procesor-cpu/
 - Documentație completă platformă: https://www.arkyedu.com/llms.txt
 
 ---
@@ -55,7 +55,7 @@
 
 ## 5. Punți cu Programa Școlară TIC (Clasele V–VIII)
 - **Clasa V · Hardware Von Neumann · De la CPU & RAM la Ciclul Fetch–Decode–Execute**: Descoperă concret cum citește procesorul instrucțiunile din memoria RAM folosind registrele PC, IR și ALU. -> https://www.arkyedu.com/cursuri/hardware/
-- **Clasa V–VI · Bit, Byte & RGB · De ce 8 Biți = 1 Byte (0..255) și Cum Formează Culorile**: Fiecare pixel de pe ecran folosește 3 canale de câte 8 biți (Roșu, Verde, Albastru) între 0 și 255. -> https://www.arkyedu.com/cursuri/g6_paint3d/
+- **Clasa V–VI · Bit, Byte & RGB · De ce 8 Biți = 1 Byte (0..255) și Cum Formează Culorile**: Fiecare pixel de pe ecran folosește 3 canale de câte 8 biți (Roșu, Verde, Albastru) între 0 și 255. -> https://www.arkyedu.com/cursuri/paint-3d/
 - **Clasa VI–VII · Operatori Logici & Decizii · Porțile Logice AND/OR/XOR din spatele lui `if (A && B)`**: Instrucțiunile condiționale din Scratch și C++ (`&&`, `||`, `!`) se execută fizic prin milioane de porți logice din siliciu. -> https://www.arkyedu.com/cursuri/g7_decision_a/
 - **Clasa VIII · Vectori, Sortare & Căutare Binară · Pregătire Teză & OJI: Bubble Sort vs. Căutare Binară**: Compară vizual complexitatea O(n²) vs O(log n) și trimite codul C++ direct în depanatorul Visual Trace. -> https://www.arkyedu.com/cursuri/g8_algo_d/
 

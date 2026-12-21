@@ -374,7 +374,7 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
   if (phase === 'menu') {
     const solvedPct = Math.round((save.solvedIds.length / PREDICTOR_PROBLEMS.length) * 100);
     return (
-      <div className="w-full max-w-5xl mx-auto px-2.5 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
+      <div className="w-full max-w-5xl mx-auto px-0.5 sm:px-4 py-2 sm:py-6 space-y-4 sm:space-y-6">
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
@@ -607,7 +607,7 @@ export const BacOjiPredictorGame: React.FC<BacOjiPredictorGameProps> = ({
         : 'text-rose-300 border-rose-500/45 bg-rose-950/35';
 
     return (
-      <div className="w-full max-w-4xl mx-auto px-2.5 sm:px-4 py-4 sm:py-6 space-y-4">
+      <div className="w-full max-w-4xl mx-auto px-0.5 sm:px-4 py-2 sm:py-6 space-y-4">
         <div className="rounded-2xl sm:rounded-3xl border border-slate-700/80 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/25 p-5 sm:p-7 text-center space-y-4 shadow-2xl">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 mx-auto">
             <Trophy className="w-7 h-7" />

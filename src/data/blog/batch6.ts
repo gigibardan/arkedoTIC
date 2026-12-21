@@ -832,6 +832,11 @@ nslookup www.arkyedu.com`,
       internalLinksTitle: 'Simulatoare Excel & Fișe cu Barem pe ArkyEdu',
       internalLinks: [
         {
+          label: 'SQL & Baze de Date Relaționale de la Zero (SELECT, JOIN)',
+          url: '/blog/sql-baze-de-date-de-la-zero-elevi-select-where-join-exemple/',
+          description: 'Pasul următor după Excel: interogări reale, GROUP BY și protecție SQL Injection.'
+        },
+        {
           label: 'Funcții & Formule Excel (Clasa a VIII-a)',
           url: '/cursuri/g8_calc_b/',
           missionId: 'g8_calc_b',
@@ -968,6 +973,11 @@ nslookup www.arkyedu.com`,
       ],
       internalLinksTitle: 'Practice Excel & Rubrics on ArkyEdu',
       internalLinks: [
+        {
+          label: 'SQL Databases for Students: SELECT, WHERE & JOIN Guide',
+          url: '/blog/en/sql-databases-for-students-select-where-join-guide/',
+          description: 'Go beyond spreadsheets with relational tables, joins, and safety tips.'
+        },
         {
           label: 'Excel Formulas & Functions (Grade 8)',
           url: '/cursuri/g8_calc_b/',

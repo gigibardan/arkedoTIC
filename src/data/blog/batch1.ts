@@ -126,6 +126,11 @@ Limită: Maximum 120 de cuvinte, fără termeni universitari.`,
       internalLinksTitle: 'Exersează practic pe ArkyEdu (100% Gratuit)',
       internalLinks: [
         {
+          label: 'Claude pentru Elevi (2027): Learning Mode, Artifacts & vs. ChatGPT/Gemini',
+          url: '/blog/claude-pentru-elevi-scoala-learning-mode-artifacts-comparatie-chatgpt-gemini/',
+          description: 'Comparație onestă, regula vârstei 18+ și 6 prompturi socratice gata de copiat.'
+        },
+        {
           label: 'Internet & Navigare Sigură (Clasa a V-a)',
           url: '/cursuri/internet-siguranta/',
           missionId: 'internet1',
@@ -267,6 +272,11 @@ Limit: Keep it under 110 words and use beginner-friendly terms.`,
       ],
       internalLinksTitle: 'Practice Hands-On on ArkyEdu (100% Free)',
       internalLinks: [
+        {
+          label: 'Claude for Students (2027): Learning Mode, Artifacts & vs. ChatGPT/Gemini',
+          url: '/blog/en/claude-for-students-study-guide-learning-mode-artifacts-vs-chatgpt-gemini/',
+          description: 'Socratic study guide, 200K context, age compliance, and prompt templates.'
+        },
         {
           label: 'Internet & Safe Browsing Lab (Grade 5)',
           url: '/cursuri/internet-siguranta/',
@@ -465,6 +475,16 @@ int main() {
       internalLinksTitle: 'Laboratoare C++ și Dueluri pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Plan complet pe luni: Admitere Liceu Mate-Info, OJI & TIC',
+          url: '/blog/ghid-admitere-liceu-informatica-olimpiada-oji-tic-plan-pregatire-gimnaziu/',
+          description: 'Roadmap structurat pentru elevii de gimnaziu care țintesc performanță.'
+        },
+        {
+          label: 'OJI / BAC Info 2027: Grile C++ & Pseudocod Rezolvate',
+          url: '/blog/bac-oji-2027-grile-informatica-pseudocod-cpp-rezolvate/',
+          description: 'Calendar oficial 2027, subiecte rezolvate și predictor interactiv.'
+        },
+        {
           label: 'Tranziția la C++ & Code::Blocks (Clasa a VII-a)',
           url: '/cursuri/g7_cpp_a/',
           missionId: 'g7_cpp_a',
@@ -655,6 +675,16 @@ int main() {
       ],
       internalLinksTitle: 'Interactive C++ Labs & 1v1 Duels on ArkyEdu',
       internalLinks: [
+        {
+          label: 'CS Olympiad & High School Admissions Study Roadmap',
+          url: '/blog/en/middle-school-cs-olympiad-high-school-admissions-study-roadmap/',
+          description: 'Month-by-month preparation plan for middle-school students.'
+        },
+        {
+          label: 'OJI / BAC 2027: C++ & Pseudocode Solved Grids Guide',
+          url: '/blog/en/bac-oji-2027-cpp-pseudocode-guide-solved-grids-calendar/',
+          description: '2027 exam calendar, worked examples, and interactive predictor.'
+        },
         {
           label: 'C++ & Code::Blocks Fundamentals (Grade 7)',
           url: '/cursuri/g7_cpp_a/',
@@ -1103,6 +1133,11 @@ int main() {
       internalLinksTitle: 'Exersează Securitatea Cibernetică prin Joc pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Extensii de Fișiere, Arhive ZIP, Ransomware & VirusTotal',
+          url: '/blog/extensii-fisiere-arhive-zip-ransomware-verificare-virustotal-ghid/',
+          description: 'Cum verifici în siguranță fișierele și recunoști extensiile duble (.pdf.exe).'
+        },
+        {
           label: 'Malware, Parole & 2FA (Clasa a VI-a)',
           url: '/cursuri/malware-securitate/',
           missionId: 'g6_malware',
@@ -1233,6 +1268,11 @@ int main() {
       ],
       internalLinksTitle: 'Practice Cyber Safety Through Games on ArkyEdu',
       internalLinks: [
+        {
+          label: 'File Extensions, ZIP Archives, Ransomware & VirusTotal Guide',
+          url: '/blog/en/file-extensions-zip-archives-ransomware-virustotal-safety-guide/',
+          description: 'Spot risky file types, double extensions, and scan attachments safely.'
+        },
         {
           label: 'Malware, Strong Passwords & 2FA (Grade 6)',
           url: '/cursuri/malware-securitate/',

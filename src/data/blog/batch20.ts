@@ -342,6 +342,11 @@ ssh -G localhost | grep -i kexalgorithms
       internalLinksTitle: 'Continuă cercetarea în ecosistemul ArkyEdu (Rețea tematică completă)',
       internalLinks: [
         {
+          label: 'Avengers: Doomsday, Battleworld & Criptografia în Gaming Educativ',
+          url: '/blog/avengers-doomsday-2026-battleworld-grafuri-criptografie-gaming-educativ/',
+          description: 'Grafuri, raycasting 2D și criptografie explicate prin universul Battleworld.'
+        },
+        {
           label: 'PhishShield 2027 — Joc Arcade Atacuri AI & Vishing',
           url: '/arcade/phishing-ai-2027/',
           targetView: 'arcade',
@@ -583,6 +588,11 @@ ssh -G localhost | grep -i kexalgorithms   # OpenSSH 10.0 defaults to mlkem768x2
       ],
       internalLinksTitle: 'Explore Related ArkyEdu Security & Networking Guides',
       internalLinks: [
+        {
+          label: 'Avengers: Doomsday, Battleworld, Graphs & Cryptography',
+          url: '/blog/en/avengers-doomsday-2026-battleworld-graphs-cryptography-educational-gaming/',
+          description: 'Explore graphs, 2D raycasting, and cryptography through game design.'
+        },
         {
           label: 'PhishShield 2027 — AI Phishing & Vishing Arcade Game',
           url: '/arcade/phishing-ai-2027/en/',

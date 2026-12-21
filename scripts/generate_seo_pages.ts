@@ -2584,6 +2584,30 @@ function escapeHtmlText(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+const MISSION_TO_COURSE_SLUG: Record<string, string> = {
+  files: 'fisiere-so',
+  internet1: 'internet-siguranta',
+  internet2: 'internet-siguranta',
+  text1: 'editoare-text',
+  text2: 'editoare-text',
+  algo1: 'algoritmi',
+  algo2: 'algoritmi',
+  scratch1: 'scratch',
+  scratch2: 'scratch',
+  g6_presentation1: 'prezentari-slides',
+  g6_presentation2: 'prezentari-slides-2',
+  g6_paint3d: 'paint-3d',
+  g6_anim3d: 'animatie-vr-toontastic-cospaces',
+  g6_malware: 'malware-securitate',
+  g6_email: 'email-neticheta',
+  g6_scratch1: 'algoritmi-bucle-scratch-1',
+  g6_scratch2: 'algoritmi-contor-minecraft-scratch',
+};
+
+function resolveCourseSlug(id: string): string {
+  return MISSION_TO_COURSE_SLUG[id] || id;
+}
+
 const blogBaseStyles = `
     .breadcrumb {
       display: flex;
@@ -3721,7 +3745,7 @@ ${blogBaseStyles}
           <p class="card-desc" style="font-size:0.88rem;color:#cbd5e1;margin:0;">${escapeHtmlText(loc.shortAnswer)}</p>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.65rem;border-top:1px solid #1e293b;">
-          <a href="https://www.arkyedu.com/cursuri/${term.relatedModuleId}/" style="font-size:0.78rem;color:#94a3b8;text-decoration:none;">${isEn ? 'Lab & Theory' : 'Modul TIC'}</a>
+          <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(term.relatedModuleId)}/" style="font-size:0.78rem;color:#94a3b8;text-decoration:none;">${isEn ? 'Lab & Theory' : 'Modul TIC'}</a>
           <a href="${termUrl}" class="card-link" style="font-size:0.84rem;">${isEn ? 'Open Term →' : 'Vezi definiția →'}</a>
         </div>
       </article>`;
@@ -5926,7 +5950,7 @@ ${commonStyles}
             <div style="font-size:0.78rem;color:#34d399;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? tb.curriculumLinkEn : tb.curriculumLinkRo)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? tb.techTopicEn : tb.techTopicRo)}</h3>
             <p class="card-desc">${escapeHtmlText(isEn ? tb.gta6FeatureEn : tb.gta6FeatureRo)}</p>
-            <a href="https://www.arkyedu.com/cursuri/${tb.missionId}/" class="card-link">${isEn ? 'Study Related Lesson →' : 'Deschide Lecția Asociată →'}</a>
+            <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(tb.missionId)}/" class="card-link">${isEn ? 'Study Related Lesson →' : 'Deschide Lecția Asociată →'}</a>
           </div>
         `).join('')}
       </div>
@@ -6016,7 +6040,7 @@ ${commonStyles}
     '',
     '## 6. Punți Tehnologice GTA 6 -> Programa Școlară TIC (Clasele V–VIII)',
     ...LEONIDA_TECH_BRIDGES.map(
-      (tb) => `- **${tb.techTopicRo}** (${tb.curriculumLinkRo}): ${tb.gta6FeatureRo} -> https://www.arkyedu.com/cursuri/${tb.missionId}/`
+      (tb) => `- **${tb.techTopicRo}** (${tb.curriculumLinkRo}): ${tb.gta6FeatureRo} -> https://www.arkyedu.com/cursuri/${resolveCourseSlug(tb.missionId)}/`
     ),
     '',
     '---',
@@ -9909,7 +9933,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/?game=detective${isEn ? '&lang=en' : ''}" class="btn-secondary">
           <span>${isEn ? 'Play CyberSafe Phishing Arcade →' : 'Joacă Detectivul Phishing Arcade →'}</span>
         </a>
-        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/llm-and-ai-hallucinations/' : 'https://www.arkyedu.com/glosar/llm-and-ai-hallucinations/'}" class="btn-secondary">
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/llm-and-ai-hallucinations/' : 'https://www.arkyedu.com/glosar/inteligenta-artificiala-llm-halucinatii/'}" class="btn-secondary">
           <span>${isEn ? 'LLM &amp; Hallucinations Glossary →' : 'Glosar LLM &amp; Halucinații →'}</span>
         </a>
       </div>
@@ -9935,7 +9959,7 @@ ${commonStyles}
             <div style="font-size:0.78rem;color:#f59e0b;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? ht.subjectEn : ht.subjectRo)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? ht.promptEn : ht.promptRo)}</h3>
             <p class="card-desc">${escapeHtmlText(isEn ? ht.correctionEn : ht.correctionRo)}</p>
-            <a href="https://www.arkyedu.com/cursuri/${ht.relatedMissionId}/" class="card-link">${isEn ? 'Related Lesson →' : 'Lecția Asociată →'}</a>
+            <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(ht.relatedMissionId)}/" class="card-link">${isEn ? 'Related Lesson →' : 'Lecția Asociată →'}</a>
           </article>
         `).join('')}
       </div>
@@ -9988,7 +10012,7 @@ ${commonStyles}
             <div style="font-size:0.78rem;color:#34d399;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? br.gradeEn : br.gradeRo)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? br.titleEn : br.titleRo)}</h3>
             <p class="card-desc">${escapeHtmlText(isEn ? br.descriptionEn : br.descriptionRo)}</p>
-            <a href="https://www.arkyedu.com/cursuri/${br.missionId}/" class="card-link">${isEn ? 'Open Curriculum Lesson →' : 'Deschide Lecția TIC →'}</a>
+            <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(br.missionId)}/" class="card-link">${isEn ? 'Open Curriculum Lesson →' : 'Deschide Lecția TIC →'}</a>
           </div>
         `).join('')}
       </div>
@@ -10029,7 +10053,7 @@ ${commonStyles}
     '',
     '- Hub Română: https://www.arkyedu.com/laborator-ai/',
     '- Hub Engleză: https://www.arkyedu.com/laborator-ai/en/',
-    '- Glosar LLM & Halucinații: https://www.arkyedu.com/glosar/llm-and-ai-hallucinations/',
+    '- Glosar LLM & Halucinații: https://www.arkyedu.com/glosar/inteligenta-artificiala-llm-halucinatii/',
     '- Arcade Detectiv CyberSafe Phishing: https://www.arkyedu.com/?game=detective',
     '- Documentație platformă: https://www.arkyedu.com/llms.txt',
     '',
@@ -10062,7 +10086,7 @@ ${commonStyles}
     '',
     '## 4. Punți cu Programa Școlară TIC (Clasele V–VIII)',
     ...AI_CURRICULUM_BRIDGES.map(
-      (br) => `- **${br.gradeRo} · ${br.titleRo}**: ${br.descriptionRo} -> https://www.arkyedu.com/cursuri/${br.missionId}/`
+      (br) => `- **${br.gradeRo} · ${br.titleRo}**: ${br.descriptionRo} -> https://www.arkyedu.com/cursuri/${resolveCourseSlug(br.missionId)}/`
     ),
     '',
     '---',
@@ -10231,7 +10255,7 @@ ${commonStyles}
         <a href="https://www.arkyedu.com/sandbox/" class="btn-secondary">
           <span>${isEn ? 'C++ Visual Trace Debugger →' : 'Debugger C++ Visual Trace →'}</span>
         </a>
-        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/cpu-processor/' : 'https://www.arkyedu.com/glosar/cpu-processor/'}" class="btn-secondary">
+        <a href="${isEn ? 'https://www.arkyedu.com/glosar/en/cpu-processor/' : 'https://www.arkyedu.com/glosar/procesor-cpu/'}" class="btn-secondary">
           <span>${isEn ? 'CPU &amp; Binary Glossary →' : 'Glosar CPU &amp; Binar →'}</span>
         </a>
       </div>
@@ -10299,7 +10323,7 @@ ${commonStyles}
             <div style="font-size:0.78rem;color:#34d399;font-weight:700;margin-bottom:0.35rem;">${escapeHtmlText(isEn ? br.gradeEn : br.gradeRo)}</div>
             <h3 class="card-title">${escapeHtmlText(isEn ? br.titleEn : br.titleRo)}</h3>
             <p class="card-desc">${escapeHtmlText(isEn ? br.descriptionEn : br.descriptionRo)}</p>
-            <a href="https://www.arkyedu.com/cursuri/${br.missionId}/" class="card-link">${isEn ? 'Open Curriculum Lesson →' : 'Deschide Lecția TIC →'}</a>
+            <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(br.missionId)}/" class="card-link">${isEn ? 'Open Curriculum Lesson →' : 'Deschide Lecția TIC →'}</a>
           </div>
         `).join('')}
       </div>
@@ -10341,7 +10365,7 @@ ${commonStyles}
     '- Hub Română: https://www.arkyedu.com/laborator-algoritmi/',
     '- Hub Engleză: https://www.arkyedu.com/laborator-algoritmi/en/',
     '- Debugger C++ Visual Trace & Arena Olimpiadă: https://www.arkyedu.com/sandbox/',
-    '- Glosar CPU, Bit/Byte & Vectori C++: https://www.arkyedu.com/glosar/cpu-processor/',
+    '- Glosar CPU, Bit/Byte & Vectori C++: https://www.arkyedu.com/glosar/procesor-cpu/',
     '- Documentație completă platformă: https://www.arkyedu.com/llms.txt',
     '',
     '---',
@@ -10386,7 +10410,7 @@ ${commonStyles}
     '',
     '## 5. Punți cu Programa Școlară TIC (Clasele V–VIII)',
     ...ALGO_CURRICULUM_BRIDGES.map(
-      (br) => `- **${br.gradeRo} · ${br.titleRo}**: ${br.descriptionRo} -> https://www.arkyedu.com/cursuri/${br.missionId}/`
+      (br) => `- **${br.gradeRo} · ${br.titleRo}**: ${br.descriptionRo} -> https://www.arkyedu.com/cursuri/${resolveCourseSlug(br.missionId)}/`
     ),
     '',
     '---',
@@ -10662,7 +10686,7 @@ function generateWorksheetsPages() {
       </a>
       <nav class="nav-links">
         <a href="${isEn ? 'https://www.arkyedu.com/fise/en/' : 'https://www.arkyedu.com/fise/'}">${isEn ? 'All 16 Worksheets' : 'Toate Fișele (16)'}</a>
-        <a href="https://www.arkyedu.com/cursuri/${ws.relatedModuleId}/">${isEn ? 'Interactive Lesson' : 'Lecția Interactivă'}</a>
+        <a href="https://www.arkyedu.com/cursuri/${resolveCourseSlug(ws.relatedModuleId)}/">${isEn ? 'Interactive Lesson' : 'Lecția Interactivă'}</a>
         <a href="${isEn ? 'https://www.arkyedu.com/sandbox/en/' : 'https://www.arkyedu.com/sandbox/'}">Sandbox &amp; Trace C++</a>
       </nav>
       <div style="display:flex;align-items:center;gap:0.6rem;">

@@ -1150,7 +1150,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     const overallAcc = save.totalCasesResolved > 0 ? Math.round((save.totalCorrect / save.totalCasesResolved) * 100) : 0;
 
     return (
-      <div className="w-full min-w-0 max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-6 overflow-x-hidden">
+      <div className="w-full min-w-0 max-w-6xl mx-auto px-0.5 sm:px-5 py-2 sm:py-6 space-y-4 sm:space-y-6 overflow-x-hidden">
         {renderTopBar()}
 
         {/* Hero Banner */}
@@ -1552,7 +1552,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
     const rankTitle = getDetectiveRank(runAccuracy, lang);
     const pct = Math.round(runAccuracy * 100);
     return (
-      <div className="w-full min-w-0 max-w-3xl mx-auto px-3 sm:px-5 py-6 space-y-6 overflow-x-hidden">
+      <div className="w-full min-w-0 max-w-3xl mx-auto px-0.5 sm:px-5 py-3 sm:py-6 space-y-5 sm:space-y-6 overflow-x-hidden">
         {renderTopBar()}
 
         <div className="rounded-3xl border border-slate-700/80 bg-slate-900/90 p-6 sm:p-8 space-y-6">
@@ -1643,7 +1643,7 @@ export const RealOrAiGame: React.FC<RealOrAiGameProps> = ({ onBack, studentName 
   if (!currentCase || !currentCat) return null;
 
   return (
-    <div className="w-full min-w-0 max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-hidden">
+    <div className="w-full min-w-0 max-w-6xl mx-auto px-0.5 sm:px-5 py-2 sm:py-4 space-y-3 sm:space-y-4 overflow-x-hidden">
       {renderTopBar()}
 
       {/* Compact Run HUD */}

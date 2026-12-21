@@ -1995,7 +1995,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
   return (
     <div className="w-full min-w-0 overflow-x-hidden min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Clean Single-Row Top Bar */}
-      <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur px-2 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={() => {
@@ -2033,7 +2033,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
 
       {/* TITLE MENU / COMMAND HANGAR */}
       {mode === 'TITLE_MENU' && (
-        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <main className="flex-1 max-w-6xl w-full mx-auto px-0.5 sm:px-6 py-3 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* Left Hero & Active Squad Focal Panel */}
           <section className="min-w-0 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-5">
             {/* Custom Inline Multiverse Convergence SVG Visual (Zero Broken Image Guaranteed) */}
@@ -2382,7 +2382,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
 
       {/* ACTIVE COMBAT ARENA */}
       {(mode === 'PLAYING' || mode === 'PAUSED') && (
-        <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col gap-3">
+        <main className="flex-1 max-w-6xl w-full mx-auto px-0.5 sm:px-6 py-2 sm:py-4 flex flex-col gap-3">
           {/* Tidy Top Arena HUD */}
           <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono tabular-nums">
             <div className="flex items-center gap-4 flex-wrap">
@@ -2713,7 +2713,7 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
 
       {/* VICTORY / GAME OVER SUMMARY */}
       {(mode === 'ROUND_SUMMARY' || mode === 'GAME_OVER') && (
-        <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-10 flex items-center justify-center">
+        <main className="flex-1 max-w-2xl w-full mx-auto px-0.5 sm:px-4 py-6 sm:py-10 flex items-center justify-center">
           <div className="w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 text-center">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-3xl">
               {hud.isVictory ? <Trophy className="w-8 h-8 text-amber-400" /> : <Shield className="w-8 h-8 text-rose-400" />}

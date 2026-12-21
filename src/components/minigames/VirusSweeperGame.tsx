@@ -950,7 +950,7 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
       </div>
 
       {/* Main Interactive Network Grid Stage */}
-      <div className="relative bg-slate-950/95 border-2 border-indigo-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl backdrop-blur overflow-x-auto flex flex-col items-center">
+      <div className="relative bg-slate-950/95 border-2 border-indigo-500/40 rounded-3xl p-1.5 sm:p-6 shadow-2xl backdrop-blur overflow-x-auto flex flex-col items-center">
         {/* Network Subnet Canvas Frame */}
         <div
           style={{
@@ -960,7 +960,7 @@ export const VirusSweeperGame: React.FC<VirusSweeperGameProps> = ({ onBack, stud
             maxWidth: currentDiff.cols > 10 ? '580px' : '480px',
             width: '100%',
           }}
-          className="p-3 bg-slate-900/90 rounded-2xl border-2 border-slate-800 shadow-inner"
+          className="p-1.5 sm:p-3 bg-slate-900/90 rounded-2xl border-2 border-slate-800 shadow-inner"
         >
           {grid.map((row, r) =>
             row.map((cell, c) => {

@@ -641,7 +641,7 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
   const oppPct = Math.round((oppTasksCompleted / TOTAL_TASKS_GOAL) * 100);
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 rounded-3xl bg-slate-900/95 border border-rose-500/30 shadow-2xl space-y-4 select-none">
+    <div className="w-full max-w-5xl mx-auto p-2 sm:p-5 rounded-3xl bg-slate-900/95 border border-rose-500/30 shadow-2xl space-y-4 select-none">
       {/* Match Header HUD */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
         <div className="flex items-center gap-2.5">

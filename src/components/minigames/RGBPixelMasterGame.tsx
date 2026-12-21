@@ -685,7 +685,7 @@ export const RGBPixelMasterGame: React.FC<RGBPixelMasterGameProps> = ({
   return (
     <div
       id="rgb-pixel-master-container"
-      className="max-w-6xl mx-auto px-3 sm:px-4 py-6 font-sans text-slate-100 select-none"
+      className="max-w-6xl mx-auto px-0.5 sm:px-4 py-2 sm:py-6 font-sans text-slate-100 select-none"
     >
       {/* Top Bar Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 rounded-3xl bg-slate-900/90 border-2 border-slate-700/80 shadow-xl">

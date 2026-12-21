@@ -139,6 +139,11 @@ export const BLOG_BATCH_4: BlogArticle[] = [
       internalLinksTitle: 'Exersează detecția AI și siguranța cibernetică pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Real sau AI? Ghid Forensic: C2PA, SynthID & EU AI Act Art. 50',
+          url: '/blog/real-sau-ai-detectare-deepfake-c2pa-synthid-eu-ai-act-2026/',
+          description: 'Standardele oficiale de verificare a provenienței conținutului sintetic.'
+        },
+        {
           label: 'Laboratorul AI & Detector Deepfake',
           url: '/laborator-ai/',
           targetView: 'ailab',
@@ -293,6 +298,11 @@ export const BLOG_BATCH_4: BlogArticle[] = [
       ],
       internalLinksTitle: 'Practice AI Forensics & Cyber Safety on ArkyEdu',
       internalLinks: [
+        {
+          label: 'Real or AI? Forensic Guide: C2PA, SynthID & EU AI Act Art. 50',
+          url: '/blog/en/real-or-ai-detect-deepfake-c2pa-synthid-eu-ai-act-2026-guide/',
+          description: 'Detect synthetic media with provenance standards and SIFT protocol.'
+        },
         {
           label: 'AI & Deepfake Forensics Lab',
           url: '/laborator-ai/',
@@ -520,6 +530,11 @@ int primaPozitie(int v[], int n, int x) {
       internalLinksTitle: 'Antrenează-te pentru OJI & Admitere Mate-Info pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Algoritmi de Sortare în C++: Bubble, Selection, Insertion & std::sort',
+          url: '/blog/algoritmi-de-sortare-cpp-bubble-selection-insertion-std-sort/',
+          description: 'Comparație vizuală, complexitate și implementări curate pentru concurs.'
+        },
+        {
           label: 'Arena Olimpiada TIC & Visual Trace C++',
           url: '/sandbox/?tab=olympiad',
           targetView: 'sandbox',
@@ -736,6 +751,11 @@ int lowerBoundIdx(int a[], int n, int x) {
       ],
       internalLinksTitle: 'Train for Coding Olympiads on ArkyEdu',
       internalLinks: [
+        {
+          label: 'C++ Sorting Algorithms: Bubble, Selection, Insertion & std::sort',
+          url: '/blog/en/cpp-sorting-algorithms-bubble-selection-insertion-std-sort/',
+          description: 'Complexity comparison and clean Olympiad-ready implementations.'
+        },
         {
           label: 'Olympiad Arena & C++ Visual Trace',
           url: '/sandbox/?tab=olympiad',

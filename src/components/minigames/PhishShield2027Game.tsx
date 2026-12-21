@@ -434,7 +434,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
   if (phase === 'menu') {
     const progressPct = Math.round((save.clearedIds.length / PHISH_CASES.length) * 100);
     return (
-      <div className="w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5 sm:space-y-6">
+      <div className="w-full max-w-5xl mx-auto px-0.5 sm:px-5 py-2 sm:py-6 space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <button
             type="button"
@@ -652,7 +652,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
       .filter(Boolean) as { vector: PhishVector; ok: number; total: number; pct: number }[];
 
     return (
-      <div className="w-full max-w-4xl mx-auto px-3 sm:px-5 py-5 sm:py-8 space-y-5">
+      <div className="w-full max-w-4xl mx-auto px-0.5 sm:px-5 py-3 sm:py-8 space-y-4 sm:space-y-5">
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
             <div className="text-xs font-mono text-teal-300 font-semibold">
@@ -760,7 +760,7 @@ export const PhishShield2027Game: React.FC<PhishShield2027GameProps> = ({ onBack
   const bodySegments = isEn ? currentCase.bodyEn : currentCase.bodyRo;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-2.5 sm:px-5 py-3 sm:py-5 space-y-3.5 sm:space-y-4">
+    <div className="w-full max-w-6xl mx-auto px-0.5 sm:px-5 py-2 sm:py-5 space-y-3 sm:space-y-4">
       {/* Compact HUD Bar */}
       <div className="rounded-xl border border-slate-800 bg-slate-900/95 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">

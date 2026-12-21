@@ -405,7 +405,7 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
             </p>
 
             {/* Target 8x8 Visual Grid */}
-            <div className="grid grid-cols-8 gap-1 p-2 rounded-xl bg-slate-950 border border-slate-800 w-fit mx-auto shadow-inner">
+            <div className="grid grid-cols-8 gap-0.5 sm:gap-1 p-1.5 sm:p-2 rounded-xl bg-slate-950 border border-slate-800 w-fit max-w-full mx-auto shadow-inner">
               {currentChallenge.targetGrid.map((row, rIdx) =>
                 row.map((cellHex, cIdx) => (
                   <div
@@ -430,7 +430,7 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
         </div>
 
         {/* Right Column: Player Canvas & Tools */}
-        <div className="md:col-span-7 p-4 rounded-2xl bg-slate-900 border-2 border-purple-500/30 shadow-lg space-y-4">
+        <div className="md:col-span-7 p-2 sm:p-4 rounded-2xl bg-slate-900 border-2 border-purple-500/30 shadow-lg space-y-3 sm:space-y-4">
           {/* Tool Selector Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -545,7 +545,7 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
 
           {/* Interactive Player 8x8 Canvas */}
           <div
-            className="grid grid-cols-8 gap-1 sm:gap-1.5 p-2 sm:p-3 rounded-2xl bg-slate-950 border-2 border-purple-500/40 w-fit max-w-full mx-auto shadow-2xl touch-none select-none"
+            className="grid grid-cols-8 gap-0.5 sm:gap-1.5 p-1.5 sm:p-3 rounded-2xl bg-slate-950 border-2 border-purple-500/40 w-fit max-w-full mx-auto shadow-2xl touch-none select-none"
             onMouseDown={() => setIsMouseDown(true)}
             onMouseUp={() => setIsMouseDown(false)}
             onMouseLeave={() => setIsMouseDown(false)}

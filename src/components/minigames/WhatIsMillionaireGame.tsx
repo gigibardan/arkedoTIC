@@ -573,7 +573,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   // ==========================================================================
   if (screen === 'TITLE_MENU') {
     return (
-      <div className="w-full min-w-0 overflow-x-hidden min-h-[80vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl p-3.5 sm:p-7 text-slate-100 flex flex-col gap-6">
+      <div className="w-full min-w-0 overflow-x-hidden min-h-[80vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/40 shadow-2xl p-2.5 sm:p-7 text-slate-100 flex flex-col gap-4 sm:gap-6">
         {/* Top Studio Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -951,7 +951,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   if (screen === 'FINISHED') {
     const accuracy = deck.length > 0 ? Math.round((runCorrectCount / Math.max(1, questionIdx + (wonGrandPrize ? 0 : 1))) * 100) : 0;
     return (
-      <div className="min-h-[75vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#08132d] via-[#050a18] to-[#040712] border-2 border-amber-400/60 shadow-2xl p-5 sm:p-8 text-slate-100 flex flex-col items-center justify-center text-center gap-6">
+      <div className="min-h-[75vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#08132d] via-[#050a18] to-[#040712] border-2 border-amber-400/60 shadow-2xl p-3 sm:p-8 text-slate-100 flex flex-col items-center justify-center text-center gap-5 sm:gap-6">
         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/30">
           {wonGrandPrize ? <Crown className="w-10 h-10" /> : <Trophy className="w-10 h-10" />}
         </div>
@@ -1059,7 +1059,7 @@ export const WhatIsMillionaireGame: React.FC<WhatIsMillionaireGameProps> = ({
   const wasCorrect = isRevealed && !timedOut && selectedOption === activeQuestion.correctIndex;
 
   return (
-    <div className="w-full min-w-0 overflow-x-hidden min-h-[82vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#061028] via-[#040817] to-[#03050f] border-2 border-amber-400/40 shadow-2xl p-3 sm:p-6 text-slate-100 flex flex-col gap-4">
+    <div className="w-full min-w-0 overflow-x-hidden min-h-[82vh] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#061028] via-[#040817] to-[#03050f] border-2 border-amber-400/40 shadow-2xl p-2 sm:p-6 text-slate-100 flex flex-col gap-3 sm:gap-4">
       {/* Studio Top HUD */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 pb-3">
         <div className="flex items-center gap-2.5">

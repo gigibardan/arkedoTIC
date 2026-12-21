@@ -179,6 +179,16 @@ int main() {
       internalLinksTitle: 'Continuă pregătirea interactivă pe ArkyEdu (100% Gratuit)',
       internalLinks: [
         {
+          label: 'Șiruri de Caractere, Matrici 2D & Recursivitate în C++',
+          url: '/blog/siruri-caractere-matrici-recursivitate-cpp-oji-gimnaziu/',
+          description: 'cin.getline(), diagonale, parcurgere vecini și exponențiere rapidă.'
+        },
+        {
+          label: 'Pregătire OJI & Admitere Mate-Info: Vectori & Căutare Binară',
+          url: '/blog/admitere-liceu-mate-info-olimpiada-oji-cpp-vectori-cautare-binara/',
+          description: 'Complexitate O(n)/O(log n), primalitate O(√n) și vectori de frecvență.'
+        },
+        {
           label: 'OJI / BAC 2027: Predictor C++ & Pseudocod (Simulator)',
           url: '/arcade/bac-oji-2027-predictor/',
           targetView: 'arcade',
@@ -300,6 +310,11 @@ cout << y; // Prints 531 (not 135!)`,
       ],
       internalLinksTitle: 'Practice Interactively on ArkyEdu (100% Free)',
       internalLinks: [
+        {
+          label: 'Middle School Olympiad C++: Arrays & Binary Search',
+          url: '/blog/en/middle-school-olympiad-cpp-arrays-binary-search-complexity-guide/',
+          description: 'Time complexity, frequency arrays, primality, and binary search.'
+        },
         {
           label: 'OJI / BAC 2027: C++ & Pseudocode Predictor',
           url: '/arcade/bac-oji-2027-predictor/en/',

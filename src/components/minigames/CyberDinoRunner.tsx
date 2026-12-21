@@ -1280,7 +1280,7 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
   }, [gameState, selectedSkin, highScore, onSaveScore, onAwardXP, gameMode, campaignLevel, playRetroSound, currentBiome]);
 
   return (
-    <div id="cyber-dino-runner-root" className="w-full max-w-5xl mx-auto p-2 sm:p-6 select-none font-sans">
+    <div id="cyber-dino-runner-root" className="w-full max-w-5xl mx-auto px-0.5 py-1.5 sm:p-6 select-none font-sans">
       {/* Top Header Card */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3 sm:mb-4 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900 to-indigo-950/90 border border-emerald-500/40 shadow-xl backdrop-blur-sm">
         <div className="flex items-center gap-2.5 sm:gap-3">

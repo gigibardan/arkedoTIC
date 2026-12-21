@@ -1401,7 +1401,7 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
   // ==================== TITLE MENU ====================
   if (screen === 'TITLE_MENU') {
     return (
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+      <div className="max-w-6xl mx-auto px-0.5 sm:px-6 py-2 sm:py-6 space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -1589,9 +1589,9 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
 
   // ==================== ACTIVE GAME VIEW ====================
   return (
-    <div className="max-w-[1360px] mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-3 select-none">
+    <div className="max-w-[1360px] mx-auto px-0.5 sm:px-4 py-1.5 sm:py-4 space-y-3 select-none">
       {/* Top Unobtrusive Tactical HUD */}
-      <header className="bg-slate-900 border border-slate-800 rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <header className="bg-slate-900 border border-slate-800 rounded-2xl px-2.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"

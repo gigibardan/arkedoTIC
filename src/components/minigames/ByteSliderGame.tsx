@@ -573,7 +573,7 @@ export const ByteSliderGame: React.FC<ByteSliderProps> = ({ onBack, studentName 
         {/* Left / Center: The 3x3 Puzzle Board */}
         <div className="lg:col-span-7 flex flex-col items-center">
           {/* Board Container */}
-          <div className="relative w-full max-w-[420px] aspect-square p-3 sm:p-4 rounded-3xl bg-slate-950/90 border-2 border-indigo-500/40 shadow-2xl backdrop-blur">
+          <div className="relative w-full max-w-[420px] aspect-square p-2.5 sm:p-4 rounded-3xl bg-slate-950/90 border-2 border-indigo-500/40 shadow-2xl backdrop-blur">
             {/* Background Grid Slot Indicators */}
             <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-3 w-full h-full">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((slotIdx) => {

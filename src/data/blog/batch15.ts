@@ -619,7 +619,7 @@ LIMIT 5;
         },
         {
           label: 'Printable Worksheets & Grading Rubrics 1–10 (16 Sheets)',
-          url: '/fise/',
+          url: '/fise/en/',
           targetView: 'fise',
           description: 'Complete 100-point middle school ICT tests and practice sheets ready for A4 print.'
         },

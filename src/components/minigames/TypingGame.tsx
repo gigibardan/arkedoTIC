@@ -241,7 +241,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
       </div>
 
       {/* Main Game Screen */}
-      <div className="bg-slate-900/95 border-2 border-cyan-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col gap-6">
+      <div className="bg-slate-900/95 border-2 border-cyan-500/30 rounded-3xl p-3 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col gap-4 sm:gap-6">
         {/* Background glow */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
@@ -350,7 +350,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({ onBack, studentName }) =
         {gameState === 'playing' && (
           <div className="flex flex-col gap-6 relative z-10">
             {/* Words Display Carousel */}
-            <div className="bg-slate-950/90 border-2 border-slate-800 rounded-2xl p-6 min-h-[140px] flex flex-wrap items-center justify-center gap-3 select-none">
+            <div className="bg-slate-950/90 border-2 border-slate-800 rounded-2xl p-3 sm:p-6 min-h-[120px] sm:min-h-[140px] flex flex-wrap items-center justify-center gap-2 sm:gap-3 select-none">
               {wordsQueue.slice(currentWordIndex, currentWordIndex + 8).map((word, idx) => {
                 const isCurrent = idx === 0;
                 if (isCurrent) {

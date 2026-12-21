@@ -155,6 +155,11 @@ export const BLOG_BATCH_10: BlogArticle[] = [
       internalLinksTitle: 'Testează HTML5, CSS & JS Live pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Vibe Coding, Roblox Obby & Geometry Dash: Jocuri 2D la 60 FPS',
+          url: '/blog/vibe-coding-roblox-obby-geometry-dash-creare-jocuri-ai-60fps-web-audio/',
+          description: 'Cum construiești propriul joc cu AI, Delta Time și sinteză Web Audio.'
+        },
+        {
           label: 'Sandbox HTML5, CSS & JavaScript Live',
           url: '/sandbox/',
           targetView: 'sandbox',
@@ -324,6 +329,11 @@ export const BLOG_BATCH_10: BlogArticle[] = [
       ],
       internalLinksTitle: 'Run HTML5, CSS & JS Live on ArkyEdu',
       internalLinks: [
+        {
+          label: 'Vibe Coding, Roblox Obby & Geometry Dash: 2D Games at 60 FPS',
+          url: '/blog/en/vibe-coding-roblox-obby-geometry-dash-ai-game-dev-60fps-web-audio/',
+          description: 'Build browser games with AI, Delta Time loops, and Web Audio.'
+        },
         {
           label: 'Live HTML5, CSS & JS Browser Sandbox',
           url: '/sandbox/en/',

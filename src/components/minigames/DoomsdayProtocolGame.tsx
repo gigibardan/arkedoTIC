@@ -1280,7 +1280,7 @@ export const DoomsdayProtocolGame: React.FC<DoomsdayProtocolGameProps> = ({
   // TITLE SCREEN
   if (gameState === 'TITLE_MENU') {
     return (
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <div className="max-w-4xl mx-auto px-0.5 sm:px-6 py-2 sm:py-6">
         <div className="bg-slate-900 border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl">
           <div className="relative h-56 sm:h-72 bg-slate-950 overflow-hidden">
             {bannerImgOk ? (
@@ -1410,7 +1410,7 @@ export const DoomsdayProtocolGame: React.FC<DoomsdayProtocolGameProps> = ({
   const canEngageSectorBoss = !activeBoss && sectorRatioPct >= 100;
 
   return (
-    <div className="max-w-7xl mx-auto px-2 sm:px-4 pb-10 space-y-3">
+    <div className="max-w-7xl mx-auto px-0.5 sm:px-4 pb-10 space-y-3">
       {/* Top Command Bar */}
       <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-2.5 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
         <div className="flex items-center gap-2">

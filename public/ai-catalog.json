@@ -37,7 +37,7 @@
     },
     {
       "identifier": "urn:air:arkyedu.com:pillar:arcade-34",
-      "displayName": "34 Jocuri Educative Arcade, Tower Defense & Clicker TIC & Coding",
+      "displayName": "41 Jocuri Educative Arcade, Tower Defense & Clicker TIC & Coding",
       "type": "text/html",
       "url": "https://www.arkyedu.com/arcade/",
       "representativeQueries": [
@@ -140,7 +140,7 @@
     },
     {
       "identifier": "urn:air:arkyedu.com:pillar:duels-1v1",
-      "displayName": "Arena Dueluri Tehnologice 1v1 Live (21+ Moduri)",
+      "displayName": "Arena Dueluri Tehnologice 1v1 Live (24 Moduri)",
       "type": "text/html",
       "url": "https://www.arkyedu.com/duel/",
       "representativeQueries": [
@@ -170,7 +170,7 @@
     },
     {
       "identifier": "urn:air:arkyedu.com:blog:guides",
-      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (42 Guides RO & EN)",
+      "displayName": "ArkyEdu Bilingual ICT & Coding Blog Index (50 Guides RO & EN)",
       "type": "text/html",
       "url": "https://www.arkyedu.com/blog/",
       "markdownDigestUrl": "https://www.arkyedu.com/blog-llm.txt",
@@ -278,13 +278,13 @@
       ]
     },
     {
-      "identifier": "urn:air:arkyedu.com:curriculum:metadata",
-      "displayName": "ArkyEdu Application Metadata",
-      "type": "application/json",
-      "url": "https://www.arkyedu.com/metadata.json",
+      "identifier": "urn:air:arkyedu.com:blog:rss-feed",
+      "displayName": "ArkyEdu Bilingual Blog & Guides RSS Feed (100 Entries RO & EN)",
+      "type": "application/rss+xml",
+      "url": "https://www.arkyedu.com/rss.xml",
       "representativeQueries": [
-        "ArkyEdu web application metadata and capabilities",
-        "Informații tehnice aplicație educațională ArkyEdu"
+        "ArkyEdu RSS feed of all Romanian and English ICT and coding guides",
+        "Flux RSS articole și ghiduri informatică și TIC ArkyEdu"
       ]
     }
   ]

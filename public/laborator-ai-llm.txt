@@ -4,7 +4,7 @@
 
 - Hub Română: https://www.arkyedu.com/laborator-ai/
 - Hub Engleză: https://www.arkyedu.com/laborator-ai/en/
-- Glosar LLM & Halucinații: https://www.arkyedu.com/glosar/llm-and-ai-hallucinations/
+- Glosar LLM & Halucinații: https://www.arkyedu.com/glosar/inteligenta-artificiala-llm-halucinatii/
 - Arcade Detectiv CyberSafe Phishing: https://www.arkyedu.com/?game=detective
 - Documentație platformă: https://www.arkyedu.com/llms.txt
 
@@ -40,9 +40,9 @@
 
 ## 4. Punți cu Programa Școlară TIC (Clasele V–VIII)
 - **Clasa V · Hardware & Memorie · De ce au modelele AI nevoie de GPU și RAM?**: Tokenii și matricile de probabilități se calculează simultan pe mii de nuclee GPU și stau în memoria rapidă VRAM/RAM. -> https://www.arkyedu.com/cursuri/hardware/
-- **Clasa VI · Securitate & Phishing · Apărarea contra Clonării Vocale & Linkurilor Deepfake**: Autentificarea în 2 pași (2FA), verificarea domeniului HTTPS și cuvântul-parolă de familie blochează escrocheriile AI. -> https://www.arkyedu.com/cursuri/g6_malware/
+- **Clasa VI · Securitate & Phishing · Apărarea contra Clonării Vocale & Linkurilor Deepfake**: Autentificarea în 2 pași (2FA), verificarea domeniului HTTPS și cuvântul-parolă de familie blochează escrocheriile AI. -> https://www.arkyedu.com/cursuri/malware-securitate/
 - **Clasa VII–VIII · Algoritmi C++ · Verificarea Codului Generat de AI cu Trace & Teste**: Nu accepta niciodată cod C++ fără să îl urmărești pas cu pas pe valori de test (inclusiv cazuri limită n = 0). -> https://www.arkyedu.com/cursuri/g7_decision_a/
-- **Digital Literacy · Prompting C.R.I.F. · Arhitectura Promptului Responsabil (Context · Rol · Format)**: Un prompt bine structurat previne halucinațiile și transformă AI-ul în meditator pas-cu-pas, nu în mașină de copiat. -> https://www.arkyedu.com/cursuri/internet2/
+- **Digital Literacy · Prompting C.R.I.F. · Arhitectura Promptului Responsabil (Context · Rol · Format)**: Un prompt bine structurat previne halucinațiile și transformă AI-ul în meditator pas-cu-pas, nu în mașină de copiat. -> https://www.arkyedu.com/cursuri/internet-siguranta/
 
 ---
 

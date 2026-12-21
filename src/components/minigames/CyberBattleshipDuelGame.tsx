@@ -1286,7 +1286,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
 
       {/* PHASE 1: TACTICAL FLEET DEPLOYMENT */}
       {phase === 'deploy' && (
-        <div className="p-4 sm:p-5 rounded-3xl bg-slate-950 border-2 border-cyan-500/40 shadow-2xl space-y-4">
+        <div className="p-2 sm:p-5 rounded-3xl bg-slate-950 border-2 border-cyan-500/40 shadow-2xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 className="text-base font-black text-white font-heading">
@@ -1515,7 +1515,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start relative">
             {/* ENEMY RADAR GRID (PRIMARY ATTACK BOARD) */}
             <div
-              className={`lg:col-span-6 p-3.5 rounded-3xl bg-slate-950 border-2 border-cyan-500/40 shadow-2xl space-y-2.5 ${
+              className={`lg:col-span-6 p-1.5 sm:p-3.5 rounded-3xl bg-slate-950 border-2 border-cyan-500/40 shadow-2xl space-y-2.5 ${
                 mobileBoardTab === 'fleet' ? 'hidden lg:block' : 'block'
               }`}
             >
@@ -1717,7 +1717,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
 
               {/* MY FLEET BOARD */}
               <div
-                className={`p-3.5 rounded-3xl bg-slate-950 border border-indigo-500/40 space-y-2 shadow-xl ${
+                className={`p-1.5 sm:p-3.5 rounded-3xl bg-slate-950 border border-indigo-500/40 space-y-2 shadow-xl ${
                   mobileBoardTab === 'radar' ? 'hidden lg:block' : 'block'
                 }`}
               >

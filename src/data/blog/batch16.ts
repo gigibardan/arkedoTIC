@@ -554,7 +554,7 @@ def get_user_safe(conn: sqlite3.Connection, username: str) -> list[tuple]:
         },
         {
           label: 'Printable Worksheets & Grading Rubrics 1–10 (16 Sheets)',
-          url: '/fise/',
+          url: '/fise/en/',
           targetView: 'fise',
           description: 'Ready-to-print A4 classroom practice sheets and automated checks.'
         }

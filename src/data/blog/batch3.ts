@@ -118,6 +118,11 @@ Atenție la viteza Wi-Fi: 100 Mbps (megabiți/sec) ÷ 8 = max ~12.5 MB/sec desc�
       internalLinksTitle: 'Exersează Hardware, Sisteme & Ergonomie pe ArkyEdu',
       internalLinks: [
         {
+          label: 'De ce merge greu laptopul? 7 pași siguri de optimizare Windows',
+          url: '/blog/laptop-pc-lent-optimizare-windows-task-manager-ssd-curatare-sigura/',
+          description: 'Task Manager, aplicații Startup, spațiu SSD și curățare fără programe periculoase.'
+        },
+        {
           label: 'Hardware, Arhitectură & Ergonomie (Clasa a V-a)',
           url: '/cursuri/hardware/',
           missionId: 'hardware',
@@ -251,6 +256,11 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       internalLinksTitle: 'Practice Hardware, OS & Conversions on ArkyEdu',
       internalLinks: [
         {
+          label: 'Fix a Slow Windows Laptop: 7 Safe Optimization Steps',
+          url: '/blog/en/fix-slow-windows-laptop-task-manager-startup-ssd-optimization-guide/',
+          description: 'Task Manager, startup apps, SSD headroom, and safe cleanup.'
+        },
+        {
           label: 'Computer Hardware & Ergonomics (Grade 5)',
           url: '/cursuri/hardware/',
           missionId: 'hardware',
@@ -375,6 +385,16 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       internalLinksTitle: 'Exersează Prezentări & Grafică 3D pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Editare Audio, Video & Grafică Vectorială la Școală',
+          url: '/blog/editare-audio-video-grafica-proiecte-scolare-wavepad-videopad-creative-commons/',
+          description: 'WavePad, VideoPad, SVG și licențe Creative Commons pentru prezentări reușite.'
+        },
+        {
+          label: 'Referate corecte în Word & Google Docs (Diacritice & A4)',
+          url: '/blog/word-google-docs-referate-scolare-diacritice-margini-cuprins/',
+          description: 'Margini, antet/subsol, numerotare, cuprins automat și export PDF fără greșeli.'
+        },
+        {
           label: 'Prezentări PowerPoint & Regula 6×6 (Clasa a VI-a)',
           url: '/cursuri/prezentari-slides/',
           missionId: 'g6_presentation1',
@@ -490,6 +510,16 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       ],
       internalLinksTitle: 'Practice Presentations & 3D Graphics on ArkyEdu',
       internalLinks: [
+        {
+          label: 'Audio, Video & Vector Graphics for School Projects',
+          url: '/blog/en/audio-video-editing-school-projects-wavepad-videopad-creative-commons/',
+          description: 'WavePad, VideoPad, SVG assets, and Creative Commons rules.'
+        },
+        {
+          label: 'Word & Google Docs School Reports (Margins, Headers & PDF)',
+          url: '/blog/en/word-google-docs-school-reports-margins-headers-pdf/',
+          description: 'Clean A4 formatting, automatic TOC, and reliable PDF export for school projects.'
+        },
         {
           label: 'PowerPoint & Slides Structure (Grade 6)',
           url: '/cursuri/prezentari-slides/',
@@ -620,6 +650,11 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       internalLinksTitle: 'Explorează Resursele Gratuite pentru Copilul Tău',
       internalLinks: [
         {
+          label: 'Control Parental & Timp pe Ecran Sănătos (Family Link)',
+          url: '/blog/control-parental-family-link-timp-ecran-sanatos-copii-ghid/',
+          description: 'Google Family Link, Apple Screen Time, DNS sigur și reguli echilibrate 6–15 ani.'
+        },
+        {
           label: 'Comparație detaliată: ArkyEdu vs. Școli Private',
           url: '/comparatie-scoli-private/',
           description: 'Analiză completă a costurilor și competențelor (0 lei vs. 4.500+ lei/an).'
@@ -736,6 +771,11 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       ],
       internalLinksTitle: 'Explore Free Interactive Resources for Your Child',
       internalLinks: [
+        {
+          label: 'Parental Controls & Healthy Screen Time (Family Link)',
+          url: '/blog/en/parental-controls-family-link-healthy-screen-time-guide/',
+          description: 'Practical Family Link, Screen Time, and DNS filtering setup.'
+        },
         {
           label: 'Detailed Comparison: ArkyEdu vs. Paid Academies',
           url: '/comparatie-scoli-private/',
@@ -856,6 +896,11 @@ Internet math: Divide Mbps by 8 for real MB/s download speed (100 Mbps ÷ 8 = 12
       ],
       internalLinksTitle: 'Instrumente pentru Profesori & Pregătire Performanță',
       internalLinks: [
+        {
+          label: 'Programare copii: Gratuit (0 lei) vs. Academii private',
+          url: '/blog/cursuri-programare-copii-gratuit-vs-academii-private-logiscool/',
+          description: 'Comparație completă pentru părinți între școli private și platforme gratuite aliniate programei.'
+        },
         {
           label: 'Portalul Profesorului & Catalog Digital 1–10',
           url: '/profesor/',

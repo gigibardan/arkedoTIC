@@ -720,7 +720,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   // =========================================================================
   if (phase === 'GAME_OVER') {
     return (
-      <div className="w-full min-w-0 overflow-x-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/45 shadow-2xl p-4 sm:p-8 text-slate-100 space-y-6">
+      <div className="w-full min-w-0 overflow-x-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#071026] via-[#050a18] to-[#040712] border-2 border-amber-400/45 shadow-2xl p-2.5 sm:p-8 text-slate-100 space-y-5 sm:space-y-6">
         <div className="text-center space-y-3">
           <div className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center border-2 ${
             wonMatch

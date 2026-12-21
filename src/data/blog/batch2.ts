@@ -118,6 +118,11 @@ Ctrl + S   -> Salvare rapida`,
       internalLinksTitle: 'Exersează Tehnoredactarea & Machetarea pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Google Drive, Docs, Sheets & Forms: Permisiuni & Colaborare',
+          url: '/blog/google-drive-docs-sheets-forms-colaborare-elevi-profesori-permisiuni-ghid/',
+          description: 'Setează corect accesul la fișiere, teste auto-corectate și istoricul versiunilor.'
+        },
+        {
           label: 'Editoare de Text & Formatare (Clasa a V-a)',
           url: '/cursuri/editoare-text/',
           missionId: 'text1',
@@ -251,6 +256,11 @@ Ctrl + S         -> Save immediately`,
       ],
       internalLinksTitle: 'Practice Word Processing & Layout on ArkyEdu',
       internalLinks: [
+        {
+          label: 'Google Workspace for Students & Teachers: Permissions Guide',
+          url: '/blog/en/google-workspace-for-students-teachers-drive-forms-sheets-permissions-guide/',
+          description: 'Drive sharing permissions, auto-graded Forms, and version history.'
+        },
         {
           label: 'Text Editors & Basic Formatting (Grade 5)',
           url: '/cursuri/editoare-text/',
@@ -1047,6 +1057,11 @@ void loop() {
       internalLinksTitle: 'Simulatoare Arduino, Smart City & Dueluri pe ArkyEdu',
       internalLinks: [
         {
+          label: 'Modelare & Imprimare 3D pentru Școală: Tinkercad, .STL & Carcase Arduino',
+          url: '/blog/imprimare-3d-tinkercad-stl-slicer-infill-ghid-proiecte-scolare-elevi/',
+          description: 'Învață să proiectezi și să printezi carcase și suporturi pentru senzorii tăi.'
+        },
+        {
           label: 'Robotică, Arduino Uno & Senzori (Clasa a VIII-a)',
           url: '/cursuri/g8_robot_a/',
           missionId: 'g8_robot_a',
@@ -1201,6 +1216,11 @@ void loop() {
       ],
       internalLinksTitle: 'Practice Arduino, Smart City IoT & Duels on ArkyEdu',
       internalLinks: [
+        {
+          label: '3D Printing for School Projects: Tinkercad, STL & Slicer Guide',
+          url: '/blog/en/3d-printing-tinkercad-stl-slicer-infill-student-projects-guide/',
+          description: 'Design enclosures and custom mounts for Arduino and robotics projects.'
+        },
         {
           label: 'Robotics, Arduino Uno & Sensors (Grade 8)',
           url: '/cursuri/g8_robot_a/',

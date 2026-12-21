@@ -1553,7 +1553,7 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
   const selectedCardDef = CARD_MAP[handCards[selectedHandIdx]];
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 rounded-3xl bg-slate-900/95 border border-cyan-500/30 shadow-2xl space-y-3 select-none">
+    <div className="w-full max-w-5xl mx-auto p-2 sm:p-5 rounded-3xl bg-slate-900/95 border border-cyan-500/30 shadow-2xl space-y-3 select-none">
       {/* Compact Tactical Match Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
         <div className="flex items-center gap-2.5">

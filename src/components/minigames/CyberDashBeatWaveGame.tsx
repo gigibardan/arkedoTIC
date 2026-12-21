@@ -1699,7 +1699,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
   return (
     <div className="w-full min-w-0 overflow-x-hidden min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Compact Single-Row Top Bar */}
-      <header className="border-b border-slate-800 bg-slate-900/90 px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <header className="border-b border-slate-800 bg-slate-900/90 px-2 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -1737,7 +1737,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto p-3 sm:p-6 flex flex-col gap-5">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-0.5 py-2 sm:p-6 flex flex-col gap-4 sm:gap-5">
         {gameState === 'TITLE_MENU' ? (
           <>
             {/* Hero Cover Banner */}
