@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Code2,
   Terminal,
@@ -181,24 +181,87 @@ export const CodeRacerCppDuelGame: React.FC<CodeRacerCppDuelGameProps> = ({
   const [streak, setStreak] = useState(0);
   const [compilerStatus, setCompilerStatus] = useState<{ isSuccess: boolean; msg: string } | null>(null);
   const [hasFinishedLocal, setHasFinishedLocal] = useState(false);
+  const [didWin, setDidWin] = useState<boolean | null>(null);
 
   // Bot Practice fallback
   const [botProgress, setBotProgress] = useState(0);
   const [botScore, setBotScore] = useState(0);
+
+  const finishedRef = useRef(false);
+  const scoreRef = useRef(0);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    };
+  }, []);
 
   const challenge = CPP_CHALLENGES[currentIdx % CPP_CHALLENGES.length];
   const progressPercent = Math.min(100, Math.round((currentIdx / CPP_CHALLENGES.length) * 100));
 
   const me: DuelPlayer | null = isHost ? roomData?.host || null : (roomData?.guest || null);
   const opponent: DuelPlayer | null = isHost ? roomData?.guest || null : (roomData?.host || null);
+  const isLivePvP = Boolean(roomData?.roomCode && roomData?.guest && roomData.guest.id !== 'practice_bot');
 
-  const opponentProgress = roomData ? (opponent?.progress || 0) : botProgress;
-  const opponentScore = roomData ? (opponent?.score || 0) : botScore;
-  const opponentName = roomData ? (opponent?.name || (lang === 'en' ? 'Opponent' : 'Oponent')) : (lang === 'en' ? 'C++ Compiler Bot 🤖' : 'Robot Programator 🤖');
+  const opponentProgress = isLivePvP ? (opponent?.progress || 0) : botProgress;
+  const opponentScore = isLivePvP ? Math.min(1000, opponent?.score || 0) : Math.min(1000, botScore);
+  const opponentName = isLivePvP
+    ? (opponent?.name || (lang === 'en' ? 'Opponent' : 'Oponent'))
+    : (opponent?.name || (lang === 'en' ? 'C++ Compiler Bot 🤖' : 'Robot Programator 🤖'));
+
+  const finishCodeRaceMatch = useCallback((won: boolean, rawScore: number) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+
+    const cappedScore = Math.min(1000, Math.max(0, Math.round(rawScore)));
+    scoreRef.current = cappedScore;
+    setScore(cappedScore);
+    setDidWin(won);
+    setHasFinishedLocal(true);
+
+    if (won) {
+      sounds.playFanfare();
+    } else {
+      sounds.playWrong();
+    }
+
+    if (roomData?.roomCode) {
+      const myId = isHost ? roomData.host.id : roomData.guest?.id;
+      const myName = isHost ? roomData.host.name : (roomData.guest?.name || studentName);
+      const oppId = isHost ? roomData.guest?.id : roomData.host.id;
+      const oppName = isHost ? (roomData.guest?.name || opponentName) : roomData.host.name;
+
+      updateDuelProgress(
+        roomData.roomCode,
+        isHost,
+        { progress: won ? 100 : progressPercent, score: cappedScore, finishedAt: Date.now() },
+        won ? myId : oppId,
+        won ? myName : oppName
+      );
+    }
+
+    recordStudentDuelResult(won, 'algo_race_cpp', cappedScore);
+    onFinish?.(cappedScore, won);
+  }, [roomData, isHost, studentName, opponentName, progressPercent, onFinish]);
 
   // Handle Token Selection
   const handleSelectToken = (token: string) => {
-    if (hasFinishedLocal || compilerStatus) return;
+    if (finishedRef.current || hasFinishedLocal || compilerStatus) return;
 
     if (token === challenge.correctToken) {
       sounds.playCorrect();
@@ -207,31 +270,20 @@ export const CodeRacerCppDuelGame: React.FC<CodeRacerCppDuelGameProps> = ({
         msg: `[BUILD SUCCESSFUL] Compilare cu ieșire 0.\n${challenge.compilerOutput}`
       });
 
-      const points = 120 + streak * 30;
-      const nextScore = score + points;
+      const points = 120 + streak * 20;
+      const nextScore = Math.min(1000, score + points);
       const nextIndex = currentIdx + 1;
       const nextStreak = streak + 1;
 
+      scoreRef.current = nextScore;
       setScore(nextScore);
       setStreak(nextStreak);
 
-      setTimeout(() => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => {
+        if (finishedRef.current) return;
         if (nextIndex >= CPP_CHALLENGES.length) {
-          setHasFinishedLocal(true);
-          sounds.playFanfare();
-
-          if (roomData?.roomCode) {
-            updateDuelProgress(
-              roomData.roomCode,
-              isHost,
-              { progress: 100, score: nextScore, finishedAt: Date.now() },
-              isHost ? roomData.host.id : roomData.guest?.id,
-              isHost ? roomData.host.name : (roomData.guest?.name || 'Elev')
-            );
-          }
-
-          recordStudentDuelResult(true, 'algo_race_cpp', nextScore);
-          onFinish?.(nextScore, true);
+          finishCodeRaceMatch(true, nextScore);
         } else {
           // Sync progress only on milestones (Round 2 and Round 4)
           const isMilestone = nextIndex === 2 || nextIndex === 4;
@@ -255,34 +307,46 @@ export const CodeRacerCppDuelGame: React.FC<CodeRacerCppDuelGameProps> = ({
         isSuccess: false,
         msg: `[COMPILATION ERROR] Simbolul '${token}' a generat eroare de sintaxă sau logică! Încearcă din nou.`
       });
-      setTimeout(() => setCompilerStatus(null), 900);
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = setTimeout(() => {
+        if (!finishedRef.current) setCompilerStatus(null);
+      }, 900);
     }
   };
 
-  // Bot practice opponent
+  // Live PvP opponent win detection
   useEffect(() => {
-    if (roomData || hasFinishedLocal) return;
+    if (!isLivePvP || finishedRef.current || hasFinishedLocal) return;
+    if ((opponent?.progress || 0) >= 100) {
+      finishCodeRaceMatch(false, scoreRef.current);
+    }
+  }, [isLivePvP, opponent?.progress, hasFinishedLocal, finishCodeRaceMatch]);
+
+  // Bot practice opponent (runs in solo or practice_bot rooms)
+  useEffect(() => {
+    if (isLivePvP || hasFinishedLocal) return;
 
     const interval = setInterval(() => {
+      if (finishedRef.current) {
+        clearInterval(interval);
+        return;
+      }
       setBotProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
+        if (prev >= 100) return 100;
         const delta = Math.floor(Math.random() * 9) + 8;
-        const next = Math.min(100, prev + delta);
-        setBotScore((s) => s + 130);
-        if (next >= 100 && !hasFinishedLocal) {
-          setHasFinishedLocal(true);
-          sounds.playWrong();
-          onFinish?.(score, false);
-        }
-        return next;
+        return Math.min(100, prev + delta);
       });
+      setBotScore((s) => Math.min(1000, s + 130));
     }, 4200);
 
     return () => clearInterval(interval);
-  }, [roomData, hasFinishedLocal, score, onFinish]);
+  }, [isLivePvP, hasFinishedLocal]);
+
+  // Trigger bot victory outside state updater
+  useEffect(() => {
+    if (isLivePvP || hasFinishedLocal || finishedRef.current || botProgress < 100) return;
+    finishCodeRaceMatch(false, scoreRef.current);
+  }, [isLivePvP, hasFinishedLocal, botProgress, finishCodeRaceMatch]);
 
   return (
     <div className="w-full max-w-4xl mx-auto flex flex-col gap-6 select-none font-sans">
@@ -341,7 +405,7 @@ export const CodeRacerCppDuelGame: React.FC<CodeRacerCppDuelGameProps> = ({
               </span>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center text-2xl shadow-lg ring-2 ring-rose-400/40 shrink-0">
-              {roomData?.guest ? roomData.guest.avatar : '🤖'}
+              {opponent?.avatar || '🤖'}
             </div>
           </div>
         </div>
@@ -436,21 +500,39 @@ export const CodeRacerCppDuelGame: React.FC<CodeRacerCppDuelGameProps> = ({
 
       {/* Finished Banner */}
       {hasFinishedLocal && (
-        <div className="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-cyan-950/90 border-2 border-emerald-500/60 rounded-3xl p-6 text-center shadow-2xl">
-          <Trophy className="w-12 h-12 text-amber-400 mx-auto mb-2" />
+        <div className={`bg-gradient-to-r rounded-3xl p-6 text-center shadow-2xl border-2 ${
+          didWin
+            ? 'from-emerald-950/90 via-slate-900 to-cyan-950/90 border-emerald-500/60'
+            : 'from-rose-950/90 via-slate-900 to-slate-950/90 border-rose-500/60'
+        }`}>
+          <Trophy className={`w-12 h-12 mx-auto mb-2 ${didWin ? 'text-amber-400' : 'text-rose-400'}`} />
           <h3 className="text-xl font-black text-white font-heading text-balance">
-            {lang === 'en' ? 'C++ Code Racer Duel Conquered!' : 'Cursa Compilatorului C++ Câștigată! 🚀'}
+            {didWin
+              ? (lang === 'en' ? 'C++ Code Racer Won! 🚀' : 'Cursa Compilatorului C++ Câștigată! 🚀')
+              : (lang === 'en' ? 'C++ Code Racer Lost!' : 'Ai Pierdut Cursa C++!')}
           </h3>
           <p className="text-xs text-slate-300 mt-1 tabular-nums">
-            {lang === 'en'
-              ? `All algorithmic challenges compiled with a score of ${score} XP!`
-              : `Ai compilat toți algoritmii C++ cu brio și ai obținut ${score} XP!`}
+            {(() => {
+              const capped = Math.min(1000, Math.max(0, Math.round(score)));
+              const awardedXp = didWin ? capped : Math.round(capped / 4);
+              return lang === 'en'
+                ? (didWin
+                    ? `All algorithmic challenges compiled! Awarded: +${awardedXp} Duel XP.`
+                    : `${opponentName} finished first. Score: ${capped} · Awarded: +${awardedXp} Duel XP (25%).`)
+                : (didWin
+                    ? `Ai compilat toți algoritmii C++ cu brio și ai primit +${awardedXp} XP Duel!`
+                    : `${opponentName} a terminat primul. Scor: ${capped} · Primit: +${awardedXp} XP Duel (25%).`);
+            })()}
           </p>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="mt-4 min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition cursor-pointer shadow-lg shadow-emerald-500/30"
+              className={`mt-4 min-h-[44px] px-6 py-2.5 rounded-xl font-black text-xs transition cursor-pointer shadow-lg ${
+                didWin
+                  ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/30'
+                  : 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30'
+              }`}
             >
               {lang === 'en' ? 'Return to Lobby' : 'Înapoi în Arenă'}
             </button>

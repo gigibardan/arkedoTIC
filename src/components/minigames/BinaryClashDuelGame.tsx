@@ -66,12 +66,29 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [hasFinishedLocal, setHasFinishedLocal] = useState(false);
+  const [didWin, setDidWin] = useState<boolean | null>(null);
   const [matchedAnimation, setMatchedAnimation] = useState(false);
   const [powerUpCooldown, setPowerUpCooldown] = useState<Record<string, number>>({});
 
-  // Practice Bot opponent state (used if roomData is null)
+  // Practice Bot opponent state (used when not in live PvP)
   const [botProgress, setBotProgress] = useState(0);
   const [botScore, setBotScore] = useState(0);
+
+  const finishedRef = useRef(false);
+  const scoreRef = useRef(0);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) {
+        clearTimeout(advanceTimerRef.current);
+      }
+    };
+  }, []);
 
   const currentChallenge = TARGET_CHALLENGES[challengeIndex % TARGET_CHALLENGES.length];
   const currentSum = bits.reduce((acc, bit, idx) => acc + (bit ? BIT_VALUES[idx] : 0), 0);
@@ -80,14 +97,56 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
   // Determine me and opponent
   const me: DuelPlayer | null = isHost ? roomData?.host || null : (roomData?.guest || null);
   const opponent: DuelPlayer | null = isHost ? roomData?.guest || null : (roomData?.host || null);
+  const isLivePvP = Boolean(roomData?.roomCode && roomData?.guest && roomData.guest.id !== 'practice_bot');
 
-  const opponentProgress = roomData ? (opponent?.progress || 0) : botProgress;
-  const opponentScore = roomData ? (opponent?.score || 0) : botScore;
-  const opponentName = roomData ? (opponent?.name || (lang === 'en' ? 'Opponent' : 'Oponent')) : (lang === 'en' ? 'Cadet Bot 🤖' : 'Robot Antrenament 🤖');
+  const opponentProgress = isLivePvP ? (opponent?.progress || 0) : botProgress;
+  const opponentScore = isLivePvP ? Math.min(1000, opponent?.score || 0) : Math.min(1000, botScore);
+  const opponentName = isLivePvP
+    ? (opponent?.name || (lang === 'en' ? 'Opponent' : 'Oponent'))
+    : (opponent?.name || (lang === 'en' ? 'Cadet Bot 🤖' : 'Robot Antrenament 🤖'));
+
+  const finishBinaryMatch = useCallback((won: boolean, rawScore: number) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+
+    const cappedScore = Math.min(1000, Math.max(0, Math.round(rawScore)));
+    scoreRef.current = cappedScore;
+    setScore(cappedScore);
+    setDidWin(won);
+    setHasFinishedLocal(true);
+
+    if (won) {
+      sounds.playFanfare();
+    } else {
+      sounds.playWrong();
+    }
+
+    if (roomData?.roomCode) {
+      const myId = isHost ? roomData.host.id : roomData.guest?.id;
+      const myName = isHost ? roomData.host.name : (roomData.guest?.name || studentName);
+      const oppId = isHost ? roomData.guest?.id : roomData.host.id;
+      const oppName = isHost ? (roomData.guest?.name || opponentName) : roomData.host.name;
+
+      updateDuelProgress(
+        roomData.roomCode,
+        isHost,
+        { progress: won ? 100 : progressPercent, score: cappedScore, finishedAt: Date.now() },
+        won ? myId : oppId,
+        won ? myName : oppName
+      );
+    }
+
+    recordStudentDuelResult(won, 'binary_clash', cappedScore);
+    onFinish?.(cappedScore, won);
+  }, [roomData, isHost, studentName, opponentName, progressPercent, onFinish]);
 
   // Handle Toggle Bit
   const toggleBit = useCallback((idx: number) => {
-    if (hasFinishedLocal) return;
+    if (finishedRef.current || hasFinishedLocal) return;
     sounds.playClick();
     setBits((prev) => {
       const next = [...prev];
@@ -98,36 +157,23 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
 
   // Check sum vs target
   useEffect(() => {
-    if (hasFinishedLocal) return;
+    if (finishedRef.current || hasFinishedLocal || matchedAnimation) return;
 
     if (currentSum === currentChallenge.targetDec) {
       sounds.playCorrect();
       setMatchedAnimation(true);
-      const points = 100 + streak * 25;
-      const nextScore = score + points;
+      const points = 100 + streak * 10;
+      const nextScore = Math.min(1000, score + points);
       const nextIndex = challengeIndex + 1;
       const nextStreak = streak + 1;
 
+      scoreRef.current = nextScore;
       setScore(nextScore);
       setStreak(nextStreak);
 
       // Check win condition
       if (nextIndex >= TARGET_CHALLENGES.length) {
-        setHasFinishedLocal(true);
-        sounds.playFanfare();
-
-        if (roomData?.roomCode) {
-          updateDuelProgress(
-            roomData.roomCode,
-            isHost,
-            { progress: 100, score: nextScore, finishedAt: Date.now() },
-            isHost ? roomData.host.id : roomData.guest?.id,
-            isHost ? roomData.host.name : (roomData.guest?.name || 'Elev')
-          );
-        }
-
-        recordStudentDuelResult(true, 'binary_clash', nextScore);
-        onFinish?.(nextScore, true);
+        finishBinaryMatch(true, nextScore);
       } else {
         // Sync progress only on 25%, 50%, 75% milestones
         const isMilestone = nextIndex === 2 || nextIndex === 4 || nextIndex === 6;
@@ -140,42 +186,54 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
           );
         }
 
-        setTimeout(() => {
+        if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+        advanceTimerRef.current = setTimeout(() => {
+          if (finishedRef.current) return;
           setBits([false, false, false, false, false, false, false, false]);
           setChallengeIndex(nextIndex);
           setMatchedAnimation(false);
         }, 400);
       }
     }
-  }, [currentSum, currentChallenge, challengeIndex, streak, score, hasFinishedLocal, roomData, isHost, onFinish]);
+  }, [currentSum, currentChallenge, challengeIndex, streak, score, hasFinishedLocal, matchedAnimation, roomData, isHost, finishBinaryMatch]);
 
-  // Bot simulation if playing solo
+  // Live PvP opponent win detection
   useEffect(() => {
-    if (roomData || hasFinishedLocal) return;
+    if (!isLivePvP || finishedRef.current || hasFinishedLocal) return;
+    if ((opponent?.progress || 0) >= 100) {
+      finishBinaryMatch(false, scoreRef.current);
+    }
+  }, [isLivePvP, opponent?.progress, hasFinishedLocal, finishBinaryMatch]);
+
+  // Bot simulation if playing solo or in practice_bot room
+  useEffect(() => {
+    if (isLivePvP || hasFinishedLocal) return;
 
     const botInterval = setInterval(() => {
+      if (finishedRef.current) {
+        clearInterval(botInterval);
+        return;
+      }
       setBotProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(botInterval);
-          return 100;
-        }
+        if (prev >= 100) return 100;
         const delta = Math.floor(Math.random() * 8) + 6;
-        const next = Math.min(100, prev + delta);
-        setBotScore((s) => s + 85);
-        if (next >= 100 && !hasFinishedLocal) {
-          setHasFinishedLocal(true);
-          sounds.playWrong();
-          onFinish?.(score, false);
-        }
-        return next;
+        return Math.min(100, prev + delta);
       });
+      setBotScore((s) => Math.min(1000, s + 85));
     }, 3200);
 
     return () => clearInterval(botInterval);
-  }, [roomData, hasFinishedLocal, score, onFinish]);
+  }, [isLivePvP, hasFinishedLocal]);
+
+  // Trigger bot victory outside state updater
+  useEffect(() => {
+    if (isLivePvP || hasFinishedLocal || finishedRef.current || botProgress < 100) return;
+    finishBinaryMatch(false, scoreRef.current);
+  }, [isLivePvP, hasFinishedLocal, botProgress, finishBinaryMatch]);
 
   // Power-up: NOT Gate (Invert all bits)
   const handleInvertAll = () => {
+    if (finishedRef.current || hasFinishedLocal) return;
     if (powerUpCooldown.invert && Date.now() < powerUpCooldown.invert) return;
     sounds.playPowerup();
     setBits((prev) => prev.map((b) => !b));
@@ -184,6 +242,7 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
 
   // Power-up: Clear Byte
   const handleClearAll = () => {
+    if (finishedRef.current || hasFinishedLocal) return;
     sounds.playClick();
     setBits([false, false, false, false, false, false, false, false]);
   };
@@ -245,7 +304,7 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
               </span>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-2xl shadow-lg ring-2 ring-rose-400/40 shrink-0">
-              {roomData?.guest ? roomData.guest.avatar : '🤖'}
+              {opponent?.avatar || '🤖'}
             </div>
           </div>
         </div>
@@ -373,23 +432,39 @@ export const BinaryClashDuelGame: React.FC<BinaryClashDuelGameProps> = ({
         </div>
       </div>
 
-      {/* Win Banner / Completion Overlay */}
+      {/* Win / Loss Banner */}
       {hasFinishedLocal && (
-        <div className="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border-2 border-emerald-500/60 rounded-3xl p-6 text-center shadow-2xl">
-          <Trophy className="w-12 h-12 text-amber-400 mx-auto mb-2" />
+        <div className={`bg-gradient-to-r rounded-3xl p-6 text-center shadow-2xl border-2 ${
+          didWin
+            ? 'from-emerald-950/90 via-slate-900 to-teal-950/90 border-emerald-500/60'
+            : 'from-rose-950/90 via-slate-900 to-slate-950/90 border-rose-500/60'
+        }`}>
+          <Trophy className={`w-12 h-12 mx-auto mb-2 ${didWin ? 'text-amber-400' : 'text-rose-400'}`} />
           <h3 className="text-xl font-black text-white font-heading text-balance">
-            {lang === 'en' ? 'Binary Duel Completed!' : 'Cursa Biților a Fost Câștigată! 🚀'}
+            {didWin
+              ? (lang === 'en' ? 'Binary Duel Won! 🚀' : 'Cursa Biților a Fost Câștigată! 🚀')
+              : (lang === 'en' ? 'Binary Duel Lost!' : 'Ai Pierdut Cursa Biților!')}
           </h3>
           <p className="text-xs text-slate-300 mt-1 tabular-nums">
-            {lang === 'en'
-              ? `You mastered binary conversions with a final score of ${score} XP!`
-              : `Ai convertit toți octeții cu succes și ai obținut ${score} XP!`}
+            {(() => {
+              const capped = Math.min(1000, Math.max(0, Math.round(score)));
+              const awardedXp = didWin ? capped : Math.round(capped / 4);
+              return lang === 'en'
+                ? (didWin
+                    ? `You mastered binary conversions and earned +${awardedXp} Duel XP!`
+                    : `${opponentName} finished first. Score: ${capped} · Awarded: +${awardedXp} Duel XP (25%).`)
+                : (didWin
+                    ? `Ai convertit toți octeții cu succes și ai primit +${awardedXp} XP Duel!`
+                    : `${opponentName} a terminat primul. Scor: ${capped} · Primit: +${awardedXp} XP Duel (25%).`);
+            })()}
           </p>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="mt-4 min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-emerald-600/30"
+              className={`mt-4 min-h-[44px] px-6 py-2.5 rounded-xl text-white font-bold text-xs transition cursor-pointer shadow-lg ${
+                didWin ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/30' : 'bg-rose-600 hover:bg-rose-500 shadow-rose-600/30'
+              }`}
             >
               {lang === 'en' ? 'Return to Lobby' : 'Înapoi în Arenă'}
             </button>

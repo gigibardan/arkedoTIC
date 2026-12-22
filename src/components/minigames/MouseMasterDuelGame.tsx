@@ -152,26 +152,45 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
   // Progressive Sync Gatekeeper (Records already synced milestones to avoid repeated DB writes)
   const syncedMilestonesRef = useRef<Set<Milestone>>(new Set());
   const lastScoreRef = useRef<number>(0);
+  const comboRef = useRef<number>(0);
   const isGameOverRef = useRef<boolean>(false);
+  const stageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   lastScoreRef.current = score;
+  comboRef.current = combo;
   isGameOverRef.current = isGameOver;
 
+  useEffect(() => {
+    return () => {
+      if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+    };
+  }, []);
+
+  const scheduleStage = useCallback((nextStage: number, delayMs: number) => {
+    if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+    stageTimerRef.current = setTimeout(() => {
+      stageTimerRef.current = null;
+      if (!isGameOverRef.current) setStage(nextStage);
+    }, delayMs);
+  }, []);
+
   // Track combo & accuracy
-  const addScore = (points: number, isHit: boolean = true) => {
+  const addScore = useCallback((points: number, isHit: boolean = true) => {
     setTotalClicks((prev) => prev + 1);
     if (isHit) {
       setAccuracyHits((prev) => prev + 1);
-      setCombo((prev) => {
-        const next = prev + 1;
-        setMaxCombo((m) => Math.max(m, next));
-        return next;
-      });
-      const bonusCombo = Math.min(50, combo * 2);
-      setScore((prev) => prev + points + bonusCombo);
+      const nextCombo = comboRef.current + 1;
+      comboRef.current = nextCombo;
+      setCombo(nextCombo);
+      setMaxCombo((m) => Math.max(m, nextCombo));
+      const bonusCombo = Math.min(50, (nextCombo - 1) * 2);
+      const nextScore = lastScoreRef.current + points + bonusCombo;
+      lastScoreRef.current = nextScore;
+      setScore(nextScore);
     } else {
+      comboRef.current = 0;
       setCombo(0);
     }
-  };
+  }, []);
 
   // Check and fire milestone DB sync
   const checkMilestoneSync = useCallback(
@@ -182,7 +201,7 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
         if (currentProg >= m && !syncedMilestonesRef.current.has(m)) {
           syncedMilestonesRef.current.add(m);
           updateDuelProgress(roomData.roomCode, isHost, {
-            score: currentSc,
+            score: Math.min(1000, Math.max(0, Math.round(currentSc))),
             progress: m,
             currentStageIndex: stage,
           });
@@ -244,25 +263,29 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
     progress,
   ]);
 
-  // Handle Local Victory
-  const handleMatchVictory = () => {
-    if (isGameOver) return;
+  // Handle Local Victory (fair 1000 max XP, guarded with isGameOverRef)
+  const handleMatchVictory = useCallback(() => {
+    if (isGameOverRef.current) return;
+    isGameOverRef.current = true;
     setIsGameOver(true);
     setIsWinner(true);
     setWinnerName(studentName);
     setProgress(100);
 
-    // Final Sync to DB
+    const fairFinalScore = Math.min(1000, Math.max(0, Math.round(lastScoreRef.current + 500)));
+    const myId = isHost ? roomData?.host.id : roomData?.guest?.id;
+
+    // Final Sync to DB (first to 100% wins the race)
     if (roomData?.roomCode) {
       updateDuelProgress(
         roomData.roomCode,
         isHost,
         {
-          score: score + 500,
+          score: fairFinalScore,
           progress: 100,
           finishedAt: Date.now(),
         },
-        isHost ? roomData.host.id : roomData.guest?.id,
+        myId,
         studentName
       );
     }
@@ -270,60 +293,71 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
     recordStudentDuelResult({
       mode: 'mouse_duel',
       won: true,
-      score: score + 500,
+      score: fairFinalScore,
     });
 
-    onFinish?.(score + 500, true);
-  };
+    onFinish?.(fairFinalScore, true);
+  }, [roomData, isHost, studentName, onFinish]);
 
   // Handle Opponent Victory
-  const handleOpponentVictory = (oppName: string) => {
-    if (isGameOver) return;
+  const handleOpponentVictory = useCallback((oppName: string) => {
+    if (isGameOverRef.current) return;
+    isGameOverRef.current = true;
     setIsGameOver(true);
     setIsWinner(false);
     setWinnerName(oppName);
 
+    const fairLossScore = Math.min(1000, Math.max(0, Math.round(lastScoreRef.current)));
+
     recordStudentDuelResult({
       mode: 'mouse_duel',
       won: false,
-      score: score,
+      score: fairLossScore,
     });
 
-    onFinish?.(score, false);
-  };
+    onFinish?.(fairLossScore, false);
+  }, [onFinish]);
 
-  // Opponent Live Sync / Solo AI Bot Simulation
+  // Opponent Live Sync / Solo AI Bot Simulation (supports practice_bot rooms)
   useEffect(() => {
-    if (roomData) {
+    const isLivePvP = Boolean(roomData && roomData.guest && roomData.guest.id !== 'practice_bot');
+    if (isLivePvP && roomData) {
       const opp = isHost ? roomData.guest : roomData.host;
       if (opp) {
         setOpponentName(opp.name || 'Oponent');
         setOpponentAvatar(opp.avatar || '🚀');
-        setOpponentScore(opp.score || 0);
+        setOpponentScore(Math.min(1000, opp.score || 0));
         setOpponentProgress(opp.progress || 0);
 
-        if (opp.progress >= 100 && !isGameOver) {
+        if (opp.progress >= 100 && !isGameOverRef.current) {
           handleOpponentVictory(opp.name);
         }
       }
-    } else {
-      // Solo AI Bot Simulation (balanced ~45 seconds to finish)
-      if (isGameOver) return;
-      const botInterval = setInterval(() => {
-        setOpponentProgress((prev) => {
-          const gain = Math.floor(Math.random() * 4) + 2; // 2-5% per tick
-          const next = Math.min(100, prev + gain);
-          setOpponentScore((s) => s + gain * 15);
-          if (next >= 100 && !isGameOver) {
-            handleOpponentVictory('Botul Antrenor TIC 🤖');
-          }
-          return next;
-        });
-      }, 1400);
-
-      return () => clearInterval(botInterval);
+      return;
     }
-  }, [roomData, isHost, isGameOver]);
+
+    // Solo / Practice Bot AI Simulation (balanced ~45 seconds to finish)
+    if (isGameOver) return;
+    const botName = roomData?.guest?.name || 'Botul Antrenor TIC 🤖';
+    setOpponentName(botName);
+    setOpponentAvatar(roomData?.guest?.avatar || '🤖');
+
+    const botInterval = setInterval(() => {
+      if (isGameOverRef.current) return;
+      const gain = Math.floor(Math.random() * 4) + 2; // 2-5% per tick
+      setOpponentProgress((prev) => Math.min(100, prev + gain));
+      setOpponentScore((s) => Math.min(1000, s + gain * 10));
+    }, 1400);
+
+    return () => clearInterval(botInterval);
+  }, [roomData, isHost, isGameOver, handleOpponentVictory]);
+
+  // Trigger bot victory outside state updater
+  useEffect(() => {
+    const isLivePvP = Boolean(roomData && roomData.guest && roomData.guest.id !== 'practice_bot');
+    if (isLivePvP || isGameOver || opponentProgress < 100) return;
+    handleOpponentVictory(opponentName || 'Botul Antrenor TIC 🤖');
+  }, [opponentProgress, opponentName, roomData, isGameOver, handleOpponentVictory]);
 
   // Match Stopwatch
   useEffect(() => {
@@ -366,15 +400,14 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
 
   const handleTargetClick = (target: TargetItem, e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
+    if (isGameOverRef.current) return;
     addScore(target.points, true);
     setTargets((prev) => prev.filter((t) => t.id !== target.id));
-    setStage1Hits((h) => {
-      const next = h + 1;
-      if (next >= 5) {
-        setStage(2);
-      }
-      return next;
-    });
+    const next = stage1Hits + 1;
+    setStage1Hits(next);
+    if (next >= 5) {
+      setStage(2);
+    }
   };
 
   // ==================== STAGE 2: DOUBLE CLICK RAPID ORBS ====================
@@ -407,17 +440,16 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
 
   const handleDoubleTargetClick = (target: TargetItem, e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
+    if (isGameOverRef.current) return;
     const nextDone = target.clicksDone + 1;
     if (nextDone >= target.clicksNeeded) {
       addScore(target.points, true);
       setTargets((prev) => prev.filter((t) => t.id !== target.id));
-      setStage2Hits((h) => {
-        const next = h + 1;
-        if (next >= 5) {
-          setStage(3);
-        }
-        return next;
-      });
+      const next = stage2Hits + 1;
+      setStage2Hits(next);
+      if (next >= 5) {
+        setStage(3);
+      }
     } else {
       setTargets((prev) =>
         prev.map((t) => (t.id === target.id ? { ...t, clicksDone: nextDone } : t))
@@ -425,22 +457,25 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
     }
   };
 
-  // ==================== STAGE 3: CIRCUIT LASER TRACE ====================
+  // ==================== STAGE 3: CIRCUIT LASER TRACE (Sequential nodes 1 -> 6) ====================
+  const CIRCUIT_NODE_ORDER = [10, 30, 50, 70, 90, 100];
   const handleCircuitHover = (pct: number) => {
-    if (stage !== 3 || isGameOver) return;
+    if (stage !== 3 || isGameOverRef.current) return;
+    const currentIdx = CIRCUIT_NODE_ORDER.findIndex((p) => p === circuitProgress);
+    const expectedNext = CIRCUIT_NODE_ORDER[currentIdx + 1];
+    if (pct !== expectedNext) {
+      if (pct > (expectedNext ?? 100)) {
+        setCircuitOffTrack(true);
+      }
+      return;
+    }
     setIsTracingCircuit(true);
     setCircuitOffTrack(false);
-    setCircuitProgress((prev) => {
-      if (pct > prev) {
-        const next = Math.min(100, pct);
-        if (next >= 100) {
-          addScore(300, true);
-          setTimeout(() => setStage(4), 400);
-        }
-        return next;
-      }
-      return prev;
-    });
+    setCircuitProgress(pct);
+    if (pct >= 100) {
+      addScore(300, true);
+      scheduleStage(4, 400);
+    }
   };
 
   // ==================== STAGE 4: DRAG & DROP HARDWARE SOCKETS ====================
@@ -461,7 +496,7 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
       setDraggedItem(null);
 
       if (nextSlots.size >= 4) {
-        setTimeout(() => setStage(5), 400);
+        scheduleStage(5, 400);
       }
     } else {
       setCombo(0);
@@ -507,15 +542,14 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
       e.preventDefault();
       e.stopPropagation();
     }
+    if (isGameOverRef.current) return;
     addScore(180, true);
     setProjectiles((prev) => prev.filter((p) => p.id !== projId));
-    setDeflectedCount((c) => {
-      const next = c + 1;
-      if (next >= 5) {
-        setStage(6);
-      }
-      return next;
-    });
+    const next = deflectedCount + 1;
+    setDeflectedCount(next);
+    if (next >= 5) {
+      setStage(6);
+    }
   };
 
   // ==================== STAGE 6: MATRIX QUANTUM MOVING BUGS ====================
@@ -552,28 +586,26 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
 
   const handleBugHit = (bugId: string, e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
+    if (isGameOverRef.current) return;
     addScore(220, true);
     setMovingBugs((prev) => prev.filter((b) => b.id !== bugId));
-    setBugsEliminated((b) => {
-      const next = b + 1;
-      if (next >= 4) {
-        setStage(7);
-      }
-      return next;
-    });
+    const next = bugsEliminated + 1;
+    setBugsEliminated(next);
+    if (next >= 4) {
+      setStage(7);
+    }
   };
 
   // ==================== STAGE 7: OVERCLOCK FINAL BURST ====================
   const handleOverclockClick = (e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
+    if (isGameOverRef.current) return;
     addScore(50, true);
-    setOverclockClicks((c) => {
-      const next = c + 1;
-      if (next >= 12) {
-        handleMatchVictory();
-      }
-      return next;
-    });
+    const next = overclockClicks + 1;
+    setOverclockClicks(next);
+    if (next >= 12) {
+      handleMatchVictory();
+    }
   };
 
   return (
@@ -999,8 +1031,12 @@ export const MouseMasterDuelGame: React.FC<MouseMasterDuelGameProps> = ({
           {/* Match Recap Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto text-center tabular-nums">
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <div className="text-[10px] font-bold text-slate-400 uppercase">Scor Final</div>
-              <div className="text-lg font-black text-amber-400 font-mono">{score} pts</div>
+              <div className="text-[10px] font-bold text-slate-400 uppercase">{lang === 'en' ? 'Duel XP' : 'XP Duel'}</div>
+              <div className="text-lg font-black text-amber-400 font-mono">
+                +{isWinner
+                  ? Math.min(1000, Math.round(score + 500))
+                  : Math.round(Math.min(1000, Math.round(score)) / 4)} XP
+              </div>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
               <div className="text-[10px] font-bold text-slate-400 uppercase">Max Combo</div>

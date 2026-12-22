@@ -107,13 +107,27 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   const [hasFinishedLocal, setHasFinishedLocal] = useState<boolean>(false);
   const [startTime, setStartTime] = useState<number | null>(null);
 
-  // Screen lock ref
+  // Screen lock & timer refs
   const arenaRef = useRef<HTMLDivElement>(null);
   const reachedMilestonesRef = useRef<Set<number>>(new Set());
+  const finishedRef = useRef<boolean>(false);
+  const scoreRef = useRef<number>(0);
+  const comboRef = useRef<number>(0);
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stage2DoneRef = useRef<boolean>(false);
+  const stage4DoneRef = useRef<boolean>(false);
+  const stage6EndingRef = useRef<boolean>(false);
+  const traceTRef = useRef<number>(0);
+  const cursorPosRef = useRef<{ x: number; y: number }>({ x: 50, y: 50 });
+
+  scoreRef.current = score;
+  comboRef.current = combo;
 
   // Mouse / Touch Tracking
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [shieldActiveMobile, setShieldActiveMobile] = useState<boolean>(false);
+  cursorPosRef.current = cursorPos;
 
   // ==========================================
   // STAGE 1: OSU! NODE STRIKE & HOLD TO CHARGE
@@ -121,7 +135,7 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   const [nodes, setNodes] = useState<OsuNode[]>([]);
   const [activeNodeIdx, setActiveNodeIdx] = useState<number>(0);
   const holdingNodeRef = useRef<{ id: string; startTime: number } | null>(null);
-  const holdIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const holdIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // ==========================================
   // STAGE 2: FIBER-OPTIC LASER TRACING
@@ -158,12 +172,36 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   const me: DuelPlayer | null = roomData ? (isHost ? roomData.host : roomData.guest || null) : null;
   const opponent: DuelPlayer | null = roomData ? (isHost ? roomData.guest || null : roomData.host) : null;
   const isOpponentFinished = opponent ? opponent.progress >= 100 : false;
+  const isLivePvP = Boolean(roomData?.roomCode && roomData?.guest && roomData.guest.id !== 'practice_bot');
+
+  // Cleanup all timers on unmount
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+      if (stageAdvanceTimerRef.current) clearTimeout(stageAdvanceTimerRef.current);
+      if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
+    };
+  }, []);
+
+  const scheduleStageAdvance = useCallback((nextStage: number, delayMs: number) => {
+    if (stageAdvanceTimerRef.current) clearTimeout(stageAdvanceTimerRef.current);
+    stageAdvanceTimerRef.current = setTimeout(() => {
+      stageAdvanceTimerRef.current = null;
+      if (!finishedRef.current) {
+        setStage(nextStage);
+      }
+    }, delayMs);
+  }, []);
 
   // Sound feedback trigger
-  const triggerFeedback = (text: string, color: string = 'text-emerald-400') => {
+  const triggerFeedback = useCallback((text: string, color: string = 'text-emerald-400') => {
     setFeedbackText({ text, color });
-    setTimeout(() => setFeedbackText(null), 900);
-  };
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => {
+      feedbackTimerRef.current = null;
+      setFeedbackText(null);
+    }, 900);
+  }, []);
 
   // Safe Progress sync to Firestore (Milestones only)
   const syncProgressToDb = useCallback(
@@ -176,7 +214,7 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
           reachedMilestonesRef.current.add(m);
           updateDuelProgress(roomData.roomCode, isHost, {
             progress: m,
-            score: currentScore,
+            score: Math.min(1000, Math.max(0, Math.round(currentScore))),
             currentStageIndex: stage
           });
           break;
@@ -187,30 +225,31 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   );
 
   // Combo handling
-  const registerHit = (points: number, label: string = 'PERFECT!') => {
-    setCombo(prev => {
-      const nextCombo = prev + 1;
-      if (nextCombo > maxCombo) setMaxCombo(nextCombo);
-      return nextCombo;
-    });
+  const registerHit = useCallback((points: number, label: string = 'PERFECT!') => {
+    const nextCombo = comboRef.current + 1;
+    comboRef.current = nextCombo;
+    setCombo(nextCombo);
+    setMaxCombo(prev => Math.max(prev, nextCombo));
 
-    const comboMultiplier = combo >= 10 ? 1.5 : combo >= 5 ? 1.25 : 1.0;
+    const comboMultiplier = nextCombo >= 10 ? 1.5 : nextCombo >= 5 ? 1.25 : 1.0;
     const gained = Math.round(points * comboMultiplier);
-    setScore(prev => {
-      const newScore = prev + gained;
-      return newScore;
-    });
+    const nextScore = scoreRef.current + gained;
+    scoreRef.current = nextScore;
+    setScore(nextScore);
 
     triggerFeedback(`${label} +${gained}`, 'text-amber-300');
     sounds.playCorrect();
-  };
+  }, [triggerFeedback]);
 
-  const registerMiss = (penalty: number = 2) => {
+  const registerMiss = useCallback((penalty: number = 2) => {
+    comboRef.current = 0;
     setCombo(0);
-    setScore(prev => Math.max(0, prev - penalty));
+    const nextScore = Math.max(0, scoreRef.current - penalty);
+    scoreRef.current = nextScore;
+    setScore(nextScore);
     triggerFeedback(lang === 'en' ? 'MISS! -2' : 'RATAT! -2', 'text-rose-400');
     sounds.playError();
-  };
+  }, [lang, triggerFeedback]);
 
   // Prevent scroll globally during active match
   useEffect(() => {
@@ -259,6 +298,8 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   // STAGE 2 SETUP: FIBER LASER TRACE
   // =========================================================================
   const initStage2 = useCallback(() => {
+    stage2DoneRef.current = false;
+    traceTRef.current = 0;
     setTraceProgress(0);
     setTraceT(0);
     setIsLaserLocked(false);
@@ -284,6 +325,7 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
   // STAGE 4 SETUP: KINETIC ORBS
   // =========================================================================
   const initStage4 = useCallback(() => {
+    stage4DoneRef.current = false;
     const kinetic: KineticOrb[] = [
       { id: 'o1', x: 25, y: 30, vx: 0.7, vy: 0.9, color: 'from-cyan-400 to-blue-600', captured: false },
       { id: 'o2', x: 65, y: 40, vx: -0.8, vy: 0.6, color: 'from-emerald-400 to-teal-600', captured: false },
@@ -317,139 +359,30 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
       spawnFlickTarget();
     }
     if (stage === 6) {
+      stage6EndingRef.current = false;
       setPulseRadius(100);
       setSurgeBeatsRemaining(10);
     }
   }, [stage, initStage1, initStage2, initStage3, initStage4, spawnFlickTarget]);
 
-  // Stage 2: Laser Animation Loop
-  useEffect(() => {
-    if (stage !== 2) return;
-
-    const interval = setInterval(() => {
-      setTraceT(prev => {
-        const next = (prev + 0.007) % 1.0;
-        return next;
-      });
-
-      // Compute beam position on sinusoidal curve:
-      // x: 15% to 85%, y: 50% + sin(x) * 25%
-      const beamX = 15 + traceT * 70;
-      const beamY = 50 + Math.sin(traceT * Math.PI * 4) * 22;
-
-      // Distance from cursor to beam
-      const dx = cursorPos.x - beamX;
-      const dy = cursorPos.y - beamY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      if (dist < 10) {
-        setIsLaserLocked(true);
-        setTraceProgress(p => {
-          const nextP = Math.min(100, p + 1.2);
-          if (nextP >= 100) {
-            registerHit(35, lang === 'en' ? 'FIBER SYNCED!' : 'FIBRĂ SINCRONIZATĂ!');
-            syncProgressToDb(33, score + 35);
-            setStage(3);
-          }
-          return nextP;
-        });
-      } else {
-        setIsLaserLocked(false);
-      }
-    }, 40);
-
-    return () => clearInterval(interval);
-  }, [stage, traceT, cursorPos, lang, score, syncProgressToDb]);
-
-  // Stage 4: Kinetic Orbs Bouncing Physics Loop
-  useEffect(() => {
-    if (stage !== 4) return;
-
-    const interval = setInterval(() => {
-      setOrbs(prevOrbs =>
-        prevOrbs.map(orb => {
-          if (orb.captured) return orb;
-
-          let newX = orb.x + orb.vx;
-          let newY = orb.y + orb.vy;
-          let newVx = orb.vx;
-          let newVy = orb.vy;
-
-          // Wall collision
-          if (newX <= 10 || newX >= 90) newVx = -newVx;
-          if (newY <= 15 || newY >= 85) newVy = -newVy;
-
-          // Cursor repulsor physics
-          const dx = cursorPos.x - newX;
-          const dy = cursorPos.y - newY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 12) {
-            // Push orb away from cursor
-            const angle = Math.atan2(newY - cursorPos.y, newX - cursorPos.x);
-            newVx = Math.cos(angle) * 1.5;
-            newVy = Math.sin(angle) * 1.5;
-          }
-
-          // Check if orb reached top/bottom collector ports: Port A (x: 50, y: 15) or Port B (x: 50, y: 85)
-          const distToPortA = Math.sqrt((50 - newX) ** 2 + (15 - newY) ** 2);
-          const distToPortB = Math.sqrt((50 - newX) ** 2 + (85 - newY) ** 2);
-
-          if (distToPortA < 8 || distToPortB < 8) {
-            sounds.playSuccess();
-            registerHit(10, lang === 'en' ? 'PORT CAPTURE!' : 'PORT CAPTURAT!');
-            setCapturedOrbsCount(c => {
-              const updated = c + 1;
-              if (updated >= 4) {
-                syncProgressToDb(66, score + 10);
-                setTimeout(() => setStage(5), 400);
-              }
-              return updated;
-            });
-            return { ...orb, captured: true };
-          }
-
-          return { ...orb, x: newX, y: newY, vx: newVx, vy: newVy };
-        })
-      );
-    }, 30);
-
-    return () => clearInterval(interval);
-  }, [stage, cursorPos, lang, score, syncProgressToDb]);
-
-  // Stage 6: Overclock Core Pulse Loop
-  useEffect(() => {
-    if (stage !== 6) return;
-
-    const pulseInterval = setInterval(() => {
-      setPulseRadius(prev => {
-        if (prev <= 25) {
-          // Missed this pulse
-          registerMiss(1);
-          setSurgeBeatsRemaining(b => {
-            const nextB = b - 1;
-            if (nextB <= 0) {
-              finishMatch();
-            }
-            return Math.max(0, nextB);
-          });
-          return 100;
-        }
-        return prev - 2.5;
-      });
-    }, 35);
-
-    return () => clearInterval(pulseInterval);
-  }, [stage]);
-
-  // Finish match logic
+  // Finish match logic (fair 1000 max XP, guarded against double finish, accurate winnerId)
   const finishMatch = useCallback(() => {
-    if (hasFinishedLocal) return;
+    if (finishedRef.current || hasFinishedLocal) return;
+    finishedRef.current = true;
     setHasFinishedLocal(true);
     sounds.playVictory();
 
-    const finalScore = score + 40;
+    const finalScore = Math.min(1000, Math.max(0, Math.round(scoreRef.current + 40)));
     const finalProgress = 100;
+    const won = opponent ? finalScore >= (opponent.score || 0) : true;
+    const resolvedWinnerId = isLivePvP
+      ? (isOpponentFinished
+          ? (won ? me?.id : opponent?.id)
+          : undefined)
+      : (won ? me?.id : opponent?.id);
+    const resolvedWinnerName = resolvedWinnerId
+      ? (resolvedWinnerId === me?.id ? (me?.name || studentName) : (opponent?.name || 'Rival'))
+      : undefined;
 
     if (roomData?.roomCode) {
       updateDuelProgress(
@@ -460,18 +393,145 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
           score: finalScore,
           finishedAt: Date.now()
         },
-        me?.id,
-        me?.name
+        resolvedWinnerId,
+        resolvedWinnerName
       );
     }
 
-    const won = opponent ? finalScore >= (opponent.score || 0) : true;
     recordStudentDuelResult(won, 'cyber_precision', finalScore);
 
     if (onFinish) {
       onFinish(finalScore, won);
     }
-  }, [hasFinishedLocal, score, roomData?.roomCode, isHost, me?.id, me?.name, opponent, onFinish]);
+  }, [hasFinishedLocal, roomData?.roomCode, isHost, isLivePvP, isOpponentFinished, me?.id, me?.name, opponent, studentName, onFinish]);
+
+  // Stage 2: Laser Animation Loop
+  useEffect(() => {
+    if (stage !== 2) return;
+
+    const interval = setInterval(() => {
+      const nextT = (traceTRef.current + 0.007) % 1.0;
+      traceTRef.current = nextT;
+      setTraceT(nextT);
+
+      const beamX = 15 + nextT * 70;
+      const beamY = 50 + Math.sin(nextT * Math.PI * 4) * 22;
+
+      const dx = cursorPosRef.current.x - beamX;
+      const dy = cursorPosRef.current.y - beamY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 10) {
+        setIsLaserLocked(true);
+        setTraceProgress(p => {
+          if (p >= 100) return 100;
+          return Math.min(100, p + 1.2);
+        });
+      } else {
+        setIsLaserLocked(false);
+      }
+    }, 40);
+
+    return () => clearInterval(interval);
+  }, [stage]);
+
+  // Stage 2 completion side effect
+  useEffect(() => {
+    if (stage !== 2 || traceProgress < 100 || stage2DoneRef.current) return;
+    stage2DoneRef.current = true;
+    registerHit(35, lang === 'en' ? 'FIBER SYNCED!' : 'FIBRĂ SINCRONIZATĂ!');
+    syncProgressToDb(33, scoreRef.current);
+    setStage(3);
+  }, [stage, traceProgress, registerHit, lang, syncProgressToDb]);
+
+  // Stage 4: Kinetic Orbs Bouncing Physics Loop
+  useEffect(() => {
+    if (stage !== 4) return;
+
+    const interval = setInterval(() => {
+      let capturedNow = 0;
+      setOrbs(prevOrbs =>
+        prevOrbs.map(orb => {
+          if (orb.captured) return orb;
+
+          const newX = orb.x + orb.vx;
+          const newY = orb.y + orb.vy;
+          let newVx = orb.vx;
+          let newVy = orb.vy;
+
+          if (newX <= 10 || newX >= 90) newVx = -newVx;
+          if (newY <= 15 || newY >= 85) newVy = -newVy;
+
+          const dx = cursorPosRef.current.x - newX;
+          const dy = cursorPosRef.current.y - newY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 12) {
+            const angle = Math.atan2(newY - cursorPosRef.current.y, newX - cursorPosRef.current.x);
+            newVx = Math.cos(angle) * 1.5;
+            newVy = Math.sin(angle) * 1.5;
+          }
+
+          const distToPortA = Math.sqrt((50 - newX) ** 2 + (15 - newY) ** 2);
+          const distToPortB = Math.sqrt((50 - newX) ** 2 + (85 - newY) ** 2);
+
+          if (distToPortA < 8 || distToPortB < 8) {
+            capturedNow += 1;
+            return { ...orb, captured: true };
+          }
+
+          return { ...orb, x: newX, y: newY, vx: newVx, vy: newVy };
+        })
+      );
+
+      if (capturedNow > 0) {
+        sounds.playSuccess();
+        for (let i = 0; i < capturedNow; i++) {
+          registerHit(10, lang === 'en' ? 'PORT CAPTURE!' : 'PORT CAPTURAT!');
+        }
+        setCapturedOrbsCount(c => Math.min(4, c + capturedNow));
+      }
+    }, 30);
+
+    return () => clearInterval(interval);
+  }, [stage, registerHit, lang]);
+
+  // Stage 4 completion side effect
+  useEffect(() => {
+    if (stage !== 4 || capturedOrbsCount < 4 || stage4DoneRef.current) return;
+    stage4DoneRef.current = true;
+    syncProgressToDb(66, scoreRef.current);
+    scheduleStageAdvance(5, 400);
+  }, [stage, capturedOrbsCount, syncProgressToDb, scheduleStageAdvance]);
+
+  // Stage 6: Overclock Core Pulse Loop
+  useEffect(() => {
+    if (stage !== 6 || finishedRef.current) return;
+
+    const pulseInterval = setInterval(() => {
+      let missed = false;
+      setPulseRadius(prev => {
+        if (prev <= 25) {
+          missed = true;
+          return 100;
+        }
+        return prev - 2.5;
+      });
+      if (missed) {
+        registerMiss(1);
+        setSurgeBeatsRemaining(b => Math.max(0, b - 1));
+      }
+    }, 35);
+
+    return () => clearInterval(pulseInterval);
+  }, [stage, registerMiss]);
+
+  // Stage 6 completion side effect
+  useEffect(() => {
+    if (stage !== 6 || surgeBeatsRemaining > 0 || stage6EndingRef.current) return;
+    stage6EndingRef.current = true;
+    finishMatch();
+  }, [stage, surgeBeatsRemaining, finishMatch]);
 
   // Handle cursor / touch move on arena
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -498,8 +558,8 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
 
       if (nextIdx >= nodes.length) {
         sounds.playSuccess();
-        syncProgressToDb(16, score + 10);
-        setTimeout(() => setStage(2), 500);
+        syncProgressToDb(16, scoreRef.current);
+        scheduleStageAdvance(2, 500);
       }
     }
   };
@@ -523,6 +583,7 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
 
       if (progress >= 1) {
         if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
+        holdIntervalRef.current = null;
         holdingNodeRef.current = null;
         sounds.playSuccess();
         registerHit(8, 'CHARGE COMPLETE! ⚡');
@@ -531,8 +592,8 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
         setActiveNodeIdx(nextIdx);
 
         if (nextIdx >= nodes.length) {
-          syncProgressToDb(16, score + 10);
-          setTimeout(() => setStage(2), 500);
+          syncProgressToDb(16, scoreRef.current);
+          scheduleStageAdvance(2, 500);
         }
       }
     }, 40);
@@ -540,6 +601,7 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
 
   const handleHoldEnd = (node: OsuNode, index: number) => {
     if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
+    holdIntervalRef.current = null;
     if (holdingNodeRef.current && (node.holdProgress || 0) < 1) {
       registerMiss(2);
       setNodes(prev =>
@@ -573,35 +635,31 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
 
   const resolveTriageItem = (id: string) => {
     setTriageItems(prev => prev.filter(t => t.id !== id));
-    setTriageClearedCount(c => {
-      const updated = c + 1;
-      if (updated >= 6) {
-        syncProgressToDb(50, score + 20);
-        setTimeout(() => setStage(4), 500);
-      }
-      return updated;
-    });
+    const updated = triageClearedCount + 1;
+    setTriageClearedCount(updated);
+    if (updated >= 6) {
+      syncProgressToDb(50, scoreRef.current);
+      scheduleStageAdvance(4, 500);
+    }
   };
 
   // Flick Target Hit (Stage 5)
-  const handleFlickTargetClick = (target: FlickTarget) => {
+  const handleFlickTargetClick = (_target: FlickTarget) => {
     sounds.playCorrect();
     registerHit(6, lang === 'en' ? 'FLICK STRIKE!' : 'FLICK LOVIT!');
-    setFlickHitsCount(prev => {
-      const updated = prev + 1;
-      if (updated >= 7) {
-        syncProgressToDb(83, score + 15);
-        setTimeout(() => setStage(6), 400);
-      } else {
-        spawnFlickTarget();
-      }
-      return updated;
-    });
+    const updated = flickHitsCount + 1;
+    setFlickHitsCount(updated);
+    if (updated >= 7) {
+      syncProgressToDb(83, scoreRef.current);
+      scheduleStageAdvance(6, 400);
+    } else {
+      spawnFlickTarget();
+    }
   };
 
   // Overclock Beat Strike (Stage 6)
   const handleOverclockBeatStrike = () => {
-    // Perfect hit when pulseRadius is close to 30 (between 25 and 45)
+    if (finishedRef.current) return;
     if (pulseRadius >= 25 && pulseRadius <= 45) {
       sounds.playSuccess();
       registerHit(9, lang === 'en' ? 'OVERCLOCK BEAT CRUSH!' : 'REPER FRECVENȚĂ PERFECT!');
@@ -609,13 +667,8 @@ export const CyberPrecisionDuelGame: React.FC<CyberPrecisionDuelGameProps> = ({
       registerMiss(2);
     }
 
-    setSurgeBeatsRemaining(b => {
-      const nextB = b - 1;
-      if (nextB <= 0) {
-        finishMatch();
-      }
-      return Math.max(0, nextB);
-    });
+    const nextB = Math.max(0, surgeBeatsRemaining - 1);
+    setSurgeBeatsRemaining(nextB);
     setPulseRadius(100);
   };
 

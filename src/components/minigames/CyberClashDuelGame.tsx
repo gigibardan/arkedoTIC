@@ -418,9 +418,17 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
   const processedRemoteIdsRef = useRef<Set<string>>(new Set());
   const lastProgressSyncRef = useRef<number>(0);
   const lastCrownsSyncRef = useRef<string>('0-0');
+  const bannerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastEnergyUiUpdateRef = useRef<number>(0);
+  const lastEnergyUiValueRef = useRef<number>(5.0);
 
   useEffect(() => {
     forceScrollToTop();
+    return () => {
+      if (bannerTimerRef.current) {
+        clearTimeout(bannerTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -466,7 +474,10 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
 
   const showBanner = useCallback((text: string) => {
     setMatchBanner(text);
-    setTimeout(() => {
+    if (bannerTimerRef.current) {
+      clearTimeout(bannerTimerRef.current);
+    }
+    bannerTimerRef.current = setTimeout(() => {
       setMatchBanner((prev) => (prev === text ? null : prev));
     }, 2400);
   }, []);
@@ -721,18 +732,14 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
       energyRef.current = Math.max(0, energyRef.current - card.cost);
       setEnergy(energyRef.current);
 
-      // Cycle card from hand slot to end of deck
-      setDeckQueue((prev) => {
-        const next = [...prev];
-        const played = next[cardSlotIdx];
-        // Pull the 5th card (index 4) into played slot, move played to end
-        const reserve = next[4];
-        next[cardSlotIdx] = reserve;
-        const rest = next.slice(5);
-        const updated = [...next.slice(0, 4), ...rest, played];
-        deckQueueRef.current = updated;
-        return updated;
-      });
+      // Cycle card from hand slot to end of deck (outside state updater)
+      const nextDeck = [...deckQueueRef.current];
+      const played = nextDeck[cardSlotIdx];
+      const reserve = nextDeck[4];
+      nextDeck[cardSlotIdx] = reserve;
+      const updatedDeck = [...nextDeck.slice(0, 4), ...nextDeck.slice(5), played];
+      deckQueueRef.current = updatedDeck;
+      setDeckQueue(updatedDeck);
 
       executeCardSpawn('player', cardId, deployX, deployY);
 
@@ -799,7 +806,7 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
       }
 
       const bonusBase = won ? 550 : draw ? 300 : 180;
-      const finalScore = bonusBase + pCrowns * 150 - eCrowns * 30;
+      const finalScore = Math.min(1000, Math.max(0, Math.round(bonusBase + pCrowns * 150 - eCrowns * 30)));
 
       setMatchResult({
         won,
@@ -819,8 +826,8 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
         const myName = isHost ? roomData.host.name : roomData.guest?.name || studentName;
         const oppName = isHost ? (roomData.guest?.name || 'Opponent') : roomData.host.name;
 
-        const winnerId = won ? myId : oppId;
-        const winnerName = won ? myName : oppName;
+        const winnerId = won ? myId : draw ? undefined : oppId;
+        const winnerName = won ? myName : draw ? undefined : oppName;
 
         updateDuelProgress(
           roomData.roomCode,
@@ -830,7 +837,7 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
             score: finalScore,
             finishedAt: Date.now(),
           },
-          winnerId || myId,
+          winnerId,
           winnerName
         );
       }
@@ -861,10 +868,21 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
         playTone(660, 0.2, 'triangle', 0.09, 880);
       }
 
-      // 2. Energy Regen (Player & AI Bot)
+      // 2. Energy Regen (Player & AI Bot) — throttle React HUD updates to ~10Hz
       const regenPerSec = doubleRate ? 1.85 : 0.95;
       energyRef.current = Math.min(10, energyRef.current + regenPerSec * dt);
-      setEnergy(energyRef.current);
+      const nowUi = performance.now();
+      const energyDelta = Math.abs(energyRef.current - lastEnergyUiValueRef.current);
+      if (
+        energyDelta >= 0.08 ||
+        nowUi - lastEnergyUiUpdateRef.current >= 100 ||
+        energyRef.current === 10 ||
+        energyRef.current === 0
+      ) {
+        lastEnergyUiUpdateRef.current = nowUi;
+        lastEnergyUiValueRef.current = energyRef.current;
+        setEnergy(energyRef.current);
+      }
 
       if (!isLivePvP) {
         botEnergyRef.current = Math.min(10, botEnergyRef.current + regenPerSec * 0.92 * dt);
@@ -1168,8 +1186,8 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
 
       const cappedPCrowns = Math.min(3, pCrownsNow);
       const cappedECrowns = Math.min(3, eCrownsNow);
-      setPlayerCrowns(cappedPCrowns);
-      setEnemyCrowns(cappedECrowns);
+      setPlayerCrowns((prev) => (prev !== cappedPCrowns ? cappedPCrowns : prev));
+      setEnemyCrowns((prev) => (prev !== cappedECrowns ? cappedECrowns : prev));
 
       // Sync milestone progress cleanly on Crown change or every 5 seconds in live PvP
       if (isLivePvP && roomData?.roomCode) {
@@ -1250,8 +1268,8 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
         // Tiebreaker by remaining total Tower HP
         const pTotalHp = towersRef.current.filter((t) => t.team === 'player').reduce((s, t) => s + t.hp, 0);
         const eTotalHp = towersRef.current.filter((t) => t.team === 'enemy').reduce((s, t) => s + t.hp, 0);
-        const won = pTotalHp >= eTotalHp;
         const draw = pTotalHp === eTotalHp;
+        const won = pTotalHp > eTotalHp;
         concludeMatch(
           cappedPCrowns,
           cappedECrowns,
@@ -1528,16 +1546,29 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
   };
 
   const handleRestartSolo = () => {
+    if (bannerTimerRef.current) {
+      clearTimeout(bannerTimerRef.current);
+      bannerTimerRef.current = null;
+    }
     towersRef.current = createInitialTowers();
     unitsRef.current = [];
     projectilesRef.current = [];
     zonesRef.current = [];
     particlesRef.current = [];
     energyRef.current = 5.0;
+    lastEnergyUiValueRef.current = 5.0;
+    lastEnergyUiUpdateRef.current = 0;
     botEnergyRef.current = 5.0;
+    botCooldownRef.current = 1.8;
     timeRef.current = 90;
     overtimeRef.current = false;
     finishedRef.current = false;
+    lastCrownsSyncRef.current = '0-0';
+    lastProgressSyncRef.current = 0;
+    const freshDeck = buildShuffledDeck();
+    deckQueueRef.current = freshDeck;
+    setMatchBanner(null);
+    setSelectedHandIdx(0);
     setEnergy(5.0);
     setTimeRemaining(90);
     setIsOvertime(false);
@@ -1545,7 +1576,7 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
     setPlayerCrowns(0);
     setEnemyCrowns(0);
     setMatchResult(null);
-    setDeckQueue(buildShuffledDeck());
+    setDeckQueue(freshDeck);
   };
 
   const handCards = deckQueue.slice(0, 4);
@@ -1686,7 +1717,9 @@ export const CyberClashDuelGame: React.FC<CyberClashDuelGameProps> = ({
                   <span className="text-slate-500">-</span>
                   <span className="text-rose-300">{matchResult.enemyCrowns} 👑</span>
                   <span className="text-slate-700">|</span>
-                  <span className="text-emerald-400">+{matchResult.finalScore} XP</span>
+                  <span className="text-emerald-400">
+                    +{matchResult.won ? matchResult.finalScore : Math.round(matchResult.finalScore / 4)} XP
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

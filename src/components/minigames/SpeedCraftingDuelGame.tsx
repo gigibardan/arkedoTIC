@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Trophy, 
   Sparkles, 
@@ -19,7 +19,6 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { sounds } from '../../utils/audio';
 import { DuelRoomData, DuelPlayer, updateDuelProgress } from '../../lib/duelService';
-import { updateStudentArcadeScore } from '../../lib/studentAuthService';
 
 export interface CraftingIngredient {
   id: string;
@@ -225,10 +224,37 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
   const [craftAnimation, setCraftAnimation] = useState<boolean>(false);
   const [hasFinished, setHasFinished] = useState<boolean>(false);
 
+  const isAdvancingRef = useRef<boolean>(false);
+  const finishedRef = useRef<boolean>(false);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) {
+        clearTimeout(advanceTimerRef.current);
+      }
+    };
+  }, []);
+
+  const opponentWon = (opponent?.progress || 0) >= 100;
+
+  useEffect(() => {
+    if (opponentWon && !finishedRef.current) {
+      finishedRef.current = true;
+      isAdvancingRef.current = true;
+      if (advanceTimerRef.current) {
+        clearTimeout(advanceTimerRef.current);
+        advanceTimerRef.current = null;
+      }
+      setHasFinished(true);
+    }
+  }, [opponentWon]);
+
   const activeRecipe = CRAFTING_RECIPES[currentRecipeIndex % CRAFTING_RECIPES.length];
 
   // Handle placing ingredient into a grid cell
   const handleCellClick = (cellIndex: number) => {
+    if (finishedRef.current || hasFinished || isAdvancingRef.current || craftAnimation) return;
     const newGrid = [...craftingGrid];
     if (selectedIngredient) {
       newGrid[cellIndex] = selectedIngredient;
@@ -242,17 +268,21 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
   };
 
   const handleClearGrid = () => {
+    if (finishedRef.current || hasFinished || isAdvancingRef.current || craftAnimation) return;
     setCraftingGrid(Array(9).fill(''));
     sounds.playClick();
   };
 
   // Check if current 3x3 grid matches the target recipe
   const handleCraftSubmit = async () => {
+    if (finishedRef.current || hasFinished || isAdvancingRef.current || craftAnimation || opponentWon) return;
+
     const isCorrect = activeRecipe.grid.every((requiredItem, idx) => {
       return (craftingGrid[idx] || '') === (requiredItem || '');
     });
 
     if (isCorrect) {
+      isAdvancingRef.current = true;
       setCraftAnimation(true);
       sounds.playCorrect();
 
@@ -264,22 +294,16 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
       const progressPercent = Math.min(100, Math.round((newCraftedCount / TARGET_CRAFTS_TO_WIN) * 100));
       const isHost = room.host.id === currentPlayer.id;
 
-      // Sync progress with Firebase Duel room
-      await updateDuelProgress(room.roomCode, isHost, {
-        score: newCraftedCount * 100,
-        progress: progressPercent,
-        currentStageIndex: newCraftedCount
-      });
-
-      // Check if player won match
-      if (newCraftedCount >= TARGET_CRAFTS_TO_WIN && !hasFinished) {
+      // Check if player won match — single Firestore write with winnerId
+      if (newCraftedCount >= TARGET_CRAFTS_TO_WIN && !finishedRef.current) {
+        finishedRef.current = true;
         setHasFinished(true);
         sounds.playVictory();
         await updateDuelProgress(
-          room.roomCode, 
-          isHost, 
+          room.roomCode,
+          isHost,
           {
-            score: newCraftedCount * 100,
+            score: Math.min(1000, newCraftedCount * 160),
             progress: 100,
             currentStageIndex: newCraftedCount
           },
@@ -288,11 +312,20 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
         );
         onVictory();
       } else {
+        await updateDuelProgress(room.roomCode, isHost, {
+          score: Math.min(1000, newCraftedCount * 160),
+          progress: progressPercent,
+          currentStageIndex: newCraftedCount
+        });
+
         // Advance to next recipe
-        setTimeout(() => {
+        if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+        advanceTimerRef.current = setTimeout(() => {
+          if (finishedRef.current) return;
           setCurrentRecipeIndex((prev) => prev + 1);
           setCraftingGrid(Array(9).fill(''));
           setCraftAnimation(false);
+          isAdvancingRef.current = false;
         }, 800);
       }
     } else {
@@ -472,8 +505,9 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
 
               <button
                 type="button"
+                disabled={craftAnimation || hasFinished || opponentWon}
                 onClick={handleCraftSubmit}
-                className="flex-1 sm:flex-initial sm:w-full min-h-[44px] px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-black font-heading text-xs sm:text-sm uppercase tracking-wider transition shadow-lg shadow-amber-600/30 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95"
+                className="flex-1 sm:flex-initial sm:w-full min-h-[44px] px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 disabled:opacity-50 text-stone-950 font-black font-heading text-xs sm:text-sm uppercase tracking-wider transition shadow-lg shadow-amber-600/30 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95"
               >
                 <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-950" />
                 <span>{isEn ? 'Craft Item!' : 'CRAFTEAZĂ!'}</span>
@@ -533,7 +567,10 @@ export const SpeedCraftingDuelGame: React.FC<SpeedCraftingDuelGameProps> = ({
                 </span>
                 {selectedIngredient && (
                   <span className="text-[9px] sm:text-[10px] font-mono text-amber-400 truncate max-w-[160px]">
-                    {isEn ? 'Selected' : 'Selectat'}: {INGREDIENTS.find((i) => i.id === selectedIngredient)?.nameRo}
+                    {isEn ? 'Selected' : 'Selectat'}: {(() => {
+                      const sel = INGREDIENTS.find((i) => i.id === selectedIngredient);
+                      return sel ? (isEn ? sel.nameEn : sel.nameRo) : '';
+                    })()}
                   </span>
                 )}
               </div>

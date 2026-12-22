@@ -79,15 +79,43 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
 
   // Level Timer & Score
   const [levelStartTime, setLevelStartTime] = useState<number>(Date.now());
-  const [accumulatedScore, setAccumulatedScore] = useState<number>(myScore);
+  const [accumulatedScore, setAccumulatedScore] = useState<number>(Math.min(1000, Math.max(0, myScore)));
   const [levelSuccess, setLevelSuccess] = useState(false);
 
-  // Simulated Bot Progress (if playing against bot/solo)
-  const [botLevel, setBotLevel] = useState(1);
-  const [botStatus, setBotStatus] = useState(lang === 'en' ? 'Assembling blocks...' : 'Asamblează scriptul...');
+  const isBotOpponent = /bot/i.test(opponentName) || opponentAvatar === '🤖';
+  const [botStatus, setBotStatus] = useState(
+    isBotOpponent
+      ? (lang === 'en' ? 'Assembling blocks...' : 'Asamblează scriptul...')
+      : (lang === 'en' ? 'Coding live...' : 'Programează live...')
+  );
 
-  // Reset character when level changes
+  const runIdRef = useRef<number>(0);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const finishedRef = useRef<boolean>(false);
+  const isMountedRef = useRef<boolean>(true);
+
   useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      runIdRef.current += 1;
+      if (advanceTimerRef.current) {
+        clearTimeout(advanceTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    setAccumulatedScore(Math.min(1000, Math.max(0, myScore)));
+  }, [myScore]);
+
+  // Reset character when level changes and cancel any in-flight run loop
+  useEffect(() => {
+    runIdRef.current += 1;
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
     setArkyPos(activeChallenge.startPos);
     setArkyDirection(activeChallenge.startDirection);
     setCollectedItems([]);
@@ -100,9 +128,12 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
     setLevelStartTime(Date.now());
   }, [currentLevelIndex, activeChallenge]);
 
-  // Bot simulation loop (if opponent is bot)
+  // Bot simulation loop (only if opponent is a bot)
   useEffect(() => {
-    if (!opponentName.includes('Bot')) return;
+    if (!isBotOpponent) {
+      setBotStatus(lang === 'en' ? 'Coding live...' : 'Programează live...');
+      return;
+    }
     const interval = setInterval(() => {
       if (levelSuccess) return;
       const r = Math.random();
@@ -113,7 +144,7 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
       }
     }, 3000);
     return () => clearInterval(interval);
-  }, [opponentName, levelSuccess, lang]);
+  }, [isBotOpponent, levelSuccess, lang]);
 
   // Available Block Templates
   const getBlockConfig = (type: CodeBlockType) => {
@@ -261,7 +292,7 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
 
   // Execute Code Script
   const handleRunCode = async () => {
-    if (isRunning || levelSuccess) return;
+    if (isRunning || levelSuccess || finishedRef.current) return;
     if (workspace.length === 0) {
       setExecutionMessage({
         type: 'info',
@@ -270,6 +301,7 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
       return;
     }
 
+    const thisRunId = ++runIdRef.current;
     setIsRunning(true);
     setExecutionMessage({
       type: 'info',
@@ -317,10 +349,12 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
 
     // Execute steps sequentially with animated delays
     for (let s = 0; s < steps.length; s++) {
+      if (!isMountedRef.current || runIdRef.current !== thisRunId) return;
       const step = steps[s];
       setActiveExecutingIdx(step.sourceBlockIdx);
 
       await new Promise((r) => setTimeout(r, 420));
+      if (!isMountedRef.current || runIdRef.current !== thisRunId) return;
 
       if (step.type === 'turn_left') {
         curDir = getNextDirection(curDir, 'left');
@@ -398,6 +432,7 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
       }
     }
 
+    if (!isMountedRef.current || runIdRef.current !== thisRunId) return;
     setActiveExecutingIdx(null);
     setIsRunning(false);
 
@@ -405,35 +440,40 @@ export const BlockCodingDuelGame: React.FC<BlockCodingDuelGameProps> = ({
     const reachedTarget =
       curPos.x === activeChallenge.targetPos.x && curPos.y === activeChallenge.targetPos.y;
 
-    if (reachedTarget) {
+    if (reachedTarget && !finishedRef.current) {
       sounds.playVictory();
       setLevelSuccess(true);
 
       const elapsedSec = Math.max(1, Math.round((Date.now() - levelStartTime) / 1000));
-      const speedBonus = Math.max(0, 150 - elapsedSec * 2);
-      const itemsBonus = curCollected.length * 100;
-      const efficiencyBonus = workspace.length <= activeChallenge.parBlocks ? 100 : 0;
-      const levelScore = 300 + speedBonus + itemsBonus + efficiencyBonus;
+      const basePerLevel = Math.round(600 / Math.max(1, totalLevels));
+      const speedBonus = Math.max(0, 40 - Math.floor(elapsedSec / 2));
+      const itemsBonus = curCollected.length * 25;
+      const efficiencyBonus = workspace.length <= activeChallenge.parBlocks ? 35 : 0;
+      const levelScore = basePerLevel + speedBonus + itemsBonus + efficiencyBonus;
 
-      const newTotalScore = accumulatedScore + levelScore;
+      const newTotalScore = Math.min(1000, accumulatedScore + levelScore);
+      const actualEarned = Math.max(0, newTotalScore - accumulatedScore);
       setAccumulatedScore(newTotalScore);
 
       setExecutionMessage({
         type: 'success',
         text: lang === 'en'
-          ? `🎉 Mission Complete! Reached ${activeChallenge.targetNameEn || activeChallenge.targetName} (+${levelScore} pts)`
-          : `🎉 Misiune Îndeplinită! Arky a ajuns la ${activeChallenge.targetName} (+${levelScore} XP)`
+          ? `🎉 Mission Complete! Reached ${activeChallenge.targetNameEn || activeChallenge.targetName} (+${actualEarned} pts)`
+          : `🎉 Misiune Îndeplinită! Arky a ajuns la ${activeChallenge.targetName} (+${actualEarned} XP)`
       });
 
       const nextLevel = currentLevelIndex + 1;
       const overallProgress = Math.min(100, Math.round((nextLevel / totalLevels) * 100));
       onUpdateProgress(overallProgress, newTotalScore, nextLevel);
 
-      setTimeout(() => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => {
+        if (!isMountedRef.current || finishedRef.current) return;
         if (nextLevel >= totalLevels) {
+          finishedRef.current = true;
           onFinishMatch(newTotalScore);
         } else {
-          onLevelComplete(levelScore, nextLevel);
+          onLevelComplete(actualEarned, nextLevel);
         }
       }, 1600);
     } else {

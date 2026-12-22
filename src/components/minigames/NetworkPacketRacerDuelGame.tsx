@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Wifi,
   ShieldAlert,
@@ -15,6 +15,7 @@ import {
   Activity
 } from 'lucide-react';
 import { DuelRoomData, updateDuelProgress } from '../../lib/duelService';
+import { recordStudentDuelResult } from '../../lib/studentAuthService';
 import { sounds } from '../../utils/audio';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -181,58 +182,127 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
   const [feedback, setFeedback] = useState<{ isCorrect: boolean; text: string } | null>(null);
   const [isLocked, setIsLocked] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [didWin, setDidWin] = useState<boolean | null>(null);
   const [botProgress, setBotProgress] = useState(0);
 
-  const currentPacket = PACKET_STREAM[packetIndex] || PACKET_STREAM[0];
+  const finishedRef = useRef(false);
+  const scoreRef = useRef(0);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Sync with Firestore Duel Room - Milestone throttled to protect Spark quotas
-  const syncProgress = (newScore: number, index: number, done: boolean = false) => {
-    if (!roomData) return;
-    const progressPercent = Math.min(100, Math.round(((index + (done ? 1 : 0)) / PACKET_STREAM.length) * 100));
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    };
+  }, []);
+
+  const currentPacket = PACKET_STREAM[packetIndex] || PACKET_STREAM[0];
+  const opponent = isHost ? roomData?.guest : roomData?.host;
+  const isLivePvP = Boolean(roomData?.roomCode && roomData?.guest && roomData.guest.id !== 'practice_bot');
+  const oppProgress = isLivePvP ? (opponent?.progress || 0) : botProgress;
+  const oppName = isLivePvP
+    ? (opponent?.name || (lang === 'en' ? 'Opponent' : 'Adversar'))
+    : (opponent?.name || 'Router Bot 🤖');
+  const myProgress = Math.round((packetIndex / PACKET_STREAM.length) * 100);
+
+  // Sync with Firestore Duel Room - Milestone throttled; ONLY pass winnerId when done === true
+  const syncProgress = useCallback((newScore: number, index: number, done: boolean = false, won: boolean = true) => {
+    if (!roomData?.roomCode) return;
+    const capped = Math.min(1000, Math.max(0, Math.round(newScore)));
+    const progressPercent = Math.min(100, Math.round((index / PACKET_STREAM.length) * 100));
 
     // Only sync to Firestore at 30%, 70%, or 100% finish
     const isMilestone = index === 3 || index === 7 || done;
     if (!isMilestone) return;
 
     const myId = isHost ? roomData.host.id : roomData.guest?.id;
+    const oppId = isHost ? roomData.guest?.id : roomData.host.id;
+    const oppWinName = isHost ? (roomData.guest?.name || oppName) : roomData.host.name;
 
     updateDuelProgress(
       roomData.roomCode,
       isHost,
       {
-        progress: done ? 100 : progressPercent,
-        score: newScore,
+        progress: done ? (won ? 100 : progressPercent) : progressPercent,
+        score: capped,
         currentStageIndex: index,
         finishedAt: done ? Date.now() : undefined
       },
-      myId,
-      studentName
+      done ? (won ? myId : oppId) : undefined,
+      done ? (won ? studentName : oppWinName) : undefined
     );
-  };
+  }, [roomData, isHost, oppName, studentName]);
 
-  // Bot simulation for practice mode
+  const finishNetworkMatch = useCallback((won: boolean, rawScore: number, finalIdx: number) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+
+    const cappedScore = Math.min(1000, Math.max(0, Math.round(rawScore)));
+    scoreRef.current = cappedScore;
+    setScore(cappedScore);
+    setDidWin(won);
+    setIsFinished(true);
+    setIsLocked(true);
+
+    if (won) {
+      sounds.playVictory();
+    } else {
+      sounds.playFailure();
+    }
+
+    syncProgress(cappedScore, finalIdx, true, won);
+    recordStudentDuelResult(won, 'network_racer', cappedScore);
+    onFinish(cappedScore, won);
+  }, [syncProgress, onFinish]);
+
+  // Live PvP opponent win detection
   useEffect(() => {
-    if (roomData && roomData.guest && roomData.guest.id !== 'practice_bot') return;
-    if (isFinished) return;
+    if (!isLivePvP || finishedRef.current || isFinished) return;
+    if ((opponent?.progress || 0) >= 100) {
+      finishNetworkMatch(false, scoreRef.current, packetIndex);
+    }
+  }, [isLivePvP, opponent?.progress, isFinished, packetIndex, finishNetworkMatch]);
+
+  // Bot simulation for solo / practice_bot rooms
+  useEffect(() => {
+    if (isLivePvP || isFinished) return;
 
     const interval = setInterval(() => {
+      if (finishedRef.current) {
+        clearInterval(interval);
+        return;
+      }
       setBotProgress((prev) => {
-        const next = Math.min(100, prev + Math.floor(Math.random() * 8) + 6);
-        if (next >= 100 && !isFinished) {
-          setIsFinished(true);
-          sounds.playFailure();
-          onFinish(score, false);
-        }
-        return next;
+        if (prev >= 100) return 100;
+        return Math.min(100, prev + Math.floor(Math.random() * 8) + 6);
       });
     }, 2000);
 
     return () => clearInterval(interval);
-  }, [roomData, isFinished, score, onFinish]);
+  }, [isLivePvP, isFinished]);
+
+  // Trigger bot victory outside state updater
+  useEffect(() => {
+    if (isLivePvP || isFinished || finishedRef.current || botProgress < 100) return;
+    finishNetworkMatch(false, scoreRef.current, packetIndex);
+  }, [isLivePvP, isFinished, botProgress, packetIndex, finishNetworkMatch]);
 
   // Route decision action
   const handleRoute = (chosenTarget: RoutingTarget) => {
-    if (isLocked || isFinished) return;
+    if (isLocked || isFinished || finishedRef.current) return;
     setIsLocked(true);
 
     const isCorrect = chosenTarget === currentPacket.target;
@@ -240,9 +310,10 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
     if (isCorrect) {
       sounds.playCorrect();
       const newStreak = streak + 1;
-      const pts = 150 + newStreak * 25;
-      const newScore = score + pts;
+      const pts = 80 + newStreak * 4;
+      const newScore = Math.min(1000, scoreRef.current + pts);
 
+      scoreRef.current = newScore;
       setScore(newScore);
       setStreak(newStreak);
       setLatencyMs((prev) => Math.max(4, prev - 2));
@@ -254,7 +325,9 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
           : `⚡ Excelent! ${currentPacket.conceptRo}`
       });
 
-      setTimeout(() => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => {
+        if (finishedRef.current) return;
         setFeedback(null);
         setIsLocked(false);
         const nextIndex = packetIndex + 1;
@@ -263,18 +336,15 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
           setPacketIndex(nextIndex);
           syncProgress(newScore, nextIndex, false);
         } else {
-          // Finished all packets!
-          setIsFinished(true);
-          sounds.playVictory();
-          syncProgress(newScore, nextIndex, true);
-          onFinish(newScore, true);
+          finishNetworkMatch(true, newScore, PACKET_STREAM.length);
         }
       }, 1200);
     } else {
       sounds.playWrong();
       setStreak(0);
       setLatencyMs(280); // Latency lag spike penalty
-      const penalizedScore = Math.max(0, score - 30);
+      const penalizedScore = Math.max(0, scoreRef.current - 30);
+      scoreRef.current = penalizedScore;
       setScore(penalizedScore);
 
       setFeedback({
@@ -284,7 +354,9 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
           : `Coliziune de pachet! Eroare de rutare: ${currentPacket.conceptRo}`
       });
 
-      setTimeout(() => {
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = setTimeout(() => {
+        if (finishedRef.current) return;
         setFeedback(null);
         setIsLocked(false);
       }, 1800);
@@ -294,7 +366,7 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
   // Keyboard shortcut listener: [1, 2, 3, 4]
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isLocked || isFinished) return;
+      if (isLocked || isFinished || finishedRef.current) return;
       if (e.key === '1') handleRoute('port_443');
       if (e.key === '2') handleRoute('port_53');
       if (e.key === '3') handleRoute('port_25');
@@ -304,11 +376,6 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isLocked, isFinished, packetIndex, currentPacket]);
-
-  const opponent = isHost ? roomData?.guest : roomData?.host;
-  const oppProgress = roomData?.guest ? (opponent?.progress || 0) : botProgress;
-  const oppName = opponent?.name || 'Router Bot 🤖';
-  const myProgress = Math.round((packetIndex / PACKET_STREAM.length) * 100);
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-4 select-none">
@@ -551,6 +618,45 @@ export const NetworkPacketRacerDuelGame: React.FC<NetworkPacketRacerDuelGameProp
           </button>
         </div>
       </div>
+
+      {/* Match Finished Banner */}
+      {isFinished && (
+        <div className={`p-6 rounded-3xl border-2 text-center shadow-2xl space-y-3 ${
+          didWin
+            ? 'bg-gradient-to-r from-emerald-950/90 via-slate-900 to-cyan-950/90 border-emerald-500/60'
+            : 'bg-gradient-to-r from-rose-950/90 via-slate-900 to-slate-950/90 border-rose-500/60'
+        }`}>
+          <h3 className="text-xl font-black text-white font-heading text-balance">
+            {didWin
+              ? (lang === 'en' ? 'Network Packet Race Won! 🚀' : 'Cursa Pachetelor de Rețea Câștigată! 🚀')
+              : (lang === 'en' ? 'Network Packet Race Lost!' : 'Ai Pierdut Cursa Pachetelor!')}
+          </h3>
+          <p className="text-xs text-slate-300 tabular-nums">
+            {(() => {
+              const capped = Math.min(1000, Math.max(0, Math.round(score)));
+              const awardedXp = didWin ? capped : Math.round(capped / 4);
+              return lang === 'en'
+                ? (didWin
+                    ? `All 10 packets routed accurately! Awarded: +${awardedXp} Duel XP.`
+                    : `${oppName} finished first. Score: ${capped} · Awarded: +${awardedXp} Duel XP (25%).`)
+                : (didWin
+                    ? `Toate cele 10 pachete au fost rutate corect! Primit: +${awardedXp} XP Duel.`
+                    : `${oppName} a terminat primul. Scor: ${capped} · Primit: +${awardedXp} XP Duel (25%).`);
+            })()}
+          </p>
+          <button
+            type="button"
+            onClick={onBack}
+            className={`min-h-[44px] px-6 py-2.5 rounded-xl font-black text-xs transition cursor-pointer shadow-lg ${
+              didWin
+                ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/30'
+                : 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30'
+            }`}
+          >
+            {lang === 'en' ? 'Back to Arena' : 'Înapoi în Arenă'}
+          </button>
+        </div>
+      )}
 
       {/* Footer Exit */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2">

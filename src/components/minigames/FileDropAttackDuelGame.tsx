@@ -571,9 +571,17 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
   const processedRemoteIdsRef = useRef<Set<string>>(new Set());
   const lastSnapshotSentRef = useRef<number>(0);
   const lastMilestoneRef = useRef<number>(0);
+  const victoryToneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const oppOverclockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const oppScrambleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     forceScrollToTop();
+    return () => {
+      if (victoryToneTimerRef.current) clearTimeout(victoryToneTimerRef.current);
+      if (oppOverclockTimerRef.current) clearTimeout(oppOverclockTimerRef.current);
+      if (oppScrambleTimerRef.current) clearTimeout(oppScrambleTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -673,7 +681,11 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
 
       if (won) {
         playTone(523, 0.14, 'triangle', 0.1, 784);
-        setTimeout(() => playTone(784, 0.28, 'triangle', 0.1, 1046), 130);
+        if (victoryToneTimerRef.current) clearTimeout(victoryToneTimerRef.current);
+        victoryToneTimerRef.current = setTimeout(() => {
+          victoryToneTimerRef.current = null;
+          playTone(784, 0.28, 'triangle', 0.1, 1046);
+        }, 130);
       } else {
         playTone(260, 0.28, 'sawtooth', 0.09, 110);
       }
@@ -789,27 +801,27 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
   useEffect(() => {
     const timer = setInterval(() => {
       if (finishedRef.current) return;
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          const won =
-            scoreRef.current > oppScoreRef.current ||
-            (scoreRef.current === oppScoreRef.current && linesRef.current >= oppLinesRef.current);
-          concludeMatch(
-            won,
-            won
-              ? 'Timp expirat! Scorul tău de atac cibernetic a dominat arena!'
-              : 'Timp expirat! Adversarul a acumulat un scor mai mare.',
-            won
-              ? 'Time up! Your cyber-attack score dominated the duel!'
-              : 'Time up! Your opponent finished with a higher score.'
-          );
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeRemaining((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(timer);
-  }, [concludeMatch]);
+  }, []);
+
+  // Trigger timeout conclusion outside state updater
+  useEffect(() => {
+    if (timeRemaining > 0 || finishedRef.current) return;
+    const won =
+      scoreRef.current > oppScoreRef.current ||
+      (scoreRef.current === oppScoreRef.current && linesRef.current >= oppLinesRef.current);
+    concludeMatch(
+      won,
+      won
+        ? 'Timp expirat! Scorul tău de atac cibernetic a dominat arena!'
+        : 'Timp expirat! Adversarul a acumulat un scor mai mare.',
+      won
+        ? 'Time up! Your cyber-attack score dominated the duel!'
+        : 'Time up! Your opponent finished with a higher score.'
+    );
+  }, [timeRemaining, concludeMatch]);
 
   // Listen to Remote PvP events
   useEffect(() => {
@@ -893,11 +905,19 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
         } else if (customKind === 'overclock') {
           botOverclockEndRef.current = Date.now() + 6000;
           setOppOverclocked(true);
-          setTimeout(() => setOppOverclocked(false), 6000);
+          if (oppOverclockTimerRef.current) clearTimeout(oppOverclockTimerRef.current);
+          oppOverclockTimerRef.current = setTimeout(() => {
+            oppOverclockTimerRef.current = null;
+            setOppOverclocked(false);
+          }, 6000);
         } else if (customKind === 'scramble') {
           botScrambleEndRef.current = Date.now() + 4500;
           setOppScrambled(true);
-          setTimeout(() => setOppScrambled(false), 4500);
+          if (oppScrambleTimerRef.current) clearTimeout(oppScrambleTimerRef.current);
+          oppScrambleTimerRef.current = setTimeout(() => {
+            oppScrambleTimerRef.current = null;
+            setOppScrambled(false);
+          }, 4500);
         }
       }
     },
@@ -1711,6 +1731,9 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
     scrambleEndRef.current = 0;
     botOverclockEndRef.current = 0;
     botScrambleEndRef.current = 0;
+    if (victoryToneTimerRef.current) clearTimeout(victoryToneTimerRef.current);
+    if (oppOverclockTimerRef.current) clearTimeout(oppOverclockTimerRef.current);
+    if (oppScrambleTimerRef.current) clearTimeout(oppScrambleTimerRef.current);
 
     setScore(0);
     setLinesCleared(0);
@@ -1725,6 +1748,8 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
     setHoldLocked(false);
     setOverclockEndAt(0);
     setScrambleEndAt(0);
+    setOppOverclocked(false);
+    setOppScrambled(false);
     oppScoreRef.current = 0;
     oppLinesRef.current = 0;
     setOppScore(0);
@@ -1939,7 +1964,9 @@ export const FileDropAttackDuelGame: React.FC<FileDropAttackDuelGameProps> = ({
                   {isEn ? 'Sent' : 'Atac'}: +{matchResult.garbageSent}
                 </span>
                 <span className="text-slate-700">|</span>
-                <span className="text-emerald-400">+{matchResult.finalScore} XP</span>
+                <span className="text-emerald-400">
+                  +{matchResult.won ? matchResult.finalScore : Math.round(matchResult.finalScore / 4)} XP
+                </span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 {!isLivePvP && (

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Palette,
   Sparkles,
@@ -15,6 +15,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { DuelRoomData, updateDuelProgress } from '../../lib/duelService';
+import { recordStudentDuelResult } from '../../lib/studentAuthService';
 import { sounds } from '../../utils/audio';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -171,7 +172,13 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
   const [isFinished, setIsFinished] = useState<boolean>(false);
   const [isMouseDown, setIsMouseDown] = useState<boolean>(false);
   const [botProgress, setBotProgress] = useState<number>(0);
+  const finishedRef = useRef<boolean>(false);
+  const scoreRef = useRef<number>(0);
+  const streakRef = useRef<number>(0);
+  scoreRef.current = score;
+  streakRef.current = streak;
 
+  const isLivePvP = Boolean(roomData && roomData.guest && roomData.guest.id !== 'practice_bot');
   const currentChallenge = SPRITE_CHALLENGES[currentStage];
 
   // Calculate current grid accuracy vs target
@@ -190,14 +197,14 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
 
   const accuracy = calculateAccuracy(grid);
 
-  // Sync progress to Duel Room - Milestone throttled to protect Spark quotas
-  const syncProgress = (newScore: number, stageIdx: number, done: boolean = false) => {
+  // Sync progress to Duel Room - ONLY pass winnerId when match is truly finished (`done === true`)!
+  const syncProgress = useCallback((newScore: number, stageIdx: number, done: boolean = false) => {
     if (!roomData) return;
 
-    // Only write on stage 2, stage 4, or match finish
     const isMilestone = stageIdx === 2 || stageIdx === 4 || done;
     if (!isMilestone) return;
 
+    const cappedScore = Math.min(1000, Math.max(0, Math.round(newScore)));
     const totalProgress = Math.min(100, Math.round(((stageIdx + (done ? 1 : 0)) / SPRITE_CHALLENGES.length) * 100));
     const myId = isHost ? roomData.host.id : roomData.guest?.id;
 
@@ -206,34 +213,58 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
       isHost,
       {
         progress: done ? 100 : totalProgress,
-        score: newScore,
+        score: cappedScore,
         currentStageIndex: stageIdx,
         finishedAt: done ? Date.now() : undefined
       },
-      myId,
-      studentName
+      done ? myId : undefined,
+      done ? studentName : undefined
     );
-  };
+  }, [roomData, isHost, studentName]);
 
-  // Bot simulation if no live guest
+  const finishPixelMatch = useCallback((rawScore: number, won: boolean) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    const fairScore = Math.min(1000, Math.max(0, Math.round(rawScore)));
+    setIsFinished(true);
+    setScore(fairScore);
+
+    if (won) {
+      sounds.playVictory();
+    } else {
+      sounds.playFailure();
+    }
+
+    recordStudentDuelResult(won, 'pixel_clash', fairScore);
+    onFinish(fairScore, won);
+  }, [onFinish]);
+
+  // Live PvP opponent win detection
   useEffect(() => {
-    if (roomData && roomData.guest && roomData.guest.id !== 'practice_bot') return;
-    if (isFinished) return;
+    if (!isLivePvP || !roomData || finishedRef.current) return;
+    const opp = isHost ? roomData.guest : roomData.host;
+    if (opp && opp.progress >= 100) {
+      finishPixelMatch(scoreRef.current, false);
+    }
+  }, [isLivePvP, roomData, isHost, finishPixelMatch]);
+
+  // Bot simulation if no live guest (also runs in practice_bot rooms)
+  useEffect(() => {
+    if (isLivePvP || isFinished) return;
 
     const interval = setInterval(() => {
-      setBotProgress((prev) => {
-        const next = Math.min(100, prev + Math.floor(Math.random() * 6) + 3);
-        if (next >= 100 && !isFinished) {
-          setIsFinished(true);
-          sounds.playFailure();
-          onFinish(score, false);
-        }
-        return next;
-      });
+      if (finishedRef.current) return;
+      setBotProgress((prev) => Math.min(100, prev + Math.floor(Math.random() * 6) + 3));
     }, 1800);
 
     return () => clearInterval(interval);
-  }, [roomData, isFinished, score, onFinish]);
+  }, [isLivePvP, isFinished]);
+
+  // Bot victory check outside state updater
+  useEffect(() => {
+    if (isLivePvP || isFinished || botProgress < 100) return;
+    finishPixelMatch(scoreRef.current, false);
+  }, [isLivePvP, isFinished, botProgress, finishPixelMatch]);
 
   // Color cell action
   const colorCell = (row: number, col: number) => {
@@ -274,29 +305,29 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
     });
   };
 
-  // Check stage completion
+  // Check stage completion (fair 200 pts/stage = 1000 max XP, complete deps)
   useEffect(() => {
-    if (accuracy >= 100 && !isFinished) {
-      sounds.playCorrect();
+    if (accuracy < 100 || isFinished || finishedRef.current) return;
+    sounds.playCorrect();
+
+    const stageBonus = 200;
+    const nextScore = Math.min(1000, scoreRef.current + stageBonus);
+    scoreRef.current = nextScore;
+    setScore(nextScore);
+    const nextStreak = streakRef.current + 1;
+    streakRef.current = nextStreak;
+    setStreak(nextStreak);
+
+    if (currentStage + 1 < SPRITE_CHALLENGES.length) {
       sounds.playVictory();
-
-      const stageBonus = 250 + streak * 40;
-      const nextScore = score + stageBonus;
-      setScore(nextScore);
-      setStreak((prev) => prev + 1);
-
-      if (currentStage + 1 < SPRITE_CHALLENGES.length) {
-        syncProgress(nextScore, currentStage + 1, false);
-        setCurrentStage((prev) => prev + 1);
-        setGrid(createEmptyGrid());
-      } else {
-        // All stages complete!
-        setIsFinished(true);
-        syncProgress(nextScore, currentStage, true);
-        onFinish(nextScore, true);
-      }
+      syncProgress(nextScore, currentStage + 1, false);
+      setCurrentStage((prev) => prev + 1);
+      setGrid(createEmptyGrid());
+    } else {
+      syncProgress(nextScore, currentStage, true);
+      finishPixelMatch(nextScore, true);
     }
-  }, [accuracy, currentStage, isFinished]);
+  }, [accuracy, currentStage, isFinished, syncProgress, finishPixelMatch]);
 
   // Reset current grid
   const handleResetCanvas = () => {
@@ -336,9 +367,9 @@ export const PixelClashDuelGame: React.FC<PixelClashDuelGameProps> = ({
         <div className="flex items-center gap-4">
           <div className="text-right tabular-nums">
             <span className="text-[10px] text-slate-400 uppercase font-mono block">
-              {lang === 'en' ? 'Player Score' : 'Scor Jucător'}
+              {lang === 'en' ? 'Duel Score (max 1000)' : 'Scor Duel (max 1000)'}
             </span>
-            <span className="text-base font-black text-amber-300 font-mono">+{score} XP</span>
+            <span className="text-base font-black text-amber-300 font-mono">{Math.min(1000, score)} XP</span>
           </div>
           {streak > 0 && (
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold tabular-nums">

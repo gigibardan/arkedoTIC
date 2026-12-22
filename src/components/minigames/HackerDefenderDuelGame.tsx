@@ -28,7 +28,7 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { sounds } from '../../utils/audio';
 import { DuelRoomData, DuelPlayer, updateDuelProgress } from '../../lib/duelService';
-import { updateStudentArcadeScore } from '../../lib/studentAuthService';
+import { recordStudentDuelResult, updateStudentArcadeScore } from '../../lib/studentAuthService';
 
 export type AttackType = 'phishing' | 'trojan' | 'ddos' | 'bruteforce';
 export type DefenseTool = 'filter' | 'antivirus' | 'firewall' | 'two_factor';
@@ -248,94 +248,136 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
   const [successfulAttacksCount, setSuccessfulAttacksCount] = useState<number>(0);
   const [successfulPatchesCount, setSuccessfulPatchesCount] = useState<number>(0);
 
-  // Firestore throttling timestamp ref
+  // Refs to keep timers/callbacks free of stale closures and updater side effects
   const lastWriteTimeRef = useRef<number>(0);
+  const finishedRef = useRef<boolean>(false);
+  const gameStageRef = useRef<'round1' | 'halftime' | 'round2' | 'finished'>('round1');
+  const myHackerScoreRef = useRef<number>(0);
+  const myDefenderScoreRef = useRef<number>(0);
+  const oppHackerScoreRef = useRef<number>(0);
+  const oppDefenderScoreRef = useRef<number>(0);
+  const threatPacketsRef = useRef<ThreatPacket[]>([]);
+  const pendingAttackTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const isMountedRef = useRef<boolean>(true);
 
-  const myTotalScore = myHackerScore + myDefenderScore;
-  const oppTotalScore = oppHackerScore + oppDefenderScore;
+  const clearPendingAttackTimers = () => {
+    pendingAttackTimersRef.current.forEach((t) => clearTimeout(t));
+    pendingAttackTimersRef.current.clear();
+  };
 
-  // 1. Master Timer Effect
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      clearPendingAttackTimers();
+    };
+  }, []);
+
+  useEffect(() => { gameStageRef.current = gameStage; }, [gameStage]);
+  useEffect(() => { myHackerScoreRef.current = myHackerScore; }, [myHackerScore]);
+  useEffect(() => { myDefenderScoreRef.current = myDefenderScore; }, [myDefenderScore]);
+  useEffect(() => { oppHackerScoreRef.current = oppHackerScore; }, [oppHackerScore]);
+  useEffect(() => { oppDefenderScoreRef.current = oppDefenderScore; }, [oppDefenderScore]);
+  useEffect(() => { threatPacketsRef.current = threatPackets; }, [threatPackets]);
+
+  const myTotalScore = Math.min(1000, myHackerScore + myDefenderScore);
+  const oppTotalScore = Math.min(1000, oppHackerScore + oppDefenderScore);
+  const isDuelRoom = Boolean(room?.roomCode);
+
+  // Safe Milestone Firestore Syncer (always reads latest refs)
+  const syncMilestoneToFirestore = (isMatchFinished: boolean) => {
+    const now = Date.now();
+    if (now - lastWriteTimeRef.current < 4000 && !isMatchFinished) return;
+    lastWriteTimeRef.current = now;
+
+    const latestMyTotal = Math.min(1000, myHackerScoreRef.current + myDefenderScoreRef.current);
+    const latestOppTotal = Math.min(1000, oppHackerScoreRef.current + oppDefenderScoreRef.current);
+    const won = latestMyTotal >= latestOppTotal;
+
+    if (room?.roomCode) {
+      const winnerId = isMatchFinished ? (won ? effectivePlayer.id : effectiveOpponent.id) : undefined;
+      const winnerName = isMatchFinished ? (won ? effectivePlayer.name : effectiveOpponent.name) : undefined;
+      updateDuelProgress(
+        room.roomCode,
+        isHost,
+        {
+          score: latestMyTotal,
+          progress: isMatchFinished ? 100 : gameStageRef.current === 'round1' ? 50 : 80,
+          finishedAt: isMatchFinished ? now : undefined
+        },
+        winnerId,
+        winnerName
+      );
+    }
+
+    if (isMatchFinished) {
+      if (finishedRef.current) return;
+      finishedRef.current = true;
+
+      try {
+        const prevDuelBest = Number(localStorage.getItem('arkyedu_highscore_duel_hacker_defense') || '0');
+        const prevArcadeBest = Number(localStorage.getItem('arkyedu_highscore_hacker_defense') || '0');
+        const prevBest = Math.max(prevDuelBest, prevArcadeBest);
+        if (latestMyTotal > prevBest) {
+          localStorage.setItem('arkyedu_highscore_duel_hacker_defense', String(latestMyTotal));
+          localStorage.setItem('arkyedu_highscore_hacker_defense', String(latestMyTotal));
+        }
+      } catch {}
+
+      if (isDuelRoom) {
+        recordStudentDuelResult(won, 'hacker_defense', latestMyTotal);
+      } else if (latestMyTotal > 0) {
+        updateStudentArcadeScore('hacker_defense', latestMyTotal);
+      }
+      onFinishMatch?.(latestMyTotal, won);
+      onFinish?.(latestMyTotal);
+    }
+  };
+
+  // 1. Master Timer Effect (transitions triggered cleanly outside state updaters)
   useEffect(() => {
     if (gameStage === 'finished') return;
 
     const timer = setInterval(() => {
-      if (gameStage === 'round1') {
-        setSecondsRemaining((prev) => {
-          if (prev <= 1) {
-            // Trigger Halftime Role Swap
-            sounds.playLevelUp();
-            setGameStage('halftime');
-            setHalftimeRemaining(HALFTIME_DURATION_SEC);
-            setThreatPackets([]);
-            // Sync halfway score milestone to Firestore safely
-            syncMilestoneToFirestore(false);
-            return 0;
-          }
-          return prev - 1;
-        });
-      } else if (gameStage === 'halftime') {
-        setHalftimeRemaining((prev) => {
-          if (prev <= 1) {
-            // Start Round 2! Roles Reversed
-            sounds.playFanfare();
-            setGameStage('round2');
-            setSecondsRemaining(ROUND_DURATION_SEC);
-            setServerHealth(100);
-            setEnergy(80);
-            setThreatPackets([]);
-            return 0;
-          }
-          return prev - 1;
-        });
-      } else if (gameStage === 'round2') {
-        setSecondsRemaining((prev) => {
-          if (prev <= 1) {
-            // Finalize Match!
-            sounds.playVictory();
-            setGameStage('finished');
-            setThreatPackets([]);
-            // Sync final score to Firestore
-            syncMilestoneToFirestore(true);
-            return 0;
-          }
-          return prev - 1;
-        });
+      if (gameStageRef.current === 'round1') {
+        setSecondsRemaining((prev) => Math.max(0, prev - 1));
+      } else if (gameStageRef.current === 'halftime') {
+        setHalftimeRemaining((prev) => Math.max(0, prev - 1));
+      } else if (gameStageRef.current === 'round2') {
+        setSecondsRemaining((prev) => Math.max(0, prev - 1));
       }
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [gameStage, myTotalScore]);
+  }, [gameStage]);
 
-  // 2. Safe Milestone Firestore Syncer (Only fires at round swap and end of match, never spams Firestore!)
-  const syncMilestoneToFirestore = (isMatchFinished: boolean) => {
-    const now = Date.now();
-    // Safety guard: at most one write every 4 seconds
-    if (now - lastWriteTimeRef.current < 4000 && !isMatchFinished) return;
-    lastWriteTimeRef.current = now;
-
-    if (room?.roomCode) {
-      updateDuelProgress(room.roomCode, isHost, {
-        score: myTotalScore,
-        progress: isMatchFinished ? 100 : gameStage === 'round1' ? 50 : 80,
-        finishedAt: isMatchFinished ? now : undefined
-      });
+  // Phase transitions driven by effects (no side effects inside updaters)
+  useEffect(() => {
+    if (gameStage === 'round1' && secondsRemaining === 0) {
+      clearPendingAttackTimers();
+      sounds.playLevelUp();
+      setGameStage('halftime');
+      setHalftimeRemaining(HALFTIME_DURATION_SEC);
+      setThreatPackets([]);
+      threatPacketsRef.current = [];
+      syncMilestoneToFirestore(false);
+    } else if (gameStage === 'halftime' && halftimeRemaining === 0) {
+      sounds.playFanfare();
+      setGameStage('round2');
+      setSecondsRemaining(ROUND_DURATION_SEC);
+      setServerHealth(100);
+      setEnergy(80);
+      setThreatPackets([]);
+      threatPacketsRef.current = [];
+    } else if (gameStage === 'round2' && secondsRemaining === 0 && !finishedRef.current) {
+      clearPendingAttackTimers();
+      sounds.playVictory();
+      setGameStage('finished');
+      setThreatPackets([]);
+      threatPacketsRef.current = [];
+      syncMilestoneToFirestore(true);
     }
-
-    if (isMatchFinished) {
-      try {
-        const prevBest = Number(localStorage.getItem('arkyedu_highscore_duel_hacker_defense') || '0');
-        if (myTotalScore > prevBest) {
-          localStorage.setItem('arkyedu_highscore_duel_hacker_defense', String(myTotalScore));
-        }
-      } catch {}
-      const won = myTotalScore >= oppTotalScore;
-      if (won) {
-        updateStudentArcadeScore('hacker_defense', myTotalScore);
-      }
-      onFinishMatch?.(myTotalScore, won);
-      onFinish?.(myTotalScore);
-    }
-  };
+  }, [gameStage, secondsRemaining, halftimeRemaining]);
 
   // 3. Hacker Energy Regeneration & Cooldowns Loop
   useEffect(() => {
@@ -385,33 +427,36 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
     return () => clearInterval(botInterval);
   }, [isCurrentlyHacker, gameStage]);
 
-  // 5. Threat Life Cycle Loop (checks for packets reaching the server undefended)
+  // 5. Threat Life Cycle Loop (breach effects executed outside state updater)
   useEffect(() => {
     if (isCurrentlyHacker || (gameStage !== 'round1' && gameStage !== 'round2')) return;
 
     const threatCheck = setInterval(() => {
       const now = Date.now();
-      setThreatPackets((prev) => {
-        const remaining: ThreatPacket[] = [];
-        prev.forEach((packet) => {
-          if (packet.isResolved) return;
+      const remaining: ThreatPacket[] = [];
+      const breached: ThreatPacket[] = [];
 
-          // Has the threat arrived and breached?
-          if (now - packet.createdAt >= packet.durationMs) {
-            // Breached! Server damaged
-            sounds.playExplosion();
-            setServerHealth((h) => Math.max(0, h - 12));
-            setOppHackerScore((s) => s + 25);
-            setDefenseFeedback({
-              text: isEn ? `BREACH! ${packet.titleEn} hit server!` : `BREȘĂ! ${packet.titleRo} a lovit serverul!`,
-              success: false
-            });
-          } else {
-            remaining.push(packet);
-          }
-        });
-        return remaining;
+      threatPacketsRef.current.forEach((packet) => {
+        if (packet.isResolved) return;
+        if (now - packet.createdAt >= packet.durationMs) {
+          breached.push(packet);
+        } else {
+          remaining.push(packet);
+        }
       });
+
+      if (breached.length > 0) {
+        threatPacketsRef.current = remaining;
+        setThreatPackets(remaining);
+        sounds.playExplosion();
+        setServerHealth((h) => Math.max(0, h - 12 * breached.length));
+        setOppHackerScore((s) => Math.min(1000, s + 25 * breached.length));
+        const lastBreach = breached[breached.length - 1];
+        setDefenseFeedback({
+          text: isEn ? `BREACH! ${lastBreach.titleEn} hit server!` : `BREȘĂ! ${lastBreach.titleRo} a lovit serverul!`,
+          success: false
+        });
+      }
     }, 250);
 
     return () => clearInterval(threatCheck);
@@ -419,7 +464,7 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
 
   // ACTION: Hacker launches an attack
   const handleLaunchAttack = (attack: AttackVectorConfig) => {
-    if (!isCurrentlyHacker) return;
+    if (!isCurrentlyHacker || (gameStage !== 'round1' && gameStage !== 'round2') || finishedRef.current) return;
     if (energy < attack.energyCost || cooldowns[attack.type] > 0) {
       sounds.playWrong();
       return;
@@ -429,13 +474,15 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
     setEnergy((prev) => Math.max(0, prev - attack.energyCost));
     setCooldowns((prev) => ({ ...prev, [attack.type]: attack.cooldownSeconds }));
 
-    // Simulate attack delivery: In 3.8s it resolves (either opponent SysAdmin patches it or it breaches!)
-    setTimeout(() => {
-      // 35% chance opponent blocks it, 65% chance of successful breach
+    const launchStage = gameStage;
+    const attackTimer = setTimeout(() => {
+      pendingAttackTimersRef.current.delete(attackTimer);
+      if (!isMountedRef.current || finishedRef.current || gameStageRef.current !== launchStage) return;
+
       const isBlocked = Math.random() < 0.35;
       if (!isBlocked) {
         sounds.playZap();
-        setMyHackerScore((prev) => prev + 30);
+        setMyHackerScore((prev) => Math.min(1000, prev + 30));
         setSuccessfulAttacksCount((c) => c + 1);
         setDefenseFeedback({
           text: isEn ? `Exploit hit! +30 Points` : `Breșă reușită! +30 Puncte`,
@@ -443,18 +490,19 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
         });
       } else {
         sounds.playShield();
-        setOppDefenderScore((prev) => prev + 20);
+        setOppDefenderScore((prev) => Math.min(1000, prev + 20));
         setDefenseFeedback({
           text: isEn ? `SysAdmin patched your ${attack.nameEn}` : `SysAdmin-ul a blocat ${attack.nameRo}`,
           success: false
         });
       }
     }, 3800);
+    pendingAttackTimersRef.current.add(attackTimer);
   };
 
   // ACTION: Defender activates a security counter-measure tool
   const handleActivateDefense = (toolId: DefenseTool) => {
-    if (isCurrentlyHacker) return;
+    if (isCurrentlyHacker || (gameStage !== 'round1' && gameStage !== 'round2') || finishedRef.current) return;
 
     // Find the oldest unresolved threat currently in flight
     const targetThreat = threatPackets.find((t) => !t.isResolved);
@@ -619,14 +667,27 @@ export const HackerDefenderDuelGame: React.FC<HackerDefenderDuelGameProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto">
             <div className="p-4 rounded-2xl bg-slate-950 border border-cyan-500/40 text-center tabular-nums">
-              <span className="text-xs font-mono text-slate-400 uppercase block">Scorul Tău Final</span>
+              <span className="text-xs font-mono text-slate-400 uppercase block">
+                {isEn ? 'Your Final Score' : 'Scorul Tău Final'}
+              </span>
               <span className="text-3xl font-black text-cyan-300 font-mono">{myTotalScore}</span>
-              <span className="text-[11px] text-slate-500 block mt-1">Atac: {myHackerScore} • Apărare: {myDefenderScore}</span>
+              <span className="text-[11px] text-slate-500 block mt-1">
+                {isEn ? 'Attack' : 'Atac'}: {myHackerScore} • {isEn ? 'Defense' : 'Apărare'}: {myDefenderScore}
+              </span>
+              {isDuelRoom && (
+                <span className="text-[11px] font-bold text-emerald-400 block mt-1">
+                  +{myTotalScore >= oppTotalScore ? myTotalScore : Math.round(myTotalScore / 4)} XP Duel
+                </span>
+              )}
             </div>
             <div className="p-4 rounded-2xl bg-slate-950 border border-purple-500/40 text-center tabular-nums">
-              <span className="text-xs font-mono text-slate-400 uppercase block">Scor Oponent</span>
+              <span className="text-xs font-mono text-slate-400 uppercase block">
+                {isEn ? 'Opponent Score' : 'Scor Oponent'}
+              </span>
               <span className="text-3xl font-black text-purple-300 font-mono">{oppTotalScore}</span>
-              <span className="text-[11px] text-slate-500 block mt-1">Atac: {oppHackerScore} • Apărare: {oppDefenderScore}</span>
+              <span className="text-[11px] text-slate-500 block mt-1">
+                {isEn ? 'Attack' : 'Atac'}: {oppHackerScore} • {isEn ? 'Defense' : 'Apărare'}: {oppDefenderScore}
+              </span>
             </div>
           </div>
 

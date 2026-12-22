@@ -1059,7 +1059,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
 
   const handleBlockCodingLevelComplete = (pointsEarned: number, nextLevelIndex: number) => {
     if (!currentRoom || hasFinishedLocal) return;
-    const newScore = codingScore + pointsEarned;
+    const newScore = Math.min(1000, Math.max(0, Math.round(codingScore + pointsEarned)));
     setCodingScore(newScore);
     setCodingLevelIndex(nextLevelIndex);
     const totalCount = codingChallenges.length || 4;
@@ -1922,10 +1922,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(200, lang === 'en' ? 'Victory in Cyber Precision Arena 1v1!' : 'Victorie în Cyber Precision Arena 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CyberPrecisionDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -1943,10 +1941,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(200, lang === 'en' ? 'Victory in Circuit Overdrive 1v1!' : 'Victorie în Circuit Overdrive 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CircuitOverdriveDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -1964,10 +1960,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(150, 'Victorie Cyber Cursor Clash');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by MouseMasterDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -1987,10 +1981,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinishMatch={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(200, 'Victorie Hacker vs Defender 1v1');
-                }
+              onFinishMatch={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by HackerDefenderDuelGame.
               }}
               onBackToLobby={() => {
                 if (currentRoom?.roomCode) {
@@ -2413,10 +2405,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(250, 'Victorie Cursa Biților 1v1');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by BinaryClashDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2434,10 +2424,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, 'Victorie Circuit Clash Smart City 1v1');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CircuitMasterDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2455,10 +2443,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, 'Victorie C++ Code Racer 1v1');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CodeRacerCppDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2476,10 +2462,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, 'Victorie Pixel Art Sprite Clash 1v1');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by PixelClashDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2497,10 +2481,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, 'Victorie Network Packet Racer 1v1');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by NetworkPacketRacerDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2518,10 +2500,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, lang === 'en' ? 'Victory in Cyber Clash Royale 1v1!' : 'Victorie în Cyber Clash Royale 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CyberClashDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2558,10 +2538,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(320, lang === 'en' ? 'Victory in File-Drop Attack 1v1!' : 'Victorie în File-Drop Attack 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by FileDropAttackDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {

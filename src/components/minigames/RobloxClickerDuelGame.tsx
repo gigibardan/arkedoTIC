@@ -233,6 +233,23 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
   const isSyncStoppedRef = useRef(false);
   const syncIntervalRef = useRef<any>(null);
   const matchTimerRef = useRef<any>(null);
+  const eggTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const floatingTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const opponentBloxRef = useRef(0);
+  const isLivePvP = Boolean(roomData && roomData.guest && roomData.guest.id !== 'practice_bot');
+  opponentBloxRef.current = opponentBlox;
+
+  // Cleanup all timers on unmount
+  useEffect(() => {
+    return () => {
+      if (bossTimerRef.current) clearTimeout(bossTimerRef.current);
+      if (eggTimerRef.current) clearTimeout(eggTimerRef.current);
+      if (syncIntervalRef.current) clearInterval(syncIntervalRef.current);
+      if (matchTimerRef.current) clearInterval(matchTimerRef.current);
+      floatingTimersRef.current.forEach((t) => clearTimeout(t));
+      floatingTimersRef.current.clear();
+    };
+  }, []);
 
   // Păstrează scorul curent în memoria locală sincronizat în ref instantaneu
   useEffect(() => {
@@ -262,31 +279,33 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
   useEffect(() => {
     if (isGameOver) return;
     const interval = setInterval(() => {
-      if (totalCPS > 0) {
-        setBlox((prev) => {
-          const next = prev + totalCPS;
-          checkVictory(next);
-          return next;
-        });
+      if (totalCPS > 0 && !isGameOverRef.current) {
+        setBlox((prev) => prev + totalCPS);
       }
     }, 1000);
     return () => clearInterval(interval);
-  }, [totalCPS, isGameOver, rebirths]);
+  }, [totalCPS, isGameOver]);
+
+  // Victory check outside state updaters
+  useEffect(() => {
+    if (isGameOver || isGameOverRef.current || blox < TARGET_GOAL) return;
+    checkVictory(blox);
+  }, [blox, isGameOver]);
 
   // Frenzy Countdown Timer
   useEffect(() => {
     if (!isFrenzy) return;
     const timer = setInterval(() => {
-      setFrenzyTimer((prev) => {
-        if (prev <= 1) {
-          setIsFrenzy(false);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setFrenzyTimer((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(timer);
   }, [isFrenzy]);
+
+  useEffect(() => {
+    if (isFrenzy && frenzyTimer <= 0) {
+      setIsFrenzy(false);
+    }
+  }, [isFrenzy, frenzyTimer]);
 
   // Spell Effect Countdown
   useEffect(() => {
@@ -297,7 +316,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     return () => clearTimeout(timer);
   }, [activeSpellEffect]);
 
-  // Periodic Mini-Boss Invasions (Every 35 seconds)
+  // Periodic Mini-Boss Invasions (Every 32 seconds)
   useEffect(() => {
     if (isGameOver) return;
     const bossTimer = setInterval(() => {
@@ -314,44 +333,49 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     const interval = setInterval(() => {
       setActiveBoss((prev) => {
         if (!prev) return null;
-        if (prev.timeLeft <= 1) {
-          // Time expired -> Boss attacked!
-          if (!soundMuted) sounds.playOof();
-          return null;
-        }
         return { ...prev, timeLeft: prev.timeLeft - 1 };
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [activeBoss, isGameOver, soundMuted]);
+  }, [Boolean(activeBoss), isGameOver]);
 
-  // Solo AI Bot or Firebase Opponent Sync
   useEffect(() => {
-    if (roomData) {
-      // Sync from live roomData
+    if (!activeBoss || activeBoss.timeLeft > 0) return;
+    if (!soundMuted) sounds.playOof();
+    setActiveBoss(null);
+    setBossFeedback(null);
+    bossAnswerLockRef.current = false;
+  }, [activeBoss?.timeLeft, soundMuted]);
+
+  // Solo AI Bot or Firebase Opponent Sync (also simulates AI in practice_bot rooms)
+  useEffect(() => {
+    if (isLivePvP && roomData) {
       const opp = isHost ? roomData.guest : roomData.host;
       if (opp) {
         setOpponentBlox(opp.score || 0);
-        if (opp.score >= TARGET_GOAL && !isGameOver) {
+        if (opp.score >= TARGET_GOAL && !isGameOverRef.current) {
           triggerOpponentWin();
         }
       }
-    } else {
-      // Solo AI Bot simulation (echilibrat pentru 5.000 Blox în ~50s)
-      if (isGameOver) return;
-      const aiInterval = setInterval(() => {
-        setOpponentBlox((prev) => {
-          const aiGain = Math.floor(8 + Math.random() * 20 + (prev > 1000 ? 12 : 0) + (prev > 2500 ? 25 : 0));
-          const next = prev + aiGain;
-          if (next >= TARGET_GOAL && !isGameOver) {
-            triggerOpponentWin();
-          }
-          return next;
-        });
-      }, 700);
-      return () => clearInterval(aiInterval);
+      return;
     }
-  }, [roomData, isHost, isGameOver]);
+
+    if (isGameOver) return;
+    const aiInterval = setInterval(() => {
+      if (isGameOverRef.current) return;
+      setOpponentBlox((prev) => {
+        const aiGain = Math.floor(8 + Math.random() * 20 + (prev > 1000 ? 12 : 0) + (prev > 2500 ? 25 : 0));
+        return prev + aiGain;
+      });
+    }, 700);
+    return () => clearInterval(aiInterval);
+  }, [isLivePvP, roomData, isHost, isGameOver]);
+
+  // Opponent victory check outside state updater
+  useEffect(() => {
+    if (isLivePvP || isGameOver || isGameOverRef.current || opponentBlox < TARGET_GOAL) return;
+    triggerOpponentWin();
+  }, [isLivePvP, isGameOver, opponentBlox]);
 
   // Match Timer Logic (Default: 'target_5k' - cronometru crescător fără limită de timp, sau provocare 60s/120s)
   useEffect(() => {
@@ -365,21 +389,9 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
 
     matchTimerRef.current = setInterval(() => {
       if (matchMode === 'target_5k') {
-        // În modul implicit, cronometrul este crescător (nu oprește jocul, se joacă până la 5.000 Blox)
         setElapsedSeconds((prev) => prev + 1);
       } else {
-        // În modurile provocare (60s / 120s), cronometrul este descrescător
-        setMatchTimeLeft((prev) => {
-          if (prev <= 1) {
-            if (matchTimerRef.current) {
-              clearInterval(matchTimerRef.current);
-              matchTimerRef.current = null;
-            }
-            handleTimeExpired();
-            return 0;
-          }
-          return prev - 1;
-        });
+        setMatchTimeLeft((prev) => Math.max(0, prev - 1));
       }
     }, 1000);
 
@@ -390,6 +402,15 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
       }
     };
   }, [isGameOver, matchMode]);
+
+  useEffect(() => {
+    if (matchMode === 'target_5k' || isGameOver || isGameOverRef.current || matchTimeLeft > 0) return;
+    if (matchTimerRef.current) {
+      clearInterval(matchTimerRef.current);
+      matchTimerRef.current = null;
+    }
+    handleTimeExpired();
+  }, [matchMode, matchTimeLeft, isGameOver]);
 
   // Protected Firestore milestone sync (Runs every 4 seconds, writes ONLY on >= 20% milestone or match end)
   useEffect(() => {
@@ -516,9 +537,11 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
   const addFloatingText = (text: string, x: number, y: number, color: string, isCrit = false) => {
     const id = Date.now() + Math.random();
     setFloatingTexts((prev) => [...prev.slice(-12), { id, text, x, y, color, isCrit }]);
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      floatingTimersRef.current.delete(timer);
       setFloatingTexts((prev) => prev.filter((t) => t.id !== id));
     }, 1200);
+    floatingTimersRef.current.add(timer);
   };
 
   // Main Click Handler (cu protecție anti-dublu-click de 45ms)
@@ -536,11 +559,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     const multiplier = isCrit ? 2 : 1;
     const gained = totalClickValue * multiplier;
 
-    setBlox((prev) => {
-      const next = prev + gained;
-      checkVictory(next);
-      return next;
-    });
+    setBlox((prev) => prev + gained);
 
     setTotalClicks((prev) => prev + 1);
     setCombo((prev) => prev + 1);
@@ -611,8 +630,11 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
 
     if (!soundMuted) sounds.playRetro('coin');
 
-    // Wobble 1.2s then reveal
-    setTimeout(() => {
+    // Wobble 1.4s then reveal (cleaned on unmount/rematch)
+    if (eggTimerRef.current) clearTimeout(eggTimerRef.current);
+    eggTimerRef.current = setTimeout(() => {
+      eggTimerRef.current = null;
+      if (isGameOverRef.current) return;
       setHatchingEgg({
         eggType,
         isWobbling: false,
@@ -679,13 +701,27 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     }
   };
 
+  const saveRobloxPersonalBest = (rawBlox: number) => {
+    const safeBlox = Math.max(0, Math.min(TARGET_GOAL, Math.round(rawBlox)));
+    let prevBest = 0;
+    try {
+      prevBest = Number(localStorage.getItem('arkyedu_highscore_roblox_clicker') || 0) || 0;
+      if (safeBlox > prevBest) {
+        localStorage.setItem('arkyedu_highscore_roblox_clicker', String(safeBlox));
+      }
+    } catch {}
+    if (safeBlox > prevBest) {
+      updateStudentArcadeScore('roblox_clicker', safeBlox);
+    }
+  };
+
   const handleTimeExpired = () => {
     if (isGameOver || isGameOverRef.current) return;
     isGameOverRef.current = true;
     setIsGameOver(true);
 
     const myFinal = latestBloxRef.current;
-    const oppFinal = opponentBlox;
+    const oppFinal = opponentBloxRef.current;
     const didIWin = myFinal >= oppFinal;
 
     setWinner(didIWin ? 'me' : 'opponent');
@@ -695,11 +731,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
       if (!soundMuted) sounds.playOof();
     }
 
-    try {
-      localStorage.setItem('arkyedu_highscore_roblox_clicker', String(myFinal));
-    } catch {}
-
-    updateStudentArcadeScore('roblox_clicker', myFinal);
+    saveRobloxPersonalBest(myFinal);
     handleFinalSafetySync(myFinal, didIWin);
 
     if (onFinish) onFinish(myFinal);
@@ -713,12 +745,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
       setWinner('me');
       if (!soundMuted) sounds.playVictory();
 
-      try {
-        localStorage.setItem('arkyedu_highscore_roblox_clicker', String(currentBlox));
-      } catch {}
-
-      // Record high score & sync room with safety final write
-      updateStudentArcadeScore('roblox_clicker', currentBlox);
+      saveRobloxPersonalBest(currentBlox);
       handleFinalSafetySync(currentBlox, true);
 
       if (onFinish) onFinish(currentBlox);
@@ -733,11 +760,7 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
     if (!soundMuted) sounds.playOof();
 
     const finalBlox = latestBloxRef.current;
-    try {
-      localStorage.setItem('arkyedu_highscore_roblox_clicker', String(finalBlox));
-    } catch {}
-
-    updateStudentArcadeScore('roblox_clicker', finalBlox);
+    saveRobloxPersonalBest(finalBlox);
     handleFinalSafetySync(finalBlox, false);
 
     if (onFinish) onFinish(finalBlox);
@@ -1443,12 +1466,43 @@ export const RobloxClickerDuelGame: React.FC<RobloxClickerDuelGameProps> = ({
                 type="button"
                 onClick={() => {
                   sounds.playClick();
+                  if (bossTimerRef.current) clearTimeout(bossTimerRef.current);
+                  if (eggTimerRef.current) clearTimeout(eggTimerRef.current);
+                  floatingTimersRef.current.forEach((t) => clearTimeout(t));
+                  floatingTimersRef.current.clear();
+                  bossAnswerLockRef.current = false;
                   isGameOverRef.current = false;
                   isSyncStoppedRef.current = false;
                   latestBloxRef.current = 0;
                   lastSyncedBloxRef.current = -1;
+                  lastWrittenProgressRef.current = -1;
+                  lastWrittenTimeRef.current = 0;
+                  opponentBloxRef.current = 0;
                   setBlox(0);
+                  setRebirths(0);
+                  setDiamonds(10);
+                  setTotalClicks(0);
+                  setCombo(0);
+                  setIsFrenzy(false);
+                  setFrenzyTimer(0);
+                  setActiveSpellEffect(null);
+                  setShieldActive(false);
+                  setFloatingTexts([]);
+                  setHatchingEgg(null);
+                  setActiveBoss(null);
+                  setBossFeedback(null);
+                  setEquippedPets([
+                    { id: 'starter_doge', name: 'Blox Doge 🐶', rarity: 'Common', icon: '🐶', multiplier: 0.15, cps: 1, color: 'text-amber-300', bgGlow: 'from-amber-600/30' }
+                  ]);
+                  setPetInventory([]);
+                  setUpgrades([
+                    { id: 'mouse', nameRo: 'Mouse RGB cu Macro', nameEn: 'RGB Macro Mouse', cost: 20, level: 0, bonusPerClick: 1, bonusCPS: 0, icon: '🖱️', descRo: '+1 Blox / click', descEn: '+1 Blox / click' },
+                    { id: 'keyboard', nameRo: 'Switch Mecanic Red', nameEn: 'Mechanical Switches', cost: 70, level: 0, bonusPerClick: 2, bonusCPS: 1, icon: '⌨️', descRo: '+2 Blox / click & +1 CPS', descEn: '+2 Blox / click & +1 CPS' },
+                    { id: 'server', nameRo: 'Server Gigabit TIC', nameEn: 'Gigabit TIC Server', cost: 250, level: 0, bonusPerClick: 3, bonusCPS: 4, icon: '🛰️', descRo: '+3 Blox / click & +4 CPS', descEn: '+3 Blox / click & +4 CPS' },
+                    { id: 'quantum_ai', nameRo: 'Coprocesor AI Blox', nameEn: 'AI Blox Coprocessor', cost: 800, level: 0, bonusPerClick: 5, bonusCPS: 10, icon: '🧠', descRo: '+5 / click & +10 CPS', descEn: '+5 / click & +10 CPS' }
+                  ]);
                   setOpponentBlox(0);
+                  setOpponentRebirths(0);
                   setElapsedSeconds(0);
                   setMatchTimeLeft(matchMode === 'time_120' ? 120 : 60);
                   setIsGameOver(false);

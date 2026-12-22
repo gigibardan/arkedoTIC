@@ -94,15 +94,40 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
   const [combo, setCombo] = useState<number>(0);
   const [feedbackText, setFeedbackText] = useState<{ text: string; color: string } | null>(null);
   const [hasFinishedLocal, setHasFinishedLocal] = useState<boolean>(false);
+  const [didWin, setDidWin] = useState<boolean | null>(null);
+  const [finalScoreShown, setFinalScoreShown] = useState<number>(0);
 
   // Screen lock & position refs
   const arenaRef = useRef<HTMLDivElement>(null);
   const reachedMilestonesRef = useRef<Set<number>>(new Set());
+  const finishedRef = useRef<boolean>(false);
+  const stageAdvancingRef = useRef<boolean>(false);
+  const scoreRef = useRef<number>(0);
+  const comboRef = useRef<number>(0);
+  const cursorPosRef = useRef<{ x: number; y: number }>({ x: 50, y: 50 });
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+
+  useEffect(() => {
+    comboRef.current = combo;
+  }, [combo]);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+      if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+    };
+  }, []);
 
   // Opponent tracking
   const me: DuelPlayer | null = roomData ? (isHost ? roomData.host : roomData.guest || null) : null;
   const opponent: DuelPlayer | null = roomData ? (isHost ? roomData.guest || null : roomData.host) : null;
+  const isLivePvP = Boolean(roomData?.roomCode && roomData?.guest && roomData.guest.id !== 'practice_bot');
 
   // ==========================================
   // STAGE 1: SCROLL-TO-ROTATE ALIGNMENT
@@ -158,10 +183,11 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
   const [clockCyclesMatched, setClockCyclesMatched] = useState<number>(0);
 
   // Sound feedback trigger
-  const triggerFeedback = (text: string, color: string = 'text-emerald-400') => {
+  const triggerFeedback = useCallback((text: string, color: string = 'text-emerald-400') => {
     setFeedbackText({ text, color });
-    setTimeout(() => setFeedbackText(null), 900);
-  };
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => setFeedbackText(null), 900);
+  }, []);
 
   // Safe Progress sync to Firestore (Milestones only)
   const syncProgressToDb = useCallback(
@@ -169,11 +195,11 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
       if (!roomData?.roomCode) return;
 
       for (const m of MILESTONES) {
-        if (progressPct >= m && !reachedMilestonesRef.current.has(m)) {
+        if (m < 100 && progressPct >= m && !reachedMilestonesRef.current.has(m)) {
           reachedMilestonesRef.current.add(m);
           updateDuelProgress(roomData.roomCode, isHost, {
             progress: m,
-            score: currentScore,
+            score: Math.min(1000, Math.max(0, Math.round(currentScore))),
             currentStageIndex: stage
           });
           break;
@@ -183,30 +209,39 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
     [roomData?.roomCode, isHost, stage]
   );
 
-  const registerHit = (points: number, label: string = 'ALIGNED!') => {
-    setCombo(prev => prev + 1);
-    const multiplier = combo >= 6 ? 1.4 : combo >= 3 ? 1.2 : 1.0;
+  const registerHit = useCallback((points: number, label: string = 'ALIGNED!') => {
+    const nextCombo = comboRef.current + 1;
+    comboRef.current = nextCombo;
+    setCombo(nextCombo);
+    const multiplier = nextCombo >= 6 ? 1.4 : nextCombo >= 3 ? 1.2 : 1.0;
     const gained = Math.round(points * multiplier);
-    setScore(prev => prev + gained);
+    const nextScore = Math.min(1000, scoreRef.current + gained);
+    scoreRef.current = nextScore;
+    setScore(nextScore);
     triggerFeedback(`${label} +${gained}`, 'text-amber-300');
     sounds.playCorrect();
-  };
+  }, [triggerFeedback]);
 
-  const registerMiss = (penalty: number = 3) => {
+  const registerMiss = useCallback((penalty: number = 3) => {
+    comboRef.current = 0;
     setCombo(0);
-    setScore(prev => Math.max(0, prev - penalty));
+    const nextScore = Math.max(0, scoreRef.current - penalty);
+    scoreRef.current = nextScore;
+    setScore(nextScore);
     triggerFeedback(lang === 'en' ? 'SHORT CIRCUIT! -3' : 'SCURTCIRCUIT! -3', 'text-rose-400');
     sounds.playError();
-  };
+  }, [lang, triggerFeedback]);
 
-  // Prevent scroll globally during match
+  // Prevent scroll only during Stage 1 inside the arena
   useEffect(() => {
     const handleWheelBlock = (e: WheelEvent) => {
-      e.preventDefault();
+      if (stage === 1 && arenaRef.current && arenaRef.current.contains(e.target as Node)) {
+        if (e.cancelable) e.preventDefault();
+      }
     };
 
     const handleTouchMoveBlock = (e: TouchEvent) => {
-      if (arenaRef.current && arenaRef.current.contains(e.target as Node)) {
+      if ((stage === 1 || stage === 3) && arenaRef.current && arenaRef.current.contains(e.target as Node)) {
         if (e.cancelable) e.preventDefault();
       }
     };
@@ -218,38 +253,63 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
       window.removeEventListener('wheel', handleWheelBlock);
       window.removeEventListener('touchmove', handleTouchMoveBlock);
     };
-  }, []);
+  }, [stage]);
 
   // Finish match logic
-  const finishMatch = useCallback(() => {
-    if (hasFinishedLocal) return;
-    setHasFinishedLocal(true);
-    sounds.playVictory();
+  const finishMatch = useCallback((wonOverride?: boolean) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    stageAdvancingRef.current = true;
+    if (stageTimerRef.current) {
+      clearTimeout(stageTimerRef.current);
+      stageTimerRef.current = null;
+    }
 
-    const finalScore = score + 45;
-    const finalProgress = 100;
+    const bonus = wonOverride === false ? 0 : 45;
+    const finalScore = Math.min(1000, Math.max(0, Math.round(scoreRef.current + bonus)));
+    const won = typeof wonOverride === 'boolean'
+      ? wonOverride
+      : (isLivePvP && opponent ? (opponent.progress || 0) < 100 : true);
+
+    scoreRef.current = finalScore;
+    setScore(finalScore);
+    setFinalScoreShown(finalScore);
+    setDidWin(won);
+    setHasFinishedLocal(true);
+
+    if (won) {
+      sounds.playVictory();
+    } else {
+      sounds.playWrong();
+    }
 
     if (roomData?.roomCode) {
+      const winnerId = won ? me?.id : opponent?.id;
+      const winnerName = won ? me?.name : opponent?.name;
       updateDuelProgress(
         roomData.roomCode,
         isHost,
         {
-          progress: finalProgress,
+          progress: won ? 100 : Math.min(95, (stage - 1) * 20),
           score: finalScore,
           finishedAt: Date.now()
         },
-        me?.id,
-        me?.name
+        winnerId,
+        winnerName
       );
     }
 
-    const won = opponent ? finalScore >= (opponent.score || 0) : true;
     recordStudentDuelResult(won, 'circuit_overdrive', finalScore);
+    onFinish?.(finalScore, won);
+  }, [isLivePvP, opponent, roomData?.roomCode, isHost, me?.id, me?.name, stage, onFinish]);
 
-    if (onFinish) {
-      onFinish(finalScore, won);
+  // Live PvP opponent win detection
+  useEffect(() => {
+    if (!isLivePvP || finishedRef.current) return;
+    if ((opponent?.progress || 0) >= 100) {
+      finishMatch(false);
     }
-  }, [hasFinishedLocal, score, roomData?.roomCode, isHost, me?.id, me?.name, opponent, onFinish]);
+  }, [isLivePvP, opponent?.progress, finishMatch]);
 
   // Pointer move inside arena
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -257,6 +317,7 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
     const rect = arenaRef.current.getBoundingClientRect();
     const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
     const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    cursorPosRef.current = { x: xPct, y: yPct };
     setCursorPos({ x: xPct, y: yPct });
   };
 
@@ -294,6 +355,7 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
 
   // Stage 1: Lock component into socket
   const handleLockComponent = () => {
+    if (finishedRef.current || stageAdvancingRef.current || stage !== 1) return;
     const comp = components[activeCompIdx];
     if (!comp) return;
 
@@ -308,8 +370,14 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
       setActiveCompIdx(nextIdx);
 
       if (nextIdx >= components.length) {
-        syncProgressToDb(20, score + 20);
-        setTimeout(() => setStage(2), 500);
+        stageAdvancingRef.current = true;
+        syncProgressToDb(20, scoreRef.current);
+        if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+        stageTimerRef.current = setTimeout(() => {
+          if (finishedRef.current) return;
+          stageAdvancingRef.current = false;
+          setStage(2);
+        }, 500);
       }
     } else {
       registerMiss(4);
@@ -318,123 +386,153 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
 
   // Stage 2: Connect Wire
   const handleWireConnect = (wireId: string) => {
+    if (finishedRef.current || stageAdvancingRef.current || stage !== 2) return;
+    const targetWire = wires.find(w => w.id === wireId);
+    if (!targetWire || targetWire.connected) return;
+
     sounds.playSuccess();
     registerHit(10, lang === 'en' ? 'BUS TERMINAL ROUTED!' : 'CALE TERMINAL CONECTATĂ!');
-    setWires(prev =>
-      prev.map(w => (w.id === wireId ? { ...w, connected: true } : w))
-    );
+    const updatedWires = wires.map(w => (w.id === wireId ? { ...w, connected: true } : w));
+    setWires(updatedWires);
 
-    const remaining = wires.filter(w => w.id !== wireId && !w.connected);
+    const remaining = updatedWires.filter(w => !w.connected);
     if (remaining.length === 0) {
-      syncProgressToDb(40, score + 25);
-      setTimeout(() => setStage(3), 500);
+      stageAdvancingRef.current = true;
+      syncProgressToDb(40, scoreRef.current);
+      if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+      stageTimerRef.current = setTimeout(() => {
+        if (finishedRef.current) return;
+        stageAdvancingRef.current = false;
+        setStage(3);
+      }, 500);
     }
   };
 
-  // Stage 3: Voltage Sparks Physics Loop
+  // Stage 3: Voltage Sparks Physics Loop (uses cursorPosRef to avoid interval thrashing)
+  const sparksRef = useRef<SparkSurge[]>(sparks);
   useEffect(() => {
-    if (stage !== 3) return;
+    sparksRef.current = sparks;
+  }, [sparks]);
+
+  useEffect(() => {
+    if (stage !== 3 || hasFinishedLocal) return;
 
     const interval = setInterval(() => {
-      setSparks(prevSparks =>
-        prevSparks.map(s => {
-          if (s.deflected) return s;
+      if (finishedRef.current || stageAdvancingRef.current) return;
+      const cur = cursorPosRef.current;
+      let newlyDeflected = 0;
 
-          let newX = s.x + s.vx;
-          let newY = s.y + s.vy;
-          let newVx = s.vx;
-          let newVy = s.vy;
+      const updated = sparksRef.current.map(s => {
+        if (s.deflected) return s;
 
-          if (newX <= 12 || newX >= 88) newVx = -newVx;
-          if (newY <= 15 || newY >= 85) newVy = -newVy;
+        const newX = s.x + s.vx;
+        const newY = s.y + s.vy;
+        let newVx = s.vx;
+        let newVy = s.vy;
 
-          // Repulsor distance to cursor
-          const dx = cursorPos.x - newX;
-          const dy = cursorPos.y - newY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+        if (newX <= 12 || newX >= 88) newVx = -newVx;
+        if (newY <= 15 || newY >= 85) newVy = -newVy;
 
-          if (dist < 10) {
-            // Deflect towards nearest ground capacitor
-            const angle = Math.atan2(newY - cursorPos.y, newX - cursorPos.x);
-            newVx = Math.cos(angle) * 1.6;
-            newVy = Math.sin(angle) * 1.6;
-          }
+        // Repulsor distance to cursor
+        const dx = cur.x - newX;
+        const dy = cur.y - newY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
 
-          // Ground Capacitor check (x: 50, y: 15) or (x: 50, y: 85)
-          const distGnd1 = Math.sqrt((50 - newX) ** 2 + (15 - newY) ** 2);
-          const distGnd2 = Math.sqrt((50 - newX) ** 2 + (85 - newY) ** 2);
+        if (dist < 10) {
+          const angle = Math.atan2(newY - cur.y, newX - cur.x);
+          newVx = Math.cos(angle) * 1.6;
+          newVy = Math.sin(angle) * 1.6;
+        }
 
-          if (distGnd1 < 8 || distGnd2 < 8) {
-            sounds.playSuccess();
-            registerHit(10, lang === 'en' ? 'GROUND DISCHARGED! ⚡' : 'IMPULS DESCĂRCAT GND! ⚡');
-            setDeflectedSparksCount(c => {
-              const updated = c + 1;
-              if (updated >= 4) {
-                syncProgressToDb(60, score + 15);
-                setTimeout(() => setStage(4), 500);
-              }
-              return updated;
-            });
-            return { ...s, deflected: true };
-          }
+        // Ground Capacitor check (x: 50, y: 15) or (x: 50, y: 85)
+        const distGnd1 = Math.sqrt((50 - newX) ** 2 + (15 - newY) ** 2);
+        const distGnd2 = Math.sqrt((50 - newX) ** 2 + (85 - newY) ** 2);
 
-          return { ...s, x: newX, y: newY, vx: newVx, vy: newVy };
-        })
-      );
+        if (distGnd1 < 8 || distGnd2 < 8) {
+          newlyDeflected += 1;
+          return { ...s, x: newX, y: newY, deflected: true };
+        }
+
+        return { ...s, x: newX, y: newY, vx: newVx, vy: newVy };
+      });
+
+      sparksRef.current = updated;
+      setSparks(updated);
+
+      if (newlyDeflected > 0) {
+        const totalDeflected = updated.filter(s => s.deflected).length;
+        setDeflectedSparksCount(totalDeflected);
+        for (let i = 0; i < newlyDeflected; i++) {
+          sounds.playSuccess();
+          registerHit(10, lang === 'en' ? 'GROUND DISCHARGED! ⚡' : 'IMPULS DESCĂRCAT GND! ⚡');
+        }
+        if (totalDeflected >= updated.length && !stageAdvancingRef.current) {
+          stageAdvancingRef.current = true;
+          syncProgressToDb(60, scoreRef.current);
+          if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+          stageTimerRef.current = setTimeout(() => {
+            if (finishedRef.current) return;
+            stageAdvancingRef.current = false;
+            setStage(4);
+          }, 500);
+        }
+      }
     }, 30);
 
     return () => clearInterval(interval);
-  }, [stage, cursorPos, lang, score, syncProgressToDb]);
+  }, [stage, hasFinishedLocal, lang, registerHit, syncProgressToDb]);
 
   // Stage 4: Toggle Breaker Switch
   const handleToggleBreaker = (switchId: number) => {
+    if (finishedRef.current || stageAdvancingRef.current || stage !== 4) return;
     sounds.playClick();
-    setBreakers(prev => {
-      const updated = prev.map(b =>
-        b.id === switchId ? { ...b, currentState: !b.currentState } : b
-      );
+    const updated = breakers.map(b =>
+      b.id === switchId ? { ...b, currentState: !b.currentState } : b
+    );
+    setBreakers(updated);
 
-      const allCorrect = updated.every(b => b.currentState === b.requiredState);
-      if (allCorrect) {
-        sounds.playSuccess();
-        registerHit(25, lang === 'en' ? 'ALL BREAKERS STABILIZED!' : 'TOATE SIGURANȚELE STABILIZATE!');
-        syncProgressToDb(80, score + 30);
-        setTimeout(() => setStage(5), 600);
-      }
-      return updated;
-    });
+    const allCorrect = updated.every(b => b.currentState === b.requiredState);
+    if (allCorrect) {
+      stageAdvancingRef.current = true;
+      sounds.playSuccess();
+      registerHit(25, lang === 'en' ? 'ALL BREAKERS STABILIZED!' : 'TOATE SIGURANȚELE STABILIZATE!');
+      syncProgressToDb(80, scoreRef.current);
+      if (stageTimerRef.current) clearTimeout(stageTimerRef.current);
+      stageTimerRef.current = setTimeout(() => {
+        if (finishedRef.current) return;
+        stageAdvancingRef.current = false;
+        setStage(5);
+      }, 600);
+    }
   };
 
   // Stage 5: Oscilloscope Sine Wave Animation Loop
   useEffect(() => {
-    if (stage !== 5) return;
+    if (stage !== 5 || hasFinishedLocal) return;
 
     const interval = setInterval(() => {
       setOscPulseT(prev => (prev + 0.08) % (Math.PI * 2));
     }, 40);
 
     return () => clearInterval(interval);
-  }, [stage]);
+  }, [stage, hasFinishedLocal]);
 
   // Stage 5: Lock Frequency Peak
   const handleLockFrequency = () => {
-    // Current sine wave peak value is Math.sin(oscPulseT)
+    if (finishedRef.current || stageAdvancingRef.current || stage !== 5) return;
     const sinVal = Math.sin(oscPulseT);
 
-    // Peak is when sinVal > 0.85
     if (sinVal > 0.85) {
       sounds.playSuccess();
       registerHit(15, lang === 'en' ? 'CLOCK HARMONIC LOCKED! ⏱️' : 'HARMONICĂ DE CEAS FIXATĂ! ⏱️');
       const nextFreq = parseFloat((clockFrequency + 0.6).toFixed(1));
       setClockFrequency(nextFreq);
 
-      setClockCyclesMatched(c => {
-        const updated = c + 1;
-        if (updated >= 4) {
-          finishMatch();
-        }
-        return updated;
-      });
+      const updated = clockCyclesMatched + 1;
+      setClockCyclesMatched(updated);
+      if (updated >= 4) {
+        finishMatch(true);
+      }
     } else {
       registerMiss(3);
     }
@@ -819,6 +917,39 @@ export const CircuitOverdriveDuelGame: React.FC<CircuitOverdriveDuelGameProps> =
                 {lang === 'en' ? 'LOCK PEAK PULSE ⚡' : 'SINCRONIZEAZĂ IMPULS PEAK ⚡'}
               </button>
             </div>
+          </div>
+        )}
+
+        {/* Match Finished Overlay */}
+        {hasFinishedLocal && (
+          <div className="absolute inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4">
+            <Trophy className={`w-14 h-14 ${didWin ? 'text-amber-400' : 'text-rose-400'}`} />
+            <h3 className="text-2xl font-black text-white font-heading text-balance">
+              {didWin
+                ? (lang === 'en' ? 'OVERDRIVE VICTORY! ⚡' : 'VICTORIE OVERDRIVE! ⚡')
+                : (lang === 'en' ? 'MATCH LOST!' : 'MECI PIERDUT!')}
+            </h3>
+            <p className="text-xs text-slate-300 max-w-sm tabular-nums">
+              {(() => {
+                const awardedXp = didWin ? finalScoreShown : Math.round(finalScoreShown / 4);
+                return lang === 'en'
+                  ? (didWin
+                      ? `All 5 hardware stages stabilized! Awarded: +${awardedXp} Duel XP.`
+                      : `${opponent?.name || 'Opponent'} finished first. Score: ${finalScoreShown} · Awarded: +${awardedXp} Duel XP (25%).`)
+                  : (didWin
+                      ? `Toate cele 5 etape hardware au fost stabilizate! Primit: +${awardedXp} XP Duel.`
+                      : `${opponent?.name || 'Adversarul'} a terminat primul. Scor: ${finalScoreShown} · Primit: +${awardedXp} XP Duel (25%).`);
+              })()}
+            </p>
+            {onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition cursor-pointer shadow-lg"
+              >
+                {lang === 'en' ? 'Back to Arena' : 'Înapoi în Arenă'}
+              </button>
+            )}
           </div>
         )}
       </div>
