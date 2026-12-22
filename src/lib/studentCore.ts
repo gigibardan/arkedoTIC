@@ -148,7 +148,7 @@ export function syncProfileToLocalStorage(profile: StudentProfile): void {
     localStorage.setItem('arkyedu_student_name', profile.username);
     localStorage.setItem('arkyedu_student_avatar', profile.avatar || '🎓');
 
-    // Sync all 28 Arcade scores generically from ARCADE_REGISTRY
+    // Sync all 41 Arcade scores generically from ARCADE_REGISTRY
     if (profile.arcadeScores) {
       const scoresRecord = profile.arcadeScores as unknown as Record<string, number | undefined>;
       for (const game of ARCADE_REGISTRY) {

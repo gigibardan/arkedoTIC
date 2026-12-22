@@ -323,6 +323,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'agility',
     xpCap: 1000,
     normalizeXP: (raw) => Math.min(1000, Math.max(0, Math.round(raw / 5))),
+    suspiciousThreshold: 6000,
   },
   {
     scoreKey: 'voxel_architect',
@@ -602,7 +603,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: '1v1',
     badgeEn: '1v1',
     category: 'cyber',
-    xpCap: 2000,
+    xpCap: 1000,
+    suspiciousThreshold: 1500,
   },
   {
     scoreKey: 'cyber_snake',
