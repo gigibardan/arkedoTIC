@@ -802,8 +802,10 @@ export const AiSwarmSurvivorsGame: React.FC<AiSwarmSurvivorsGameProps> = ({
 
   const persistRunStats = useCallback(
     (finalScore: number, bestWave: number, kills: number, shardsEarned: number, awardBonus = false) => {
+      const cappedScore = Math.min(3000, Math.max(0, Math.round(finalScore)));
       const currentMeta = metaRef.current;
-      const nextHigh = Math.max(currentMeta.highScore, finalScore);
+      const isNewHigh = cappedScore > currentMeta.highScore;
+      const nextHigh = Math.max(currentMeta.highScore, cappedScore);
       const nextMeta: MetaSaveData = {
         ...currentMeta,
         shards: currentMeta.shards + shardsEarned,
@@ -815,9 +817,9 @@ export const AiSwarmSurvivorsGame: React.FC<AiSwarmSurvivorsGameProps> = ({
       metaRef.current = nextMeta;
       saveMeta(nextMeta);
 
-      if (finalScore > 0) {
-        updateStudentArcadeScore('ai_swarm_survivors', finalScore);
-        onSaveScore?.(finalScore);
+      if (isNewHigh) {
+        updateStudentArcadeScore('ai_swarm_survivors', cappedScore);
+        onSaveScore?.(cappedScore);
       }
       if (awardBonus) {
         onAwardXP?.(120, 'AI Swarm Survivors Boss Mastery!');

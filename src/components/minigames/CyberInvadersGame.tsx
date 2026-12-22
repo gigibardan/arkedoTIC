@@ -245,6 +245,7 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
       return 0;
     }
   });
+  const gameEndSavedRef = useRef(false);
   const [wave, setWave] = useState(1);
   const [lives, setLives] = useState(3);
   const [bombs, setBombs] = useState(2);
@@ -1301,19 +1302,25 @@ export const CyberInvadersGame: React.FC<CyberInvadersGameProps> = ({
     };
   }, [gameState, wave, overclockLeft, weaponType, weaponTimer, freezeTimer, shieldHits, autoFire, bossActive, combo, initWaveEnemies, playSoundEffect, selectedChassis]);
 
-  // Handle Game Over / Save Score
+  // Handle Game Over / Save Score (single-fire guard + fairly capped at 2500)
   useEffect(() => {
-    if (gameState === 'gameover' || gameState === 'victory') {
-      if (score > highScore) {
-        setHighScore(score);
+    if (gameState === 'playing' || gameState === 'menu') {
+      gameEndSavedRef.current = false;
+      return;
+    }
+    if ((gameState === 'gameover' || gameState === 'victory') && !gameEndSavedRef.current) {
+      gameEndSavedRef.current = true;
+      const capped = Math.min(2500, Math.max(0, Math.round(score)));
+      if (capped > highScore) {
+        setHighScore(capped);
         try {
-          localStorage.setItem('arkyedu_highscore_cyber_invaders', String(score));
+          localStorage.setItem('arkyedu_highscore_cyber_invaders', String(capped));
         } catch {
           // Ignore
         }
+        updateStudentArcadeScore('cyber_invaders', capped);
+        onSaveScore?.(capped);
       }
-      updateStudentArcadeScore('cyber_invaders', score);
-      onSaveScore?.(score);
       if (gameState === 'victory') {
         onAwardXP?.(150, 'Cyber Invaders Galaxy Victory!');
       }

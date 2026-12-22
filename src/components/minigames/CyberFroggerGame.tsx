@@ -387,18 +387,17 @@ export const CyberFroggerGame: React.FC<CyberFroggerGameProps> = ({
 
   const persistScore = useCallback(
     (finalScore: number, awardStageBonus = false) => {
-      if (finalScore > statsRef.current.highScore) {
-        statsRef.current.highScore = finalScore;
-        setHighScore(finalScore);
+      const capped = Math.min(2500, Math.max(0, Math.round(finalScore)));
+      if (capped > statsRef.current.highScore) {
+        statsRef.current.highScore = capped;
+        setHighScore(capped);
         try {
-          localStorage.setItem('arkyedu_highscore_cyber_frogger', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_cyber_frogger', String(capped));
         } catch {
           // ignore
         }
-      }
-      if (finalScore > 0) {
-        updateStudentArcadeScore('cyber_frogger', finalScore);
-        onSaveScore?.(finalScore);
+        updateStudentArcadeScore('cyber_frogger', capped);
+        onSaveScore?.(capped);
       }
       if (awardStageBonus) {
         onAwardXP?.(100, 'Cyber Frogger Network Stage Clear!');

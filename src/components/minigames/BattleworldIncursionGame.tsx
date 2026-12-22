@@ -378,11 +378,14 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
     synthRef.current.muted = muted;
   }, [muted]);
 
+  const lastSyncedRankRef = useRef<number>(saveRef.current.rankScore || 0);
+
   const persistSave = useCallback(
     (next: BattleworldIncursionCloudSave, forceCloud = false) => {
+      const nextRank = Math.min(6000, Math.max(saveRef.current.rankScore || 0, computeBattleworldRankScore(next)));
       const updated = {
         ...next,
-        rankScore: computeBattleworldRankScore(next),
+        rankScore: nextRank,
         lastSavedAt: Date.now(),
       };
       setSave(updated);
@@ -390,11 +393,12 @@ export const BattleworldIncursionGame: React.FC<BattleworldIncursionGameProps> =
       void saveBattleworldIncursionProgress(updated, { forceCloud }).then((ok) => {
         if (ok) setCloudSavedAt(Date.now());
       });
-      if (onGameComplete && updated.rankScore > 0) {
-        onGameComplete(updated.rankScore);
-      }
-      if (activeStudent && updated.rankScore > (activeStudent.arcadeScores?.battleworld_incursion || 0)) {
-        void updateStudentArcadeScore('battleworld_incursion', updated.rankScore);
+      if (updated.rankScore > lastSyncedRankRef.current) {
+        lastSyncedRankRef.current = updated.rankScore;
+        onGameComplete?.(updated.rankScore);
+        if (activeStudent && updated.rankScore > (activeStudent.arcadeScores?.battleworld_incursion || 0)) {
+          void updateStudentArcadeScore('battleworld_incursion', updated.rankScore);
+        }
       }
     },
     [activeStudent, onGameComplete]

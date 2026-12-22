@@ -178,7 +178,18 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
     }
   });
 
+  const MAX_FIREWALL_SCORE = 1500;
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const packetTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const isTransitioningRef = useRef<boolean>(false);
+  const endSavedRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (packetTimerRef.current) clearTimeout(packetTimerRef.current);
+    };
+  }, []);
 
   const getRandomPacket = useCallback((): NetworkPacket => {
     const template = PACKET_POOL[Math.floor(Math.random() * PACKET_POOL.length)];
@@ -190,6 +201,9 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
 
   const startGame = () => {
     sounds.playClick();
+    if (packetTimerRef.current) clearTimeout(packetTimerRef.current);
+    isTransitioningRef.current = false;
+    endSavedRef.current = false;
     setIsPlaying(true);
     setIsGameOver(false);
     setTimeLeft(45);
@@ -210,23 +224,26 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
         setTimeLeft((prev) => prev - 1);
       }, 1000);
     } else if (isPlaying && (timeLeft === 0 || serverHealth <= 0)) {
+      if (endSavedRef.current) return;
+      endSavedRef.current = true;
       setIsPlaying(false);
       setIsGameOver(true);
       if (serverHealth > 0) {
         sounds.playVictory();
-        if (score > highScore) {
-          setHighScore(score);
+        const cappedScore = Math.min(MAX_FIREWALL_SCORE, Math.max(0, Math.round(score)));
+        if (cappedScore > highScore) {
+          setHighScore(cappedScore);
           try {
-            localStorage.setItem('arkyedu_highscore_firewall', String(score));
-            updateActiveArcadeScore('firewall', score);
+            localStorage.setItem('arkyedu_highscore_firewall', String(cappedScore));
+            updateActiveArcadeScore('firewall', cappedScore);
           } catch {
             // ignore
           }
         }
         arky.triggerFinished(
           lang === 'en'
-            ? `School Server Protected! Packets Inspected: ${processedCount}! Score: ${score} pts! 🛡️💻`
-            : `Serverul Școlii a fost Protejat! Pachete inspectate: ${processedCount}! Scor: ${score} puncte! 🛡️💻`
+            ? `School Server Protected! Packets Inspected: ${processedCount}! Score: ${cappedScore} pts! 🛡️💻`
+            : `Serverul Școlii a fost Protejat! Pachete inspectate: ${processedCount}! Scor: ${cappedScore} puncte! 🛡️💻`
         );
       } else {
         sounds.playWrong();
@@ -241,7 +258,8 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
 
   // Player action: Allow or Block
   const handleDecision = (allow: boolean) => {
-    if (!isPlaying || !currentPacket) return;
+    if (!isPlaying || !currentPacket || isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
 
     // Allowed clean packet OR blocked dangerous packet -> Correct
     const isCorrect = (allow && !currentPacket.isDangerous) || (!allow && currentPacket.isDangerous);
@@ -296,10 +314,12 @@ export const FirewallDefenderGame: React.FC<FirewallDefenderGameProps> = ({ onBa
       }
     }
 
-    // Next packet
-    setTimeout(() => {
+    // Next packet (tracked + releases transition lock)
+    if (packetTimerRef.current) clearTimeout(packetTimerRef.current);
+    packetTimerRef.current = setTimeout(() => {
       setActionFeedback(null);
       setCurrentPacket(getRandomPacket());
+      isTransitioningRef.current = false;
     }, 450);
   };
 

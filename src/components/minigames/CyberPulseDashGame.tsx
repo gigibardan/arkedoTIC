@@ -377,7 +377,7 @@ export const CyberPulseDashGame: React.FC<CyberPulseDashGameProps> = ({
         ...patch,
         lastSavedAt: Date.now(),
       };
-      next.rankScore = computeCyberPulseDashRankScore(next);
+      next.rankScore = Math.min(6000, Math.max(cur.rankScore || 0, computeCyberPulseDashRankScore(next)));
       persistentSaveRef.current = next;
       setPersistentSave(next);
       void saveCyberPulseDashProgress(next, { forceCloud });

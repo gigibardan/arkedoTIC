@@ -256,6 +256,12 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
     lastSavedWave: 0,
   });
 
+  const persistentSaveRef = useRef(persistentSave);
+  persistentSaveRef.current = persistentSave;
+  const lastSavedPurgedRef = useRef(0);
+  const lastSavedBossesRef = useRef(0);
+  const lastSavedAuditsRef = useRef(0);
+
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
   }, []);
@@ -286,19 +292,29 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
   const persistProgressSnapshot = useCallback(
     (forceCloud = false) => {
       const s = simRef.current;
+      const base = persistentSaveRef.current;
       const mapId = s.map.id;
       const highestWaveByMap = {
-        ...persistentSave.highestWaveByMap,
-        [mapId]: Math.max(persistentSave.highestWaveByMap[mapId] || 0, s.wave),
+        ...base.highestWaveByMap,
+        [mapId]: Math.max(base.highestWaveByMap[mapId] || 0, s.wave),
       };
       const clearedMapIds =
-        s.wave >= 15 && s.victoryPromptShown && !persistentSave.clearedMapIds.includes(mapId)
-          ? [...persistentSave.clearedMapIds, mapId]
-          : persistentSave.clearedMapIds;
-      const totalEnemiesPurged = persistentSave.totalEnemiesPurged + s.purgedCount;
-      const bossesDefeated = persistentSave.bossesDefeated + s.bossesCount;
-      const tacticalQuizzesSolved = persistentSave.tacticalQuizzesSolved + s.auditsSolvedCount;
-      const bestEndlessWave = Math.max(persistentSave.bestEndlessWave, s.wave > 15 ? s.wave : 0);
+        s.wave >= 15 && s.victoryPromptShown && !base.clearedMapIds.includes(mapId)
+          ? [...base.clearedMapIds, mapId]
+          : base.clearedMapIds;
+
+      // Apply only true deltas since previous snapshot in this run to prevent double-counting
+      const deltaPurged = Math.max(0, s.purgedCount - lastSavedPurgedRef.current);
+      const deltaBosses = Math.max(0, s.bossesCount - lastSavedBossesRef.current);
+      const deltaAudits = Math.max(0, s.auditsSolvedCount - lastSavedAuditsRef.current);
+      lastSavedPurgedRef.current = s.purgedCount;
+      lastSavedBossesRef.current = s.bossesCount;
+      lastSavedAuditsRef.current = s.auditsSolvedCount;
+
+      const totalEnemiesPurged = base.totalEnemiesPurged + deltaPurged;
+      const bossesDefeated = base.bossesDefeated + deltaBosses;
+      const tacticalQuizzesSolved = base.tacticalQuizzesSolved + deltaAudits;
+      const bestEndlessWave = Math.max(base.bestEndlessWave, s.wave > 15 ? s.wave : 0);
 
       const candidateRank = computeNexusDefenseRankScore({
         highestWaveByMap,
@@ -317,14 +333,15 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
         bossesDefeated,
         tacticalQuizzesSolved,
         bestEndlessWave,
-        rankScore: Math.max(persistentSave.rankScore, candidateRank),
+        rankScore: Math.min(6000, Math.max(base.rankScore, candidateRank)),
         lastSavedAt: Date.now(),
       };
 
+      persistentSaveRef.current = nextSave;
       setPersistentSave(nextSave);
       void saveNexusDefenseProgress(nextSave, { forceCloud });
     },
-    [persistentSave]
+    []
   );
 
   const startNewRun = useCallback(
@@ -358,6 +375,9 @@ export const NexusDefenseTDGame: React.FC<NexusDefenseTDGameProps> = ({
         nextUid: 1,
         lastSavedWave: 0,
       };
+      lastSavedPurgedRef.current = 0;
+      lastSavedBossesRef.current = 0;
+      lastSavedAuditsRef.current = 0;
       setSelectedMapIdx(mapIndex);
       setSelectedBuildId('firewall_laser');
       setSelectedTowerUid(null);

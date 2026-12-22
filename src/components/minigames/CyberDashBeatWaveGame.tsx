@@ -528,7 +528,7 @@ export const CyberDashBeatWaveGame: React.FC<CyberDashBeatWaveGameProps> = ({
         ...patch,
         lastSavedAt: Date.now(),
       };
-      merged.rankScore = Math.max(current.rankScore, computeBeatWaveRankScore(merged));
+      merged.rankScore = Math.min(6000, Math.max(current.rankScore, computeBeatWaveRankScore(merged)));
       saveRef.current = merged;
       setSaveData(merged);
       void saveCyberDashBeatWaveProgress(merged, { forceCloud });

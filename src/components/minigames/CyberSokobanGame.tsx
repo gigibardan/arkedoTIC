@@ -361,6 +361,11 @@ export const CyberSokobanGame: React.FC<CyberSokobanGameProps> = ({
     }
   });
 
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+  const highScoreRef = useRef(highScore);
+  highScoreRef.current = highScore;
+
   const audioCtxRef = useRef<AudioContext | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const walkTimerRef = useRef<number | null>(null);
@@ -663,34 +668,35 @@ export const CyberSokobanGame: React.FC<CyberSokobanGameProps> = ({
         const effBonus = stars === 3 ? 250 : stars === 2 ? 120 : 0;
         const levelScore = baseScore + effBonus;
 
-        setProgress((prev) => {
-          const existing = prev[currentLevel.id];
-          const updated: Record<number, LevelRecord> = {
-            ...prev,
-            [currentLevel.id]: {
-              stars: Math.max(existing?.stars || 0, stars),
-              bestMoves: existing ? Math.min(existing.bestMoves, newMoves) : newMoves,
-              bestScore: Math.max(existing?.bestScore || 0, levelScore),
-            },
-          };
+        const existing = progressRef.current[currentLevel.id];
+        const updated: Record<number, LevelRecord> = {
+          ...progressRef.current,
+          [currentLevel.id]: {
+            stars: Math.max(existing?.stars || 0, stars),
+            bestMoves: existing ? Math.min(existing.bestMoves, newMoves) : newMoves,
+            bestScore: Math.max(existing?.bestScore || 0, levelScore),
+          },
+        };
+        progressRef.current = updated;
+        setProgress(updated);
+        try {
+          localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(updated));
+        } catch {
+          // ignore
+        }
+        const rawTotal = (Object.values(updated) as LevelRecord[]).reduce((sum, rec) => sum + rec.bestScore, 0);
+        const cappedTotal = Math.min(2500, Math.max(0, Math.round(rawTotal)));
+        if (cappedTotal > highScoreRef.current) {
+          highScoreRef.current = cappedTotal;
+          setHighScore(cappedTotal);
           try {
-            localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(updated));
+            localStorage.setItem('arkyedu_highscore_cyber_sokoban', String(cappedTotal));
           } catch {
             // ignore
           }
-          const newTotal = (Object.values(updated) as LevelRecord[]).reduce((sum, rec) => sum + rec.bestScore, 0);
-          if (newTotal > highScore) {
-            setHighScore(newTotal);
-            try {
-              localStorage.setItem('arkyedu_highscore_cyber_sokoban', String(newTotal));
-            } catch {
-              // ignore
-            }
-          }
-          updateStudentArcadeScore('cyber_sokoban', newTotal);
-          onSaveScore?.(newTotal);
-          return updated;
-        });
+          updateStudentArcadeScore('cyber_sokoban', cappedTotal);
+          onSaveScore?.(cappedTotal);
+        }
 
         onAwardXP?.(stars === 3 ? 60 : 35, `Cyber Sokoban L${currentLevel.id} (${stars}★)`);
       } else {

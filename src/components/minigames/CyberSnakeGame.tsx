@@ -306,6 +306,21 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const tickRef = useRef<number | null>(null);
   const lastTickTimeRef = useRef<number>(0);
+  const scoreRef = useRef<number>(score);
+  scoreRef.current = score;
+  const gameOverFiredRef = useRef<boolean>(false);
+  const completedMissionsRef = useRef<Set<number>>(new Set());
+  const freezeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const compileTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const soundTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
+      if (compileTimerRef.current) clearTimeout(compileTimerRef.current);
+      if (soundTimerRef.current) clearTimeout(soundTimerRef.current);
+    };
+  }, []);
 
   // Speed configuration (ms per grid step)
   const [baseSpeedMs, setBaseSpeedMs] = useState(130);
@@ -375,7 +390,8 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
         sounds.playSuccess();
       } else if (type === 'compile') {
         sounds.playClick();
-        setTimeout(() => sounds.playSuccess(), 100);
+        if (soundTimerRef.current) clearTimeout(soundTimerRef.current);
+        soundTimerRef.current = setTimeout(() => sounds.playSuccess(), 100);
       } else if (type === 'shield') {
         sounds.playClick();
       } else if (type === 'bug_destroy') {
@@ -437,6 +453,11 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
     ]);
     setDirection('UP');
     nextDirectionRef.current = 'UP';
+    gameOverFiredRef.current = false;
+    completedMissionsRef.current.clear();
+    if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
+    if (compileTimerRef.current) clearTimeout(compileTimerRef.current);
+    scoreRef.current = 0;
     setScore(0);
     setBlocksCollected(0);
     setAlgorithmsCompiled(0);
@@ -465,26 +486,26 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
 
   // Handle Game Over
   const handleGameOver = useCallback((reason: string) => {
+    if (gameOverFiredRef.current) return;
+    gameOverFiredRef.current = true;
     setGameState('gameover');
     playSoundEffect('gameover');
 
-    setScore(currentScore => {
-      // High score check
-      const prevBest = Number(localStorage.getItem('arkyedu_highscore_cyber_snake') || '0');
-      if (currentScore > prevBest) {
-        localStorage.setItem('arkyedu_highscore_cyber_snake', currentScore.toString());
-        setHighScore(currentScore);
-      }
-      // Save to student profile
-      updateStudentArcadeScore('cyber_snake', currentScore);
-      onSaveScore?.(currentScore);
+    const cappedScore = Math.min(2000, Math.max(0, Math.round(scoreRef.current)));
+    const prevBest = Number(localStorage.getItem('arkyedu_highscore_cyber_snake') || '0');
+    if (cappedScore > prevBest) {
+      try {
+        localStorage.setItem('arkyedu_highscore_cyber_snake', String(cappedScore));
+      } catch {}
+      setHighScore(cappedScore);
+      updateStudentArcadeScore('cyber_snake', cappedScore);
+      onSaveScore?.(cappedScore);
+    }
 
-      if (currentScore > 0) {
-        const xpEarned = Math.round(currentScore / 2);
-        onAwardXP?.(xpEarned, `Cyber Snake: ${currentScore} puncte (${reason})`);
-      }
-      return currentScore;
-    });
+    if (cappedScore > 0) {
+      const xpEarned = Math.round(cappedScore / 2);
+      onAwardXP?.(xpEarned, `Cyber Snake: ${cappedScore} puncte (${reason})`);
+    }
   }, [onAwardXP, onSaveScore, playSoundEffect]);
 
   // Keyboard controls
@@ -786,27 +807,25 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
           setShieldTimeLeft(prev => Math.max(prev, 10));
         } else if (eatenItem.block.effectType === 'freeze_bugs') {
           setBugsFrozen(true);
-          setTimeout(() => setBugsFrozen(false), 5000);
+          if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
+          freezeTimerRef.current = setTimeout(() => setBugsFrozen(false), 5000);
           addPopup('❄️ VIRUȘI ÎNGHEȚAȚI 5 SECUNDE!', nextHead.x, nextHead.y, '#06b6d4');
         }
 
         // Decrement multiplier charges if active
         if (multiplierCharges > 0) {
-          setMultiplierCharges(c => {
-            if (c <= 1) {
-              setMultiplier(1);
-              return 0;
-            }
-            return c - 1;
-          });
+          const nextCharges = multiplierCharges - 1;
+          setMultiplierCharges(nextCharges);
+          if (nextCharges <= 0) {
+            setMultiplier(1);
+          }
         }
 
         // Add to Algorithm Queue & Check Compilation
-        setAlgoStack(prevStack => {
-          const updated = [...prevStack, eatenItem.block].slice(-4);
-          setTimeout(() => checkAlgorithmCompilation(updated), 50);
-          return updated;
-        });
+        const updatedAlgo = [...algoStack, eatenItem.block].slice(-4);
+        setAlgoStack(updatedAlgo);
+        if (compileTimerRef.current) clearTimeout(compileTimerRef.current);
+        compileTimerRef.current = setTimeout(() => checkAlgorithmCompilation(updatedAlgo), 50);
 
         // Grow snake
         newSnake = [nextHead, ...prevSnake];
@@ -848,11 +867,13 @@ export const CyberSnakeGame: React.FC<CyberSnakeGameProps> = ({
   // Mission completion watcher
   useEffect(() => {
     if (gameMode !== 'missions' || gameState !== 'playing') return;
+    if (completedMissionsRef.current.has(activeMissionIdx)) return;
     const curMission = MISSIONS[activeMissionIdx];
     if (missionProgress >= curMission.targetCount) {
+      completedMissionsRef.current.add(activeMissionIdx);
       playSoundEffect('compile');
       addPopup(`🏆 MISIUNE FINALIZATĂ: +${curMission.rewardXP} XP!`, 10, 10, '#eab308');
-      setScore(s => s + curMission.rewardXP);
+      setScore(s => Math.min(2000, s + curMission.rewardXP));
       onAwardXP?.(curMission.rewardXP, `Misiune Cyber Snake: ${curMission.title}`);
 
       if (activeMissionIdx < MISSIONS.length - 1) {

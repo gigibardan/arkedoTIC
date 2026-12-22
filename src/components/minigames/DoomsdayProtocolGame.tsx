@@ -199,6 +199,13 @@ export const DoomsdayProtocolGame: React.FC<DoomsdayProtocolGameProps> = ({
   const swarmTapAccumRef = useRef<number>(0);
   const breachSpawnAccumRef = useRef<number>(0);
   const rankSyncLastRef = useRef<number>(initialData.save.rankScore || 0);
+  const cloudSavedTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (cloudSavedTimerRef.current) clearTimeout(cloudSavedTimerRef.current);
+    };
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -338,7 +345,7 @@ export const DoomsdayProtocolGame: React.FC<DoomsdayProtocolGameProps> = ({
     return {
       ...candidate,
       unlockedAchievements: unlockedArr,
-      rankScore: Math.max(candidate.rankScore || 0, nextRank),
+      rankScore: Math.min(6000, Math.max(candidate.rankScore || 0, nextRank)),
     };
   }, []);
 
@@ -364,7 +371,8 @@ export const DoomsdayProtocolGame: React.FC<DoomsdayProtocolGameProps> = ({
     await saveDoomsdayProgress(saveRef.current, { forceCloud: true });
     onGameComplete?.(saveRef.current.rankScore);
     setCloudSavedFlash(true);
-    setTimeout(() => setCloudSavedFlash(false), 2000);
+    if (cloudSavedTimerRef.current) clearTimeout(cloudSavedTimerRef.current);
+    cloudSavedTimerRef.current = setTimeout(() => setCloudSavedFlash(false), 2000);
     showToast(isEn ? 'Multiverse progress saved cleanly!' : 'Progres salvat în siguranță!');
   };
 

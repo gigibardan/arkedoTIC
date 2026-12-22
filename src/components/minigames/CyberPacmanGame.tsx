@@ -200,6 +200,29 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
   const [ghostCombo, setGhostCombo] = useState<number>(0);
   const [showHowToPlay, setShowHowToPlay] = useState<boolean>(false);
 
+  const scoreRef = useRef<number>(score);
+  scoreRef.current = score;
+  const highScoreRef = useRef<number>(highScore);
+  highScoreRef.current = highScore;
+  const livesRef = useRef<number>(lives);
+  livesRef.current = lives;
+  const ghostComboRef = useRef<number>(ghostCombo);
+  ghostComboRef.current = ghostCombo;
+  const gameEndedRef = useRef<boolean>(false);
+
+  const commitPacmanHighScore = useCallback((rawScore: number) => {
+    const capped = Math.min(2500, Math.max(0, Math.round(rawScore)));
+    if (capped > highScoreRef.current) {
+      highScoreRef.current = capped;
+      setHighScore(capped);
+      try {
+        localStorage.setItem('arkyedu_highscore_cyber_pacman', String(capped));
+      } catch {}
+      updateStudentArcadeScore('cyber_pacman', capped);
+    }
+    return capped;
+  }, []);
+
   // Floppy / Tech Artifact Bonus
   const [bonusItem, setBonusItem] = useState<BonusItem | null>(null);
 
@@ -354,11 +377,15 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
     // Reset Ghosts
     ghostsRef.current = JSON.parse(JSON.stringify(GHOST_CONFIG));
 
+    gameEndedRef.current = false;
     if (resetEntire) {
+      scoreRef.current = 0;
+      livesRef.current = 3;
       setScore(0);
       setLives(3);
       setLevel(1);
     }
+    ghostComboRef.current = 0;
     setGameOver(false);
     setVictory(false);
     setFrightenedTime(0);
@@ -609,15 +636,11 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
 
           // Check Victory (all bits eaten)
           if (eatenBitsRef.current >= totalBitsRef.current) {
+            if (gameEndedRef.current) return;
+            gameEndedRef.current = true;
             setVictory(true);
             playVictoryJingle();
-            const victoryScore = score;
-            const nextBest = Math.max(highScore, victoryScore);
-            if (nextBest > highScore) setHighScore(nextBest);
-            try {
-              localStorage.setItem('arkyedu_highscore_cyber_pacman', String(nextBest));
-            } catch {}
-            updateStudentArcadeScore('cyber_pacman', nextBest);
+            commitPacmanHighScore(scoreRef.current);
             if (onAwardXP) {
               onAwardXP(500, lang === 'en' ? 'Cyber Pac-Man Board Cleared!' : 'Placă de Bază Curățată în Cyber Pac-Man!');
             }
@@ -765,42 +788,41 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
             g.isFrightened = false;
             g.isEaten = true;
             playEatGhostSound();
-            const comboPoints = Math.pow(2, ghostCombo + 1) * 100; // 200, 400, 800, 1600
-            setGhostCombo((c) => Math.min(3, c + 1));
-            setScore((s) => {
-              const newScore = s + comboPoints;
-              if (newScore > highScore) setHighScore(newScore);
-              return newScore;
-            });
+            const comboPoints = Math.pow(2, ghostComboRef.current + 1) * 100; // 200, 400, 800, 1600
+            const nextCombo = Math.min(3, ghostComboRef.current + 1);
+            ghostComboRef.current = nextCombo;
+            setGhostCombo(nextCombo);
+            const nextScore = scoreRef.current + comboPoints;
+            scoreRef.current = nextScore;
+            setScore(nextScore);
+            if (Math.min(2500, nextScore) > highScoreRef.current) {
+              highScoreRef.current = Math.min(2500, nextScore);
+              setHighScore(highScoreRef.current);
+            }
             addFloatingText(`+${comboPoints} VIRUS DELETED!`, g.x * tileSize, g.y * tileSize, '#ec4899');
           } else if (!g.isEaten) {
             // Pac-Man caught by virus!
             playDeathSound();
-            setLives((l) => {
-              const newLives = l - 1;
-              if (newLives <= 0) {
+            const newLives = livesRef.current - 1;
+            livesRef.current = newLives;
+            setLives(newLives);
+            if (newLives <= 0) {
+              if (!gameEndedRef.current) {
+                gameEndedRef.current = true;
                 setGameOver(true);
-                // Save highscore
-                const finalScore = score;
-                const nextBest = Math.max(highScore, finalScore);
-                if (nextBest > highScore) setHighScore(nextBest);
-                try {
-                  localStorage.setItem('arkyedu_highscore_cyber_pacman', String(nextBest));
-                } catch {}
-                updateStudentArcadeScore('cyber_pacman', nextBest);
-              } else {
-                // Reset positions only
-                p.x = 10;
-                p.y = 16;
-                p.subX = 10;
-                p.subY = 16;
-                p.dir = 'NONE';
-                p.nextDir = 'NONE';
-                ghostsRef.current = JSON.parse(JSON.stringify(GHOST_CONFIG));
-                addFloatingText(lang === 'en' ? 'SYSTEM CRASH! REBOOTING...' : 'EROARE DE SISTEM! REBOOT...', 10 * tileSize, 14 * tileSize, '#ef4444');
+                commitPacmanHighScore(scoreRef.current);
               }
-              return newLives;
-            });
+            } else {
+              // Reset positions only
+              p.x = 10;
+              p.y = 16;
+              p.subX = 10;
+              p.subY = 16;
+              p.dir = 'NONE';
+              p.nextDir = 'NONE';
+              ghostsRef.current = JSON.parse(JSON.stringify(GHOST_CONFIG));
+              addFloatingText(lang === 'en' ? 'SYSTEM CRASH! REBOOTING...' : 'EROARE DE SISTEM! REBOOT...', 10 * tileSize, 14 * tileSize, '#ef4444');
+            }
           }
         }
       });
@@ -986,7 +1008,7 @@ export const CyberPacmanGame: React.FC<CyberPacmanGameProps> = ({
 
     animId = requestAnimationFrame(gameLoop);
     return () => cancelAnimationFrame(animId);
-  }, [isPlaying, isPaused, gameOver, victory, frightenedTime, ghostCombo, bonusItem, level, soundOn, highScore, score, lang, onAwardXP]);
+  }, [isPlaying, isPaused, gameOver, victory, frightenedTime, bonusItem, level, soundOn, lang, onAwardXP, commitPacmanHighScore]);
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl mx-auto pb-12 select-none">

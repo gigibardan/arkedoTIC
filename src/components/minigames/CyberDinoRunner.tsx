@@ -145,6 +145,15 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
   const [bossWarning, setBossWarning] = useState(false);
   const [bossHealth, setBossHealth] = useState(100);
   const [bossActive, setBossActive] = useState(false);
+  const shootTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const bossWarningTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (shootTimerRef.current) clearTimeout(shootTimerRef.current);
+      if (bossWarningTimerRef.current) clearTimeout(bossWarningTimerRef.current);
+    };
+  }, []);
 
   // Stats for game over screen
   const [gameStats, setGameStats] = useState({
@@ -298,7 +307,8 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
     eng.ammoCount--;
     setAmmo(eng.ammoCount);
     eng.dino.isShooting = true;
-    setTimeout(() => {
+    if (shootTimerRef.current) clearTimeout(shootTimerRef.current);
+    shootTimerRef.current = setTimeout(() => {
       eng.dino.isShooting = false;
     }, 120);
 
@@ -486,7 +496,8 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
           setBossActive(true);
           setBossWarning(true);
           playRetroSound('boss_alert');
-          setTimeout(() => setBossWarning(false), 2500);
+          if (bossWarningTimerRef.current) clearTimeout(bossWarningTimerRef.current);
+          bossWarningTimerRef.current = setTimeout(() => setBossWarning(false), 2500);
         }
 
         // Overclock timer countdown
@@ -686,8 +697,8 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
                 eng.running = false;
                 setGameState('gameover');
 
-                // Compute high score & awards
-                const finalScore = eng.score;
+                // Compute high score & awards (fairly capped at 1800)
+                const finalScore = Math.min(1800, Math.max(0, Math.round(eng.score)));
                 if (finalScore > highScore) {
                   setHighScore(finalScore);
                   try {
@@ -696,13 +707,9 @@ export const CyberDinoRunner: React.FC<CyberDinoRunnerProps> = ({
                   } catch {
                     // Ignore storage limit
                   }
-                } else {
-                  try {
-                    updateActiveArcadeScore('cyber_dino', finalScore);
-                  } catch {}
                 }
 
-                const xpGained = Math.floor(finalScore / 2) + eng.bitsEarned * 5;
+                const xpGained = Math.min(1800, Math.floor(finalScore / 2) + eng.bitsEarned * 5);
                 setGameStats({
                   distance: Math.floor(eng.distance / 4),
                   bitsCount: eng.bitsEarned,

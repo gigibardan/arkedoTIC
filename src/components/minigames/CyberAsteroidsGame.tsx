@@ -512,18 +512,17 @@ export const CyberAsteroidsGame: React.FC<CyberAsteroidsGameProps> = ({
 
   const persistScore = useCallback(
     (finalScore: number, awardBonus = false) => {
-      if (finalScore > statsRef.current.highScore) {
-        statsRef.current.highScore = finalScore;
-        setHighScore(finalScore);
+      const capped = Math.min(2500, Math.max(0, Math.round(finalScore)));
+      if (capped > statsRef.current.highScore) {
+        statsRef.current.highScore = capped;
+        setHighScore(capped);
         try {
-          localStorage.setItem('arkyedu_highscore_cyber_asteroids', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_cyber_asteroids', String(capped));
         } catch {
           // ignore
         }
-      }
-      if (finalScore > 0) {
-        updateStudentArcadeScore('cyber_asteroids', finalScore);
-        onSaveScore?.(finalScore);
+        updateStudentArcadeScore('cyber_asteroids', capped);
+        onSaveScore?.(capped);
       }
       if (awardBonus) {
         onAwardXP?.(100, 'Cyber Asteroids Wave Mastery!');

@@ -76,7 +76,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'cyber',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'cyber_dash_beat_wave',
@@ -92,7 +92,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'agility',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'cyber_pulse_dash',
@@ -108,7 +108,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'agility',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'nexus_defense_td',
@@ -124,7 +124,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'cyber',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'phish_shield_2027',
@@ -156,7 +156,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'cyber',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'ai_swarm_survivors',
@@ -170,7 +170,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: 'NOU 🔥',
     badgeEn: 'NEW 🔥',
     category: 'cyber',
-    xpCap: 3500,
+    xpCap: 3000,
+    suspiciousThreshold: 4000,
   },
   {
     scoreKey: 'vice_leonida_world',
@@ -229,6 +230,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'NEW 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'cyber_sokoban',
@@ -243,6 +245,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'HOT 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'cyber_frogger',
@@ -257,6 +260,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'HOT 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'cyber_arkanoid',
@@ -271,6 +275,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'HOT 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'cyber_pacman',
@@ -285,6 +290,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'LEGEND 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'cyber_invaders',
@@ -299,6 +305,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'HOT 🔥',
     category: 'retro',
     xpCap: 2500,
+    suspiciousThreshold: 3500,
   },
   {
     scoreKey: 'roblox_clicker',
@@ -357,7 +364,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'New',
     category: 'retro',
     xpCap: 1800,
-    suspiciousThreshold: 50000,
+    suspiciousThreshold: 3000,
   },
   {
     scoreKey: 'typing',
@@ -563,6 +570,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     teacherNameEn: 'Firewall Defense',
     category: 'cyber',
     xpCap: 1500,
+    suspiciousThreshold: 2200,
   },
   {
     scoreKey: 'page_craft',
@@ -606,6 +614,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'Scratch',
     category: 'logic',
     xpCap: 2000,
+    suspiciousThreshold: 3200,
   },
   {
     scoreKey: 'circuit_master',

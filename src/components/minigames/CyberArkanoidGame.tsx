@@ -756,21 +756,20 @@ export const CyberArkanoidGame: React.FC<CyberArkanoidGameProps> = ({
     forceScrollToTop();
   };
 
-  // Persist final score to localStorage + cloud Firestore via studentAuthService
+  // Persist final score to localStorage + cloud Firestore via studentAuthService (fairly capped at 2500)
   const persistScore = useCallback(
     (finalScore: number, isVictory = false) => {
-      if (finalScore > statsRef.current.highScore) {
-        statsRef.current.highScore = finalScore;
-        setHighScore(finalScore);
+      const capped = Math.min(2500, Math.max(0, Math.round(finalScore)));
+      if (capped > statsRef.current.highScore) {
+        statsRef.current.highScore = capped;
+        setHighScore(capped);
         try {
-          localStorage.setItem('arkyedu_highscore_cyber_arkanoid', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_cyber_arkanoid', String(capped));
         } catch {
           // ignore
         }
-      }
-      if (finalScore > 0) {
-        updateStudentArcadeScore('cyber_arkanoid', finalScore);
-        onSaveScore?.(finalScore);
+        updateStudentArcadeScore('cyber_arkanoid', capped);
+        onSaveScore?.(capped);
       }
       if (isVictory) {
         onAwardXP?.(150, 'Cyber Arkanoid System Restored!');
