@@ -565,6 +565,27 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
   const [codingLevelIndex, setCodingLevelIndex] = useState(0);
   const [codingScore, setCodingScore] = useState(0);
 
+  // Timer & single-record refs for fair 1v1 scoring
+  const duelResultRecordedRef = useRef<boolean>(false);
+  const focusTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const copiedTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const pcMistakeTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const INLINE_HANDLED_MODES = new Set<DuelGameMode>([
+    'cyber_sprint',
+    'quiz_blitz',
+    'cyber_shield',
+    'pc_rush',
+    'block_coding',
+    'speed_crafting',
+    'roblox_clicker',
+  ]);
+  const SCORE_BASED_MODES = new Set<DuelGameMode>([
+    'quiz_blitz',
+    'cyber_shield',
+    'block_coding',
+  ]);
+
   // Countdown timer before match start
   const [countdown, setCountdown] = useState<number | null>(null);
 
@@ -587,18 +608,30 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
 
       // Handle status transitions
       if (updated.status === 'countdown' && viewState === 'room') {
+        duelResultRecordedRef.current = false;
         setCountdown(3);
       } else if (updated.status === 'playing' && viewState !== 'playing' && viewState !== 'results') {
+        duelResultRecordedRef.current = false;
         setViewState('playing');
         setStartTime(Date.now());
-        setTimeout(() => inputRef.current?.focus(), 150);
-      } else if (updated.status === 'finished' && viewState === 'playing') {
-        setViewState('results');
+        if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = setTimeout(() => inputRef.current?.focus(), 150);
+      } else if (updated.status === 'finished') {
+        if (INLINE_HANDLED_MODES.has(updated.mode) && !duelResultRecordedRef.current) {
+          duelResultRecordedRef.current = true;
+          const myPlayer = updated.host.id === myDeviceId ? updated.host : updated.guest;
+          const myCappedScore = Math.min(1000, Math.max(0, Math.round(myPlayer?.score || 0)));
+          const didWin = updated.winnerId === myDeviceId;
+          recordStudentDuelResult(didWin, updated.mode, myCappedScore);
+        }
+        if (viewState === 'playing') {
+          setViewState('results');
+        }
       }
     });
 
     return () => unsubscribe();
-  }, [currentRoom?.roomCode, viewState, lang]);
+  }, [currentRoom?.roomCode, viewState, lang, myDeviceId]);
 
   // Countdown tick logic
   useEffect(() => {
@@ -622,6 +655,9 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
       if (quizTimerRef.current) clearTimeout(quizTimerRef.current);
       if (quizIntervalRef.current) clearInterval(quizIntervalRef.current);
       if (shieldTimerRef.current) clearTimeout(shieldTimerRef.current);
+      if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+      if (pcMistakeTimerRef.current) clearTimeout(pcMistakeTimerRef.current);
     };
   }, []);
 
@@ -674,7 +710,91 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     if (currentRoom?.roomCode) {
       navigator.clipboard.writeText(currentRoom.roomCode);
       setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 2000);
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = setTimeout(() => setCopiedCode(false), 2000);
+    }
+  };
+
+  // Fair finish helper for inline/direct duel modes (never hardcodes win=true, no double onAwardXP)
+  const finishInlineDuelMatch = (room: DuelRoomData, mode: DuelGameMode, rawScore: number) => {
+    const finalScore = Math.min(1000, Math.max(0, Math.round(rawScore)));
+    const now = Date.now();
+    const myName = isHost ? room.host.name : (room.guest?.name || 'Elev');
+    const myId = isHost ? room.host.id : (room.guest?.id || myDeviceId);
+    const opponent = isHost ? room.guest : room.host;
+    const isBotOrSolo = !opponent || opponent.id.startsWith('bot_');
+    const opponentDone = Boolean(opponent && (opponent.progress >= 100 || opponent.finishedAt));
+
+    if (isBotOrSolo) {
+      const won = finalScore >= (opponent?.score || 0) && (!SCORE_BASED_MODES.has(mode) || finalScore > 0);
+      const winnerId = won ? myId : (opponent?.id || myId);
+      const winnerName = won ? myName : (opponent?.name || myName);
+      updateDuelProgress(
+        room.roomCode,
+        isHost,
+        { progress: 100, score: finalScore, finishedAt: now },
+        winnerId,
+        winnerName
+      );
+      if (!duelResultRecordedRef.current) {
+        duelResultRecordedRef.current = true;
+        recordStudentDuelResult(won, mode, finalScore);
+      }
+      return;
+    }
+
+    if (SCORE_BASED_MODES.has(mode)) {
+      if (opponentDone && opponent) {
+        const oppScore = opponent.score || 0;
+        const iWin =
+          finalScore > oppScore ||
+          (finalScore === oppScore && now <= (opponent.finishedAt || now));
+        const winnerId = iWin ? myId : opponent.id;
+        const winnerName = iWin ? myName : opponent.name;
+        updateDuelProgress(
+          room.roomCode,
+          isHost,
+          { progress: 100, score: finalScore, finishedAt: now },
+          winnerId,
+          winnerName
+        );
+        if (!duelResultRecordedRef.current) {
+          duelResultRecordedRef.current = true;
+          recordStudentDuelResult(iWin, mode, finalScore);
+        }
+      } else {
+        // Wait for opponent to finish before declaring a winner in score-based modes
+        updateDuelProgress(room.roomCode, isHost, {
+          progress: 100,
+          score: finalScore,
+          finishedAt: now,
+        });
+      }
+    } else {
+      // Speed / race modes: first finisher wins; second finisher records loss cleanly
+      if (opponentDone) {
+        updateDuelProgress(room.roomCode, isHost, {
+          progress: 100,
+          score: finalScore,
+          finishedAt: now,
+        });
+        if (!duelResultRecordedRef.current) {
+          duelResultRecordedRef.current = true;
+          recordStudentDuelResult(false, mode, finalScore);
+        }
+      } else {
+        updateDuelProgress(
+          room.roomCode,
+          isHost,
+          { progress: 100, score: finalScore, finishedAt: now },
+          myId,
+          myName
+        );
+        if (!duelResultRecordedRef.current) {
+          duelResultRecordedRef.current = true;
+          recordStudentDuelResult(true, mode, finalScore);
+        }
+      }
     }
   };
 
@@ -697,7 +817,7 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
         setTypedInput('');
 
         const progressPercent = Math.min(100, Math.round((nextIdx / words.length) * 100));
-        const currentScore = nextIdx * 25;
+        const currentScore = Math.min(900, Math.round((nextIdx / Math.max(1, words.length)) * 900));
 
         // Calculate real-time WPM
         if (startTime) {
@@ -708,26 +828,10 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
         }
 
         if (nextIdx >= words.length) {
-          // Finished the race!
+          // Finished the race! (fair 1000 max, real winner detection, no double XP)
           sounds.playVictory();
           setHasFinishedLocal(true);
-          const finalScore = currentScore + 100;
-          const myName = isHost ? currentRoom.host.name : (currentRoom.guest?.name || 'Elev');
-          const myId = isHost ? currentRoom.host.id : currentRoom.guest?.id;
-
-          updateDuelProgress(
-            currentRoom.roomCode,
-            isHost,
-            { progress: 100, score: finalScore, finishedAt: Date.now() },
-            myId,
-            myName
-          );
-
-          recordStudentDuelResult(true, 'cyber_sprint', finalScore);
-
-          if (onAwardXP) {
-            onAwardXP(200, 'Victorie în Duelul Cyber Sprint 1v1!');
-          }
+          finishInlineDuelMatch(currentRoom, 'cyber_sprint', currentScore + 100);
         } else {
           // Update live progress only on 25% milestone steps to save Firestore quota
           const prevProgress = Math.round(((nextIdx - 1) / words.length) * 100);
@@ -771,26 +875,11 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     const progressPercent = Math.min(100, Math.round((nextQIdx / currentQuestions.length) * 100));
 
     if (nextQIdx >= currentQuestions.length) {
-      // Finished all questions
+      // Finished all questions (score-based winner, no double XP)
       sounds.playVictory();
       setHasFinishedLocal(true);
-      const myName = isHost ? currentRoom?.host.name : (currentRoom?.guest?.name || 'Elev');
-      const myId = isHost ? currentRoom?.host.id : currentRoom?.guest?.id;
-
       if (currentRoom) {
-        updateDuelProgress(
-          currentRoom.roomCode,
-          isHost,
-          { progress: 100, score: finalScore, finishedAt: Date.now() },
-          myId,
-          myName
-        );
-      }
-
-      recordStudentDuelResult(true, 'quiz_blitz', finalScore);
-
-      if (onAwardXP) {
-        onAwardXP(250, lang === 'en' ? 'Champions in 1v1 TIC Quiz Blitz!' : 'Campioni în Quiz Blitz 1v1 TIC!');
+        finishInlineDuelMatch(currentRoom, 'quiz_blitz', finalScore);
       }
     } else {
       setCurrentQIndex(nextQIdx);
@@ -873,23 +962,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
     if (nextShieldIdx >= shieldItems.length) {
       sounds.playVictory();
       setHasFinishedLocal(true);
-      const myName = isHost ? currentRoom?.host.name : (currentRoom?.guest?.name || 'Elev');
-      const myId = isHost ? currentRoom?.host.id : currentRoom?.guest?.id;
-
       if (currentRoom) {
-        updateDuelProgress(
-          currentRoom.roomCode,
-          isHost,
-          { progress: 100, score: finalScore, finishedAt: Date.now() },
-          myId,
-          myName
-        );
-      }
-
-      recordStudentDuelResult(true, 'cyber_shield', finalScore);
-
-      if (onAwardXP) {
-        onAwardXP(300, lang === 'en' ? 'Impenetrable Shield in Cyber Shield 1v1!' : 'Scut Impenetrabil în Cyber Shield 1v1!');
+        finishInlineDuelMatch(currentRoom, 'cyber_shield', finalScore);
       }
     } else {
       setShieldIndex(nextShieldIdx);
@@ -955,26 +1029,10 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
       const progressPercent = Math.min(100, Math.round((updatedAssembled.length / pcParts.length) * 100));
 
       if (updatedAssembled.length >= pcParts.length) {
-        // Assembled full computer!
+        // Assembled full computer! (race winner, max 1000, no double XP)
         sounds.playVictory();
         setHasFinishedLocal(true);
-        const finalScore = newScore + 100;
-        const myName = isHost ? currentRoom.host.name : (currentRoom.guest?.name || 'Elev');
-        const myId = isHost ? currentRoom.host.id : currentRoom.guest?.id;
-
-        updateDuelProgress(
-          currentRoom.roomCode,
-          isHost,
-          { progress: 100, score: finalScore, finishedAt: Date.now() },
-          myId,
-          myName
-        );
-
-        recordStudentDuelResult(true, 'pc_rush', finalScore);
-
-        if (onAwardXP) {
-          onAwardXP(350, lang === 'en' ? 'Lightning PC Assembly in Hardware PC Rush 1v1!' : 'Asamblare PC Fulger în Hardware PC Rush 1v1!');
-        }
+        finishInlineDuelMatch(currentRoom, 'pc_rush', newScore + 100);
       } else {
         updateDuelProgress(currentRoom.roomCode, isHost, {
           progress: progressPercent,
@@ -989,7 +1047,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
       setPcMistake(lang === 'en'
         ? `Mistake! Before "${part.name}", you must mount "${currentExpectedPart?.name}"! (Locked 1.8s)`
         : `Greșit! Înainte de "${part.name}", trebuie să montezi "${currentExpectedPart?.name}"! (Penalizare 1.8s)`);
-      setTimeout(() => {
+      if (pcMistakeTimerRef.current) clearTimeout(pcMistakeTimerRef.current);
+      pcMistakeTimerRef.current = setTimeout(() => {
         setPcMistake(null);
       }, 1800);
     }
@@ -1015,68 +1074,22 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
   const handleBlockCodingFinish = (finalScore: number) => {
     if (!currentRoom || hasFinishedLocal) return;
     setHasFinishedLocal(true);
-    setCodingScore(finalScore);
-    const myName = isHost ? currentRoom.host.name : (currentRoom.guest?.name || 'Elev');
-    const myId = isHost ? currentRoom.host.id : currentRoom.guest?.id;
-
-    updateDuelProgress(
-      currentRoom.roomCode,
-      isHost,
-      { progress: 100, score: finalScore, finishedAt: Date.now() },
-      myId,
-      myName
-    );
-
-    recordStudentDuelResult(true, 'block_coding', finalScore);
-
-    if (onAwardXP) {
-      onAwardXP(350, 'Maestru în Cursa Algoritmilor 1v1 (Scratch)!');
-    }
+    const capped = Math.min(1000, Math.max(0, Math.round(finalScore)));
+    setCodingScore(capped);
+    finishInlineDuelMatch(currentRoom, 'block_coding', capped);
   };
 
   const handleSpeedCraftingFinish = () => {
     if (!currentRoom || hasFinishedLocal) return;
     setHasFinishedLocal(true);
-    const finalScore = 500;
-    const myName = isHost ? currentRoom.host.name : (currentRoom.guest?.name || 'Elev');
-    const myId = isHost ? currentRoom.host.id : currentRoom.guest?.id;
-
-    updateDuelProgress(
-      currentRoom.roomCode,
-      isHost,
-      { progress: 100, score: finalScore, finishedAt: Date.now() },
-      myId,
-      myName
-    );
-
-    recordStudentDuelResult(true, 'speed_crafting', finalScore);
-
-    if (onAwardXP) {
-      onAwardXP(400, 'Campion în Speed Crafting Duel 1v1 (Minecraft TIC)!');
-    }
+    finishInlineDuelMatch(currentRoom, 'speed_crafting', 800);
   };
 
   const handleRobloxClickerFinish = (finalScore: number) => {
     if (!currentRoom || hasFinishedLocal) return;
     setHasFinishedLocal(true);
-    const myName = isHost ? currentRoom.host.name : (currentRoom.guest?.name || 'Elev');
-    const myId = isHost ? currentRoom.host.id : currentRoom.guest?.id;
-
-    updateDuelProgress(
-      currentRoom.roomCode,
-      isHost,
-      { progress: 100, score: finalScore, finishedAt: Date.now() },
-      myId,
-      myName
-    );
-
-    // Max 1000 XP cap for duel victory
-    const awardedDuelXP = Math.min(1000, 600);
-    recordStudentDuelResult(true, 'roblox_clicker', awardedDuelXP);
-
-    if (onAwardXP) {
-      onAwardXP(awardedDuelXP, 'Maestru în Roblox Cyber Blox Duel 1v1 (5.000 Blox)!');
-    }
+    const normalizedScore = Math.min(800, Math.max(0, Math.round(finalScore > 1000 ? finalScore / 5 : finalScore)));
+    finishInlineDuelMatch(currentRoom, 'roblox_clicker', normalizedScore);
   };
 
   // Determine opponent and me
@@ -2526,10 +2539,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(300, lang === 'en' ? 'Victory in System Sabotage 1v1!' : 'Victorie în System Sabotage 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by SystemSabotageDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2568,10 +2579,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(350, lang === 'en' ? 'Admiral Victory in Cyber Battleship 1v1!' : 'Victorie Navală în Cyber Battleship 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by CyberBattleshipDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2589,10 +2598,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(360, lang === 'en' ? 'Victory in Vice Leonida 1v1!' : 'Victorie în Vice Leonida 1v1!');
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by ViceLeonidaDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2610,15 +2617,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(
-                    350,
-                    lang === 'en'
-                      ? 'Champion Victory in Tech Millionaire 1v1!'
-                      : 'Victorie în Milionarul TIC 1v1: Duelul Răspunsurilor!'
-                  );
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by WhatIsMillionaireDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {
@@ -2636,15 +2636,8 @@ export const DuelArena: React.FC<DuelArenaProps> = ({
               isHost={isHost}
               studentName={resolvedStudentName}
               studentAvatar={resolvedAvatar}
-              onFinish={(_finalScore, won) => {
-                if (won) {
-                  onAwardXP?.(
-                    320,
-                    lang === 'en'
-                      ? 'Victory in Real or AI? 1v1 Forensic Duel!'
-                      : 'Victorie în Real sau AI? 1v1: Duelul Forensic!'
-                  );
-                }
+              onFinish={() => {
+                // Fair duel XP (max 1000 win / 25% loss) is recorded internally by RealOrAiDuelGame.
               }}
               onBack={() => {
                 if (currentRoom?.roomCode) {

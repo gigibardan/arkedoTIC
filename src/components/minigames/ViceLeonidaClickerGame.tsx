@@ -140,6 +140,14 @@ export const ViceLeonidaClickerGame: React.FC<ViceLeonidaClickerGameProps> = ({
   const autoCritTickRef = useRef<number>(0);
   const swarmClickAccumRef = useRef<number>(0);
   const vcpdCooldownRef = useRef<number>(12);
+  const lastSyncedRankRef = useRef<number>(save.rankScore || 0);
+  const cloudStatusTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (cloudStatusTimerRef.current) clearTimeout(cloudStatusTimerRef.current);
+    };
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -341,7 +349,7 @@ export const ViceLeonidaClickerGame: React.FC<ViceLeonidaClickerGameProps> = ({
     return {
       ...draft,
       unlockedAchievements: unlockedArr,
-      rankScore: Math.max(draft.rankScore || 0, nextRankScore),
+      rankScore: Math.min(6000, Math.max(draft.rankScore || 0, nextRankScore)),
     };
   }, []);
 
@@ -360,7 +368,8 @@ export const ViceLeonidaClickerGame: React.FC<ViceLeonidaClickerGameProps> = ({
       clearInterval(interval);
       window.removeEventListener('pagehide', handlePageHide);
       void saveViceClickerProgress(saveRef.current, { forceCloud: true });
-      if (saveRef.current.rankScore > 0) {
+      if (saveRef.current.rankScore > lastSyncedRankRef.current) {
+        lastSyncedRankRef.current = saveRef.current.rankScore;
         void updateStudentArcadeScore('vice_leonida_clicker', saveRef.current.rankScore);
         onSaveScore?.(saveRef.current.rankScore);
       }
@@ -381,7 +390,8 @@ export const ViceLeonidaClickerGame: React.FC<ViceLeonidaClickerGameProps> = ({
         ? 'Progress saved locally on this device.'
         : 'Progres salvat local pe acest dispozitiv.'
     );
-    setTimeout(() => setCloudStatus('idle'), 2200);
+    if (cloudStatusTimerRef.current) clearTimeout(cloudStatusTimerRef.current);
+    cloudStatusTimerRef.current = setTimeout(() => setCloudStatus('idle'), 2200);
   };
 
   // Trigger Tech Heist Modal

@@ -241,6 +241,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
   const [matchResult, setMatchResult] = useState<{
     won: boolean;
     finalScore: number;
+    awardedXP: number;
     mySunk: number;
     enemySunk: number;
     reasonRo: string;
@@ -258,6 +259,9 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
   const finishedRef = useRef(false);
   const soundEnabledRef = useRef(true);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const victorySoundTimerRef = useRef<number | null>(null);
+  const concludeTimerRef = useRef<number | null>(null);
+  const botTurnTimerRef = useRef<number | null>(null);
 
   // AI Secret Enemy Fleet
   const aiFleetRef = useRef<{ board: MyBoardCell[][]; ships: PlacedShip[] }>(generateRandomFleet());
@@ -273,6 +277,11 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
 
   useEffect(() => {
     forceScrollToTop();
+    return () => {
+      if (victorySoundTimerRef.current !== null) window.clearTimeout(victorySoundTimerRef.current);
+      if (concludeTimerRef.current !== null) window.clearTimeout(concludeTimerRef.current);
+      if (botTurnTimerRef.current !== null) window.clearTimeout(botTurnTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -355,10 +364,12 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
       const mySunkCount = myShipsRef.current.filter((s) => s.sunk).length;
       const enemySunkCount = enemySunkRef.current.length;
       const finalScore = Math.max(90, Math.min(1000, scoreRef.current + (won ? 300 : 0)));
+      const actualAwardedXP = won ? finalScore : Math.round(finalScore / 4);
 
       setMatchResult({
         won,
         finalScore,
+        awardedXP: actualAwardedXP,
         mySunk: mySunkCount,
         enemySunk: enemySunkCount,
         reasonRo,
@@ -367,7 +378,11 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
 
       if (won) {
         playTone(523, 0.14, 'triangle', 0.1, 784);
-        setTimeout(() => playTone(784, 0.3, 'triangle', 0.1, 1046), 140);
+        if (victorySoundTimerRef.current !== null) window.clearTimeout(victorySoundTimerRef.current);
+        victorySoundTimerRef.current = window.setTimeout(() => {
+          playTone(784, 0.3, 'triangle', 0.1, 1046);
+          victorySoundTimerRef.current = null;
+        }, 140);
       } else {
         playTone(250, 0.28, 'sawtooth', 0.09, 105);
       }
@@ -521,19 +536,44 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
         return next;
       });
 
+      if (anyHit) {
+        streakRef.current += 1;
+        setStreak(streakRef.current);
+      } else {
+        streakRef.current = 0;
+        setStreak(0);
+      }
+
+      const energyDelta =
+        (anyHit ? hitCount * 22 : 14) +
+        (newlySunkShip ? 20 : 0) -
+        mineCount * 25;
+      energyRef.current = Math.max(0, Math.min(100, energyRef.current + energyDelta));
+      setEnergy(energyRef.current);
+
+      const ptsGain =
+        hitCount * (65 + Math.min(3, streakRef.current) * 15) +
+        (newlySunkShip ? 150 : 0) +
+        (hitCount === 0 ? 10 : 0);
+      scoreRef.current += ptsGain;
+      setScore(scoreRef.current);
+
       if (newlySunkShip) {
         const sunkInfo = newlySunkShip as { id: string; nameRo: string; nameEn: string; length: number };
-        setEnemySunkShips((prev) => {
-          if (prev.some((e) => e.id === sunkInfo.id)) return prev;
-          const updated = [...prev, sunkInfo];
+        if (!enemySunkRef.current.some((e) => e.id === sunkInfo.id)) {
+          const updated = [...enemySunkRef.current, sunkInfo];
+          enemySunkRef.current = updated;
+          setEnemySunkShips(updated);
           if (roomData?.roomCode) {
             updateDuelProgress(roomData.roomCode, isHost, {
               progress: Math.min(95, updated.length * 20),
-              score: scoreRef.current + 150,
+              score: scoreRef.current,
             });
           }
           if (updated.length >= SHIP_BLUEPRINTS.length) {
-            setTimeout(() => {
+            if (concludeTimerRef.current !== null) window.clearTimeout(concludeTimerRef.current);
+            concludeTimerRef.current = window.setTimeout(() => {
+              concludeTimerRef.current = null;
               concludeMatch(
                 true,
                 'VICTORIE NAVALĂ! Ai scufundat întreaga flotă cibernetică a adversarului!',
@@ -541,8 +581,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
               );
             }, 350);
           }
-          return updated;
-        });
+        }
         playTone(180, 0.28, 'sawtooth', 0.1, 70);
         pushLog(
           isEn
@@ -567,28 +606,6 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
         playTone(280, 0.09, 'sine', 0.05, 190);
         pushLog(isEn ? '🌊 Splash — Sector empty.' : '🌊 Ratare — Sector gol.');
       }
-
-      if (anyHit) {
-        streakRef.current += 1;
-        setStreak(streakRef.current);
-      } else {
-        streakRef.current = 0;
-        setStreak(0);
-      }
-
-      const energyDelta =
-        (anyHit ? hitCount * 22 : 14) +
-        (newlySunkShip ? 20 : 0) -
-        mineCount * 25;
-      energyRef.current = Math.max(0, Math.min(100, energyRef.current + energyDelta));
-      setEnergy(energyRef.current);
-
-      const ptsGain =
-        hitCount * (65 + Math.min(3, streakRef.current) * 15) +
-        (newlySunkShip ? 150 : 0) +
-        (hitCount === 0 ? 10 : 0);
-      scoreRef.current += ptsGain;
-      setScore(scoreRef.current);
     },
     [concludeMatch, isEn, isHost, playTone, pushLog, roomData?.roomCode]
   );
@@ -1052,7 +1069,11 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
         if (!res.allSunk) {
           setIsMyTurn(false);
           setTurnClock(TURN_SECONDS);
-          setTimeout(() => runBotTurn(), 750);
+          if (botTurnTimerRef.current !== null) window.clearTimeout(botTurnTimerRef.current);
+          botTurnTimerRef.current = window.setTimeout(() => {
+            botTurnTimerRef.current = null;
+            runBotTurn();
+          }, 750);
         }
       }
     },
@@ -1127,28 +1148,36 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
   useEffect(() => {
     if (phase !== 'battle' || !isMyTurn || awaitingAck || finishedRef.current) return;
     const t = setInterval(() => {
-      setTurnClock((prev) => {
-        if (prev <= 1) {
-          // Auto-fire a valid unknown cell
-          const candidates: Array<{ x: number; y: number }> = [];
-          for (let y = 0; y < GRID_SIZE; y++) {
-            for (let x = 0; x < GRID_SIZE; x++) {
-              if (radarBoardRef.current[y][x].status === 'unknown') candidates.push({ x, y });
-            }
-          }
-          if (candidates.length > 0) {
-            const pick = candidates[Math.floor(Math.random() * candidates.length)];
-            handleFireRadar(pick.x, pick.y);
-          }
-          return TURN_SECONDS;
-        }
-        return prev - 1;
-      });
+      setTurnClock((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(t);
-  }, [awaitingAck, handleFireRadar, isMyTurn, phase]);
+  }, [awaitingAck, isMyTurn, phase]);
+
+  // Separate effect to auto-fire cleanly outside state updater
+  useEffect(() => {
+    if (phase !== 'battle' || !isMyTurn || awaitingAck || finishedRef.current || turnClock > 0) return;
+    const candidates: Array<{ x: number; y: number }> = [];
+    for (let y = 0; y < GRID_SIZE; y++) {
+      for (let x = 0; x < GRID_SIZE; x++) {
+        if (radarBoardRef.current[y][x].status === 'unknown') candidates.push({ x, y });
+      }
+    }
+    setTurnClock(TURN_SECONDS);
+    if (candidates.length > 0) {
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      handleFireRadar(pick.x, pick.y);
+    }
+  }, [awaitingAck, handleFireRadar, isMyTurn, phase, turnClock]);
 
   const handleRestartSolo = () => {
+    if (concludeTimerRef.current !== null) {
+      window.clearTimeout(concludeTimerRef.current);
+      concludeTimerRef.current = null;
+    }
+    if (botTurnTimerRef.current !== null) {
+      window.clearTimeout(botTurnTimerRef.current);
+      botTurnTimerRef.current = null;
+    }
     finishedRef.current = false;
     aiFleetRef.current = generateRandomFleet();
     aiEnergyRef.current = 30;
@@ -1824,7 +1853,7 @@ export const CyberBattleshipDuelGame: React.FC<CyberBattleshipDuelGameProps> = (
                     {isEn ? 'Your Sunk' : 'Pierdute'}: {matchResult.mySunk}/5
                   </span>
                   <span className="text-slate-700">|</span>
-                  <span className="text-emerald-400">+{matchResult.finalScore} XP</span>
+                  <span className="text-emerald-400">+{matchResult.awardedXP} XP</span>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                   {!isLivePvP && (

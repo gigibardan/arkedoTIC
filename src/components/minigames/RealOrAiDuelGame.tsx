@@ -480,6 +480,9 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   const processedRivalEventIds = useRef<Set<string>>(new Set());
   const recordedMatchRef = useRef(false);
 
+  const toastTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
   const currentCase = deck[roundIdx];
   const currentCat = currentCase ? getRealOrAiCategory(currentCase.category) : null;
 
@@ -491,12 +494,18 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
     setIsAudioPlaying(false);
   }, []);
 
-  useEffect(() => () => stopAudio(), [stopAudio]);
+  useEffect(() => () => {
+    stopAudio();
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, [stopAudio]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
-    window.setTimeout(() => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
       setToast((prev) => (prev === msg ? null : prev));
+      toastTimerRef.current = null;
     }, 2400);
   }, []);
 
@@ -792,8 +801,9 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
     const accBonus = Math.round((myCorrectCount / TOTAL_ROUNDS) * 280);
     const strikeBonus = Math.min(200, myFirstStrikes * 30 + shieldsBlocked * 40);
     const fairXP = Math.min(MAX_FAIR_DUEL_XP, Math.max(120, (won ? 320 : 120) + accBonus + strikeBonus));
+    const actualAwardedXP = won ? fairXP : Math.round(fairXP / 4);
 
-    setAwardedXpDisplay(fairXP);
+    setAwardedXpDisplay(actualAwardedXP);
     setPhase('MATCH_OVER');
 
     if (won) {
@@ -865,15 +875,24 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
   const tugPct = Math.max(8, Math.min(92, 50 + Math.max(-42, Math.min(42, diff / 28))));
 
   const handleCopyResult = () => {
-    const myAvgSec = (myTotalMs / Math.max(1, TOTAL_ROUNDS) / 1000).toFixed(1);
-    const won = myScore >= rivalScore;
+    const myAvg = myTotalMs / Math.max(1, TOTAL_ROUNDS);
+    const rivalAvg = rivalTotalMs / Math.max(1, TOTAL_ROUNDS);
+    const myAvgSec = (myAvg / 1000).toFixed(1);
+    const won =
+      myScore > rivalScore ||
+      (myScore === rivalScore && myCorrectCount > rivalCorrectCount) ||
+      (myScore === rivalScore && myCorrectCount === rivalCorrectCount && myAvg <= rivalAvg);
     const text =
       lang === 'en'
         ? `Real or AI? 1v1 Forensic Duel — ${won ? 'WIN' : 'REMATCH'} | ${myScore} vs ${rivalScore} | ${myCorrectCount}/10 correct | Avg ${myAvgSec}s | ${myFirstStrikes} First-Strikes | ArkyEdu.com/duel/real-sau-ai-1v1/en/`
         : `Real sau AI? 1v1 Duelul Forensic — ${won ? 'VICTORIE' : 'REVANȘĂ'} | ${myScore} vs ${rivalScore} | ${myCorrectCount}/10 corecte | Medie ${myAvgSec}s | ${myFirstStrikes} First-Strike | ArkyEdu.com/duel/real-sau-ai-1v1/`;
     void navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedCard(true);
-    window.setTimeout(() => setCopiedCard(false), 2200);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedCard(false);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   // ==================== HEADER ====================
@@ -1044,6 +1063,23 @@ export const RealOrAiDuelGame: React.FC<RealOrAiDuelGameProps> = ({
             <button
               type="button"
               onClick={() => {
+                setMyScore(0);
+                setRivalScore(0);
+                setMyStreak(0);
+                setRivalStreak(0);
+                setMyCorrectCount(0);
+                setRivalCorrectCount(0);
+                setMyFirstStrikes(0);
+                setMyTotalMs(0);
+                setRivalTotalMs(0);
+                setEmpCells(1);
+                setShieldAvailable(true);
+                setShieldsBlocked(0);
+                setRecaps([]);
+                setAwardedXpDisplay(0);
+                recordedMatchRef.current = false;
+                myEventsRef.current = [];
+                processedRivalEventIds.current.clear();
                 setDeckSeed((s) => s + 1);
                 if (isLivePvP) beginRound(0, null);
                 else setPhase('BOT_SETUP');

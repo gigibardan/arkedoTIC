@@ -181,6 +181,7 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
   const [matchResult, setMatchResult] = useState<{
     won: boolean;
     finalScore: number;
+    awardedXP: number;
     myTasks: number;
     oppTasks: number;
     reasonRo: string;
@@ -231,6 +232,12 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
 
   // Refs for timers & Firestore sync
   const finishedRef = useRef<boolean>(false);
+  const taskCompletedRef = useRef<boolean>(false);
+  const tasksCompletedRef = useRef<number>(0);
+  const oppTasksCompletedRef = useRef<number>(0);
+  const calibrateDirRef = useRef<number>(1);
+  const toastTimerRef = useRef<number | null>(null);
+  const taskTimerRef = useRef<number | null>(null);
   const soundEnabledRef = useRef<boolean>(true);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const mySentEventsRef = useRef<SabotageSyncEvent[]>([]);
@@ -239,11 +246,27 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
 
   useEffect(() => {
     forceScrollToTop();
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      if (taskTimerRef.current !== null) window.clearTimeout(taskTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
+
+  useEffect(() => {
+    tasksCompletedRef.current = tasksCompleted;
+  }, [tasksCompleted]);
+
+  useEffect(() => {
+    oppTasksCompletedRef.current = oppTasksCompleted;
+  }, [oppTasksCompleted]);
+
+  useEffect(() => {
+    calibrateDirRef.current = calibrateDir;
+  }, [calibrateDir]);
 
   const playTone = useCallback((freq: number, duration = 0.09, type: OscillatorType = 'triangle', gainVal = 0.08, endFreq?: number) => {
     if (!soundEnabledRef.current) return;
@@ -269,8 +292,10 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
 
   const showToast = useCallback((msg: string) => {
     setAlertToast(msg);
-    setTimeout(() => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
       setAlertToast((prev) => (prev === msg ? null : prev));
+      toastTimerRef.current = null;
     }, 2200);
   }, []);
 
@@ -278,6 +303,7 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
 
   // Initialize mini-task state whenever currentTask or tasksCompleted changes
   const setupTaskState = useCallback((kind: MiniTaskKind) => {
+    taskCompletedRef.current = false;
     if (kind === 'wires') {
       setWiresLeft([...WIRE_PALETTE].sort(() => Math.random() - 0.5));
       setWiresRight([...WIRE_PALETTE].sort(() => Math.random() - 0.5));
@@ -327,7 +353,8 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
       if (finishedRef.current) return;
       finishedRef.current = true;
 
-      const finalScore = (won ? 500 : 180) + finalTasks * 90 + sabotagesSentCount * 40;
+      const finalScore = Math.min(1000, (won ? 500 : 180) + finalTasks * 90 + sabotagesSentCount * 40);
+      const actualAwardedXP = won ? finalScore : Math.round(finalScore / 4);
       if (won) {
         playTone(587, 0.16, 'triangle', 0.1, 880);
       } else {
@@ -337,6 +364,7 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
       setMatchResult({
         won,
         finalScore,
+        awardedXP: actualAwardedXP,
         myTasks: finalTasks,
         oppTasks,
         reasonRo,
@@ -371,7 +399,8 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
 
   // Task Completion Handler
   const handleCompleteCurrentTask = useCallback(() => {
-    if (finishedRef.current) return;
+    if (finishedRef.current || taskCompletedRef.current) return;
+    taskCompletedRef.current = true;
     playTone(660, 0.12, 'triangle', 0.09, 990);
 
     const nextTasks = tasksCompleted + 1;
@@ -496,42 +525,29 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
   useEffect(() => {
     if (matchResult) return;
     const clockInterval = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          const won = tasksCompleted >= oppTasksCompleted;
-          concludeMatch(
-            won,
-            tasksCompleted,
-            oppTasksCompleted,
-            won ? 'Timp expirat! Ai reparat mai multe sisteme!' : 'Timp expirat! Adversarul a reparat mai multe sisteme.',
-            won ? 'Time up! You repaired more subsystems!' : 'Time up! Opponent repaired more subsystems.'
-          );
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeRemaining((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(clockInterval);
-  }, [concludeMatch, matchResult, oppTasksCompleted, tasksCompleted]);
+  }, [matchResult]);
+
+  useEffect(() => {
+    if (matchResult || timeRemaining > 0 || finishedRef.current) return;
+    const won = tasksCompletedRef.current >= oppTasksCompletedRef.current;
+    concludeMatch(
+      won,
+      tasksCompletedRef.current,
+      oppTasksCompletedRef.current,
+      won ? 'Timp expirat! Ai reparat mai multe sisteme!' : 'Timp expirat! Adversarul a reparat mai multe sisteme.',
+      won ? 'Time up! You repaired more subsystems!' : 'Time up! Opponent repaired more subsystems.'
+    );
+  }, [concludeMatch, matchResult, timeRemaining]);
 
   // AI Bot Task Progression + Incoming Bot Sabotages when in Practice Mode
   useEffect(() => {
     if (isLivePvP || matchResult) return;
 
     const botTaskTimer = setInterval(() => {
-      setOppTasksCompleted((prev) => {
-        const next = Math.min(TOTAL_TASKS_GOAL, prev + 1);
-        if (next >= TOTAL_TASKS_GOAL && !finishedRef.current) {
-          concludeMatch(
-            false,
-            tasksCompleted,
-            TOTAL_TASKS_GOAL,
-            'Cyber-Impostor AI a terminat toate cele 8 reparații înaintea ta!',
-            'Cyber-Impostor AI finished all 8 repairs before you!'
-          );
-        }
-        return next;
-      });
+      setOppTasksCompleted((prev) => Math.min(TOTAL_TASKS_GOAL, prev + 1));
     }, 8200);
 
     const botSabotageTimer = setInterval(() => {
@@ -545,26 +561,37 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
       clearInterval(botTaskTimer);
       clearInterval(botSabotageTimer);
     };
-  }, [isLivePvP, matchResult, concludeMatch, tasksCompleted, triggerIncomingSabotage]);
+  }, [isLivePvP, matchResult, triggerIncomingSabotage]);
+
+  useEffect(() => {
+    if (isLivePvP || matchResult || oppTasksCompleted < TOTAL_TASKS_GOAL || finishedRef.current) return;
+    concludeMatch(
+      false,
+      tasksCompletedRef.current,
+      TOTAL_TASKS_GOAL,
+      'Cyber-Impostor AI a terminat toate cele 8 reparații înaintea ta!',
+      'Cyber-Impostor AI finished all 8 repairs before you!'
+    );
+  }, [concludeMatch, isLivePvP, matchResult, oppTasksCompleted]);
 
   // Calibrate Needle Animation Loop
   useEffect(() => {
     if (currentTask !== 'calibrate' || matchResult) return;
     const anim = setInterval(() => {
       setNeedleAngle((prev) => {
-        let next = prev + calibrateDir * 2.7;
+        let next = prev + calibrateDirRef.current * 2.7;
         if (next >= 98) {
-          setCalibrateDir(-1);
+          calibrateDirRef.current = -1;
           next = 98;
         } else if (next <= 2) {
-          setCalibrateDir(1);
+          calibrateDirRef.current = 1;
           next = 2;
         }
         return next;
       });
     }, 24);
     return () => clearInterval(anim);
-  }, [currentTask, calibrateDir, matchResult]);
+  }, [currentTask, matchResult]);
 
   // Blackout timer re-render check
   const [nowTick, setNowTick] = useState<number>(Date.now());
@@ -588,7 +615,11 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
       setSelectedLeftWire(null);
       playTone(540, 0.08, 'sine', 0.07, 720);
       if (next.length >= WIRE_PALETTE.length) {
-        setTimeout(() => handleCompleteCurrentTask(), 180);
+        if (taskTimerRef.current !== null) window.clearTimeout(taskTimerRef.current);
+        taskTimerRef.current = window.setTimeout(() => {
+          taskTimerRef.current = null;
+          handleCompleteCurrentTask();
+        }, 180);
       }
     } else {
       setSelectedLeftWire(null);
@@ -622,7 +653,14 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
   }, [currentTask, playerFreq, targetFreq, playerAmp, targetAmp, matchResult, handleCompleteCurrentTask]);
 
   const handleRestartSolo = () => {
+    if (taskTimerRef.current !== null) {
+      window.clearTimeout(taskTimerRef.current);
+      taskTimerRef.current = null;
+    }
     finishedRef.current = false;
+    taskCompletedRef.current = false;
+    calibrateDirRef.current = 1;
+    setCalibrateDir(1);
     setTaskQueue(buildTaskDeck());
     setTasksCompleted(0);
     setOppTasksCompleted(0);
@@ -1008,13 +1046,15 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
                       aria-label={isEn ? 'Purge malware bug' : 'Elimină virus'}
                       onClick={() => {
                         playTone(540, 0.08, 'triangle', 0.08, 220);
-                        setBugs((prev) => {
-                          const next = prev.map((item) => (item.id === b.id ? { ...item, purged: true } : item));
-                          if (next.every((item) => item.purged)) {
-                            setTimeout(() => handleCompleteCurrentTask(), 150);
-                          }
-                          return next;
-                        });
+                        const next = bugs.map((item) => (item.id === b.id ? { ...item, purged: true } : item));
+                        setBugs(next);
+                        if (next.every((item) => item.purged)) {
+                          if (taskTimerRef.current !== null) window.clearTimeout(taskTimerRef.current);
+                          taskTimerRef.current = window.setTimeout(() => {
+                            taskTimerRef.current = null;
+                            handleCompleteCurrentTask();
+                          }, 150);
+                        }
                       }}
                       className="absolute w-12 h-12 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-rose-950/90 border-2 border-rose-400 hover:scale-110 active:scale-90 flex items-center justify-center text-2xl shadow-lg cursor-pointer transition touch-manipulation"
                       style={{ left: `${b.x}%`, top: `${b.y}%` }}
@@ -1168,13 +1208,11 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
                     disabled={pressed}
                     onClick={() => {
                       playTone(540 + idx * 90, 0.08, 'triangle', 0.08);
-                      setMeltdownValves((prev) => {
-                        const next = prev.map((v, i) => (i === idx ? true : v));
-                        if (next.every(Boolean)) {
-                          setMeltdownActive(false);
-                        }
-                        return next;
-                      });
+                      const next = meltdownValves.map((v, i) => (i === idx ? true : v));
+                      setMeltdownValves(next);
+                      if (next.every(Boolean)) {
+                        setMeltdownActive(false);
+                      }
                     }}
                     className={`min-h-[56px] px-4 py-3 rounded-2xl border-2 font-black text-xs cursor-pointer transition touch-manipulation ${
                       pressed
@@ -1214,7 +1252,7 @@ export const SystemSabotageDuelGame: React.FC<SystemSabotageDuelGameProps> = ({
                   {matchResult.oppTasks}/{TOTAL_TASKS_GOAL}
                 </span>
                 <span className="text-slate-700">|</span>
-                <span className="text-emerald-400">+{matchResult.finalScore} XP</span>
+                <span className="text-emerald-400">+{matchResult.awardedXP} XP</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 {!isLivePvP && (

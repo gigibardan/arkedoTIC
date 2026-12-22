@@ -207,6 +207,7 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
     won: boolean;
     myScore: number;
     oppScore: number;
+    awardedXP: number;
     reasonRo: string;
     reasonEn: string;
   } | null>(null);
@@ -222,6 +223,8 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
   const throttledRef = useRef(false);
   const sentEventsRef = useRef<ViceLeonidaSyncEvent[]>([]);
   const processedRemoteIdsRef = useRef<Set<string>>(new Set());
+  const toastTimerRef = useRef<number | null>(null);
+  const activeGateQuizRef = useRef<GateQuiz | null>(null);
 
   const carRef = useRef({
     x: CANVAS_W / 2,
@@ -278,13 +281,21 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
   );
 
   useEffect(() => {
-    forceScrollToTop();
+    activeGateQuizRef.current = activeGateQuiz;
+  }, [activeGateQuiz]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    };
   }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
-    setTimeout(() => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMsg((prev) => (prev === msg ? null : prev));
+      toastTimerRef.current = null;
     }, 2300);
   }, []);
 
@@ -294,15 +305,18 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
       finishedRef.current = true;
       playTone(won ? 620 : 190, 0.22, won ? 'triangle' : 'sawtooth', 0.1, won ? 980 : 110);
 
+      const awardXP = Math.min(1000, (won ? 500 : 180) + Math.min(450, Math.round(finalMyScore / 6)) + attacksSent * 35);
+      const actualAwardedXP = won ? awardXP : Math.round(awardXP / 4);
+
       setMatchResult({
         won,
         myScore: finalMyScore,
         oppScore: finalOppScore,
+        awardedXP: actualAwardedXP,
         reasonRo,
         reasonEn,
       });
 
-      const awardXP = (won ? 500 : 180) + Math.min(450, Math.round(finalMyScore / 6)) + attacksSent * 35;
       recordStudentDuelResult(won, 'vice_leonida_duel', awardXP);
 
       if (roomData?.roomCode) {
@@ -449,23 +463,22 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
   useEffect(() => {
     if (matchResult) return;
     const t = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          const won = myScoreRef.current >= oppScoreRef.current;
-          concludeMatch(
-            won,
-            myScoreRef.current,
-            oppScoreRef.current,
-            won ? 'Timp expirat! Ai strâns mai multe Vault Points!' : 'Timp expirat! Rivalul a fost mai rapid.',
-            won ? 'Time up! You scored more Vault Points!' : 'Time up! Rival finished ahead.'
-          );
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeRemaining((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(t);
-  }, [concludeMatch, matchResult]);
+  }, [matchResult]);
+
+  useEffect(() => {
+    if (matchResult || timeRemaining > 0 || finishedRef.current) return;
+    const won = myScoreRef.current >= oppScoreRef.current;
+    concludeMatch(
+      won,
+      myScoreRef.current,
+      oppScoreRef.current,
+      won ? 'Timp expirat! Ai strâns mai multe Vault Points!' : 'Timp expirat! Rivalul a fost mai rapid.',
+      won ? 'Time up! You scored more Vault Points!' : 'Time up! Rival finished ahead.'
+    );
+  }, [concludeMatch, matchResult, timeRemaining]);
 
   useEffect(() => {
     if (isLivePvP || matchResult) return;
@@ -590,7 +603,9 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
           }
           if (o.kind === 'gate') {
             playTone(620, 0.1, 'triangle', 0.08, 940);
-            setActiveGateQuiz(GATE_QUIZZES[Math.floor(Math.random() * GATE_QUIZZES.length)]);
+            if (!activeGateQuizRef.current) {
+              setActiveGateQuiz(GATE_QUIZZES[Math.floor(Math.random() * GATE_QUIZZES.length)]);
+            }
             continue;
           }
           if (car.invuln <= 0) {
@@ -989,6 +1004,9 @@ export const ViceLeonidaDuelGame: React.FC<ViceLeonidaDuelGameProps> = ({
                 : (isEn ? 'RIVAL TOOK THE VAULT!' : 'RIVALUL A CÂȘTIGAT CURSA!')}
             </h3>
             <p className="text-xs text-slate-300">{isEn ? matchResult.reasonEn : matchResult.reasonRo}</p>
+            <p className="text-xs font-mono font-bold text-emerald-400 tabular-nums">
+              +{matchResult.awardedXP} XP ({isEn ? 'Fair Duel Cap' : 'Plafon Echitabil'} 1.000 XP)
+            </p>
             <div className="grid grid-cols-2 gap-3 bg-slate-950 p-3.5 rounded-2xl border border-slate-800 font-mono text-xs tabular-nums">
               <div>
                 <span className="text-slate-400 block">{studentName}</span>

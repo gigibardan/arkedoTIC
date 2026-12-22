@@ -363,6 +363,13 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
     simRef.current.highScore = highScore;
   }, [highScore]);
 
+  const hackFailTimerRef = useRef<NodeJS.Timeout | null>(null);
+  useEffect(() => {
+    return () => {
+      if (hackFailTimerRef.current) clearTimeout(hackFailTimerRef.current);
+    };
+  }, []);
+
   // Synth FX
   const playSynth = useCallback(
     (freq: number, dur = 0.09, type: OscillatorType = 'triangle', vol = 0.08, endFreq?: number) => {
@@ -418,18 +425,17 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
 
   const persistScore = useCallback(
     (finalScore: number, awardBonus = false) => {
-      if (finalScore > simRef.current.highScore) {
-        simRef.current.highScore = finalScore;
-        setHighScore(finalScore);
+      const capped = Math.min(3000, Math.max(0, Math.round(finalScore)));
+      if (capped > simRef.current.highScore) {
+        simRef.current.highScore = capped;
+        setHighScore(capped);
         try {
-          localStorage.setItem('arkyedu_highscore_vice_leonida', String(finalScore));
+          localStorage.setItem('arkyedu_highscore_vice_leonida', String(capped));
         } catch {
           // ignore
         }
-      }
-      if (finalScore > 0) {
-        updateStudentArcadeScore('vice_leonida', finalScore);
-        onSaveScore?.(finalScore);
+        updateStudentArcadeScore('vice_leonida', capped);
+        onSaveScore?.(capped);
       }
       if (awardBonus) {
         onAwardXP?.(150, 'Vice Leonida VI Cyber Run Mastery!');
@@ -549,21 +555,21 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
     );
   }, [playSynth, pushFeed]);
 
-  // Hack countdown timer
+  // Hack countdown timer (pure interval)
   useEffect(() => {
     if (gameState !== 'hack') return;
     const t = setInterval(() => {
-      setHackTimer((prev) => {
-        if (prev <= 1) {
-          clearInterval(t);
-          resolveHackFail();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setHackTimer((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(t);
-  }, [gameState, resolveHackFail]);
+  }, [gameState]);
+
+  // Trigger hack failure cleanly when timer hits 0
+  useEffect(() => {
+    if (gameState === 'hack' && hackTimer <= 0) {
+      resolveHackFail();
+    }
+  }, [gameState, hackTimer, resolveHackFail]);
 
   const handleStartNewGame = (startHero: HeroId = hero) => {
     sounds.playClick();
@@ -1653,7 +1659,8 @@ export const ViceLeonidaCyberRun: React.FC<ViceLeonidaCyberRunProps> = ({
                             resolveHackSuccess();
                           } else {
                             setHackFeedback(isEn ? 'Wrong bit! Watch Wanted Heat!' : 'Răspuns greșit! Alertă activată!');
-                            setTimeout(() => resolveHackFail(), 500);
+                            if (hackFailTimerRef.current) clearTimeout(hackFailTimerRef.current);
+                            hackFailTimerRef.current = setTimeout(() => resolveHackFail(), 500);
                           }
                         }}
                         className="w-full p-3 rounded-xl bg-slate-950 hover:bg-purple-950/70 border border-slate-700 hover:border-purple-400 text-xs sm:text-sm font-bold text-white transition cursor-pointer flex items-center justify-between"

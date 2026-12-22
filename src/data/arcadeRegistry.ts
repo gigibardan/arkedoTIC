@@ -185,7 +185,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: 'OPEN WORLD 🔥',
     badgeEn: 'OPEN WORLD 🔥',
     category: 'cyber',
-    xpCap: 3500,
+    xpCap: 3000,
+    suspiciousThreshold: 4000,
   },
   {
     scoreKey: 'vice_leonida_clicker',
@@ -201,7 +202,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     category: 'cyber',
     xpCap: 3000,
     normalizeXP: (raw) => Math.min(3000, Math.round(raw * 0.5)),
-    suspiciousThreshold: 12000,
+    suspiciousThreshold: 7000,
   },
   {
     scoreKey: 'vice_leonida',
@@ -216,6 +217,7 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeEn: 'NEW 🔥',
     category: 'cyber',
     xpCap: 3000,
+    suspiciousThreshold: 4000,
   },
   {
     scoreKey: 'cyber_asteroids',
@@ -334,7 +336,8 @@ export const ARCADE_REGISTRY: ArcadeGameRegistryEntry[] = [
     badgeRo: 'Complex',
     badgeEn: 'Ultimate',
     category: 'cyber',
-    xpCap: 3000,
+    xpCap: 2250,
+    suspiciousThreshold: 3000,
   },
   {
     scoreKey: 'redstone_lab',

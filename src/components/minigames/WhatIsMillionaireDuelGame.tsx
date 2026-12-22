@@ -39,6 +39,7 @@ import {
 } from '../../lib/duelService';
 import { recordStudentDuelResult } from '../../lib/studentAuthService';
 import { forceScrollToTop } from '../../utils/scrollHelper';
+import duelMillionaireBanner from '../../assets/images/duel_millionaire_banner_1797542008464.jpg';
 
 interface WhatIsMillionaireDuelGameProps {
   roomData?: DuelRoomData | null;
@@ -209,6 +210,10 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   const finishedRef = useRef<boolean>(false);
   const myScoreRef = useRef(0);
   const oppScoreRef = useRef(0);
+  const revealTimerRef = useRef<number | null>(null);
+  const alertTimerRef = useRef<number | null>(null);
+  const chimeTimerRef = useRef<number | null>(null);
+  const fanfareTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     forceScrollToTop();
@@ -248,16 +253,29 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
     [soundEnabled]
   );
 
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current);
+      if (alertTimerRef.current !== null) window.clearTimeout(alertTimerRef.current);
+      if (chimeTimerRef.current !== null) window.clearTimeout(chimeTimerRef.current);
+      fanfareTimersRef.current.forEach((id) => window.clearTimeout(id));
+      fanfareTimersRef.current = [];
+    };
+  }, []);
+
   const playVictoryFanfare = useCallback(() => {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-      window.setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), idx * 95);
-    });
+    fanfareTimersRef.current.forEach((id) => window.clearTimeout(id));
+    fanfareTimersRef.current = [523.25, 659.25, 783.99, 1046.5].map((f, idx) =>
+      window.setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), idx * 95)
+    );
   }, [playTone]);
 
   const showAlert = useCallback((msg: string) => {
     setBannerAlert(msg);
-    window.setTimeout(() => {
+    if (alertTimerRef.current !== null) window.clearTimeout(alertTimerRef.current);
+    alertTimerRef.current = window.setTimeout(() => {
       setBannerAlert((prev) => (prev === msg ? null : prev));
+      alertTimerRef.current = null;
     }, 2600);
   }, []);
 
@@ -416,28 +434,42 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
       recordStudentDuelResult(won, 'what_is_millionaire_duel', awardXP);
 
       if (roomData?.roomCode) {
+        const oppPlayer = isHost ? roomData.guest : roomData.host;
+        const oppFinished = !isLivePvP || Boolean(oppPlayer?.finishedAt || (oppPlayer?.progress ?? 0) >= 100);
         const myId = isHost ? roomData.host.id : roomData.guest?.id;
         const oppId = isHost ? roomData.guest?.id : roomData.host.id;
-        const winnerId = won ? myId : oppId;
-        const winnerName = won ? studentName : opponentName;
 
-        updateDuelProgress(
-          roomData.roomCode,
-          isHost,
-          {
+        if (oppFinished) {
+          const finalRemoteScore = isLivePvP ? Math.max(finalOpp, oppPlayer?.score || 0) : finalOpp;
+          const pvpWon = finalMyScore >= finalRemoteScore;
+          const winnerId = pvpWon ? myId : oppId;
+          const winnerName = pvpWon ? studentName : opponentName;
+
+          updateDuelProgress(
+            roomData.roomCode,
+            isHost,
+            {
+              progress: 100,
+              score: finalMyScore,
+              currentQuestionIndex: TOTAL_ROUNDS,
+              finishedAt: Date.now(),
+            },
+            winnerId || (pvpWon ? 'host' : 'guest'),
+            winnerName
+          );
+        } else {
+          updateDuelProgress(roomData.roomCode, isHost, {
             progress: 100,
             score: finalMyScore,
             currentQuestionIndex: TOTAL_ROUNDS,
             finishedAt: Date.now(),
-          },
-          winnerId || (won ? 'host' : 'guest'),
-          winnerName
-        );
+          });
+        }
       }
 
       onFinish?.(finalMyScore, won);
     },
-    [isHost, onFinish, opponentName, playTone, playVictoryFanfare, roomData, studentName]
+    [isHost, isLivePvP, onFinish, opponentName, playTone, playVictoryFanfare, roomData, studentName]
   );
 
   // Resolve player answer or timeout
@@ -478,7 +510,11 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
         }
 
         playTone(580, 0.08, 'triangle', 0.09);
-        window.setTimeout(() => playTone(880, 0.14, 'triangle', 0.09), 70);
+        if (chimeTimerRef.current !== null) window.clearTimeout(chimeTimerRef.current);
+        chimeTimerRef.current = window.setTimeout(() => {
+          playTone(880, 0.14, 'triangle', 0.09);
+          chimeTimerRef.current = null;
+        }, 70);
       } else {
         setMyStreak(0);
         playTone(170, 0.24, 'sawtooth', 0.09, 105);
@@ -542,7 +578,9 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
       setPhase('LOCKED_REVEAL');
       playTone(320, 0.08, 'sine', 0.08, 460);
 
-      window.setTimeout(() => {
+      if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = window.setTimeout(() => {
+        revealTimerRef.current = null;
         resolveRound(idx, false);
       }, 360);
     },
@@ -560,16 +598,17 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
           lastWholeSecRef.current = whole;
           playTone(760, 0.04, 'sine', 0.05);
         }
-        if (next <= 0) {
-          window.clearInterval(interval);
-          resolveRound(null, true);
-          return 0;
-        }
         return next;
       });
     }, 100);
     return () => window.clearInterval(interval);
-  }, [phase, playTone, resolveRound]);
+  }, [phase, playTone]);
+
+  // Separate effect to trigger timeout cleanly outside state updater
+  useEffect(() => {
+    if (phase !== 'PLAYING' || timeLeft > 0) return;
+    resolveRound(null, true);
+  }, [phase, timeLeft, resolveRound]);
 
   const handleAdvanceRound = useCallback(() => {
     if (phase !== 'ROUND_EXPLANATION') return;
@@ -586,18 +625,16 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   useEffect(() => {
     if (phase !== 'ROUND_EXPLANATION' || autoAdvancePaused) return;
     const timer = window.setInterval(() => {
-      setAutoAdvanceLeft((prev) => {
-        const next = Math.max(0, +(prev - 0.1).toFixed(1));
-        if (next <= 0) {
-          window.clearInterval(timer);
-          handleAdvanceRound();
-          return 0;
-        }
-        return next;
-      });
+      setAutoAdvanceLeft((prev) => Math.max(0, +(prev - 0.1).toFixed(1)));
     }, 100);
     return () => window.clearInterval(timer);
-  }, [autoAdvancePaused, handleAdvanceRound, phase]);
+  }, [autoAdvancePaused, phase]);
+
+  // Separate effect to advance cleanly outside state updater
+  useEffect(() => {
+    if (phase !== 'ROUND_EXPLANATION' || autoAdvancePaused || autoAdvanceLeft > 0) return;
+    handleAdvanceRound();
+  }, [autoAdvanceLeft, autoAdvancePaused, handleAdvanceRound, phase]);
 
   // Keyboard shortcuts (A/B/C/D, 1/2/3/4, Space/Enter)
   useEffect(() => {
@@ -679,12 +716,28 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
   };
 
   const handleRestartSolo = () => {
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
     finishedRef.current = false;
+    myScoreRef.current = 0;
+    oppScoreRef.current = 0;
     remoteRoundSolvesRef.current.clear();
     processedRemoteIdsRef.current.clear();
     sentEventsRef.current = [];
     setDeckSeed((s) => s + 1);
     setRoundIdx(0);
+    setShuffledActive(null);
+    setEliminatedOpts([]);
+    setSelectedOpt(null);
+    setTimedOut(false);
+    setBlurActive(false);
+    setBlurDecryptClicks(0);
+    setShieldActiveUntilRoundEnd(false);
+    setLastRoundFeedback(null);
+    setAutoAdvancePaused(false);
+    setAutoAdvanceLeft(4.0);
     setMyScore(0);
     setOppScore(0);
     setOppRoundIdx(0);
@@ -700,6 +753,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
     setPhase('PLAYING');
     setTimeLeft(BASE_ROUND_SECONDS);
     setMaxRoundSeconds(BASE_ROUND_SECONDS);
+    lastWholeSecRef.current = BASE_ROUND_SECONDS;
     questionStartRef.current = Date.now();
   };
 
@@ -852,7 +906,7 @@ export const WhatIsMillionaireDuelGame: React.FC<WhatIsMillionaireDuelGameProps>
       <div className="relative overflow-hidden border-b border-slate-800">
         {!bannerFailed ? (
           <img
-            src="/src/assets/images/duel_millionaire_banner_1797542008464.jpg"
+            src={duelMillionaireBanner}
             alt={isEn ? 'Milionarul TIC 1v1 Live TV Arena Stage' : 'Scena TV Duel 1v1 Milionarul TIC'}
             referrerPolicy="no-referrer"
             onError={() => setBannerFailed(true)}

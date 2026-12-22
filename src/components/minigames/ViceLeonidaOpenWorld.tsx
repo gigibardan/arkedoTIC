@@ -400,18 +400,22 @@ export const ViceLeonidaOpenWorld: React.FC<ViceLeonidaOpenWorldProps> = ({
 
   const persistProgress = useCallback(
     (nextMissions: string[], nextScore: number) => {
+      const cappedScore = Math.min(3000, Math.max(0, Math.round(nextScore)));
+      const isNewHigh = cappedScore > bestScore;
       try {
         localStorage.setItem(
           WORLD_STORAGE_KEY,
           JSON.stringify({ completedMissions: nextMissions, updatedAt: new Date().toISOString() })
         );
-        if (nextScore > bestScore) {
-          localStorage.setItem(HIGHSCORE_STORAGE_KEY, String(nextScore));
-          setBestScore(nextScore);
+        if (isNewHigh) {
+          localStorage.setItem(HIGHSCORE_STORAGE_KEY, String(cappedScore));
+          setBestScore(cappedScore);
         }
       } catch {}
-      updateStudentArcadeScore('vice_leonida_world', Math.max(nextScore, bestScore));
-      onSaveScore?.(nextScore);
+      if (isNewHigh) {
+        updateStudentArcadeScore('vice_leonida_world', cappedScore);
+        onSaveScore?.(cappedScore);
+      }
     },
     [bestScore, onSaveScore]
   );

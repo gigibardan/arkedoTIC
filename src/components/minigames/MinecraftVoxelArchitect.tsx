@@ -677,50 +677,64 @@ export const MinecraftVoxelArchitect: React.FC<MinecraftVoxelArchitectProps> = (
   }, []);
 
   // Simulation Tick Loop
-  useEffect(() => {
-    if (!isSimulationRunning) return;
-    const interval = setInterval(() => {
-      setGrid((prev) => {
-        const next = propagateSignals(prev);
-        // Check victory in story mode
-        if (gameMode === 'story' && !missionSolved && currentMission.checkVictory(next)) {
-          handleMissionComplete();
-        }
-        return next;
-      });
-    }, 150);
+  const completedMissionsRef = useRef(completedMissions);
+  completedMissionsRef.current = completedMissions;
+  const totalDiamondsRef = useRef(totalDiamonds);
+  totalDiamondsRef.current = totalDiamonds;
+  const totalXPRef = useRef(totalXP);
+  totalXPRef.current = totalXP;
+  const gridRef = useRef(grid);
+  gridRef.current = grid;
 
-    return () => clearInterval(interval);
-  }, [isSimulationRunning, propagateSignals, gameMode, missionSolved, currentMission]);
-
-  // Handle Level Victory
-  const handleMissionComplete = () => {
+  // Handle Level Victory (awards XP & Diamonds strictly once per mission, capped at 2250)
+  const handleMissionComplete = useCallback(() => {
     setMissionSolved(true);
     if (!soundMuted) {
       sounds.playCorrect();
       sounds.playRetro('powerup');
     }
 
-    const newDiamonds = totalDiamonds + currentMission.rewardDiamonds;
-    const newXP = totalXP + currentMission.rewardXP;
+    if (completedMissionsRef.current.includes(currentMission.id)) {
+      return;
+    }
+
+    const updatedCompleted = [...completedMissionsRef.current, currentMission.id];
+    completedMissionsRef.current = updatedCompleted;
+    setCompletedMissions(updatedCompleted);
+
+    const newDiamonds = totalDiamondsRef.current + currentMission.rewardDiamonds;
+    const newXP = Math.min(2250, totalXPRef.current + currentMission.rewardXP);
+    totalDiamondsRef.current = newDiamonds;
+    totalXPRef.current = newXP;
     setTotalDiamonds(newDiamonds);
     setTotalXP(newXP);
 
     try {
       localStorage.setItem('arkyedu_voxel_architect_diamonds', String(newDiamonds));
       localStorage.setItem('arkyedu_highscore_voxel_architect', String(newXP));
-      if (!completedMissions.includes(currentMission.id)) {
-        const updated = [...completedMissions, currentMission.id];
-        setCompletedMissions(updated);
-        localStorage.setItem('arkyedu_voxel_architect_completed', JSON.stringify(updated));
-      }
+      localStorage.setItem('arkyedu_voxel_architect_completed', JSON.stringify(updatedCompleted));
     } catch {
       // Storage fallback
     }
 
     // Update Student Firebase Score
     updateStudentArcadeScore('voxel_architect', newXP);
-  };
+  }, [currentMission.id, currentMission.rewardDiamonds, currentMission.rewardXP, soundMuted]);
+
+  useEffect(() => {
+    if (!isSimulationRunning) return;
+    const interval = setInterval(() => {
+      const next = propagateSignals(gridRef.current);
+      gridRef.current = next;
+      setGrid(next);
+      // Check victory in story mode outside the state updater
+      if (gameMode === 'story' && !missionSolved && currentMission.checkVictory(next)) {
+        handleMissionComplete();
+      }
+    }, 150);
+
+    return () => clearInterval(interval);
+  }, [isSimulationRunning, propagateSignals, gameMode, missionSolved, currentMission, handleMissionComplete]);
 
   // Handle Cell Click (Placing / Breaking / Toggling)
   const handleCellClick = (x: number, y: number) => {
