@@ -79,35 +79,56 @@ export function computeTotalArcade(scores: Partial<ArcadeScores>): number {
   return computeNormalizedArcadeXP(scores);
 }
 
-// Base score 400 per completed lesson, plus bonus for steady reading time (90s–600s)
+// Fair curriculum standard (1,500 XP max per active mission; 44 x 1,500 = 66,000 XP):
+// - Incomplete mission: clamped mastery progress (0..100 XP)
+// - Completed mission: 1,000 XP base + up to 300 XP merit (clamped score 0..100 x 3)
+//   + sustained study bonus (200 XP for >=90s with NO punitive upper cap, 100 XP for 41s-89s, 0 XP for <=40s)
+export const LESSON_MAX_XP = 1500;
+export const LESSON_BASE_COMPLETION_XP = 1000;
+export const LESSON_SCORE_BONUS_MAX_XP = 300;
+export const LESSON_STUDY_BONUS_FULL_XP = 200;
+export const LESSON_STUDY_BONUS_PARTIAL_XP = 100;
+
 export function computeLessonXP(lesson: { completed?: boolean; score?: number; elapsedSeconds?: number }): number {
+  const rawScore = Number(lesson?.score ?? 0);
+  const clampedScore = Number.isFinite(rawScore) ? Math.min(100, Math.max(0, Math.round(rawScore))) : 0;
+
   if (!lesson || !lesson.completed) {
-    return Math.min(lesson?.score || 0, 150);
+    return clampedScore;
   }
-  const base = Math.max(lesson.score || 0, 400);
-  const sec = lesson.elapsedSeconds || 0;
+
+  const rawSec = Number(lesson.elapsedSeconds ?? 0);
+  const sec = Number.isFinite(rawSec) ? Math.max(0, rawSec) : 0;
 
   let timeBonus = 0;
-  if (sec >= 90 && sec <= 600) {
-    timeBonus = 100;
-  } else if (sec > 40 && sec < 90) {
-    timeBonus = 50;
+  if (sec >= 90) {
+    timeBonus = LESSON_STUDY_BONUS_FULL_XP;
+  } else if (sec > 40) {
+    timeBonus = LESSON_STUDY_BONUS_PARTIAL_XP;
   }
 
-  return base + timeBonus;
+  return LESSON_BASE_COMPLETION_XP + clampedScore * 3 + timeBonus;
 }
 
+// Sums only the 44 active curriculum missions (CARNET_MISSIONS).
+// Legacy graphics1/graphics2 remain readable in profile archives without creating an unfair +3,000 XP gap.
 export function computeTotalLessons(lessons: Partial<LessonsProgress>): number {
   let total = 0;
-  for (const key of ALL_LESSON_PROGRESS_KEYS) {
-    const entry = (lessons as Record<string, LessonMissionState | undefined>)[key];
+  for (const meta of CARNET_MISSIONS) {
+    const entry = (lessons as Record<string, LessonMissionState | undefined>)[meta.lessonsKey];
     total += computeLessonXP(entry || {});
   }
   return total;
 }
 
-export function computeTotalXP(arcadeTotal: number, lessonsTotal: number): number {
-  return arcadeTotal + lessonsTotal;
+export function computeTotalXP(
+  arcadeTotal: number,
+  lessonsTotal: number,
+  duelPoints: number = 0,
+  quickEvalXP: number = 0
+): number {
+  const safe = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0);
+  return safe(arcadeTotal) + safe(lessonsTotal) + safe(duelPoints) + safe(quickEvalXP);
 }
 
 export function getActiveStudent(): StudentProfile | null {

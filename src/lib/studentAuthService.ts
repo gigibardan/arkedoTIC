@@ -240,7 +240,7 @@ export async function registerStudent(
   }
   currentLessons.totalLessonScore = computeTotalLessons(currentLessons);
 
-  const totalXP = computeTotalXP(currentArcadeScores.totalArcade, currentLessons.totalLessonScore);
+  const totalXP = computeTotalXP(currentArcadeScores.totalArcade, currentLessons.totalLessonScore, 0, 0);
   const docId = `elev_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   const newProfile: StudentProfile = {
     id: docId,
@@ -363,7 +363,9 @@ export async function updateStudentArcadeScore(
   updatedArcade.totalArcade = computeTotalArcade(updatedArcade);
 
   const lessonsTotal = current.lessonsProgress?.totalLessonScore || 0;
-  const totalXP = computeTotalXP(updatedArcade.totalArcade, lessonsTotal);
+  const duelPoints = current.duelStats?.duelPoints || 0;
+  const quickEvalXP = current.quickEvalXP || 0;
+  const totalXP = computeTotalXP(updatedArcade.totalArcade, lessonsTotal, duelPoints, quickEvalXP);
 
   const updatedProfile: StudentProfile = {
     ...current,
@@ -1538,18 +1540,30 @@ export async function updateStudentLessonProgress(
     elapsedSeconds: 0
   };
 
+  const cleanScore = Number.isFinite(progressData.score)
+    ? Math.min(100, Math.max(0, Math.round(progressData.score)))
+    : 0;
+  const cleanElapsed = Number.isFinite(progressData.elapsedSeconds)
+    ? Math.max(0, Math.round(progressData.elapsedSeconds))
+    : 0;
+
   const updatedMission: LessonMissionState = {
     level: Math.max(existingMission.level, progressData.level),
-    score: Math.max(existingMission.score, progressData.score),
-    elapsedSeconds: Math.max(existingMission.elapsedSeconds, progressData.elapsedSeconds),
-    completed: existingMission.completed || progressData.completed || false
+    score: Math.max(existingMission.score, cleanScore),
+    // Keep recorded completion study time stable on replays; before completion, keep max elapsed
+    elapsedSeconds: existingMission.completed
+      ? existingMission.elapsedSeconds
+      : Math.max(existingMission.elapsedSeconds, cleanElapsed),
+    completed: existingMission.completed || Boolean(progressData.completed)
   };
 
   currentLessons[missionKey] = updatedMission;
   currentLessons.totalLessonScore = computeTotalLessons(currentLessons);
 
   const arcadeTotal = current.arcadeScores?.totalArcade || 0;
-  const totalXP = computeTotalXP(arcadeTotal, currentLessons.totalLessonScore);
+  const duelPoints = current.duelStats?.duelPoints || 0;
+  const quickEvalXP = current.quickEvalXP || 0;
+  const totalXP = computeTotalXP(arcadeTotal, currentLessons.totalLessonScore, duelPoints, quickEvalXP);
 
   const updatedProfile: StudentProfile = {
     ...current,
@@ -1807,7 +1821,12 @@ export async function recordStudentDuelResult(
     realOrAiDuelWins: (prevStats.realOrAiDuelWins || 0) + (isWinner && mode === 'real_or_ai_duel' ? 1 : 0)
   };
 
-  const totalXP = (current.totalXP || 0) + awardAmount;
+  const totalXP = computeTotalXP(
+    current.arcadeScores?.totalArcade || 0,
+    current.lessonsProgress?.totalLessonScore || 0,
+    updatedStats.duelPoints,
+    current.quickEvalXP || 0
+  );
 
   const updatedProfile: StudentProfile = {
     ...current,
@@ -2020,14 +2039,18 @@ export async function refreshActiveStudentFromCloud(): Promise<{
       localStorage.setItem(LOCAL_QUICK_EVAL_HISTORY_KEY, JSON.stringify(mergedEvalHistory));
     } catch {}
 
-    const computedXP =
-      computeTotalXP(mergedArcade.totalArcade, mergedLessons.totalLessonScore) +
-      (mergedDuel?.duelPoints || 0);
-    const mergedTotalXP = Math.max(
-      Number(cloudData.totalXP || 0),
-      Number(localProfile.totalXP || 0),
-      computedXP
+    const mergedQuickEvalXP = Math.max(
+      0,
+      Math.round(Number(cloudData.quickEvalXP || 0)),
+      Math.round(Number(localProfile.quickEvalXP || 0))
     );
+    const computedXP = computeTotalXP(
+      mergedArcade.totalArcade,
+      mergedLessons.totalLessonScore,
+      mergedDuel?.duelPoints || 0,
+      mergedQuickEvalXP
+    );
+    const mergedTotalXP = computedXP;
 
     let localViceSave: ViceClickerCloudSave | null = null;
     try {
@@ -2197,6 +2220,7 @@ export async function refreshActiveStudentFromCloud(): Promise<{
         updatedAt: new Date().toISOString()
       },
       quickEvalHistory: mergedEvalHistory,
+      quickEvalXP: mergedQuickEvalXP,
       totalXP: mergedTotalXP
     };
 

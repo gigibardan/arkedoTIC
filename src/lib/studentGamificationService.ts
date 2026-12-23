@@ -9,6 +9,7 @@ import {
   StudentProfile
 } from '../types';
 import {
+  computeTotalXP,
   getActiveStudent,
   getLocalClassGrade,
   getPreviousDateString,
@@ -436,23 +437,78 @@ export function getStoredQuickEvalHistory(): QuickEvalAttempt[] {
     .slice(0, 40);
 }
 
-export async function saveQuickEvalAttempt(attempt: QuickEvalAttempt): Promise<QuickEvalAttempt[]> {
+export const QUICK_EVAL_DAILY_REWARD_LIMIT = 3;
+export const QUICK_EVAL_MIN_REWARD_SCORE = 30;
+
+function toBucharestDateKey(isoString?: string): string {
+  if (!isoString) return '';
+  try {
+    const dt = new Date(isoString);
+    if (Number.isNaN(dt.getTime())) return isoString.slice(0, 10);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Bucharest',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(dt);
+    const y = parts.find((p) => p.type === 'year')?.value;
+    const m = parts.find((p) => p.type === 'month')?.value;
+    const d = parts.find((p) => p.type === 'day')?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {}
+  return isoString.slice(0, 10);
+}
+
+export function countTodayRewardedQuickEvals(history: QuickEvalAttempt[]): number {
+  const today = getTodayDateString();
+  return history.filter((item) => {
+    if (toBucharestDateKey(item.completedAt) !== today) return false;
+    if (typeof item.xpAwarded === 'number') return item.xpAwarded > 0;
+    return (item.score || 0) >= QUICK_EVAL_MIN_REWARD_SCORE;
+  }).length;
+}
+
+export async function saveQuickEvalAttempt(attempt: QuickEvalAttempt): Promise<{
+  history: QuickEvalAttempt[];
+  xpAwarded: number;
+  dailyLimitReached: boolean;
+  rewardedToday: number;
+}> {
   const existing = getStoredQuickEvalHistory();
-  const nextHistory = [attempt, ...existing.filter((x) => x.id !== attempt.id)].slice(0, 40);
+  const rewardedBefore = countTodayRewardedQuickEvals(existing);
+  const clampedScore = Number.isFinite(attempt.score) ? Math.min(100, Math.max(0, Math.round(attempt.score))) : 0;
+  const dailyLimitReached = rewardedBefore >= QUICK_EVAL_DAILY_REWARD_LIMIT;
+  const meetsMinScore = clampedScore >= QUICK_EVAL_MIN_REWARD_SCORE;
+
+  const xpAwarded = !dailyLimitReached && meetsMinScore ? Math.round(clampedScore * 0.5) : 0;
+  const enrichedAttempt: QuickEvalAttempt = {
+    ...attempt,
+    score: clampedScore,
+    xpAwarded
+  };
+  const nextHistory = [enrichedAttempt, ...existing.filter((x) => x.id !== attempt.id)].slice(0, 40);
 
   try {
     localStorage.setItem(LOCAL_QUICK_EVAL_HISTORY_KEY, JSON.stringify(nextHistory));
   } catch {}
 
-  markDailyQuestFlag('completedLessonToday');
+  if (meetsMinScore) {
+    markDailyQuestFlag('completedLessonToday');
+  }
 
   const current = getActiveStudent();
   if (current) {
-    const earnedXP = Math.round(attempt.score * 0.5);
-    const nextXP = (current.totalXP || 0) + earnedXP;
+    const nextQuickEvalXP = Math.max(0, (current.quickEvalXP || 0) + xpAwarded);
+    const nextXP = computeTotalXP(
+      current.arcadeScores?.totalArcade || 0,
+      current.lessonsProgress?.totalLessonScore || 0,
+      current.duelStats?.duelPoints || 0,
+      nextQuickEvalXP
+    );
     saveActiveStudentLocally({
       ...current,
       quickEvalHistory: nextHistory,
+      quickEvalXP: nextQuickEvalXP,
       totalXP: nextXP,
       lastActiveAt: new Date().toISOString()
     });
@@ -461,6 +517,7 @@ export async function saveQuickEvalAttempt(attempt: QuickEvalAttempt): Promise<Q
       try {
         await updateDoc(doc(db, STUDENTS_COLLECTION, current.id), {
           quickEvalHistory: nextHistory,
+          quickEvalXP: nextQuickEvalXP,
           totalXP: nextXP,
           lastActiveAt: new Date().toISOString()
         });
@@ -470,5 +527,10 @@ export async function saveQuickEvalAttempt(attempt: QuickEvalAttempt): Promise<Q
     }
   }
 
-  return nextHistory;
+  return {
+    history: nextHistory,
+    xpAwarded,
+    dailyLimitReached,
+    rewardedToday: rewardedBefore + (xpAwarded > 0 ? 1 : 0)
+  };
 }

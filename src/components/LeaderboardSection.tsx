@@ -84,10 +84,10 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (activeTab === 'total') {
       const aTotal = typeof a.totalXP === 'number'
         ? a.totalXP
-        : ((a.arcadeScores?.totalArcade || 0) + (a.lessonsProgress?.totalLessonScore || 0));
+        : ((a.arcadeScores?.totalArcade || 0) + (a.lessonsProgress?.totalLessonScore || 0) + (a.duelStats?.duelPoints || 0) + (a.quickEvalXP || 0));
       const bTotal = typeof b.totalXP === 'number'
         ? b.totalXP
-        : ((b.arcadeScores?.totalArcade || 0) + (b.lessonsProgress?.totalLessonScore || 0));
+        : ((b.arcadeScores?.totalArcade || 0) + (b.lessonsProgress?.totalLessonScore || 0) + (b.duelStats?.duelPoints || 0) + (b.quickEvalXP || 0));
       return bTotal - aTotal;
     }
     if (activeTab === 'arcade') {
@@ -96,10 +96,10 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (activeTab === 'lessons') {
       return (b.lessonsProgress?.totalLessonScore || 0) - (a.lessonsProgress?.totalLessonScore || 0);
     }
-    // duels
-    const aDuel = (a.duelStats?.wins || 0) * 100 + (a.duelStats?.duelPoints || 0);
-    const bDuel = (b.duelStats?.wins || 0) * 100 + (b.duelStats?.duelPoints || 0);
-    return bDuel - aDuel;
+    // duels: sort by Duel XP with victories as tiebreaker (matches displayed value)
+    const diff = (b.duelStats?.duelPoints || 0) - (a.duelStats?.duelPoints || 0);
+    if (diff !== 0) return diff;
+    return (b.duelStats?.wins || 0) - (a.duelStats?.wins || 0);
   });
 
   const filteredStudents = sortedStudents.filter((s) => {
@@ -134,7 +134,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (activeTab === 'total') {
       return typeof student.totalXP === 'number'
         ? student.totalXP
-        : ((student.arcadeScores?.totalArcade || 0) + (student.lessonsProgress?.totalLessonScore || 0));
+        : ((student.arcadeScores?.totalArcade || 0) + (student.lessonsProgress?.totalLessonScore || 0) + (student.duelStats?.duelPoints || 0) + (student.quickEvalXP || 0));
     }
     if (activeTab === 'arcade') {
       return student.arcadeScores?.totalArcade || 0;
@@ -142,14 +142,14 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({
     if (activeTab === 'lessons') {
       return student.lessonsProgress?.totalLessonScore || 0;
     }
-    return (student.duelStats?.wins || 0);
+    return student.duelStats?.duelPoints || 0;
   };
 
   const getTabLabel = () => {
     if (activeTab === 'total') return lang === 'en' ? 'Total XP' : 'Total XP';
     if (activeTab === 'arcade') return lang === 'en' ? 'Arcade Pts' : 'Puncte Arcade';
     if (activeTab === 'lessons') return lang === 'en' ? 'Lesson Pts' : 'Puncte Lecții';
-    return lang === 'en' ? 'Victories 1v1' : 'Victorii 1v1';
+    return lang === 'en' ? 'Duel XP' : 'XP Duel 1v1';
   };
 
   return (

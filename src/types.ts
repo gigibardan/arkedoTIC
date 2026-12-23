@@ -355,6 +355,7 @@ export interface QuickEvalAttempt {
   correctCount: number;
   totalQuestions: number;
   elapsedSeconds: number;
+  xpAwarded?: number;
   completedAt: string;
 }
 
@@ -528,6 +529,7 @@ export interface StudentProfile {
   unlockedBadgeIds?: string[];
   sandboxProgress?: SandboxProgress;
   quickEvalHistory?: QuickEvalAttempt[];
+  quickEvalXP?: number;
   carnetUpdatedAt?: string;
   totalXP: number;
   createdAt: string;

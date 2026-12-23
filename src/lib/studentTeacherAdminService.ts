@@ -18,6 +18,7 @@ import {
   ARCADE_GAME_KEYS,
   computeTotalArcade,
   computeTotalLessons,
+  computeTotalXP,
   DEFAULT_ARCADE_SCORES,
   DEFAULT_LESSONS_PROGRESS,
   GameRecord,
@@ -284,7 +285,12 @@ export async function updateStudentScoresByTeacher(
     const calculatedXP =
       scoresData.customXP !== undefined
         ? Math.max(0, scoresData.customXP)
-        : newLessons.totalLessonScore + newArcade.totalArcade + (newDuelStats.duelPoints || 0);
+        : computeTotalXP(
+            newArcade.totalArcade,
+            newLessons.totalLessonScore,
+            newDuelStats.duelPoints || 0,
+            student.quickEvalXP || 0
+          );
 
     const res = await updateStudentFullProfileByTeacher(studentId, {
       arcadeScores: newArcade,
@@ -322,7 +328,8 @@ export async function resetStudentArcadeScores(
 
     const totalLessons = computeTotalLessons(student.lessonsProgress || {});
     const duelPts = student.duelStats?.duelPoints || 0;
-    const newXP = totalLessons + updatedArcade.totalArcade + duelPts;
+    const evalPts = student.quickEvalXP || 0;
+    const newXP = computeTotalXP(updatedArcade.totalArcade, totalLessons, duelPts, evalPts);
 
     return await updateStudentFullProfileByTeacher(studentId, {
       arcadeScores: updatedArcade,
@@ -355,7 +362,8 @@ export async function resetStudentLessonProgress(
 
     const totalArcade = computeTotalArcade(student.arcadeScores || {});
     const duelPts = student.duelStats?.duelPoints || 0;
-    const newXP = updatedLessons.totalLessonScore + totalArcade + duelPts;
+    const evalPts = student.quickEvalXP || 0;
+    const newXP = computeTotalXP(totalArcade, updatedLessons.totalLessonScore, duelPts, evalPts);
 
     return await updateStudentFullProfileByTeacher(studentId, {
       lessonsProgress: updatedLessons,
@@ -410,7 +418,8 @@ export async function recalculateStudentXP(
     const fairArcade = computeTotalArcade(student.arcadeScores || {});
     const fairLessons = computeTotalLessons(student.lessonsProgress || {});
     const duelPoints = student.duelStats?.duelPoints || 0;
-    const fairTotalXP = fairArcade + fairLessons + duelPoints;
+    const evalPts = student.quickEvalXP || 0;
+    const fairTotalXP = computeTotalXP(fairArcade, fairLessons, duelPoints, evalPts);
 
     const res = await updateStudentFullProfileByTeacher(studentId, {
       totalXP: fairTotalXP,

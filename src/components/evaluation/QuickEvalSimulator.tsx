@@ -102,6 +102,8 @@ export const QuickEvalSimulator: React.FC<QuickEvalSimulatorProps> = ({
 
   const [lastAttempt, setLastAttempt] = useState<QuickEvalAttempt | null>(null);
   const [coinsAwarded, setCoinsAwarded] = useState<number>(0);
+  const [xpAwarded, setXpAwarded] = useState<number>(0);
+  const [dailyRewardLimitHit, setDailyRewardLimitHit] = useState<boolean>(false);
   const [history, setHistory] = useState<QuickEvalAttempt[]>(() => getStoredQuickEvalHistory());
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState<boolean>(false);
 
@@ -148,9 +150,6 @@ export const QuickEvalSimulator: React.FC<QuickEvalSimulatorProps> = ({
         sounds.playClick();
       }
 
-      const coins = Math.max(10, Math.round(score * 0.4));
-      setCoinsAwarded(coins);
-
       const activeStudent = getActiveStudent();
       const effectiveName = (activeStudent?.username || studentName || '').trim();
 
@@ -159,13 +158,23 @@ export const QuickEvalSimulator: React.FC<QuickEvalSimulatorProps> = ({
       const courseTitle = `Simulare Evaluare (${gradeTag}) · ${questions.length} întrebări`;
 
       try {
-        const updatedHist = await saveQuickEvalAttempt(attempt);
-        setHistory(updatedHist);
-        await addByteCoins(coins, `Simulare Evaluare (${score}%)`);
+        const res = await saveQuickEvalAttempt(attempt);
+        setHistory(res.history);
+        setXpAwarded(res.xpAwarded);
+        setDailyRewardLimitHit(res.dailyLimitReached);
+
+        // Award ByteCoins only when the attempt earned rewards (score >= 30% and within 3/day cap)
+        const coins = res.xpAwarded > 0 ? Math.max(5, Math.round(score * 0.4)) : 0;
+        setCoinsAwarded(coins);
+        if (coins > 0) {
+          await addByteCoins(coins, `Simulare Evaluare (${score}%)`);
+        }
         if (effectiveName) {
           await logStudentResult(effectiveName, courseTitle, score, maxScore, elapsed);
         }
       } catch {
+        setCoinsAwarded(0);
+        setXpAwarded(0);
         // Non-blocking cloud fallback
       }
     },
@@ -800,12 +809,22 @@ export const QuickEvalSimulator: React.FC<QuickEvalSimulatorProps> = ({
                   </div>
                   <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800">
                     <div className="text-[11px] font-mono text-slate-400 uppercase">
-                      ByteCoins
+                      {isEn ? 'Rewards' : 'Recompensă'}
                     </div>
-                    <div className="text-lg font-black text-purple-300 flex items-center gap-1">
-                      <Coins className="w-4 h-4" />
-                      <span>+{coinsAwarded}</span>
+                    <div className="text-lg font-black text-purple-300 flex items-center gap-2">
+                      <span className="flex items-center gap-1">
+                        <Coins className="w-4 h-4" />
+                        +{coinsAwarded}
+                      </span>
+                      <span className="text-sm text-amber-300">+{xpAwarded} XP</span>
                     </div>
+                    {(dailyRewardLimitHit || lastAttempt.score < 30) && (
+                      <div className="text-[10px] text-slate-400 mt-0.5 leading-tight">
+                        {dailyRewardLimitHit
+                          ? (isEn ? 'Daily cap (3/day) reached · practice mode' : 'Limita zilnică (3/zi) atinsă · mod antrenament')
+                          : (isEn ? 'Min. 30% required for rewards' : 'Minim 30% pentru recompensă')}
+                      </div>
+                    )}
                   </div>
                 </div>
               </section>

@@ -152,11 +152,17 @@ export const TeacherScoreModal: React.FC<TeacherScoreModalProps> = ({
   ) => {
     setLessonsProgress((prev) => {
       const currentEntry = prev[mission] || { completed: false, level: 1, score: 0, elapsedSeconds: 0 };
+      const safeVal =
+        field === 'score' && typeof val === 'number'
+          ? Math.min(100, Math.max(0, Math.round(val)))
+          : field === 'elapsedSeconds' && typeof val === 'number'
+            ? Math.max(0, Math.round(val))
+            : val;
       const updated = {
         ...prev,
         [mission]: {
           ...currentEntry,
-          [field]: val
+          [field]: safeVal
         }
       };
       updated.totalLessonScore = computeTotalLessons(updated);
@@ -470,7 +476,8 @@ export const TeacherScoreModal: React.FC<TeacherScoreModalProps> = ({
                           setArcadeScores({ ...DEFAULT_ARCADE_SCORES });
                           const lessonPts = lessonsProgress.totalLessonScore || 0;
                           const duelPts = duelStats.duelPoints || 0;
-                          setCustomXP(lessonPts + duelPts);
+                          const evalPts = student.quickEvalXP || 0;
+                          setCustomXP(lessonPts + duelPts + evalPts);
                           sounds.playClick();
                         }
                       });

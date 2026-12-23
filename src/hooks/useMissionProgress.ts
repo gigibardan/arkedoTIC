@@ -30,6 +30,10 @@ const FILES_LEVEL_SCORES: Record<number, number> = {
   7: 100,
 };
 
+// Grade 5 missions where every level returns a partial slice (10–20 pts) summing toward 100.
+// All other missions (text2, algo2, scratch1, scratch2, Grades 6–8) evaluate a 0–100 score at the final level.
+const ADDITIVE_SLICE_MISSIONS = new Set<string>(['internet1', 'internet2', 'text1', 'algo1']);
+
 function readInitialMissionStates(): Record<string, MissionRuntimeState> {
   const map: Record<string, MissionRuntimeState> = {};
   for (const m of CARNET_MISSIONS) {
@@ -97,17 +101,17 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
       const st = missionStates[mId];
       if (meta && st) {
         const victoryLevel = meta.maxLevels + 1;
-        if (st.level >= victoryLevel || st.score >= 100) return true;
+        if (st.level >= victoryLevel) return true;
       }
 
       const activeStudent = getActiveStudent();
       if (activeStudent?.lessonsProgress && meta) {
         const lpRecord = activeStudent.lessonsProgress as unknown as Record<
           string,
-          { completed?: boolean; score?: number } | undefined
+          { completed?: boolean; level?: number } | undefined
         >;
         const cloudEntry = lpRecord[meta.lessonsKey];
-        if (cloudEntry?.completed || (cloudEntry?.score || 0) >= 100) return true;
+        if (cloudEntry?.completed || (cloudEntry?.level || 1) >= meta.maxLevels + 1) return true;
       }
 
       return false;
@@ -224,15 +228,31 @@ export function useMissionProgress(isLessonView: boolean, isCatalogView: boolean
           finished = true;
         }
       } else {
-        const rawEarned = typeof earnedScore === 'number' ? earnedScore : 100;
+        const rawEarned =
+          typeof earnedScore === 'number' && Number.isFinite(earnedScore)
+            ? Math.min(100, Math.max(0, Math.round(earnedScore)))
+            : 0;
+        const isSliceMission = ADDITIVE_SLICE_MISSIONS.has(missionId);
+
         if (levelIndex < maxPlayable) {
-          nextScore = Math.min(100, Math.max(curState.score, rawEarned));
+          if (isSliceMission) {
+            nextScore = Math.min(100, Math.max(0, curState.score + rawEarned));
+          } else {
+            nextScore = Math.min(100, Math.max(curState.score, rawEarned));
+          }
           nextLevel = levelIndex + 1;
         } else {
-          nextScore =
-            meta.gradeNum === 5
-              ? Math.min(100, Math.max(curState.score, rawEarned))
-              : Math.min(100, Math.max(0, rawEarned));
+          if (isSliceMission) {
+            const rawSum = curState.score + rawEarned;
+            // internet2 has 6 levels × 15 pts = 90 max raw; normalize cleanly to 0–100
+            nextScore =
+              missionId === 'internet2'
+                ? Math.min(100, Math.round((rawSum / 90) * 100))
+                : Math.min(100, Math.max(0, rawSum));
+          } else {
+            // Consistent rule across Grades 5–8: the final evaluation score (0–100) reflects mastery
+            nextScore = Math.min(100, Math.max(0, rawEarned));
+          }
           nextLevel = victoryLevel;
           finished = true;
         }
